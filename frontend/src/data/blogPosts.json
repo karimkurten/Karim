@@ -1,5 +1,286 @@
 [
   {
+    "slug": "benefits-enrollment-implementation",
+    "title": "Benefits Enrollment Implementation",
+    "excerpt": "Implement benefits enrollment as a readiness program: eligibility and plan rules first, payroll deductions tested, decisions supported, enrollment rehearsed.",
+    "publishedAt": "2026-11-29",
+    "readingTime": "8 min read",
+    "cover": "/images/blog/benefits-enrollment-implementation-cover.webp",
+    "tags": [
+      "HCM",
+      "Implementation",
+      "Benefits",
+      "Enrollment"
+    ],
+    "content": [
+      {
+        "type": "p",
+        "text": "Benefits enrollment fails in a predictable way: the window opens on schedule and the project discovers, live, that the rules underneath it were never proven. An employee who should have waited is offered coverage from day one, a deduction starts a pay period early, a carrier never receives an election, and support teams spend the window untangling cases one by one. The screens worked. The readiness program behind them was never implemented."
+      },
+      {
+        "type": "p",
+        "text": "This guide treats enrollment as a readiness program, not a configuration task — eligibility and plan rules first, carrier feeds and payroll deductions tested before any window opens, open enrollment rehearsed as an event, and elections reconciled across HR, payroll, and carriers until all three agree."
+      },
+      {
+        "type": "h2",
+        "text": "Start with eligibility and plan rules"
+      },
+      {
+        "type": "p",
+        "text": "The first design decision is not the enrollment screen; it is who is eligible for what, and from when. Waiting periods, employee classes, employment types, hours thresholds, and dependent rules decide every election an employee will ever see. If those rules are vague in the plan documents, they will be vague in configuration, and every downstream test, feed, and deduction inherits the ambiguity."
+      },
+      {
+        "type": "p",
+        "text": "Write each rule down in plain language before configuration begins, with its source document and a named owner: who qualifies, when coverage starts and ends, which life events reopen eligibility mid-year, and how rehires, class transfers, and leaves are treated. Rules that cannot be stated plainly cannot be configured reliably."
+      },
+      {
+        "type": "steps",
+        "label": "Implementing benefits enrollment, in order",
+        "intro": "Five moves that turn configured plans into an enrollment program employees can trust.",
+        "items": [
+          {
+            "title": "Define eligibility and plan rules first",
+            "text": "Turn plan language into explicit, testable rules: waiting periods, employee classes, coverage start and end dates, dependent rules, and qualifying life events, each with a named owner in a single rules register."
+          },
+          {
+            "title": "Prove eligibility on real records",
+            "text": "Run the configured rules against real employee records from Core HR — new hires, rehires, class transfers, employees on leave — and confirm each person is offered exactly the plans and dates the rules intend."
+          },
+          {
+            "title": "Test carrier feeds and payroll deductions together",
+            "text": "Send test elections to carriers on the real file schedule and run deductions through payroll in parallel, covering start and stop dates, arrears, and retroactive adjustments before any live election exists."
+          },
+          {
+            "title": "Rehearse open enrollment as an event",
+            "text": "Run a pilot group through the complete window — communications, decision support, self-service enrollment, confirmation statements — on the production timeline, and fix what the rehearsal exposes."
+          },
+          {
+            "title": "Reconcile elections across HR, payroll, and carriers",
+            "text": "After every window and every payroll, compare elections, deductions, and carrier records person by person, clear every variance to a named owner, and repeat until all three sources agree."
+          }
+        ]
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/benefits-enrollment-implementation-1.svg",
+        "alt": "Benefits enrollment implementation journey diagram: five stages from eligibility and plan rules defined through eligibility proven on real Core HR records and carrier feeds and payroll deductions tested to open enrollment rehearsed as an event and elections reconciled across HR, payroll, and carriers, with the lead owner named at each stage and a strip showing that every stage depends on trusted Core HR eligibility data, and that an election is finished only when HR, payroll, and the carrier agree.",
+        "caption": "Benefits enrollment journey: rules defined, eligibility proven, feeds and deductions tested, enrollment rehearsed, then elections reconciled, with lead owners at each stage and a strip noting that every stage depends on trusted Core HR eligibility data."
+      },
+      {
+        "type": "h2",
+        "text": "Eligibility is calculated from Core HR, not re-entered"
+      },
+      {
+        "type": "p",
+        "text": "Eligibility is only as reliable as the employee record it is calculated from. Hire dates, employee class, employment type, location, and leave status usually live in [a Core HR implementation](/blog/core-hr-implementation-guide), and enrollment reads them rather than re-keying them. That design is correct — one source, maintained once — but stale or inconsistently coded fields become wrong benefit offers. A hire date corrected late or a leave status nobody updated produces a result that looks like a benefits defect and is actually a data defect."
+      },
+      {
+        "type": "p",
+        "text": "Prove eligibility on real records before testing anything else. Build a test population that deliberately includes the awkward cases: a new hire inside the waiting period, one crossing it mid-window, a rehire whose prior service may count, an employee transferring between classes, and one returning from leave. Compare what the system offers each person against the rules register, case by case. The new-hire journey in [an onboarding module implementation](/blog/onboarding-module-implementation) deserves the same proof, since a new employee has no prior coverage to fall back on."
+      },
+      {
+        "type": "h2",
+        "text": "Carrier feeds and file timing"
+      },
+      {
+        "type": "p",
+        "text": "Most benefit elections leave the organisation. Carrier feeds carry enrollments, changes, and terminations outward, and their timing rules matter as much as the file format: a perfectly formatted file sent a day after a carrier cutoff still leaves an employee without confirmed coverage. Map each feed end to end: what triggers it, what it includes, when it runs, how errors are reported back, and who works the error queue."
+      },
+      {
+        "type": "p",
+        "text": "Test feeds with the same seriousness as configuration. Send elections for new hires, changes, life-event updates, and terminations, then confirm — with the carrier, not from the send log — that each record was accepted with the right coverage dates. Test the failure paths too: a rejected record, a missing dependent, a late correction. File timing deserves its own test calendar, aligned to payroll dates and carrier cutoffs, because an enrollment that misses a feed cycle usually misses a deduction cycle as well."
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/benefits-enrollment-implementation-2.svg",
+        "alt": "Benefits enrollment control diagram: the Core HR eligibility source — hire date, employee class, employment type, leave status, and dependents — flowing through a plan rules engine covering waiting periods, coverage dates, and life-event windows into enrollment and self-service, payroll deductions, and carrier feeds, with a reconciliation strip comparing elections, deductions, and carrier coverage person by person, and a note that feed cutoffs, pay periods, and coverage dates are tested against one shared calendar.",
+        "caption": "Benefits enrollment control diagram: the Core HR eligibility source flowing through a plan rules engine into enrollment and self-service, payroll deductions, and carrier feeds, with a reconciliation strip covering HR, payroll, and carrier comparison, variance ownership, and correction cycles."
+      },
+      {
+        "type": "h2",
+        "text": "Payroll deduction testing: starts, stops, arrears, and retroactive changes"
+      },
+      {
+        "type": "p",
+        "text": "An election is a promise; a deduction is where the promise becomes money. Deduction testing must cover the full life of an election, not just its first appearance on a pay statement. Test that deductions start on the intended pay period — not the coverage date by assumption, because the two rarely coincide — and stop cleanly when coverage ends or employment terminates. Amounts must follow the pay structures in [a compensation module implementation](/blog/compensation-module-implementation), including how annual costs divide across pay frequencies."
+      },
+      {
+        "type": "p",
+        "text": "The cases that break in production are the untidy ones, so test them deliberately. When a deduction cannot be taken — unpaid leave is the common example — the design must state whether arrears accrue and how they are recovered, within policy and applicable rules. When an election is recorded late, retroactive adjustments must collect or refund the difference without producing a single surprising pay. Build a scenario set covering a late-enrolling new hire, a mid-period termination, an employee on leave, and a retroactive life-event change, and run it through a full payroll cycle. Payroll should sign off results case by case, not from totals, because totals can agree while individual employees are wrong."
+      },
+      {
+        "type": "h2",
+        "text": "Open enrollment as a rehearsed event"
+      },
+      {
+        "type": "p",
+        "text": "Open enrollment is an event with a fixed date, a defined population, and no second take, so run it like one. Build the timeline backwards from the window: rules and rates confirmed, feeds and deductions tested, communications drafted, support staffed, and a freeze on rule changes once rehearsal begins. Communications are part of the configuration, not an afterthought — a clear explanation of what changed, what it costs, and what happens if an employee does nothing prevents more support cases than any screen improvement."
+      },
+      {
+        "type": "p",
+        "text": "Decision support deserves deliberate design: plan comparisons in the employee's own terms, with premium and coverage differences explained plainly and examples labelled as illustrative. Then rehearse the whole event. Run a pilot group through the complete window on the real timeline: invitation, decision support, self-service enrollment, confirmation, feed, and first deduction. Whatever confuses the pilot group will confuse the full population at scale."
+      },
+      {
+        "type": "h2",
+        "text": "Self-service experience, life events, and reconciliation"
+      },
+      {
+        "type": "p",
+        "text": "For most employees, enrollment is [an employee self-service rollout](/blog/employee-self-service-rollout) moment: a task they complete once a year, often quickly, and judge the whole program by. Design for that reality. Show only the plans that person is eligible for, state coverage dates and per-pay costs beside each choice, handle dependents and beneficiaries without dead ends, and end with a confirmation statement the employee can save. Confirmation is a control, not a courtesy: employees who can check their election catch errors while they are still cheap to correct."
+      },
+      {
+        "type": "p",
+        "text": "Mid-year life events test whether the design holds after the window closes. Marriage, a birth or adoption, and loss of other coverage reopen enrollment for the affected plans within a defined window, with evidence requirements and effective-date rules that differ from open enrollment. Configure and test each life-event type separately, including what happens when the window passes without action. Employees on leave or leaving need equally explicit treatment: which elections continue, which pause, and what they are told in writing."
+      },
+      {
+        "type": "p",
+        "text": "Finally, reconciliation keeps the program true between windows. After every event and payroll, compare three records person by person: the HR election, the payroll deduction, and the carrier coverage. Variances are inevitable — a feed rejected silently, a deduction started late, a termination sent but not applied — and the discipline in [the data reconciliation techniques](/blog/data-reconciliation-techniques) applies directly: every variance gets a named owner, a correction, and a re-check on the next cycle. The program is finished not when the window closes, but when all three records agree and stay in agreement."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "accordion",
+        "label": "Benefits enrollment mistakes, as a diagnostic",
+        "items": [
+          {
+            "q": "Configuring plans before eligibility rules are agreed",
+            "a": "Screens built on vague plan language produce wrong offers that testing then has to untangle case by case. Turn waiting periods, classes, and effective dates into explicit, owned rules in a register first, and configure against that register."
+          },
+          {
+            "q": "Testing eligibility only on simple, clean records",
+            "a": "A single full-time new hire proves almost nothing. Test rehires, class transfers, employees crossing a waiting period mid-window, and employees on or returning from leave — the cases where eligibility logic actually breaks."
+          },
+          {
+            "q": "Treating carrier feeds as proven because a file was sent",
+            "a": "Sent is not accepted. Confirm with each carrier that test elections, changes, and terminations were applied with the right coverage dates, and test rejected records and corrections, not just the happy path."
+          },
+          {
+            "q": "Testing deductions only from their first pay",
+            "a": "Deductions also have to stop, pause, and adjust correctly. Test terminations, unpaid leave and arrears handling, and retroactive elections through a full payroll cycle, signed off case by case rather than from totals."
+          },
+          {
+            "q": "Opening the enrollment window without a rehearsal",
+            "a": "An unrehearsed window discovers confusing communications, missing decision support, and feed timing problems live, at full population scale. Run a pilot group through the complete event on the real timeline first."
+          },
+          {
+            "q": "Closing the project when the window closes",
+            "a": "Elections, deductions, and carrier records drift apart from the first cycle. Reconcile all three person by person after every window and payroll, assign every variance an owner, and keep reconciling until they agree."
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Key Takeaways"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Turn eligibility and plan rules into an explicit, owned register before configuring anything.",
+          "Prove eligibility on real, awkward Core HR records: rehires, transfers, and employees on leave.",
+          "Test carrier feeds to confirmed acceptance, and deductions across starts, stops, arrears, and retroactive adjustments.",
+          "Rehearse open enrollment as an event, with a pilot group through the full window.",
+          "End every enrollment with a confirmation statement, and reconcile HR, payroll, and carrier records until all three agree."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Frequently Asked Questions"
+      },
+      {
+        "type": "p",
+        "text": "What should be configured first in a benefits enrollment implementation? Eligibility and plan rules: waiting periods, employee classes, coverage dates, dependent rules, and qualifying life events. Screens, feeds, and deductions all inherit these rules, so they must be explicit and owned before configuration begins."
+      },
+      {
+        "type": "p",
+        "text": "How should payroll deductions for benefits be tested? Across the full life of an election, not just its first pay: correct start period, clean stops, arrears handling when a deduction cannot be taken, and retroactive adjustments for late elections — run through a full payroll cycle and signed off case by case."
+      },
+      {
+        "type": "p",
+        "text": "Why rehearse open enrollment instead of just testing the system? Testing proves configuration; rehearsal proves the event. A pilot group moving through communications, decision support, enrollment, confirmation, feeds, and first deductions on the real timeline exposes timing and comprehension problems that configuration tests cannot."
+      },
+      {
+        "type": "p",
+        "text": "How do HR, payroll, and carrier records stay in agreement after go-live? By scheduled reconciliation: compare elections, deductions, and carrier coverage person by person after every window and payroll, assign each variance an owner and a correction, and re-check on the next cycle until all three agree."
+      },
+      {
+        "type": "h2",
+        "text": "Next Steps"
+      },
+      {
+        "type": "p",
+        "text": "Start with the rules register: write every eligibility and plan rule in plain language with a named owner, then prove the configured rules on a deliberately awkward test population from Core HR. Test feeds to confirmed acceptance and deductions through a full payroll cycle, rehearse the event with a pilot group, and set the reconciliation cadence before the first real window opens."
+      },
+      {
+        "type": "quiz",
+        "label": "Check your understanding",
+        "questions": [
+          {
+            "q": "During testing, a rehired employee is offered coverage from their first day, but the plan requires a waiting period that prior service does not shorten. Where did implementation go wrong?",
+            "options": [
+              {
+                "text": "The enrollment screen displayed the wrong plan name",
+                "correct": false,
+                "why": "A display error would mislabel the offer, not change its effective date. The employee was offered the wrong start because the underlying rule was applied incorrectly."
+              },
+              {
+                "text": "The rehire rule was never stated explicitly or tested on a rehire record, so configuration treated the person as a continuing employee",
+                "correct": true,
+                "why": "Rehire treatment — whether prior service counts toward a waiting period — must be an explicit rule in the register and a deliberate test case. Untested edge populations are where eligibility logic breaks first."
+              },
+              {
+                "text": "Nothing — rehires should always skip waiting periods",
+                "correct": false,
+                "why": "Rehire treatment is a plan rule, not a universal default. The implementation must apply the rule the plan actually states, whatever it is, and prove it on a rehire case."
+              }
+            ]
+          },
+          {
+            "q": "Open enrollment closes cleanly, but on the first payroll several employees have no deduction for coverage the carrier confirms is active. What most likely failed?",
+            "options": [
+              {
+                "text": "Feed and deduction timing were never tested together against payroll and carrier cutoff dates",
+                "correct": true,
+                "why": "An election that misses a feed cycle usually misses a deduction cycle as well. Testing feeds and deductions against one shared calendar of cutoffs and pay dates is what prevents elections, coverage, and deductions falling out of step."
+              },
+              {
+                "text": "Employees forgot to enrol, so no deduction was due",
+                "correct": false,
+                "why": "The carrier confirms coverage is active, so elections exist. The gap is between the election and the payroll deduction — a timing and integration failure, not an employee failure."
+              },
+              {
+                "text": "The confirmation statements were formatted incorrectly",
+                "correct": false,
+                "why": "Confirmation formatting does not start deductions. Statements help employees catch errors, but the root cause here is untested timing between enrollment, feeds, and payroll."
+              }
+            ]
+          },
+          {
+            "q": "An employee returns from unpaid leave and finds several missed benefit deductions recovered in a single pay, with no prior explanation. What should implementation have established?",
+            "options": [
+              {
+                "text": "A faster feed schedule so carriers are updated sooner",
+                "correct": false,
+                "why": "Feed speed does not govern missed deductions. The problem is how arrears were designed and communicated, not how quickly a carrier file moved."
+              },
+              {
+                "text": "Nothing — recovering all arrears at once is always the correct approach",
+                "correct": false,
+                "why": "Arrears handling is a designed policy decision with real effects on an employee's pay. Whatever approach the organisation adopts must be deliberate, configured, tested, and explained — not a payroll surprise."
+              },
+              {
+                "text": "A defined arrears approach — whether missed deductions accrue, how they are recovered, and how the employee is told in advance — tested on a leave scenario",
+                "correct": true,
+                "why": "Unpaid leave is a predictable case, so it belongs in deduction testing before go-live. The design must state the arrears treatment within policy, prove it on a leave scenario, and communicate it to the employee before recovery happens."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "workforce-analytics-implementation",
     "title": "Workforce Analytics and Reporting Implementation",
     "excerpt": "Implement workforce analytics as a decision system: questions and metric definitions first, dashboards by audience, privacy thresholds, real adoption.",
