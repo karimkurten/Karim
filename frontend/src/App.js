@@ -1,4 +1,4 @@
-import React, { lazy, Suspense } from 'react';
+import React, { lazy, Suspense, useEffect } from 'react';
 import '@/App.css';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
@@ -76,10 +76,32 @@ const SiteCta = () => {
   );
 };
 
+// Scroll to the top on every route change so a page never opens mid-scroll
+// (e.g. returning home after reading a long article). Hash links such as
+// /#contact scroll to their target section instead.
+const ScrollToTop = () => {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    if (hash) {
+      const el = document.getElementById(hash.slice(1));
+      if (el) {
+        el.scrollIntoView();
+        return;
+      }
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  return null;
+};
+
 function App() {
   return (
     <div className="App">
       <BrowserRouter>
+        <ScrollToTop />
         <Suspense fallback={null}>
         <Routes>
           <Route path="/" element={<Portfolio />} />
@@ -106,5 +128,6 @@ function App() {
 }
 
 export default App;
+
 
 
