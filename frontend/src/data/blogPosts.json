@@ -1,5 +1,297 @@
 [
   {
+    "slug": "payroll-implementation-guide",
+    "title": "Payroll Implementation: A Project Manager's Guide",
+    "excerpt": "Implement payroll as a controlled project: map jurisdictions and calendars, design pay codes, balance converted data, run parallels, and protect the first pay.",
+    "publishedAt": "2026-11-30",
+    "readingTime": "8 min read",
+    "cover": "/images/blog/payroll-implementation-guide-cover.webp",
+    "tags": [
+      "HCM",
+      "Implementation",
+      "Payroll"
+    ],
+    "content": [
+      {
+        "type": "p",
+        "text": "Payroll is the least forgiving implementation a project manager will ever run. Most go-lives can slip a week and recover; payroll cannot, because pay day arrives whether the project is ready or not, and every employee notices every error personally. A project that treats payroll as a configuration exercise discovers this live, in the first pay, at full scale."
+      },
+      {
+        "type": "p",
+        "text": "This guide treats payroll implementation as a controlled project: discovery and jurisdiction mapping first, pay codes designed explicitly, converted data balanced before it is trusted, parallel cycles run until variances are explained one by one, integrations proven end to end, and cutover timed to the pay cycle — not the project calendar."
+      },
+      {
+        "type": "h2",
+        "text": "Start with discovery: jurisdictions, calendars, and populations"
+      },
+      {
+        "type": "p",
+        "text": "Discovery in payroll is not a requirements workshop; it is a census. Before anything is configured, the project must state in writing who gets paid, where they work, how often, under which jurisdiction's rules, and through which exceptions. Each location brings its own tax treatment, statutory deductions, and payment timing, and cross-border populations add a second layer: an employee who lives in one jurisdiction and works in another is a design input from week one."
+      },
+      {
+        "type": "p",
+        "text": "Build three artefacts in discovery, under change control. A jurisdiction map: every location, its taxes and statutory items, who owns the interpretation, and where the source guidance lives. A pay calendar for every pay group: period start and end, input cutoff, processing days, pay date, and compressing holidays. And a population inventory: pay groups, frequencies, employee types, and exception populations — expatriates, employees on leave, terminations with final-pay rules, anyone paid off-cycle."
+      },
+      {
+        "type": "steps",
+        "label": "Implementing payroll, in order",
+        "intro": "Six moves that turn a configured payroll into a first pay employees can trust.",
+        "items": [
+          {
+            "title": "Map jurisdictions, calendars, and populations first",
+            "text": "Document every work location and its tax treatment, every pay group's calendar and cutoffs, and every exception population, each with a named owner, before configuration begins."
+          },
+          {
+            "title": "Design pay codes, earnings, deductions, and taxes on paper",
+            "text": "Define every pay code's purpose, calculation, tax treatment, limits, and ledger destination in a single design register, and agree the legacy-to-new mapping before building anything."
+          },
+          {
+            "title": "Convert data and balance it to the cent",
+            "text": "Convert balances and year-to-date amounts with control totals at every step, reconcile employee by employee, and have payroll sign off the balanced result, not the load report."
+          },
+          {
+            "title": "Run parallel cycles until variances are explained",
+            "text": "Process the same inputs through old and new payrolls, compare person by person, and clear every variance to a named cause — timing, design, data, or defect — before progressing."
+          },
+          {
+            "title": "Prove integrations and time cutover to the pay cycle",
+            "text": "Test time, benefits, bank file, and general ledger flows on the real schedule, then cut over inside one pay cycle with a rehearsed fallback and a freeze on late changes."
+          },
+          {
+            "title": "Protect the first pays with hypercare",
+            "text": "Staff the first live cycles with triage, same-day correction routes, and a variance log, and close hypercare only when consecutive pays run clean without intervention."
+          }
+        ]
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/payroll-implementation-guide-1.svg",
+        "alt": "Payroll implementation journey diagram: six stages from discovery and jurisdiction and pay calendar mapping through pay design for earnings, deductions and taxes, data conversion and balancing, parallel testing and validation, integrations and cutover timed to the pay cycle, to first pays and hypercare, with the lead owner named at each stage.",
+        "caption": "Payroll implementation journey: discovery and mapping, pay design, data conversion and balancing, parallel testing, integrations and cutover, then first pays and hypercare, with lead owners at each stage and a strip noting that every stage is timed against a pay calendar that does not move."
+      },
+      {
+        "type": "h2",
+        "text": "Design pay codes, earnings, deductions, and taxes on paper first"
+      },
+      {
+        "type": "p",
+        "text": "Payroll design is a register, not a set of screens. Every pay code — each earning, deduction, tax, and employer cost — needs a plain-language definition before it is built: what it pays or withholds, how it calculates, when it starts and stops, what limits apply, how it is taxed, and where it posts in the ledger. A code that cannot be described in one short paragraph will not behave predictably in a complex pay."
+      },
+      {
+        "type": "p",
+        "text": "Legacy codes accumulate years of quiet workarounds: codes reused for purposes they were never named for, manual adjustments hiding inside standard earnings. The work in [legacy pay code mapping](/blog/legacy-pay-code-mapping) — inventory every code, prove what it does in recent pays, then map, merge, or retire it — prevents the new payroll reproducing the old one's undocumented habits."
+      },
+      {
+        "type": "p",
+        "text": "Sequencing matters as much as the codes. Gross-to-net order, deduction limits, garnishment handling, and rounding decide real outcomes, so state the intended order in the register and test it with difficult pays: competing deductions in one period, earnings crossing a threshold mid-cycle, a retroactive change. Tax treatment comes from source guidance owned by the organisation's payroll and compliance experts; the project manager ensures every decision is recorded, sourced, and testable — never improvised."
+      },
+      {
+        "type": "h2",
+        "text": "Convert the data, then balance it until it proves itself"
+      },
+      {
+        "type": "p",
+        "text": "Payroll conversion is not a file load; it is a financial handover. The new system inherits balances and year-to-date amounts that determine tax calculations, deduction limits, and reporting for the rest of the year, so an error converted in month one surfaces loudly at year-end. Convert in layers — employee data first, then balances, then year-to-date amounts — with control totals agreed before each load and checked after it."
+      },
+      {
+        "type": "p",
+        "text": "Balancing means reconciliation where errors live: the individual employee. Totals can agree while two employees' amounts are swapped, so verify balances person by person, overweighting complex records — multiple jurisdictions in one year, mid-year hires, employees on leave, garnishments, arrears. The discipline in [data reconciliation techniques](/blog/data-reconciliation-techniques) applies directly: every difference gets an owner, a correction, and a re-check, and conversion finishes only when payroll signs off the result as a financial statement, not a load report."
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/payroll-implementation-guide-2.svg",
+        "alt": "Payroll control diagram: time, benefits and HR inputs flowing into a payroll engine and rules layer covering pay codes, tax and jurisdiction rules and pay calendars, producing bank file, general ledger and payslip outputs, with a parallel validation and reconciliation strip comparing legacy and new results person by person.",
+        "caption": "Payroll control diagram: time, HR, and benefits inputs flowing through a payroll engine and rules into a bank file, general ledger, and payslips, with a parallel validation and reconciliation strip covering person-by-person comparison, variance ownership, and re-checks before the next pay."
+      },
+      {
+        "type": "h2",
+        "text": "Run parallel cycles until every variance has a name"
+      },
+      {
+        "type": "p",
+        "text": "Parallel testing is payroll's rehearsal and its evidence. For at least one full cycle — more for complex populations — the same inputs run through the legacy and new payrolls, and results are compared employee by employee, code by code. The comparison is the deliverable: a variance log where every difference is classified as timing, design intent, data, or defect, with an owner and a resolution before the next cycle."
+      },
+      {
+        "type": "p",
+        "text": "Resist explaining variances in aggregate. A small net difference usually conceals larger offsetting errors, and a variance called \"rounding\" without a person and a code attached is a defect postponing itself to the first live pay. The method in [parallel testing beyond payroll](/blog/parallel-testing-beyond-payroll) holds here: run parallels on real inputs, include the period's untidy cases, and set the exit bar in advance — remaining variances individually explained and accepted in writing by payroll."
+      },
+      {
+        "type": "p",
+        "text": "Parallel cycles also rehearse the operation — cutoffs, approvals, correction routes — on the production timetable."
+      },
+      {
+        "type": "h2",
+        "text": "Prove the integrations: time, benefits, bank file, and ledger"
+      },
+      {
+        "type": "p",
+        "text": "Payroll sits in the middle of a flow, and each connection fails differently. Time data arrives late or approved in bulk; benefits elections start and stop deductions on dates that rarely match pay periods; the bank file must be exact to the cent on a schedule the project does not control; and the ledger must receive costs in a structure finance can close the month with. Testing each interface as a file transfer proves almost nothing — test each as a business event, on the real calendar, with the real approvers."
+      },
+      {
+        "type": "p",
+        "text": "Test every failure the business fears: a late time approval, a retroactive benefits change, a rejected bank record, a ledger file arriving after finance's cutoff. For the bank file, confirm acceptance with the receiving institution rather than from the send log, and reconcile its total to the payroll register before release, every cycle, as a permanent control. This work sits inside the wider program in [the complete guide to HCM implementation](/blog/complete-guide-hcm-implementation)."
+      },
+      {
+        "type": "h2",
+        "text": "Time cutover to the pay cycle, and run hypercare like a service"
+      },
+      {
+        "type": "p",
+        "text": "Cutover timing is a payroll decision before it is a project decision. The natural point is the start of a pay period — and, where choice exists, of a quarter or year — because converting mid-period splits one pay across two systems and doubles every reconciliation. Work backwards from the first live pay date through the final parallel, freeze, conversion, and validation, against [the HCM go-live checklist](/blog/hcm-go-live-checklist): if the plan needs the team to be lucky, the date is wrong, and moving it by one cycle is cheaper than recovering a failed first pay."
+      },
+      {
+        "type": "p",
+        "text": "Compliance ownership must be explicit: name who owns each recurring obligation — filings, remittances, reporting deadlines, record retention — who performs it, who checks it, and where the calendar lives after the project disbands. This is general practice only, not legal or tax advice; each organisation's own experts own the interpretation."
+      },
+      {
+        "type": "p",
+        "text": "Then protect the first pays. Hypercare means staffing the first live cycles as a service: a published route for pay queries, same-day triage separating \"wrong\" from \"different but correct,\" a correction process agreed before it is needed, and a daily variance review. Most first-pay anxiety is explanation, not error, so clear communication about what will change is a hypercare deliverable. Close it against evidence: consecutive pays on schedule, under permanent owners."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "accordion",
+        "label": "Payroll implementation mistakes, as a diagnostic",
+        "items": [
+          {
+            "q": "Starting configuration before jurisdictions and calendars are mapped",
+            "a": "Configuration built on an incomplete census inherits every missing jurisdiction, pay group, and exception population as a late discovery. Map locations, calendars, cutoffs, and populations in writing first, under change control."
+          },
+          {
+            "q": "Copying legacy pay codes into the new payroll as they are",
+            "a": "Legacy codes carry years of undocumented workarounds. Inventory what each code actually does in recent pays, then map, merge, or retire it deliberately in a design register before building anything."
+          },
+          {
+            "q": "Accepting converted data from load totals instead of balancing it",
+            "a": "Totals can agree while individual employees are wrong. Reconcile balances and year-to-date amounts person by person, overweight the complex records, and have payroll sign off the balanced result as a financial statement."
+          },
+          {
+            "q": "Explaining parallel variances in aggregate",
+            "a": "A small net difference usually hides larger offsetting errors. Compare employee by employee and code by code, and give every variance a named cause — timing, design, data, or defect — with an owner before the next cycle."
+          },
+          {
+            "q": "Testing integrations as file transfers instead of business events",
+            "a": "A file that moves proves nothing about a late time approval, a retroactive benefits change, or a rejected bank record. Test each integration as the business event the organisation fears, on the real calendar."
+          },
+          {
+            "q": "Choosing the cutover date from the project calendar",
+            "a": "Pay day does not move for a project plan. Cut over at a pay period boundary, work backwards through parallel, freeze, and conversion, and move the date by a cycle rather than relying on luck."
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Key Takeaways"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Map jurisdictions, pay calendars, and exception populations in writing before configuring anything.",
+          "Design every pay code in a register — purpose, calculation, tax treatment, limits, ledger destination.",
+          "Balance converted balances person by person, signed off by payroll as a financial statement.",
+          "Run parallel cycles on real inputs until every variance has a named cause and an owner.",
+          "Prove integrations as business events, cut over at a pay period boundary, and staff the first pays as hypercare."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Frequently Asked Questions"
+      },
+      {
+        "type": "p",
+        "text": "How many parallel payroll cycles should a project run? At least one full cycle on real inputs, and more for complex populations. The exit bar matters more than the count: every remaining variance explained and accepted in writing by payroll."
+      },
+      {
+        "type": "p",
+        "text": "When is the best time to cut over to a new payroll? At the start of a pay period, and where choice exists, of a quarter or year. Mid-period cutovers split one pay across two systems and double reconciliation."
+      },
+      {
+        "type": "p",
+        "text": "Who should sign off converted payroll data? Payroll, as a financial sign-off — not the project team from a load report. Balances should be reconciled employee by employee before payroll accepts the result."
+      },
+      {
+        "type": "p",
+        "text": "What belongs in payroll hypercare after go-live? A published query route, same-day triage separating errors from correct-but-different results, an agreed correction process, clear communication about what changed, and a daily variance review."
+      },
+      {
+        "type": "h2",
+        "text": "Next Steps"
+      },
+      {
+        "type": "p",
+        "text": "Start with the census: write the jurisdiction map, pay calendars, and population inventory, each with an owner. Design pay codes on paper, balance a trial conversion, schedule the first parallel on real inputs, and set cutover backwards from a pay period boundary."
+      },
+      {
+        "type": "quiz",
+        "label": "Check your understanding",
+        "questions": [
+          {
+            "q": "A parallel cycle shows a small net difference across the whole population, and the team proposes accepting it as rounding. What should the project manager require first?",
+            "options": [
+              {
+                "text": "Accept it — a small net total means the new payroll is effectively correct",
+                "correct": false,
+                "why": "A small net usually conceals larger offsetting errors in individual pays. Totals agreeing is exactly the pattern that lets personal errors reach the first live pay undetected."
+              },
+              {
+                "text": "A person-by-person, code-by-code comparison in which every variance is named as timing, design, data, or defect, with an owner",
+                "correct": true,
+                "why": "Parallel testing produces evidence, not reassurance. Each variance must be explained at the level where errors live — the individual employee and pay code — and cleared or formally accepted by payroll before progressing."
+              },
+              {
+                "text": "A second parallel run with the same aggregate comparison, to see whether the total moves",
+                "correct": false,
+                "why": "Repeating an aggregate check repeats its blind spot. Another cycle only helps if the comparison itself becomes granular enough to name each difference."
+              }
+            ]
+          },
+          {
+            "q": "Converted year-to-date balances load successfully and the control totals agree, but two employees' amounts were swapped during extraction. How would the project catch this?",
+            "options": [
+              {
+                "text": "It would surface automatically in the load report, because the totals matched",
+                "correct": false,
+                "why": "Swapped amounts leave totals unchanged, so load reports and control totals cannot detect them. That is precisely why aggregate checks are insufficient for payroll conversion."
+              },
+              {
+                "text": "It would not matter, because year-to-date amounts reset at year-end anyway",
+                "correct": false,
+                "why": "Year-to-date amounts drive tax calculations, deduction limits, and reporting for the rest of the year. A swapped balance produces wrong pays and a difficult year-end correction."
+              },
+              {
+                "text": "Through person-by-person balancing, with payroll verifying individual converted balances — overweighting complex records — and signing off the result",
+                "correct": true,
+                "why": "Balancing at employee level is the control designed for this failure. Payroll signs off converted balances as a financial statement, verified individually, not from load totals."
+              }
+            ]
+          },
+          {
+            "q": "The project plan points to a first live pay mid-period, because that is where the schedule has room. What is the strongest response?",
+            "options": [
+              {
+                "text": "Move cutover to a pay period boundary and rebuild the plan backwards from that first live pay date",
+                "correct": true,
+                "why": "A mid-period cutover splits one pay across two systems and doubles reconciliation at the riskiest moment. Pay day cannot move for the project, so the project plan must be rebuilt around the pay cycle."
+              },
+              {
+                "text": "Proceed, but add extra testers for the first live pay",
+                "correct": false,
+                "why": "More testers do not remove the structural problem: one pay calculated across two systems, with balances and inputs split between them. The timing itself is the defect."
+              },
+              {
+                "text": "Proceed, and reconcile the split pay manually afterwards",
+                "correct": false,
+                "why": "Manual reconciliation of a split first pay is the most error-prone route available, applied to the pay employees will judge the whole project by. Choosing a boundary date avoids it entirely."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "benefits-enrollment-implementation",
     "title": "Benefits Enrollment Implementation",
     "excerpt": "Implement benefits enrollment as a readiness program: eligibility and plan rules first, payroll deductions tested, decisions supported, enrollment rehearsed.",
