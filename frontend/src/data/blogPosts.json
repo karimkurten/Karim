@@ -1,5 +1,290 @@
 [
   {
+    "slug": "parallel-payroll-testing",
+    "title": "Parallel Payroll Testing: Validate Before Go-Live",
+    "excerpt": "Validate payroll before go-live: plan parallel cycles, compare person by person and code by code, classify variances, and sign off on evidence.",
+    "publishedAt": "2026-12-01",
+    "readingTime": "8 min read",
+    "cover": "/images/blog/parallel-payroll-testing-cover.svg",
+    "tags": [
+      "HCM",
+      "Implementation",
+      "Payroll",
+      "Testing"
+    ],
+    "content": [
+      {
+        "type": "p",
+        "text": "A parallel payroll run is a dress rehearsal with real consequences removed. The same pay period is processed twice — once in the payroll employees currently trust, once in the payroll about to replace it — and the two results are compared until every difference is understood. Done properly, it is the strongest evidence a project can produce that the first live pay will be right; done casually, it generates false confidence."
+      },
+      {
+        "type": "p",
+        "text": "This article goes deep on the method — planning, identical inputs, granular comparison, variance classification, tolerance and exit rules — building on [the payroll implementation guide](/blog/payroll-implementation-guide)."
+      },
+      {
+        "type": "h2",
+        "text": "Plan the parallels: which cycles, which populations, full or sample"
+      },
+      {
+        "type": "p",
+        "text": "Parallel planning starts with a blunt question: what would have to be true for payroll to sign off go-live, and which runs would prove it? Work backwards from that sign-off. At minimum, plan one complete pay cycle in both systems on the real production timetable — same period, cutoffs, and approval steps. Complex organisations should plan more: multiple pay groups, a cycle with a statutory holiday, a period-end with bonuses or commissions, or a cycle containing retroactive changes — each stresses a different part of the design, and a single quiet cycle proves only that a quiet cycle works."
+      },
+      {
+        "type": "p",
+        "text": "Decide explicitly between a full-population parallel and a sampled one. A full parallel — every employee, every pay code — is the default, because a sample can miss the one record type that is broken: the garnishment, the multi-jurisdiction employee, the termination with final-pay rules. Sampling belongs only in early cycles; the final parallel covers the whole population."
+      },
+      {
+        "type": "steps",
+        "label": "Running a parallel payroll cycle, in order",
+        "intro": "Six moves that turn two payroll runs into go-live evidence.",
+        "items": [
+          {
+            "title": "Plan cycles and populations against the sign-off",
+            "text": "Choose the cycles that stress the design — different pay groups, holidays, period-end payments, retroactive changes — and default to the full population, sampling only in early cycles with the limits recorded."
+          },
+          {
+            "title": "Freeze and prepare identical inputs",
+            "text": "Freeze configuration for the run, balance converted data first, and feed both systems the same time, earnings, deductions, and changes, captured from one agreed source at one agreed moment."
+          },
+          {
+            "title": "Run both payrolls on the real timetable",
+            "text": "Process the legacy and new payrolls on the production schedule with the real cutoffs, approvals, and operators, so the run rehearses the operation as well as the calculation."
+          },
+          {
+            "title": "Compare person by person, code by code",
+            "text": "Match every employee and every pay code between the two results, and log every difference — never accept a comparison reported only as population totals."
+          },
+          {
+            "title": "Classify, own, and clear every variance",
+            "text": "Give each variance a category — timing, design intent, data, or defect — a named owner, and a resolution, then re-run or re-check until the log is clean or formally accepted."
+          },
+          {
+            "title": "Exit against criteria set in advance",
+            "text": "Close the parallel only when the pre-agreed exit criteria are met and payroll signs off the variance log and the evidence, not a summary slide."
+          }
+        ]
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/parallel-payroll-testing-1.svg",
+        "alt": "Parallel payroll run cycle diagram: six stages from planning cycles and populations through preparing identical inputs and running both payrolls on the real timetable to person-by-person and code-by-code comparison, variance triage by timing, design, data or defect, and exit and sign-off, with a loop back when variances remain unresolved.",
+        "caption": "Parallel run cycle: plan cycles and populations, prepare identical inputs, run both payrolls on the real timetable, compare person by person and code by code, triage variances to named causes, then exit and sign off — with a loop back when variances remain unresolved."
+      },
+      {
+        "type": "h2",
+        "text": "Prepare identical inputs, or the comparison proves nothing"
+      },
+      {
+        "type": "p",
+        "text": "A parallel comparison is only as honest as its inputs. If the two systems receive different time files, retroactive changes, or balances converted at different moments, the variance log fills with noise — and real defects hide inside it. Preparation has three parts. First, the converted data underneath both runs must already be balanced, using the discipline in [data reconciliation techniques](/blog/data-reconciliation-techniques), so the parallel tests calculation rather than re-litigating conversion; the controls in [the data migration checklist](/blog/data-migration-checklist) are the entry gate."
+      },
+      {
+        "type": "p",
+        "text": "Second, capture one input set and use it twice: time entries, one-time payments, deduction changes, new hires, terminations, and leaves drawn from a single agreed source, frozen at an agreed moment, and applied to both systems — ideally shadowing a real pay cycle rather than an invented one. Third, freeze configuration for the run: a pay code changed mid-comparison makes results a moving target, so changes wait for variance triage and trigger a re-check. Record the preparation — input source, freeze point, configuration version — because when a variance is disputed, that record proves whether the team faces a defect or an input that was never identical."
+      },
+      {
+        "type": "h2",
+        "text": "Compare person by person and code by code"
+      },
+      {
+        "type": "p",
+        "text": "The comparison is the deliverable of a parallel run, and its granularity decides its value. Compare at three levels, in order. First, control totals: employee count, gross pay, total deductions, employer costs, and net pay — totals that disagree tell the team where to dig, while totals that agree prove almost nothing. Second, employee level: every person's gross, each deduction family, and net, flagged wherever old and new differ. Third, pay-code level: for each flagged employee, which code carries the difference, and by how much."
+      },
+      {
+        "type": "p",
+        "text": "This ordering matters because payroll errors offset: one employee overpaid and another underpaid by a similar amount produces a reassuring net total and two personal problems. Include the untidy cases on purpose — retroactive adjustments, mid-period hires and terminations, employees on leave, garnishments, multi-jurisdiction pays — because a parallel run on a simplified population validates a payroll that will never exist in production."
+      },
+      {
+        "type": "h2",
+        "text": "Classify every variance: timing, design, data, or defect"
+      },
+      {
+        "type": "p",
+        "text": "A variance log that merely lists differences will stall; one that classifies them moves. Four categories cover nearly everything a parallel produces, and each demands a different response. Timing variances arise because the two systems legitimately treat a date differently — a deduction starting a period later by design — and are cleared by explanation and evidence, not by change. Design variances are differences the project intended: a rounding rule deliberately changed, a pay code restructured. They are cleared when payroll confirms the new behaviour matches the design register, in writing, because an undocumented design difference and a defect look identical in the log."
+      },
+      {
+        "type": "p",
+        "text": "Data variances trace back to the inputs or converted balances — a missing election, a stale rate, a balance wrong in the source — and are cleared by correcting the data at its origin and re-checking the affected employees, never by adjusting the new system's output to match. Defect variances are the ones the parallel exists to find, and are cleared by a fix plus a re-check proving the fix broke nothing adjacent. Every variance carries a named owner and a state: open, explained, fixed awaiting re-check, or accepted — and an unexplained variance never becomes acceptable because the schedule is tight."
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/parallel-payroll-testing-2.svg",
+        "alt": "Variance triage diagram: a compared payroll difference classified as timing, design intent, data or defect, each category cleared by its own route of explanation, written design confirmation, correction at origin, or a fix, with every route passing a re-check gate before the variance closes.",
+        "caption": "Variance triage: each compared difference is classified as timing, design intent, data, or defect; timing is cleared by explanation, design by written confirmation against the design register, data by correction at origin, and defects by a fix — and every route passes a re-check before closing."
+      },
+      {
+        "type": "h2",
+        "text": "Tolerance rules: why aggregates must never be accepted"
+      },
+      {
+        "type": "p",
+        "text": "Set tolerance rules before the first run, while judgement is calm. The core rule: tolerance applies to the order of investigation, never to acceptance of unexplained differences. Triaging small variances after large ones is reasonable; declaring every difference below a threshold acceptable without a cause is not.  Rounding is the classic hiding place — genuine rounding differences are tiny, per-person, and traceable to a stated rule, and a variance labelled rounding that cannot be tied to a person, a code, and that rule is an unexplained defect."
+      },
+      {
+        "type": "p",
+        "text": "Netting is the second hiding place: never net variances across employees, pay codes, or cycles, and rest the exit decision on the gross picture — the same discipline the broader method in [parallel testing beyond payroll](/blog/parallel-testing-beyond-payroll) applies outside payroll. Where leadership wants a summary, give them the log's shape: counts by category, how many remain open, and the largest single-person difference."
+      },
+      {
+        "type": "h2",
+        "text": "Exit criteria, sign-off, and what to do when a parallel fails"
+      },
+      {
+        "type": "p",
+        "text": "Exit criteria belong in the plan, agreed before schedule pressure arrives. A workable set: all defect variances fixed and re-checked; all remaining variances classified, explained, and individually accepted in writing by payroll; no unexplained difference on any individual's net pay; the operational rehearsal completed on the real timetable, including bank file production and reconciliation; and a complete variance log. Sign-off is payroll's, given on that evidence, and it feeds the wider readiness picture in [the HCM go-live checklist](/blog/hcm-go-live-checklist). Asking for sign-off on a summary slide instead of the log asks payroll to carry risk the project should have retired."
+      },
+      {
+        "type": "p",
+        "text": "Sometimes a parallel fails — the variance count is high, a defect class keeps recurring, or a population segment cannot be reconciled. Treat that as the method working. The honest options are limited: fix the root cause and run another cycle, narrow the go-live scope if the failure is contained in one population, or move go-live by a pay cycle. Explaining the failure away in aggregate is not an option — cost the extra cycle against a failed first live pay, emergency corrections, and a workforce that stops trusting every payslip that follows."
+      },
+      {
+        "type": "p",
+        "text": "Finally, rehearse the operation, not just the arithmetic — cutoffs, approvals, correction routes, bank file generation and reconciliation — because the first time the team works to the real clock should not be the first live pay."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "accordion",
+        "label": "Parallel payroll testing mistakes, as a diagnostic",
+        "items": [
+          {
+            "q": "Running one quiet cycle and calling the payroll validated",
+            "a": "A single calm period proves only that a calm period works. Choose cycles that stress the design — different pay groups, holidays, period-end payments, retroactive changes — and include the untidy cases on purpose."
+          },
+          {
+            "q": "Feeding the two systems slightly different inputs",
+            "a": "Different time files, changes, or conversion moments fill the variance log with noise that hides real defects. Capture one input set from one agreed source, freeze it, and apply it to both systems."
+          },
+          {
+            "q": "Comparing population totals instead of people and codes",
+            "a": "Totals that agree can conceal offsetting personal errors. Compare control totals first to target the work, then every employee, then the specific pay code carrying each difference."
+          },
+          {
+            "q": "Accepting small variances in aggregate as rounding",
+            "a": "Genuine rounding differences are tiny, per-person, and traceable to a stated rule. A variance called rounding without a person, a code, and that rule attached is an unexplained defect, and it stays open."
+          },
+          {
+            "q": "Netting variances across employees, codes, or cycles",
+            "a": "Netting is where evidence goes to die. Report gross differences alongside net, classify every variance as timing, design, data, or defect, and rest the exit decision on the gross picture."
+          },
+          {
+            "q": "Asking payroll to sign off a summary instead of the log",
+            "a": "Sign-off transfers risk, so it must rest on evidence: the complete variance log, the re-checks, and the operational rehearsal record. A summary slide tells payroll the conclusion; the log lets them verify it."
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Key Takeaways"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Plan parallels backwards from sign-off: cycles that stress the design, full population for the final run.",
+          "Feed both systems one identical, frozen input set, on converted data already balanced.",
+          "Compare in order — control totals, then every employee, then the pay code carrying each difference.",
+          "Classify every variance as timing, design intent, data, or defect, each with an owner and a clearing route.",
+          "Never accept variances in aggregate or netted; exit only against criteria set in advance."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Frequently Asked Questions"
+      },
+      {
+        "type": "p",
+        "text": "How many parallel cycles should run before go-live? At least one full cycle on real inputs, and more where populations are complex. The count matters less than the exit bar: defects fixed and re-checked, every remaining variance explained and accepted in writing by payroll."
+      },
+      {
+        "type": "p",
+        "text": "Can a parallel run use a sample instead of the full population? In early cycles, yes — if the sample overweights complex records and its limits are recorded. The final parallel should cover the full population."
+      },
+      {
+        "type": "p",
+        "text": "What should happen when a parallel cycle fails? Fix the root cause and run another cycle, narrow the go-live scope if the failure is contained, or move go-live by a pay cycle. Never explain the failure away in aggregate."
+      },
+      {
+        "type": "p",
+        "text": "Who signs off a parallel run? Payroll, on the evidence: the complete variance log with classifications, owners, and re-checks, plus the operational rehearsal record — not on a summary alone."
+      },
+      {
+        "type": "h2",
+        "text": "Next Steps"
+      },
+      {
+        "type": "p",
+        "text": "Write the parallel plan before the next cycle — cycles, populations, entry conditions, the identical-input procedure, the variance log, tolerance and exit rules, and the sign-off owner — then schedule the first run."
+      },
+      {
+        "type": "quiz",
+        "label": "Check your understanding",
+        "questions": [
+          {
+            "q": "A parallel cycle ends with a very small net difference across the whole population, and the team proposes closing the run. What should happen first?",
+            "options": [
+              {
+                "text": "Close it — a small net difference shows the new payroll is effectively correct",
+                "correct": false,
+                "why": "A small net usually conceals larger offsetting errors in individual pays. Netting across employees is exactly how personal errors survive a parallel and reach the first live pay."
+              },
+              {
+                "text": "Review the gross differences person by person and code by code, and classify each one before any closure decision",
+                "correct": true,
+                "why": "The exit decision must rest on the gross picture: every variance named as timing, design, data, or defect, with an owner, and defects fixed and re-checked."
+              },
+              {
+                "text": "Run the same comparison again and close the run if the net difference stays small",
+                "correct": false,
+                "why": "Repeating an aggregate comparison repeats its blind spot. Only a granular comparison can show whether the small net is genuinely benign."
+              }
+            ]
+          },
+          {
+            "q": "A variance is labelled rounding, but nobody can tie it to a specific employee, pay code, or rounding rule. How should the team treat it?",
+            "options": [
+              {
+                "text": "As an unexplained defect that stays open until it is explained at person and code level",
+                "correct": true,
+                "why": "Genuine rounding differences are tiny, per-person, and traceable to a stated rule. A rounding label without that trace is an unexamined difference, and tolerance never applies to unexplained variances."
+              },
+              {
+                "text": "As acceptable, provided it falls below the agreed tolerance threshold",
+                "correct": false,
+                "why": "Tolerance governs the order of investigation, never the acceptance of unexplained differences. A threshold cannot convert an unknown cause into a known one."
+              },
+              {
+                "text": "As a timing variance, since most unexplained items resolve next cycle",
+                "correct": false,
+                "why": "Timing is a specific claim — that the two systems legitimately treat a date differently — and it must be evidenced like any other category, not used as a default for the unexplained."
+              }
+            ]
+          },
+          {
+            "q": "The final parallel produces a high variance count concentrated in one pay group, a week before go-live. What is the strongest response?",
+            "options": [
+              {
+                "text": "Proceed for the other pay groups and explain the failing group's variances in aggregate at go-live review",
+                "correct": false,
+                "why": "Aggregate explanation is the failure mode the parallel exists to prevent. A concentrated failure is a root cause asking to be found, not a narrative to be smoothed over."
+              },
+              {
+                "text": "Fix the root cause and re-run that population, narrowing go-live scope or moving go-live by a cycle if the fix cannot be proven in time",
+                "correct": true,
+                "why": "The honest options are a proven fix with a re-run, a contained scope reduction, or a one-cycle delay — each cheaper than a failed first live pay for that group."
+              },
+              {
+                "text": "Convert the failing group's balances again and proceed without a re-run",
+                "correct": false,
+                "why": "Changing data without a re-run removes the evidence, not the risk. Any fix — data, design, or defect — must be proven by re-checking the affected population."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "payroll-implementation-guide",
     "title": "Payroll Implementation: A Project Manager's Guide",
     "excerpt": "Implement payroll as a controlled project: map jurisdictions and calendars, design pay codes, balance converted data, run parallels, and protect the first pay.",
