@@ -787,7 +787,7 @@
       },
       {
         "type": "p",
-        "text": "Start with the rules register: write every eligibility and plan rule in plain language with a named owner, then prove the configured rules on a deliberately awkward test population from Core HR. Test feeds to confirmed acceptance and deductions through a full payroll cycle, rehearse the event with a pilot group, and set the reconciliation cadence before the first real window opens."
+        "text": "Start with the rules register: write every eligibility and plan rule in plain language with a named owner, then prove the configured rules on a deliberately awkward test population from Core HR. Test feeds to confirmed acceptance and deductions through a full payroll cycle, rehearse the event with a pilot group, and set the reconciliation cadence before the first real window opens. The same prove-it-on-awkward-cases discipline governs the other module builds: [Recruiting (ATS) Module Implementation](/blog/ats-module-implementation) applies it to hiring workflows and candidate data, and [Workforce Analytics and Reporting Implementation](/blog/workforce-analytics-implementation) builds the reporting layer that enrollment elections, deductions, and carrier outcomes feed after go-live."
       },
       {
         "type": "quiz",
@@ -2148,7 +2148,7 @@
       },
       {
         "type": "p",
-        "text": "Start with the access map: for each population, record who has a personal phone, who needs a shared or assisted route, which languages and accessibility needs apply, and how identity and recovery will work without a corporate email address. Then settle device and offline rules site by site, build the short list of workflows, schedule training on shift, and pilot with one crew through a full pay cycle before promising any wave dates."
+        "text": "Start with the access map: for each population, record who has a personal phone, who needs a shared or assisted route, which languages and accessibility needs apply, and how identity and recovery will work without a corporate email address. Then settle device and offline rules site by site, build the short list of workflows, schedule training on shift, and pilot with one crew through a full pay cycle before promising any wave dates. The workflows on that short list sit inside the wider workforce management build — [The Complete Guide to Workforce Management Implementation](/blog/workforce-management-implementation-guide) covers the full scope they belong to — and the identity and person records that mobile access depends on are settled in [Core HR Implementation: A Module Guide](/blog/core-hr-implementation-guide)."
       },
       {
         "type": "quiz",
@@ -6204,7 +6204,7 @@
       },
       {
         "type": "p",
-        "text": "Start with the decisions, not the configuration. Write the person model, the entity and location structure, and the position rules down, test them against your most awkward real cases, and get each one owned and agreed. Then set the data standards, load a reconciled foundation, and prove the lifecycle end to end before downstream builds begin."
+        "text": "Start with the decisions, not the configuration. Write the person model, the entity and location structure, and the position rules down, test them against your most awkward real cases, and get each one owned and agreed. Then set the data standards, load a reconciled foundation, and prove the lifecycle end to end before downstream builds begin. Benefits is usually the first downstream build to feel a weak foundation: [Benefits Enrollment Implementation](/blog/benefits-enrollment-implementation) consumes the Core HR person model directly — eligibility, classes, and waiting periods all resolve against the structures agreed here."
       },
       {
         "type": "quiz",
@@ -6746,7 +6746,7 @@
       },
       {
         "type": "p",
-        "text": "Before go-live, build the calendar, name the phase owners, write the taper, book the governance, and agree where evidence will live. Then run the first fortnight at full strength and let the record — not optimism — authorise every reduction."
+        "text": "Before go-live, build the calendar, name the phase owners, write the taper, book the governance, and agree where evidence will live. Then run the first fortnight at full strength and let the record — not optimism — authorise every reduction. When the taper reaches its end, the formal handover follows [Service Transition: Handing Over to Support](/blog/service-transition-support-handoff) — the readiness record, the acceptance review, and the support team's ownership of the live cycles from that point on."
       },
       {
         "type": "quiz",
@@ -10836,7 +10836,7 @@
       },
       {
         "type": "p",
-        "text": "The guide builds on its companion pillars rather than repeating them. The [Complete Guide to HCM Implementation](/blog/complete-guide-hcm-implementation) covers the delivery lifecycle this risk system protects. The [Complete Guide to Project Management for Enterprise Implementations](/blog/project-management-for-enterprise-implementations) covers planning, governance, and control at program level. The [Complete Guide to Compliance and Governance for Enterprise Implementations](/blog/complete-guide-compliance-governance-enterprise-implementations) covers the obligations, controls, and evidence discipline that governance must satisfy. The earlier, focused article on the [HCM implementation risk management framework](/blog/hcm-implementation-risk-management) introduced risk categories and responses for one project type; this pillar is the full discipline — standards, evidence, quantification, governance, and templates — for enterprise implementations as a class. Where this guide needs a register's field-by-field anatomy, it points to the [implementation risk register template and field guide](/blog/implementation-risk-register-template) and then goes further: how the register earns trust, and what happens when it does not."
+        "text": "The guide builds on its companion pillars rather than repeating them. The [Complete Guide to HCM Implementation](/blog/complete-guide-hcm-implementation) covers the delivery lifecycle this risk system protects. The [Complete Guide to Project Management for Enterprise Implementations](/blog/project-management-for-enterprise-implementations) covers planning, governance, and control at program level. The [Complete Guide to Compliance and Governance for Enterprise Implementations](/blog/complete-guide-compliance-governance-enterprise-implementations) covers the obligations, controls, and evidence discipline that governance must satisfy. The [Complete Guide to Anti-Money Laundering and Financial Crime Prevention](/blog/complete-guide-aml-financial-crime-prevention) covers the financial-crime programme — its governance, monitoring, and reporting duties — that enterprise risk work borders whenever customer data and transactions are in scope. The earlier, focused article on the [HCM implementation risk management framework](/blog/hcm-implementation-risk-management) introduced risk categories and responses for one project type; this pillar is the full discipline — standards, evidence, quantification, governance, and templates — for enterprise implementations as a class. Where this guide needs a register's field-by-field anatomy, it points to the [implementation risk register template and field guide](/blog/implementation-risk-register-template) and then goes further: how the register earns trust, and what happens when it does not."
       },
       {
         "type": "p",
@@ -15540,7 +15540,7 @@
       },
       {
         "type": "p",
-        "text": "Before starting, test the phase list with your sponsor and leads: owners named for all eight phases, entry criteria written for the first two gates, expert time protected for discovery, cleansing, and UAT? Mid-programme, read your current phase's exit criteria aloud in the next status meeting and ask what evidence exists for each. For the complete programme picture, Read the full guide"
+        "text": "Before starting, test the phase list with your sponsor and leads: owners named for all eight phases, entry criteria written for the first two gates, expert time protected for discovery, cleansing, and UAT? Mid-programme, read your current phase's exit criteria aloud in the next status meeting and ask what evidence exists for each. For the complete programme picture, Read the full guide For the same journey in plain language — what each phase actually demands of the client team, and what it feels like from their seat — see [What Happens During an HCM Implementation?](/blog/what-happens-during-hcm-implementation)."
       },
       {
         "type": "quiz",
@@ -15630,7 +15630,7 @@
       },
       {
         "type": "p",
-        "text": "This article walks through what actually happens, phase by phase: the work, the decisions it demands, and what your team experiences at each stage. It follows the arc described in the complete guide to HCM implementation, in plain sequence."
+        "text": "This article walks through what actually happens, phase by phase: the work, the decisions it demands, and what your team experiences at each stage. It follows the arc described in [the complete guide to HCM implementation](/blog/complete-guide-hcm-implementation), in plain sequence."
       },
       {
         "type": "h2",
@@ -15638,7 +15638,7 @@
       },
       {
         "type": "p",
-        "text": "An implementation moves through eight recognisable phases: discovery, design, build and configuration, data migration, testing, training and change, cutover and go-live, and hypercare. The phases overlap — migration preparation starts during design, training planning during build — but the logic is sequential: you cannot configure well what you have not designed, or test credibly what you have not built."
+        "text": "An implementation moves through eight recognisable phases: discovery, design, build and configuration, data migration, testing, training and change, cutover and go-live, and hypercare. The phases overlap — migration preparation starts during design, training planning during build — but the logic is sequential: you cannot configure well what you have not designed, or test credibly what you have not built. For the formal treatment of that sequence — each phase's purpose, entry and exit criteria, and the gates between them — see [What Are the Phases of an HCM Implementation?](/blog/hcm-implementation-phases)."
       },
       {
         "type": "p",
@@ -19592,7 +19592,7 @@
       },
       {
         "type": "p",
-        "text": "Build the privacy-by-design workflow into your project plan: inventory the personal data in Discover, classify it with the business in Design, get counsel's review before extraction, control the copies during Build and Test, verify the protections in Validate, and decommission every copy at Cutover. Log privacy risks — unclassified data, unmasked test environments, cross-border flows without assessments — in your risk register alongside the technical ones. Then review the migration guide and cleansing playbook for the data tasks these privacy decisions shape. Privacy is one obligation family among many on an enterprise programme; [the complete guide to compliance and governance for enterprise implementations](/blog/complete-guide-compliance-governance-enterprise-implementations) shows how to register every obligation, assign its owner, and keep the evidence an auditor will eventually ask for."
+        "text": "Build the privacy-by-design workflow into your project plan: inventory the personal data in Discover, classify it with the business in Design, get counsel's review before extraction, control the copies during Build and Test, verify the protections in Validate, and decommission every copy at Cutover. Log privacy risks — unclassified data, unmasked test environments, cross-border flows without assessments — in your risk register alongside the technical ones. Then review the migration guide and cleansing playbook for the data tasks these privacy decisions shape. Privacy is one obligation family among many on an enterprise programme; [the complete guide to compliance and governance for enterprise implementations](/blog/complete-guide-compliance-governance-enterprise-implementations) shows how to register every obligation, assign its owner, and keep the evidence an auditor will eventually ask for. The same governed-data discipline extends to financial-crime data: [the complete guide to anti-money laundering and financial crime prevention](/blog/complete-guide-aml-financial-crime-prevention) sets out the record-keeping, retention, and reporting duties that govern customer data on that side of the institution."
       }
     ]
   },
@@ -30778,7 +30778,7 @@
       },
       {
         "type": "p",
-        "text": "This guide covers the full journey: what an HCM implementation actually is, the methodology that keeps it on track, the eight phases from planning through transition, the real-world complications (cross-border payroll, multi-entity rollouts, data quality, stakeholder politics), a practical risk framework, the technology landscape, anonymized field examples, ready-to-use templates and checklists, the twelve mistakes that derail most projects, and where the discipline is heading."
+        "text": "This guide covers the full journey: what an HCM implementation actually is, the methodology that keeps it on track, the eight phases from planning through transition, the real-world complications (cross-border payroll, multi-entity rollouts, data quality, stakeholder politics), a practical risk framework, the technology landscape, anonymized field examples, ready-to-use templates and checklists, the twelve mistakes that derail most projects, and where the discipline is heading. If you want the same journey from the client team's seat, in plain sequence, [What Happens During an HCM Implementation?](/blog/what-happens-during-hcm-implementation) walks through what each phase demands of the people inside the business."
       },
       {
         "type": "p",
@@ -32835,7 +32835,7 @@
       },
       {
         "type": "p",
-        "text": "Cryptocurrencies are here to stay. However, they are not going to be accepted everywhere. It is important to understand the challenges that come with using cryptos. KYC/AML teams will have to work harder to keep the ecosystem safe and compliant with government regulations."
+        "text": "Cryptocurrencies are here to stay. However, they are not going to be accepted everywhere. It is important to understand the challenges that come with using cryptos. KYC/AML teams will have to work harder to keep the ecosystem safe and compliant with government regulations. For the full programme picture behind these challenges — governance, customer due diligence, transaction monitoring, and reporting — see [The Complete Guide to Anti-Money Laundering and Financial Crime Prevention](/blog/complete-guide-aml-financial-crime-prevention)."
       }
     ]
   },
