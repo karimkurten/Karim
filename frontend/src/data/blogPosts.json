@@ -1,5 +1,286 @@
 [
   {
+    "slug": "payroll-data-validation-framework",
+    "title": "Payroll Data Validation: A Pre-Go-Live Framework",
+    "excerpt": "Validate payroll data before go-live: check completeness, accuracy, balances and controls in layers, fix at source, and sign off on evidence.",
+    "publishedAt": "2026-12-02",
+    "readingTime": "8 min read",
+    "cover": "/images/blog/payroll-data-validation-framework-cover.svg",
+    "tags": [
+      "HCM",
+      "Implementation",
+      "Payroll",
+      "Testing"
+    ],
+    "content": [
+      {
+        "type": "p",
+        "text": "Payroll data validation is the disciplined check that the data a new payroll will pay from is complete, accurate, internally consistent, and traceable to an approved source. It is not a final glance at a few records. It is a framework run in layers, because different kinds of error hide in different places: a missing record, a wrong rate, a balance that does not reconcile, and a control total that agrees while individual pays are wrong are four different failures, and no single check catches all of them."
+      },
+      {
+        "type": "p",
+        "text": "This framework sits inside [the payroll implementation guide](/blog/payroll-implementation-guide) and underneath parallel testing. A parallel run can only prove calculation if the data beneath it is already trusted; otherwise the team spends its parallel cycles re-litigating conversion errors instead of testing pay rules."
+      },
+      {
+        "type": "h2",
+        "text": "Start with sources: know what truth you are validating against"
+      },
+      {
+        "type": "p",
+        "text": "Every validation check needs a source of truth named in advance. For employee identity and job data, that source might be the approved human resources record. For pay rates and elections, it might be signed offer documents, collective terms, or the prior payroll register, depending on the field. For year-to-date balances, it is the prior system's final reports, reconciled before conversion begins. When a field has no named source, the team cannot validate it — it can only compare two copies and hope both are not wrong in the same way."
+      },
+      {
+        "type": "p",
+        "text": "Build a validation plan field by field for the data that drives pay: personal and tax information, job and assignment, compensation, time and absence balances, deductions and elections, banking details, and cumulative balances. For each field group, record the source, the owner who can confirm it, the check that will be applied, and how errors will be corrected and re-checked. That plan becomes the working document for the whole validation effort, and its completeness matters more than the elegance of any individual check."
+      },
+      {
+        "type": "h2",
+        "text": "Layer one: completeness — is everything that should be here, here?"
+      },
+      {
+        "type": "p",
+        "text": "Completeness checks ask whether the expected population and records arrived intact. Count employees by status, pay group, location, and employment type in the source and in the new system, and explain every difference in count before looking at values. Check that every active employee has the records pay depends on: an assignment, a pay rate or salary, tax elections, a payment method, and the deductions and balances their situation requires. Check terminated employees too — they may still be owed final pay, accrued amounts, or year-end reporting, and a record dropped because someone has left is a common and expensive omission."
+      },
+      {
+        "type": "p",
+        "text": "Completeness also covers history and balances the project agreed to bring across. Use [the data migration checklist](/blog/data-migration-checklist) to confirm which periods and balance types were in scope, then verify counts and totals for each. A completeness failure is structural: until the population is right, accuracy checks on the records that did arrive give false reassurance about the records that did not."
+      },
+      {
+        "type": "steps",
+        "label": "Running payroll data validation, in order",
+        "intro": "Six moves that turn converted data into go-live evidence.",
+        "items": [
+          {
+            "title": "Name the source of truth for every field group",
+            "text": "For each group that drives pay, record the approved source, the owner who can confirm it, the check to apply, and the correction and re-check route."
+          },
+          {
+            "title": "Prove completeness of the population",
+            "text": "Reconcile employee counts by status, pay group, location, and type, and confirm every record pay depends on is present, including for terminated employees still owed pay or reporting."
+          },
+          {
+            "title": "Check accuracy field by field",
+            "text": "Compare rates, elections, tax data, banking details, and dates against the named source, using full-population automated checks where possible and targeted review for high-risk records."
+          },
+          {
+            "title": "Reconcile balances and control totals",
+            "text": "Tie year-to-date and cumulative balances to the prior system's final reports, explain every difference, and never let an agreeing total hide individual errors."
+          },
+          {
+            "title": "Fix at source and re-check the affected population",
+            "text": "Correct errors where they originated, reload or re-enter through the controlled route, and re-run the same check on everyone the cause could have touched."
+          },
+          {
+            "title": "Sign off the evidence, layer by layer",
+            "text": "Close each layer only when its checks pass or its exceptions are individually explained, owned, and accepted in writing by payroll."
+          }
+        ]
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/payroll-data-validation-framework-1.svg",
+        "alt": "Payroll data validation framework diagram: four layers of completeness, accuracy, balances and reconciliation, and controls and evidence, each with its core question, building toward validated data sign-off by payroll.",
+        "caption": "Payroll data validation framework: completeness asks whether everything expected is present, accuracy asks whether values match the approved source, balances and reconciliation ask whether totals tie to prior reports, and controls and evidence ask whether every check, fix, and re-check is recorded for sign-off."
+      },
+      {
+        "type": "h2",
+        "text": "Layer two: accuracy — do the values match the source?"
+      },
+      {
+        "type": "p",
+        "text": "Accuracy checks compare values, not counts. Prioritise the fields where a single wrong value changes pay or creates a legal problem: pay rates and salaries, pay frequency and scheduled hours, tax jurisdiction and elections, pension and benefit deductions, garnishments and other court-ordered deductions, bank account details, and start, termination, and leave dates. Where systems allow it, run these comparisons across the full population rather than a sample, because automated comparison is cheap and sampling a field that can be checked completely adds risk without saving meaningful effort."
+      },
+      {
+        "type": "p",
+        "text": "Reserve human review for what automation cannot judge: whether an unusual but correctly transcribed arrangement is genuinely intended, whether a pay element has been mapped to the right concept in the new system, and whether edge cases — employees with multiple assignments, cross-border work, or mid-period changes — have been represented as designed. Those questions belong with payroll experts reviewing targeted lists, not with reviewers paging through thousands of ordinary records until attention fades."
+      },
+      {
+        "type": "h2",
+        "text": "Layer three: balances and reconciliation — do the totals tie, and can you prove why?"
+      },
+      {
+        "type": "p",
+        "text": "Cumulative balances decide tax calculations, deduction limits, and year-end reporting, so they deserve their own layer. Reconcile opening and year-to-date balances in the new system to the prior system's final reports by employee and by balance type, using the discipline in [data reconciliation techniques](/blog/data-reconciliation-techniques). Work from control totals down to individuals: a total that ties is a starting point, while a total that does not tie tells the team exactly where to dig, by pay group or balance type, until the difference is named."
+      },
+      {
+        "type": "p",
+        "text": "Never accept a reconciled total as proof that individual balances are right. Offsetting errors — one employee's balance too high, another's too low — produce a clean total and two wrong payslips later. For that reason, balance validation reports both levels: totals tied, and the count and value of individual differences found, fixed, and re-checked. This layer is also the entry gate for [parallel payroll testing](/blog/parallel-payroll-testing): balances that have not been reconciled will manufacture parallel variances that have nothing to do with calculation."
+      },
+      {
+        "type": "h2",
+        "text": "Layer four: controls, fixes, and evidence — how errors are handled decides trust"
+      },
+      {
+        "type": "p",
+        "text": "How a team handles the errors validation finds matters as much as finding them. Every error gets a cause, not just a correction: a mapping rule, a source-data problem, a manual entry mistake, or a design misunderstanding each implies a different affected population. Fix the cause at its origin — in the source, the mapping, or the procedure — then re-run the same check across everyone that cause could have touched. Correcting only the records already spotted leaves the unspotted records of the same kind waiting for the first live pay."
+      },
+      {
+        "type": "p",
+        "text": "Keep a validation log that records each check, its scope, its result, the errors found, their causes, the fixes, and the re-check that proved them. Prohibit quiet direct edits to pay-driving data outside that log; an undocumented fix cannot be re-checked, audited, or learned from. Access to correct payroll data during validation should be limited, named, and reviewed, because the same period that concentrates corrections also concentrates sensitive personal and banking information."
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/payroll-data-validation-framework-2.svg",
+        "alt": "Fix-at-source flow diagram: a validation finding classified by cause as mapping, source data, manual entry, or design, corrected at its origin, then re-checked across the full affected population before closing in the validation log.",
+        "caption": "Fix at source: each validation finding is classified by cause as mapping, source data, manual entry, or design; the cause is corrected at its origin and the same check is re-run across the full affected population before the finding closes in the validation log."
+      },
+      {
+        "type": "h2",
+        "text": "Sign-off: close layers, not hopes"
+      },
+      {
+        "type": "p",
+        "text": "Validation sign-off should be layered like the work itself. Payroll confirms completeness of the population, accuracy of pay-driving fields, and reconciled balances, each on its own evidence: the check results, the error log, and the re-checks. Exceptions can be accepted, but only individually, in writing, with a named owner and a plan to resolve them after go-live if they cannot be resolved before it. A blanket acceptance of remaining differences transfers unknown risk to the first live pay, which is precisely what validation exists to prevent."
+      },
+      {
+        "type": "p",
+        "text": "Feed the signed-off evidence into [the HCM go-live checklist](/blog/hcm-go-live-checklist) rather than summarising it away. If a layer cannot close — the population will not reconcile, or a class of error keeps recurring — treat that as information about readiness, not as a paperwork problem. The honest responses are to fix the root cause and re-validate, narrow the go-live population if the problem is contained, or move go-live by a pay cycle. Each is cheaper than correcting a workforce's pay after the fact and rebuilding trust payslip by payslip."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "accordion",
+        "label": "Payroll data validation mistakes, as a diagnostic",
+        "items": [
+          {
+            "q": "Validating values before proving the population is complete",
+            "a": "Accuracy checks on the records that arrived say nothing about records that did not. Reconcile counts by status, pay group, location, and type first, and explain every difference before checking values."
+          },
+          {
+            "q": "Sampling fields that could be checked across the full population",
+            "a": "Automated comparison is cheap. Where a full-population check is possible, sampling adds risk without saving meaningful effort. Reserve human sampling and review for judgements automation cannot make."
+          },
+          {
+            "q": "Accepting a tied control total as proof individual balances are right",
+            "a": "Offsetting errors produce clean totals and wrong individual pays. Report totals and individual differences together: how many were found, fixed at source, and re-checked."
+          },
+          {
+            "q": "Fixing only the records where an error was spotted",
+            "a": "An error has a cause, and the cause usually touched more records than the sample showed. Fix the cause at its origin and re-run the same check across the full affected population."
+          },
+          {
+            "q": "Making quiet corrections outside the validation log",
+            "a": "An undocumented edit cannot be re-checked, audited, or learned from. Every fix goes through the log with its cause, its route, and the re-check that proved it."
+          },
+          {
+            "q": "Signing off remaining differences in blanket form",
+            "a": "Blanket acceptance transfers unknown risk to the first live pay. Exceptions are accepted individually, in writing, with a named owner and a resolution plan."
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Key Takeaways"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Name a source of truth for every field group that drives pay, before checking anything.",
+          "Validate in layers: completeness, accuracy, balances and reconciliation, then controls and evidence.",
+          "Check pay-driving fields across the full population where automation allows it.",
+          "Fix errors by cause at their origin, and re-check everyone that cause could have touched.",
+          "Sign off each layer on its evidence; accept exceptions only individually and in writing."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Frequently Asked Questions"
+      },
+      {
+        "type": "p",
+        "text": "When should payroll data validation happen? After each material data conversion or load, and again as a complete pass before parallel testing and go-live. Validating only once, early, leaves later loads and corrections unchecked."
+      },
+      {
+        "type": "p",
+        "text": "Is sampling ever acceptable in payroll data validation? Yes, for human judgement checks that cannot be automated, provided the sample overweights high-risk records. Fields that can be compared automatically should be checked across the full population."
+      },
+      {
+        "type": "p",
+        "text": "What is the difference between validation and parallel testing? Validation proves the data is complete, accurate, and reconciled against its sources. Parallel testing proves the new payroll calculates correctly using that data. Parallel testing cannot substitute for validation, because bad data manufactures misleading variances."
+      },
+      {
+        "type": "p",
+        "text": "Who signs off payroll data validation? Payroll, layer by layer, on the evidence: check results, the error log with causes and fixes, and the re-checks — not on a summary alone."
+      },
+      {
+        "type": "h2",
+        "text": "Next Steps"
+      },
+      {
+        "type": "p",
+        "text": "Build the validation plan this week: field groups, sources of truth, owners, checks by layer, the error log, and the sign-off route — then run completeness before any accuracy work begins."
+      },
+      {
+        "type": "quiz",
+        "label": "Check your understanding",
+        "questions": [
+          {
+            "q": "Control totals for year-to-date balances tie exactly between the prior and new systems. What does that prove?",
+            "options": [
+              {
+                "text": "That individual balances are correct and the layer can close",
+                "correct": false,
+                "why": "Offsetting individual errors produce a clean total. A tied total is a starting point, not proof about any single employee's balance."
+              },
+              {
+                "text": "That totals tie, while individual differences still need to be reported, fixed at source, and re-checked",
+                "correct": true,
+                "why": "Balance validation reports both levels: totals tied, and the count and value of individual differences found and cleared. Only both together support sign-off."
+              },
+              {
+                "text": "That parallel testing can be skipped for balances",
+                "correct": false,
+                "why": "Validation and parallel testing prove different things. Reconciled balances are the entry gate for a meaningful parallel, not a replacement for it."
+              }
+            ]
+          },
+          {
+            "q": "An accuracy check finds the same wrong deduction code on a handful of sampled records. What is the strongest response?",
+            "options": [
+              {
+                "text": "Correct those records and close the finding",
+                "correct": false,
+                "why": "The spotted records share a cause, and that cause likely touched records outside the sample. Closing on the sample leaves the rest waiting for live pay."
+              },
+              {
+                "text": "Treat it as a timing difference that will resolve next cycle",
+                "correct": false,
+                "why": "A repeated wrong code is not a timing claim. It needs a cause, a fix at origin, and evidence the affected population is now clean."
+              },
+              {
+                "text": "Identify the cause, fix it at its origin, and re-run the same check across the full affected population",
+                "correct": true,
+                "why": "Cause-based fixing plus a full re-check is what turns a spotted error into confidence that the same error is not hiding elsewhere."
+              }
+            ]
+          },
+          {
+            "q": "A week before go-live, the completeness layer will not close because one pay group's counts will not reconcile. What should the team do?",
+            "options": [
+              {
+                "text": "Accept the remaining difference in blanket form so the other layers can sign off",
+                "correct": false,
+                "why": "Blanket acceptance transfers unknown risk to the first live pay. Exceptions are individual, written, owned, and planned — and an unreconciled population is not a minor exception."
+              },
+              {
+                "text": "Fix the root cause and re-validate that group, or narrow go-live scope or move go-live by a pay cycle if it cannot be proven in time",
+                "correct": true,
+                "why": "An unclosed layer is readiness information. A proven fix, a contained scope reduction, or a one-cycle delay is cheaper than correcting a group's pay after go-live."
+              },
+              {
+                "text": "Proceed, because accuracy checks on the records present all passed",
+                "correct": false,
+                "why": "Accuracy on present records says nothing about missing ones. Completeness is the first layer precisely because later checks cannot compensate for it."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "parallel-payroll-testing",
     "title": "Parallel Payroll Testing: Validate Before Go-Live",
     "excerpt": "Validate payroll before go-live: plan parallel cycles, compare person by person and code by code, classify variances, and sign off on evidence.",
