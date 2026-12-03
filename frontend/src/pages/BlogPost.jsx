@@ -213,13 +213,34 @@ const SocialShare = ({ title, slug, excerpt }) => {
 const INLINE_LINK_PATTERN = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 
 const renderInline = (text) => {
-  if (typeof text !== 'string' || text.indexOf('](') === -1) {
+  if (typeof text !== 'string') {
     return text;
   }
   const parts = [];
+  let key = 0;
+  const pushText = (str) => {
+    if (!str) {
+      return;
+    }
+    str.split(/(\[\[\d{1,2}\]\])/g).forEach((seg) => {
+      const cite = /^\[\[(\d{1,2})\]\]$/.exec(seg);
+      if (cite) {
+        parts.push(
+          <sup key={key++} className="text-[#2B6CB0] font-medium">
+            <a href="#references" className="no-underline hover:underline">[{cite[1]}]</a>
+          </sup>
+        );
+      } else if (seg) {
+        parts.push(seg);
+      }
+    });
+  };
+  if (text.indexOf('](') === -1) {
+    pushText(text);
+    return parts.length === 1 && typeof parts[0] === 'string' ? text : parts;
+  }
   let lastIndex = 0;
   let match;
-  let key = 0;
   INLINE_LINK_PATTERN.lastIndex = 0;
   while ((match = INLINE_LINK_PATTERN.exec(text)) !== null) {
     const [raw, label, url] = match;
@@ -229,7 +250,7 @@ const renderInline = (text) => {
       continue;
     }
     if (match.index > lastIndex) {
-      parts.push(text.slice(lastIndex, match.index));
+      pushText(text.slice(lastIndex, match.index));
     }
     if (isInternal) {
       parts.push(
@@ -250,7 +271,7 @@ const renderInline = (text) => {
     return text;
   }
   if (lastIndex < text.length) {
-    parts.push(text.slice(lastIndex));
+    pushText(text.slice(lastIndex));
   }
   return parts;
 };
@@ -394,13 +415,13 @@ const ContentBlock = ({ block }) => {
   }
   if (block.type === 'refs') {
     return (
-      <div className="mt-10 border-t border-[#E2E8F0] pt-5">
+      <div id="references" className="mt-10 border-t border-[#E2E8F0] pt-5 scroll-mt-28">
         <h3 className="text-sm font-serif font-bold text-[#1A202C] mb-3">
           {block.label || 'References and further reading'}
         </h3>
         <ul className="space-y-1.5 text-sm text-[#64748B] leading-relaxed">
-          {(block.items || []).map((item) => (
-            <li key={item}>{renderInline(item)}</li>
+          {(block.items || []).map((item, idx) => (
+            <li key={item}><span className="font-medium text-[#475569]">{idx + 1}.</span> {renderInline(item)}</li>
           ))}
         </ul>
       </div>
