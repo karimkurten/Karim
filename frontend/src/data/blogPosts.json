@@ -281,6 +281,15 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency",
+          "[Employment taxes](https://www.irs.gov/businesses/small-businesses-self-employed/employment-taxes) — Internal Revenue Service",
+          "[Federal labour standards](https://www.canada.ca/en/services/jobs/workplace/federal-labour-standards.html) — Employment and Social Development Canada",
+          "[Your guide to the Employment Standards Act](https://www.ontario.ca/document/your-guide-employment-standards-act-0) — Government of Ontario"
+        ]
       }
     ]
   },
