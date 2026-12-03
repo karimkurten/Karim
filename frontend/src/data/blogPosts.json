@@ -5,7 +5,7 @@
     "excerpt": "Validate payroll data before go-live: check completeness, accuracy, balances and controls in layers, fix at source, and sign off on evidence.",
     "publishedAt": "2026-12-02",
     "readingTime": "8 min read",
-    "cover": "/images/blog/payroll-data-validation-framework-cover.svg",
+    "cover": "/images/blog/payroll-data-validation-framework-cover.webp",
     "tags": [
       "HCM",
       "Implementation",
@@ -286,7 +286,7 @@
     "excerpt": "Validate payroll before go-live: plan parallel cycles, compare person by person and code by code, classify variances, and sign off on evidence.",
     "publishedAt": "2026-12-01",
     "readingTime": "8 min read",
-    "cover": "/images/blog/parallel-payroll-testing-cover.svg",
+    "cover": "/images/blog/parallel-payroll-testing-cover.webp",
     "tags": [
       "HCM",
       "Implementation",
