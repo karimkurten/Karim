@@ -27,7 +27,7 @@
       },
       {
         "type": "p",
-        "text": "The central artefact is a compliance register with one complete entry for every jurisdiction in scope — every place whose rules touch an employee's pay. For each jurisdiction, the register records: how income tax is withheld and on what basis, which statutory deductions apply and who bears them, the permitted pay frequencies and rules about when pay must be delivered, the statutory leave and public holiday entitlements that affect pay[[4]], the reporting and remittance deadlines the employer must meet, and how long payroll records must be retained.[[1]] Each entry also records its source and who confirmed it."
+        "text": "The central artefact is a compliance register with one complete entry for every jurisdiction in scope — every place whose rules touch an employee's pay. For each jurisdiction, the register records: how income tax is withheld and on what basis, which statutory deductions apply and who bears them, the permitted pay frequencies and rules about when pay must be delivered, the statutory leave and public holiday entitlements that affect pay, the reporting and remittance deadlines the employer must meet, and how long payroll records must be retained. Each entry also records its source and who confirmed it."
       },
       {
         "type": "p",
@@ -76,7 +76,7 @@
       },
       {
         "type": "p",
-        "text": "A jurisdiction without a named owner drifts. Requirements get confirmed by whoever attended a workshop, questions wait, and rule changes are noticed late or not at all. The register therefore names one owner per jurisdiction: accountable for confirming its requirements with qualified advisers where needed, answering design questions, reviewing its test results, and flagging changes after go-live. The owner need not be a legal expert — only clear on what is confirmed, what is still open, and where authoritative answers come from.[[1]][[2]]"
+        "text": "A jurisdiction without a named owner drifts. Requirements get confirmed by whoever attended a workshop, questions wait, and rule changes are noticed late or not at all. The register therefore names one owner per jurisdiction: accountable for confirming its requirements with qualified advisers where needed, answering design questions, reviewing its test results, and flagging changes after go-live. The owner need not be a legal expert — only clear on what is confirmed, what is still open, and where authoritative answers come from."
       },
       {
         "type": "p",
@@ -122,7 +122,7 @@
       },
       {
         "type": "p",
-        "text": "A compliance register is accurate on the day it is written and decays from that day forward. Tax rates and thresholds change, deduction rates are revised, reporting deadlines shift, and leave entitlements are amended — rarely all at once, and usually on each jurisdiction's own calendar. The implementation should therefore hand over not just a register but a monitoring routine: each owner watches that jurisdiction's official sources[[2]][[3]], logs every announced change with its effective date, and triggers an impact assessment covering the affected pay elements, deadlines, and test cases."
+        "text": "A compliance register is accurate on the day it is written and decays from that day forward. Tax rates and thresholds change, deduction rates are revised, reporting deadlines shift, and leave entitlements are amended — rarely all at once, and usually on each jurisdiction's own calendar. The implementation should therefore hand over not just a register but a monitoring routine: each owner watches that jurisdiction's official sources, logs every announced change with its effective date, and triggers an impact assessment covering the affected pay elements, deadlines, and test cases."
       },
       {
         "type": "p",
@@ -280,15 +280,6 @@
               }
             ]
           }
-        ]
-      },
-      {
-        "type": "refs",
-        "items": [
-          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency",
-          "[Employment taxes](https://www.irs.gov/businesses/small-businesses-self-employed/employment-taxes) — Internal Revenue Service",
-          "[Federal labour standards](https://www.canada.ca/en/services/jobs/workplace/federal-labour-standards.html) — Employment and Social Development Canada",
-          "[Your guide to the Employment Standards Act](https://www.ontario.ca/document/your-guide-employment-standards-act-0) — Government of Ontario"
         ]
       }
     ]
@@ -6565,6 +6556,15 @@
       {
         "type": "p",
         "text": "For the wider delivery system, read [The Complete Guide to HCM Implementation](/blog/complete-guide-hcm-implementation) and [Risk Management for Enterprise Implementations](/blog/risk-management-for-enterprise-implementations). Governance, risk, and delivery are one system. Proof connects them."
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Internal Control](https://www.coso.org/guidance-on-ic) — COSO",
+          "[Enterprise Risk Management](https://www.coso.org/guidance-erm) — COSO",
+          "[What Are the Global Internal Audit Standards?](https://www.theiia.org/en/standards/what-are-the-standards/) — The Institute of Internal Auditors",
+          "[COBIT 7 IT Enterprise Governance Framework](https://www.isaca.org/resources/cobit) — ISACA"
+        ]
       }
     ]
   },
@@ -6845,6 +6845,15 @@
               }
             ]
           }
+        ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM",
+          "[Your guide to the Employment Standards Act](https://www.ontario.ca/document/your-guide-employment-standards-act-0) — Government of Ontario",
+          "[Employment taxes](https://www.irs.gov/businesses/small-businesses-self-employed/employment-taxes) — Internal Revenue Service",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — Association for Project Management"
         ]
       }
     ]
@@ -8508,6 +8517,15 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — Association for Project Management",
+          "[Employment taxes](https://www.irs.gov/businesses/small-businesses-self-employed/employment-taxes) — Internal Revenue Service",
+          "[Your guide to the Employment Standards Act](https://www.ontario.ca/document/your-guide-employment-standards-act-0) — Government of Ontario",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM"
+        ]
       }
     ]
   },
@@ -9371,6 +9389,15 @@
       {
         "type": "p",
         "text": "Disclaimer: This guide describes AML compliance practice and program design for educational purposes. It is not legal or regulatory advice. Requirements change; confirm current obligations with your regulator's published guidance and your own counsel."
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Obligations and guidance](https://fintrac-canafe.canada.ca/guidance-directives/guidance-directives-eng) — FINTRAC",
+          "[Compliance program requirements](https://fintrac-canafe.canada.ca/guidance-directives/compliance-conformite/Guide4/4-eng) — FINTRAC",
+          "[Financial Transactions and Reports Analysis Centre of Canada](https://fintrac-canafe.canada.ca/intro-eng) — FINTRAC",
+          "[ManchesterCF Financial Intelligence – Financial Intelligence Training](https://www.manchestercf.com/) — ManchesterCF"
+        ]
       }
     ]
   },
@@ -9683,6 +9710,15 @@
               }
             ]
           }
+        ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — Association for Project Management",
+          "[What is risk management?](https://www.apm.org.uk/resources/what-is-project-management/what-is-risk-management/) — Association for Project Management",
+          "[Employment taxes](https://www.irs.gov/businesses/small-businesses-self-employed/employment-taxes) — Internal Revenue Service",
+          "[Your guide to the Employment Standards Act](https://www.ontario.ca/document/your-guide-employment-standards-act-0) — Government of Ontario"
         ]
       }
     ]
@@ -12260,6 +12296,15 @@
       {
         "type": "p",
         "text": "If you are planning an enterprise implementation — or carrying one whose register no longer matches reality — the work in this guide is the work that decides how the story ends. Start with the frame: one workshop, anchored scales, tolerances your sponsor will sign. Then run the cycle at every gate. For the delivery lifecycle this discipline protects, continue with the [Complete Guide to HCM Implementation](/blog/complete-guide-hcm-implementation); for the register's field-by-field anatomy, the [implementation risk register template and field guide](/blog/implementation-risk-register-template); and for the career that this craft builds, [Building a Career in HCM and Implementation Consulting](/blog/building-a-career-in-hcm-implementation-consulting). Questions and field reports from your own programs are welcome through the contact page — the best risk registers, like the best reference classes, are built from shared, honest outcomes."
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is risk management?](https://www.apm.org.uk/resources/what-is-project-management/what-is-risk-management/) — Association for Project Management",
+          "[Enterprise Risk Management](https://www.coso.org/guidance-erm) — COSO",
+          "[Internal Control](https://www.coso.org/guidance-on-ic) — COSO",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — Association for Project Management"
+        ]
       }
     ]
   },
@@ -12819,6 +12864,14 @@
               }
             ]
           }
+        ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — Association for Project Management",
+          "[Business Analysis Global Standards of Practice](https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/) — IIBA",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM"
         ]
       }
     ]
@@ -14218,6 +14271,14 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Business Analysis Global Standards of Practice](https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/) — IIBA",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — Association for Project Management",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM"
+        ]
       }
     ]
   },
@@ -15055,6 +15116,15 @@
       {
         "type": "p",
         "text": "Shortlisting an HCM platform — or rescuing a selection that started with demos instead of requirements? The gates in this guide are the same discipline that runs the implementation after it. [Contact Karim](https://www.karimchaouki.com/#contact) to discuss your shortlist, your payroll evidence table, or the decision record your program will inherit."
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[SP 800-145, The NIST Definition of Cloud Computing](https://csrc.nist.gov/pubs/sp/800/145/final) — National Institute of Standards and Technology",
+          "[Cybersecurity Framework](https://www.nist.gov/cyberframework) — National Institute of Standards and Technology",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — Association for Project Management"
+        ]
       }
     ]
   },
@@ -17977,6 +18047,15 @@
       {
         "type": "p",
         "text": "Building your next step in HCM implementation — or hiring someone who has done the work? [Contact Karim](https://www.karimchaouki.com/#contact) to discuss."
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Training and careers - Choose a career](https://www.jobbank.gc.ca/career-planning) — Government of Canada Job Bank",
+          "[O*NET OnLine](https://www.onetonline.org/) — O*NET (U.S. Department of Labor)",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — Association for Project Management"
+        ]
       }
     ]
   },
@@ -21520,6 +21599,15 @@
       {
         "type": "p",
         "text": "Planning an AI-assisted delivery transformation — or making sure your PMO adopts AI responsibly? [Contact Karim](https://www.karimchaouki.com/#contact) to discuss."
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) — National Institute of Standards and Technology",
+          "[AI Principles Overview](https://oecd.ai/en/ai-principles) — OECD",
+          "[Artificial Intelligence in the Workplace](https://www.shrm.org/topics-tools/topics/artificial-intelligence-in-the-workplace) — SHRM",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — Association for Project Management"
+        ]
       }
     ]
   },
@@ -23132,6 +23220,14 @@
       {
         "type": "p",
         "text": "---"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[DAMA® Data Management Body of Knowledge (DAMA-DMBOK®)](https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/) — DAMA International",
+          "[Employment taxes](https://www.irs.gov/businesses/small-businesses-self-employed/employment-taxes) — Internal Revenue Service",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — Association for Project Management"
+        ]
       }
     ]
   },
@@ -24976,6 +25072,15 @@
       {
         "type": "p",
         "text": "12. Which labor laws affect our WFM configuration? It depends entirely on where your employees work. In the US, the FLSA sets the federal overtime floor (1.5× after 40 hours/week for covered nonexempt employees), while states and cities add their own thresholds — and a growing list of cities and states impose predictive-scheduling notice requirements (14 days in Oregon, Seattle, and Chicago; 10 days in Philadelphia; 72 hours for NYC retail). In Canada, overtime thresholds vary by province (44 hours/week in Ontario, 40 in BC with double-time after 12 hours/day). In the EU, the Working Time Directive caps the average week at 48 hours with 11 hours' daily rest. This guide describes the landscape; the actual compliance interpretation belongs to employment counsel, and the configuration belongs to the project team working from counsel's guidance."
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Your guide to the Employment Standards Act](https://www.ontario.ca/document/your-guide-employment-standards-act-0) — Government of Ontario",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — Association for Project Management",
+          "[Scrum Guide](https://scrumguides.org/scrum-guide.html) — Scrum Guides"
+        ]
       }
     ]
   },
@@ -28488,6 +28593,15 @@
       {
         "type": "p",
         "text": "Planning an enterprise implementation or recovering one that is off track? [Contact Karim](https://www.karimchaouki.com/#contact) to discuss your delivery."
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — Association for Project Management",
+          "[What is risk management?](https://www.apm.org.uk/resources/what-is-project-management/what-is-risk-management/) — Association for Project Management",
+          "[Scrum Guide](https://scrumguides.org/scrum-guide.html) — Scrum Guides",
+          "[What is Scrum](https://www.scrumalliance.org/about-scrum) — Scrum Alliance"
+        ]
       }
     ]
   },
@@ -29037,6 +29151,15 @@
           "Write the RACI in Initiate — project manager, solution architect, workstream leads — and enforce it from week one.",
           "Define entry and exit criteria as checkable statements — and protect the Validate gate above all others.",
           "Set the governance cadence now — and link open risks to your risk register."
+        ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — Association for Project Management",
+          "[Scrum Guide](https://scrumguides.org/scrum-guide.html) — Scrum Guides",
+          "[What is Scrum](https://www.scrumalliance.org/about-scrum) — Scrum Alliance",
+          "[Business Analysis Global Standards of Practice](https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/) — IIBA"
         ]
       }
     ]
@@ -30197,6 +30320,14 @@
       {
         "type": "p",
         "text": "Continue to Solution Design Documents: What Good Looks Like, Fit-Gap Analysis in HCM Projects, or contact Karim."
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Business Analysis Global Standards of Practice](https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/) — IIBA",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — Association for Project Management",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM"
+        ]
       }
     ]
   },
@@ -30409,6 +30540,14 @@
       {
         "type": "p",
         "text": "Continue to Data Cleansing Playbook, Data Migration Checklist, or contact Karim."
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[DAMA® Data Management Body of Knowledge (DAMA-DMBOK®)](https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/) — DAMA International",
+          "[Cybersecurity Framework](https://www.nist.gov/cyberframework) — National Institute of Standards and Technology",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — Association for Project Management"
+        ]
       }
     ]
   },
@@ -30628,6 +30767,14 @@
       {
         "type": "p",
         "text": "Or contact Karim to discuss your testing approach."
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[ISTQB Glossary](https://glossary.istqb.org/en_US/term/acceptance-testing) — ISTQB",
+          "[Business Analysis Global Standards of Practice](https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/) — IIBA",
+          "[Scrum Guide](https://scrumguides.org/scrum-guide.html) — Scrum Guides"
+        ]
       }
     ]
   },
@@ -31090,6 +31237,15 @@
       {
         "type": "p",
         "text": "Go deeper on the mechanics behind this checklist: build the minute-by-minute sequence with [the cutover planning runbook](/blog/cutover-planning-runbook), rehearse it through [mock go-lives and dress rehearsals](/blog/mock-go-lives-dress-rehearsals), protect the data position with [data freeze planning](/blog/data-freeze-planning), evidence the decision with [the go-live readiness assessment](/blog/go-live-readiness-assessment), and run the day itself with [the project manager's guide to go-live](/blog/project-managers-guide-to-go-live)."
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — Association for Project Management",
+          "[Employment taxes](https://www.irs.gov/businesses/small-businesses-self-employed/employment-taxes) — Internal Revenue Service",
+          "[Your guide to the Employment Standards Act](https://www.ontario.ca/document/your-guide-employment-standards-act-0) — Government of Ontario",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM"
+        ]
       }
     ]
   },
@@ -32670,6 +32826,15 @@
       {
         "type": "p",
         "text": "Planning an HCM implementation — or rescuing one that's off track? The difference between a smooth go-live and a painful one is usually decided in the first 90 days of planning. Contact Karim (https://www.karimchaouki.com/#contact) to discuss your rollout, your risks, or your timeline."
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — Association for Project Management",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM",
+          "[Scrum Guide](https://scrumguides.org/scrum-guide.html) — Scrum Guides",
+          "[Your guide to the Employment Standards Act](https://www.ontario.ca/document/your-guide-employment-standards-act-0) — Government of Ontario"
+        ]
       }
     ]
   },
