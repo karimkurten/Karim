@@ -1,5 +1,290 @@
 [
   {
+    "slug": "multi-jurisdiction-payroll-compliance",
+    "title": "Payroll Compliance Across Jurisdictions",
+    "excerpt": "Build payroll compliance across jurisdictions: a register per jurisdiction, named owners, local pay rules, targeted testing, and monitored change.",
+    "publishedAt": "2026-12-03",
+    "readingTime": "8 min read",
+    "cover": "/images/blog/multi-jurisdiction-payroll-compliance-cover.webp",
+    "tags": [
+      "HCM",
+      "Implementation",
+      "Payroll",
+      "Compliance"
+    ],
+    "content": [
+      {
+        "type": "p",
+        "text": "Payroll compliance in a multi-jurisdiction implementation is not one rule set applied carefully. It is several rule sets, each with its own tax withholding, statutory deductions, pay timing, leave entitlements, and reporting deadlines, running inside a single payroll. The challenge is to keep those differences visible and owned from design to long after go-live, because a rule correct in one jurisdiction can be quietly wrong in another, and the payroll will calculate both with equal confidence."
+      },
+      {
+        "type": "p",
+        "text": "This work sits inside [the payroll implementation guide](/blog/payroll-implementation-guide), alongside data validation and testing. The project's role is to design, configure, test, and evidence payroll processes against confirmed requirements. It does not give legal advice: an employer's obligations in any jurisdiction must be confirmed with qualified tax and legal advisers."
+      },
+      {
+        "type": "h2",
+        "text": "Build a compliance register, jurisdiction by jurisdiction"
+      },
+      {
+        "type": "p",
+        "text": "The central artefact is a compliance register with one complete entry for every jurisdiction in scope — every place whose rules touch an employee's pay. For each jurisdiction, the register records: how income tax is withheld and on what basis, which statutory deductions apply and who bears them, the permitted pay frequencies and rules about when pay must be delivered, the statutory leave and public holiday entitlements that affect pay, the reporting and remittance deadlines the employer must meet, and how long payroll records must be retained. Each entry also records its source and who confirmed it."
+      },
+      {
+        "type": "p",
+        "text": "A register earns its keep by being specific. An entry that says taxes are withheld according to local rules records nothing the team can design or test against. An entry that names the basis, effective date, confirmed source, and pay elements it applies to becomes a design input, a test expectation, and an audit trail in one document. Where a requirement is unconfirmed, say so plainly, with an owner and a resolution date: an honest gap is manageable, but an unrecorded assumption will be built on as if it were fact."
+      },
+      {
+        "type": "steps",
+        "label": "Building multi-jurisdiction payroll compliance, in order",
+        "intro": "Six moves that turn scattered local rules into one owned, testable design.",
+        "items": [
+          {
+            "title": "List every jurisdiction in scope",
+            "text": "Identify every place whose tax, employment, or reporting rules touch pay, including jurisdictions with only a handful of employees, and give each one a full register entry."
+          },
+          {
+            "title": "Record the rules that drive pay",
+            "text": "For each jurisdiction, document tax withholding, statutory deductions, pay frequency and timing, leave and holiday entitlements affecting pay, reporting and remittance deadlines, and record retention."
+          },
+          {
+            "title": "Name an owner for every jurisdiction",
+            "text": "Assign one named person to confirm requirements, answer design questions, review test results, and watch for rule changes for that jurisdiction."
+          },
+          {
+            "title": "Design pay elements and rules per jurisdiction",
+            "text": "Build each jurisdiction's elements, rates, and deadlines from its register entry rather than copying another jurisdiction's rule set and adjusting the exceptions."
+          },
+          {
+            "title": "Test with jurisdiction-specific cases",
+            "text": "Create expected-result cases for each jurisdiction, including mid-period moves between jurisdictions and employees who live in one jurisdiction and work in another."
+          },
+          {
+            "title": "Sign off each jurisdiction on its own evidence",
+            "text": "Close a jurisdiction only when its register entry, design, test results, and open items are reviewed and accepted by its owner and by payroll."
+          }
+        ]
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/multi-jurisdiction-payroll-compliance-1.svg",
+        "alt": "Compliance register diagram: a jurisdiction matrix with one row per jurisdiction and columns for tax withholding, statutory deductions, pay timing, leave entitlements, reporting deadlines, and record retention, each row carrying a named owner.",
+        "caption": "Compliance register as a jurisdiction matrix: each jurisdiction gets a complete row covering tax withholding, statutory deductions, pay frequency and timing, leave and statutory entitlements affecting pay, reporting and remittance deadlines, and record retention, with a named owner for the row."
+      },
+      {
+        "type": "h2",
+        "text": "Give every jurisdiction a named owner"
+      },
+      {
+        "type": "p",
+        "text": "A jurisdiction without a named owner drifts. Requirements get confirmed by whoever attended a workshop, questions wait, and rule changes are noticed late or not at all. The register therefore names one owner per jurisdiction: accountable for confirming its requirements with qualified advisers where needed, answering design questions, reviewing its test results, and flagging changes after go-live. The owner need not be a legal expert — only clear on what is confirmed, what is still open, and where authoritative answers come from."
+      },
+      {
+        "type": "p",
+        "text": "Ownership also protects the project when people change roles: a register recording owner, source, and confirmation date survives a handover; knowledge in one person's inbox does not. For small jurisdictions, the temptation is to let the entry ride on a neighbouring jurisdiction's work. Resist it. Small populations are where unexamined assumptions concentrate, precisely because nobody's routine work ever tests them."
+      },
+      {
+        "type": "h2",
+        "text": "Design pay elements and rules per jurisdiction, not around one template"
+      },
+      {
+        "type": "p",
+        "text": "The most consequential design decision is to build each jurisdiction's pay elements, calculation rules, and calendars from its own register entry, rather than designing one jurisdiction fully and treating the rest as variations. A template-first approach hides differences inside exception lists, where compliance errors live: a deduction that should not apply, a pay date rule that differs by a day, a leave entitlement that accrues differently. Designing per jurisdiction feels slower at the start and is faster everywhere after, because testing, training, and change work all organise around it."
+      },
+      {
+        "type": "p",
+        "text": "Shared design still has its place. Element naming, payslip presentation, approval workflows, and reporting formats should be consistent wherever the underlying rules genuinely allow it, so employees and payroll staff face one coherent payroll. The discipline is to standardise the experience and the process while keeping the rules local. Where employee information moves across jurisdictions, apply [data privacy in HR migrations](/blog/data-privacy-hr-migrations) thinking as well: jurisdictions can carry different expectations for storing, accessing, and retaining employee data, and the register is a natural place to record them beside the pay rules."
+      },
+      {
+        "type": "h2",
+        "text": "Test each jurisdiction with its own cases, including the movers"
+      },
+      {
+        "type": "p",
+        "text": "Testing must follow the same structure as design: expected-result cases for each jurisdiction, built from its register entry, not a generic case copied across jurisdictions with the tax code changed. Each jurisdiction's cases should cover its ordinary situations thoroughly — standard withholding, each statutory deduction, its pay timing, and its common leave situations — before the project moves to edge cases. Those results then feed [parallel payroll testing](/blog/parallel-payroll-testing), which can only prove a jurisdiction's calculations if its expected results were worked out independently first."
+      },
+      {
+        "type": "p",
+        "text": "Two populations deserve dedicated cases in every multi-jurisdiction payroll. The first is employees who move between jurisdictions mid-period: a relocation, a change of work location, or a revised tax residence partway through a period or a year. Each jurisdiction's rules must apply to the right portion of pay, with cumulative figures and year-to-date balances handled correctly on both sides and reporting each jurisdiction accepts. The second is cross-border and cross-jurisdiction commuters — employees who live in one jurisdiction and regularly work in another. Their withholding, deductions, and reporting depend on the specific pairing of home and work jurisdictions, confirmed with qualified advisers; never assume home and work rules are the same. Both populations are small and disproportionately represented in compliance findings, which is why they belong in the test plan by name."
+      },
+      {
+        "type": "p",
+        "text": "Before testing begins, make sure the data underneath it is trustworthy using [the payroll data validation framework](/blog/payroll-data-validation-framework). Perfectly designed rules still produce wrong pay from wrong tax elections, wrong work locations, or unreconciled balances — and a wrong work location is itself a compliance error, because it points the employee at the wrong rule set."
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/multi-jurisdiction-payroll-compliance-2.svg",
+        "alt": "Change-monitoring flow diagram: a payroll rule change detected for a jurisdiction, assessed against its register entry, updated in design, retested with that jurisdiction's cases, and recorded with its effective date before the affected pay run.",
+        "caption": "Change-monitoring flow: a rate or rule change is detected for a jurisdiction, assessed against its register entry and the affected pay elements, updated in design, retested with that jurisdiction's cases, and recorded with its effective date before the affected pay run."
+      },
+      {
+        "type": "h2",
+        "text": "Monitor change: rates and rules move every year"
+      },
+      {
+        "type": "p",
+        "text": "A compliance register is accurate on the day it is written and decays from that day forward. Tax rates and thresholds change, deduction rates are revised, reporting deadlines shift, and leave entitlements are amended — rarely all at once, and usually on each jurisdiction's own calendar. The implementation should therefore hand over not just a register but a monitoring routine: each owner watches that jurisdiction's official sources, logs every announced change with its effective date, and triggers an impact assessment covering the affected pay elements, deadlines, and test cases."
+      },
+      {
+        "type": "p",
+        "text": "The routine matters more than any single update. A change detected early is a small adjustment and a focused retest; the same change detected after a pay run is a correction exercise and amended reporting. Build the monitoring calendar into business-as-usual ownership before go-live, assign a deputy per jurisdiction so absence creates no blind spot, and review the whole register on a fixed cycle as well as in response to announcements."
+      },
+      {
+        "type": "h2",
+        "text": "Evidence and sign-off, per jurisdiction"
+      },
+      {
+        "type": "p",
+        "text": "Sign-off should mirror the structure of the work: per jurisdiction, not global. For each jurisdiction, payroll and its owner review the register entry for completeness, the design built from it, the test evidence including movers and commuters, and the open items with their owners and resolution dates. Each jurisdiction signs off when its own evidence supports it. Global sign-off, by contrast, lets a strong majority carry a weak, unexamined minority."
+      },
+      {
+        "type": "p",
+        "text": "Feed each jurisdiction's signed-off evidence into [the HCM go-live checklist](/blog/hcm-go-live-checklist) so readiness is stated jurisdiction by jurisdiction. If one cannot close — a requirement still unconfirmed, a class of test cases still failing — the honest options are to resolve it before go-live, phase that jurisdiction's go-live by a pay cycle where the structure allows it, or accept a specifically described risk in writing with a named owner. Never let a deadline convert an unexamined jurisdiction into a live one and call the result a launch."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "accordion",
+        "label": "Multi-jurisdiction payroll compliance mistakes, as a diagnostic",
+        "items": [
+          {
+            "q": "Designing one jurisdiction fully and treating the rest as variations",
+            "a": "Differences end up buried in exception lists, where a deduction that should not apply or a pay date rule that differs goes unnoticed. Design each jurisdiction's elements and rules from its own register entry, and standardise process and presentation instead of rules."
+          },
+          {
+            "q": "Leaving small jurisdictions without a named owner",
+            "a": "A jurisdiction with a handful of employees still has its own withholding, deadlines, and retention rules. Without a named owner, its requirements are confirmed by nobody in particular and its rule changes are noticed late."
+          },
+          {
+            "q": "Writing register entries too vague to design or test against",
+            "a": "An entry that says taxes follow local rules is not a requirement. Record the withholding basis, the deductions, the deadlines, the effective dates, and the confirmed source, and mark unconfirmed items as open with an owner and a date."
+          },
+          {
+            "q": "Copying one set of test cases across every jurisdiction",
+            "a": "Generic cases prove generic behaviour. Each jurisdiction needs expected-result cases built from its own register entry, including mid-period moves and employees who live in one jurisdiction and work in another."
+          },
+          {
+            "q": "Treating the register as finished at go-live",
+            "a": "Rates, thresholds, deadlines, and entitlements change on each jurisdiction's own calendar. Hand over a monitoring routine with named owners, logged changes with effective dates, and impact assessment and retesting for each change."
+          },
+          {
+            "q": "Signing off all jurisdictions in one global decision",
+            "a": "A global sign-off lets strong jurisdictions carry a weak one nobody examined. Sign off per jurisdiction on its own register, design, and test evidence, and phase or escalate any jurisdiction that cannot close."
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Key Takeaways"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Build one complete compliance register entry per jurisdiction: withholding, deductions, pay timing, leave entitlements, deadlines, and retention.",
+          "Name one owner per jurisdiction for requirements, design questions, testing, and change monitoring.",
+          "Design pay elements and rules per jurisdiction; standardise process and presentation, not the rules themselves.",
+          "Test each jurisdiction with its own expected-result cases, including mid-period movers and cross-jurisdiction commuters.",
+          "Monitor rule changes continuously after go-live, and sign off each jurisdiction on its own evidence."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Frequently Asked Questions"
+      },
+      {
+        "type": "p",
+        "text": "What belongs in a payroll compliance register? For each jurisdiction: the tax withholding basis, statutory deductions and who bears them, pay frequency and timing rules, leave and holiday entitlements affecting pay, reporting and remittance deadlines, record retention, the confirmed source for each item, and a named owner."
+      },
+      {
+        "type": "p",
+        "text": "Who should own a jurisdiction in the register? One named person accountable for confirming its requirements, answering design questions, reviewing its test results, and watching for rule changes. The owner coordinates and confirms; questions of legal obligation go to qualified tax and legal advisers."
+      },
+      {
+        "type": "p",
+        "text": "How should employees who move between jurisdictions be handled in testing? Give them dedicated expected-result cases. A mid-period move must apply each jurisdiction's rules to the right portion of pay, handle cumulative and year-to-date figures correctly on both sides, and produce reporting each jurisdiction accepts. Test the move explicitly — two correct single-jurisdiction calculations do not automatically combine into a correct result."
+      },
+      {
+        "type": "p",
+        "text": "Does this article give legal advice on payroll obligations? No. It describes implementation practice: how to record, design, test, monitor, and evidence payroll requirements across jurisdictions. An employer's obligations in any jurisdiction must be confirmed with qualified advisers for that jurisdiction."
+      },
+      {
+        "type": "h2",
+        "text": "Next Steps"
+      },
+      {
+        "type": "p",
+        "text": "Start the register this week: list every jurisdiction in scope, draft one complete entry for each, name its owner, and mark every unconfirmed requirement as an open item with a date — before design builds on assumptions nobody recorded."
+      },
+      {
+        "type": "quiz",
+        "label": "Check your understanding",
+        "questions": [
+          {
+            "q": "A project has designed its largest jurisdiction in full. What is the strongest approach for the remaining jurisdictions?",
+            "options": [
+              {
+                "text": "Copy the main design and keep a list of exceptions for each other jurisdiction",
+                "correct": false,
+                "why": "Exception lists bury differences, and buried differences are where compliance errors live. Exceptions also make testing and later change work harder to organise."
+              },
+              {
+                "text": "Design each jurisdiction's pay elements and rules from its own register entry, while standardising process and presentation where rules allow",
+                "correct": true,
+                "why": "Rules stay local and visible, testing and change can be organised per jurisdiction, and employees still face one coherent payroll experience."
+              },
+              {
+                "text": "Apply the main jurisdiction's rules everywhere for consistency",
+                "correct": false,
+                "why": "Consistency of experience is valuable; consistency of rules is not available. Each jurisdiction's withholding, deductions, deadlines, and entitlements are its own."
+              }
+            ]
+          },
+          {
+            "q": "An employee moves from one jurisdiction to another halfway through a pay period. How should the implementation treat this?",
+            "options": [
+              {
+                "text": "Apply the new jurisdiction's rules to the whole period for simplicity",
+                "correct": false,
+                "why": "Simplicity here misapplies both rule sets. Each jurisdiction's rules apply to the portion of pay that belongs to it, with cumulative figures handled correctly on both sides."
+              },
+              {
+                "text": "Process the employee under the home jurisdiction until the next tax year",
+                "correct": false,
+                "why": "Deferring the change leaves withholding, deductions, and reporting pointed at the wrong jurisdiction for months, compounding the correction later."
+              },
+              {
+                "text": "Test it as a dedicated case: each jurisdiction's rules applied to the right portion of pay, balances handled on both sides, and reporting each jurisdiction accepts",
+                "correct": true,
+                "why": "Movers are a named test population precisely because two individually correct calculations do not automatically combine into a correct move."
+              }
+            ]
+          },
+          {
+            "q": "Three of four jurisdictions are fully tested and ready a week before go-live. The fourth has an unconfirmed reporting requirement. What should happen?",
+            "options": [
+              {
+                "text": "Sign off all four together, since the majority are ready",
+                "correct": false,
+                "why": "Global sign-off lets strong jurisdictions carry a weak one. The unconfirmed requirement is exactly the kind of item per-jurisdiction sign-off exists to surface."
+              },
+              {
+                "text": "Sign off the three ready jurisdictions on their evidence, and resolve, phase, or formally accept the fourth jurisdiction's specific risk with a named owner",
+                "correct": true,
+                "why": "Per-jurisdiction sign-off keeps readiness honest: proven jurisdictions proceed on their evidence, and the open one gets a deliberate decision rather than a deadline-driven default."
+              },
+              {
+                "text": "Delay the entire go-live automatically until every jurisdiction is perfect",
+                "correct": false,
+                "why": "Delay is one option, not the automatic one. Phasing the affected jurisdiction or accepting a described, owned risk may serve the project better, provided the decision is explicit and recorded."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "payroll-data-validation-framework",
     "title": "Payroll Data Validation: A Pre-Go-Live Framework",
     "excerpt": "Validate payroll data before go-live: check completeness, accuracy, balances and controls in layers, fix at source, and sign off on evidence.",
