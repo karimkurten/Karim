@@ -392,6 +392,20 @@ const ContentBlock = ({ block }) => {
       </figure>
     );
   }
+  if (block.type === 'refs') {
+    return (
+      <div className="mt-10 border-t border-[#E2E8F0] pt-5">
+        <h3 className="text-sm font-serif font-bold text-[#1A202C] mb-3">
+          {block.label || 'References and further reading'}
+        </h3>
+        <ul className="space-y-1.5 text-sm text-[#64748B] leading-relaxed">
+          {(block.items || []).map((item) => (
+            <li key={item}>{renderInline(item)}</li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
   if (INTERACTIVE_TYPES.includes(block.type)) {
     return <InteractiveBlock block={block} />;
   }
@@ -687,5 +701,6 @@ export default function BlogPost() {
     </>
   );
 }
+
 
 
