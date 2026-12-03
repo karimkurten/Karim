@@ -150,9 +150,18 @@ The blog renderer (`frontend/src/pages/BlogPost.jsx`) supports interactive widge
 
 Rules: never invent numbers or survey data to fill a widget; quiz explanations must be grounded in the article; keep each widget focused (3–5 tabs/steps/questions max).
 
+## References block (added 2026-12-03)
+
+Every article ends with ONE `refs` block (rendered small and muted under the heading "References and further reading"):
+
+`{"type":"refs","items":["[Source title](https://publisher.example/page) — Publisher name"]}`
+
+Rules: 3–6 items; authoritative publishers only (official bodies, regulators, standards and professional bodies — e.g. PMI, CRA, IRS, FINTRAC, SHRM, ISO); every URL must be verified reachable (HTTP 200) in the same run before inclusion; never invent a source, title, or URL; items are plain text with one markdown link each.
+
 <!-- CI nudge: retrigger Vercel build after article-09 publish (2026-09-24) -->
 
 <!-- deploy nudge 2026-10-01: force Vercel rebuild for article-16 -->
 <!-- deploy nudge 2026-10-12: force Vercel rebuild for article-27 (data-privacy-hr-migrations) -->
 
 <!-- nudge 2026-11-27 compensation-module-implementation -->
+
