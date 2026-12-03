@@ -5235,11 +5235,11 @@
       },
       {
         "type": "p",
-        "text": "The COSO Internal Control — Integrated Framework (COSO, 2013) organises internal control into five components — control environment, risk assessment, control activities, information and communication, and monitoring activities — expressed through 17 principles, applied to three categories of objectives: operations, reporting, and compliance. Its value for an implementation is its discipline about monitoring. It forces the question most programmes skip: once a control exists, how will you know it is still operating in month nine, after the original designer has rolled off?"
+        "text": "The COSO Internal Control — Integrated Framework (COSO, 2013) organises internal control into five components — control environment, risk assessment, control activities, information and communication, and monitoring activities — expressed through 17 principles, applied to three categories of objectives: operations, reporting, and compliance.[[1]] Its value for an implementation is its discipline about monitoring. It forces the question most programmes skip: once a control exists, how will you know it is still operating in month nine, after the original designer has rolled off?"
       },
       {
         "type": "p",
-        "text": "COSO's companion, Enterprise Risk Management — Integrating with Strategy and Performance (COSO, 2017), uses five components and 20 principles, and places risk inside strategy and performance rather than beside them. A board that discusses risk only as a register review, separate from its scope and sequencing decisions, is not doing what COSO ERM describes. Risk belongs in the decision itself."
+        "text": "COSO's companion, Enterprise Risk Management — Integrating with Strategy and Performance (COSO, 2017), uses five components and 20 principles, and places risk inside strategy and performance rather than beside them.[[2]] A board that discusses risk only as a register review, separate from its scope and sequencing decisions, is not doing what COSO ERM describes. Risk belongs in the decision itself."
       },
       {
         "type": "p",
@@ -5251,7 +5251,7 @@
       },
       {
         "type": "p",
-        "text": "Finally, the IIA Three Lines Model (Institute of Internal Auditors, published July 2020, updating the Three Lines of Defense from 2013) allocates ownership cleanly. In implementation terms: the first line is the delivery team — workstream leads and process owners who own risk and operate controls in their own work. The second line is challenge and support — compliance and risk specialists, and the programme management office where it sets standards, reviews evidence, and challenges first-line conclusions. The third line is independent assurance — internal audit or an equivalent independent reviewer — evaluating the first two lines and reporting to the governing body. The model allows first- and second-line roles to be blended or separated, which suits real programmes. What it does not allow is confusion about the third line: independence is the point."
+        "text": "Finally, the IIA Three Lines Model (Institute of Internal Auditors, published July 2020, updating the Three Lines of Defense from 2013) allocates ownership cleanly. In implementation terms: the first line is the delivery team — workstream leads and process owners who own risk and operate controls in their own work. The second line is challenge and support — compliance and risk specialists, and the programme management office where it sets standards, reviews evidence, and challenges first-line conclusions. The third line is independent assurance — internal audit or an equivalent independent reviewer — evaluating the first two lines and reporting to the governing body.[[3]] The model allows first- and second-line roles to be blended or separated, which suits real programmes. What it does not allow is confusion about the third line: independence is the point."
       },
       {
         "type": "p",
@@ -6502,7 +6502,7 @@
       },
       {
         "type": "p",
-        "text": "Both are credible: ISO 37301:2021 is a certifiable compliance management system standard (ISO, 13 April 2021), and the COSO Internal Control — Integrated Framework (COSO, 2013) defines five components and 17 principles. Choose based on certification needs, what clients and regulators recognise, and what your team will actually operate. The framework matters less than whether its controls produce evidence."
+        "text": "Both are credible: ISO 37301:2021 is a certifiable compliance management system standard (ISO, 13 April 2021), and the COSO Internal Control — Integrated Framework (COSO, 2013) defines five components and 17 principles.[[1]] Choose based on certification needs, what clients and regulators recognise, and what your team will actually operate. The framework matters less than whether its controls produce evidence."
       },
       {
         "type": "h3",
@@ -6596,7 +6596,7 @@
       },
       {
         "type": "p",
-        "text": "Core HR begins with a decision that sounds simple and is not: what is a person in this system? Organisations employ more kinds of people than the word employee suggests: permanent and temporary staff, contractors who need system access but not pay, secondees in two structures at once, and former employees whose records must stay readable for years. The person model defines each type, states which types become employment records, and explains how one person holds more than one assignment without becoming two records."
+        "text": "Core HR begins with a decision that sounds simple and is not: what is a person in this system? Organisations employ more kinds of people than the word employee suggests: permanent and temporary staff, contractors who need system access but not pay, secondees in two structures at once, and former employees whose records must stay readable for years.[[2]] The person model defines each type, states which types become employment records, and explains how one person holds more than one assignment without becoming two records."
       },
       {
         "type": "p",
@@ -6649,7 +6649,7 @@
       },
       {
         "type": "p",
-        "text": "Job architecture is the second structural decision, and position management is where programmes most often cut corners. A job is a reusable description of work: a title, a level, a family. A position is a specific, budgeted slot in a department and location, reporting to a named manager. Headcount is the count of approved positions, filled and vacant. Managing positions gains control of establishment, vacancies, and approvals at the cost of discipline: every hire, transfer, and restructure must create, move, or close a position properly."
+        "text": "Job architecture is the second structural decision, and position management is where programmes most often cut corners. A job is a reusable description of work: a title, a level, a family. A position is a specific, budgeted slot in a department and location, reporting to a named manager. Headcount is the count of approved positions, filled and vacant.[[1]] Managing positions gains control of establishment, vacancies, and approvals at the cost of discipline: every hire, transfer, and restructure must create, move, or close a position properly."
       },
       {
         "type": "h2",
@@ -8269,7 +8269,7 @@
       },
       {
         "type": "p",
-        "text": "The project manager rarely owns the go/no-go decision — that belongs to the business leaders who will live with the outcome — but the PM almost always chairs it, and chairing is its own responsibility. The chair sets the criteria, agreed before the meeting rather than invented inside it, and protects the sequence: evidence first, verdicts second, decision last."
+        "text": "The project manager rarely owns the go/no-go decision — that belongs to the business leaders who will live with the outcome — but the PM almost always chairs it, and chairing is its own responsibility.[[1]] The chair sets the criteria, agreed before the meeting rather than invented inside it, and protects the sequence: evidence first, verdicts second, decision last."
       },
       {
         "type": "p",
@@ -8324,7 +8324,7 @@
       },
       {
         "type": "p",
-        "text": "In a combined Canada and United States programme, this discipline is per jurisdiction: a late payroll change may be trivial on one side of the border and a statutory problem on the other. The PM need not be the payroll expert, and never improvises compliance judgements — that advice belongs to payroll and tax specialists. The PM routes the question to them before accepting the change, and refuses one blended answer for two jurisdictions."
+        "text": "In a combined Canada and United States programme, this discipline is per jurisdiction: a late payroll change may be trivial on one side of the border and a statutory problem on the other.[[2]] The PM need not be the payroll expert, and never improvises compliance judgements — that advice belongs to payroll and tax specialists. The PM routes the question to them before accepting the change, and refuses one blended answer for two jurisdictions."
       },
       {
         "type": "h2",
@@ -8586,7 +8586,7 @@
       },
       {
         "type": "p",
-        "text": "The second distinction is between inherent risk and residual risk. Inherent risk is the exposure your customers, products, geographies, and channels would create if you did nothing. Residual risk is what remains after your controls operate. Programs get into trouble when they document the first, assume the second, and never test whether the controls in between actually work as imagined. The third distinction is between an indicator and a conclusion. An indicator — structuring, rapid movement, an opaque ownership chain — is a prompt to investigate, never proof of laundering. FINTRAC's own guidance is explicit on this, and every good investigator internalises it: suspicion is built from facts, context, and indicators together, and reasonable grounds to suspect is a standard that must be earned by the investigation, not asserted by the alert."
+        "text": "The second distinction is between inherent risk and residual risk. Inherent risk is the exposure your customers, products, geographies, and channels would create if you did nothing. Residual risk is what remains after your controls operate. Programs get into trouble when they document the first, assume the second, and never test whether the controls in between actually work as imagined. The third distinction is between an indicator and a conclusion. An indicator — structuring, rapid movement, an opaque ownership chain — is a prompt to investigate, never proof of laundering. FINTRAC's own guidance is explicit on this, and every good investigator internalises it: suspicion is built from facts, context, and indicators together, and reasonable grounds to suspect is a standard that must be earned by the investigation, not asserted by the alert.[[1]]"
       },
       {
         "type": "p",
@@ -8648,7 +8648,7 @@
       },
       {
         "type": "p",
-        "text": "Four layers, each doing a job the others cannot. At the top, the FATF sets the global standard — the 40 Recommendations — and evaluates countries against it through mutual evaluations conducted with regional bodies such as the Asia-Pacific Group, which co-produced Canada's 2026 evaluation. The FATF does not license firms or levy fines; its power is standard-setting and peer pressure, exercised through published ratings and follow-up processes, and it is considerable: a poor evaluation raises the cost of doing business with the entire country. The second layer is national law. In Canada, the PCMLTFA and its regulations create the obligations and designate FINTRAC; in the United States, the Bank Secrecy Act and FinCEN's rules do the equivalent; in the European Union, successive anti-money laundering directives, now being consolidated into a regulation and a dedicated authority, do it across member states. The third layer is supervision and intelligence: FINTRAC wears both hats in Canada — examining reporting entities for compliance and receiving their reports to produce financial intelligence disclosures for law enforcement. The fourth layer is the reporting entities themselves — banks, credit unions, money services businesses, securities dealers, casinos, real estate brokerages, accountants in defined circumstances, dealers in precious metals and stones, and, since 11 October 2024, mortgage administrators, brokers, and lenders — who operate the controls, know the customers, and file the reports. Everything an FIU knows, it knows because this layer saw something and wrote it down well."
+        "text": "Four layers, each doing a job the others cannot. At the top, the FATF sets the global standard — the 40 Recommendations — and evaluates countries against it through mutual evaluations conducted with regional bodies such as the Asia-Pacific Group, which co-produced Canada's 2026 evaluation. The FATF does not license firms or levy fines; its power is standard-setting and peer pressure, exercised through published ratings and follow-up processes, and it is considerable: a poor evaluation raises the cost of doing business with the entire country. The second layer is national law. In Canada, the PCMLTFA and its regulations create the obligations and designate FINTRAC; in the United States, the Bank Secrecy Act and FinCEN's rules do the equivalent; in the European Union, successive anti-money laundering directives, now being consolidated into a regulation and a dedicated authority, do it across member states. The third layer is supervision and intelligence: FINTRAC wears both hats in Canada — examining reporting entities for compliance and receiving their reports to produce financial intelligence disclosures for law enforcement.[[3]] The fourth layer is the reporting entities themselves — banks, credit unions, money services businesses, securities dealers, casinos, real estate brokerages, accountants in defined circumstances, dealers in precious metals and stones, and, since 11 October 2024, mortgage administrators, brokers, and lenders — who operate the controls, know the customers, and file the reports. Everything an FIU knows, it knows because this layer saw something and wrote it down well."
       },
       {
         "type": "p",
@@ -8710,11 +8710,11 @@
       },
       {
         "type": "p",
-        "text": "Discipline 4 — Speak: say it clearly, to the standard, on time. Speak is reporting: suspicious transaction reports filed as soon as practicable once reasonable grounds to suspect are established, in Canada with no monetary threshold; large cash, electronic funds transfer, and other prescribed reports filed accurately under their own rules; terrorist property reporting where it applies; and the internal discipline that protects reporting from tipping off and from commercial interference. The heart of Speak is narrative quality. An FIU cannot disclose what it cannot understand, and a report that lists transactions without explaining who the parties are, what happened, and why it is suspicious — grounded in facts and indicators, in chronological order, in plain language — transfers the institution's investigation cost to the FIU and usually ends the intelligence there. FINTRAC publishes guidance on exactly this, and its disclosures' documented usefulness to law enforcement is built substantially from reports written well enough to correlate. The failure Speak prevents is the wasted investigation: real suspicion, genuinely detected, filed in a form nobody can use. The standard: a competent stranger, reading only the report, can reconstruct the customer's story, the anomaly, the investigation performed, and the grounds for suspicion — and the filing was made when the grounds were established, not when the queue allowed."
+        "text": "Discipline 4 — Speak: say it clearly, to the standard, on time. Speak is reporting: suspicious transaction reports filed as soon as practicable once reasonable grounds to suspect are established, in Canada with no monetary threshold; large cash, electronic funds transfer, and other prescribed reports filed accurately under their own rules; terrorist property reporting where it applies; and the internal discipline that protects reporting from tipping off and from commercial interference. The heart of Speak is narrative quality. An FIU cannot disclose what it cannot understand, and a report that lists transactions without explaining who the parties are, what happened, and why it is suspicious — grounded in facts and indicators, in chronological order, in plain language — transfers the institution's investigation cost to the FIU and usually ends the intelligence there. FINTRAC publishes guidance on exactly this[[1]], and its disclosures' documented usefulness to law enforcement is built substantially from reports written well enough to correlate. The failure Speak prevents is the wasted investigation: real suspicion, genuinely detected, filed in a form nobody can use. The standard: a competent stranger, reading only the report, can reconstruct the customer's story, the anomaly, the investigation performed, and the grounds for suspicion — and the filing was made when the grounds were established, not when the queue allowed."
       },
       {
         "type": "p",
-        "text": "Discipline 5 — Strengthen: close the loop, on purpose. Strengthen is quality assurance, independent testing, training that reflects real cases, and the feedback loops that make the other four disciplines improve: sampling closed alerts and filed reports for quality; tracking what typologies the program's own cases reveal and feeding them back into See and Sense; reviewing examiner findings, FIU feedback, and disclosure themes; testing whether a control that exists on paper operates in fact. Canada's PCMLTFA compliance program elements formalise part of this — a designated compliance officer, written policies and procedures, a documented risk assessment, an ongoing training program, and a review of the program's effectiveness — but Strengthen as a discipline is broader than the compliance checklist: it is the institutional habit of asking what the program missed and what it would do differently, with the answers assigned owners and dates. The failure it prevents is the frozen program: impeccably documented for the threat environment of three years ago. The standard: every material lesson the program learns — from a case, an examination, an alert, a news story about a peer — visibly changes an assessment, a scenario, a procedure, or a training module, or is formally recorded as considered and declined."
+        "text": "Discipline 5 — Strengthen: close the loop, on purpose. Strengthen is quality assurance, independent testing, training that reflects real cases, and the feedback loops that make the other four disciplines improve: sampling closed alerts and filed reports for quality; tracking what typologies the program's own cases reveal and feeding them back into See and Sense; reviewing examiner findings, FIU feedback, and disclosure themes; testing whether a control that exists on paper operates in fact. Canada's PCMLTFA compliance program elements formalise part of this — a designated compliance officer, written policies and procedures, a documented risk assessment, an ongoing training program, and a review of the program's effectiveness[[2]] — but Strengthen as a discipline is broader than the compliance checklist: it is the institutional habit of asking what the program missed and what it would do differently, with the answers assigned owners and dates. The failure it prevents is the frozen program: impeccably documented for the threat environment of three years ago. The standard: every material lesson the program learns — from a case, an examination, an alert, a news story about a peer — visibly changes an assessment, a scenario, a procedure, or a training module, or is formally recorded as considered and declined."
       },
       {
         "type": "p",
@@ -8970,7 +8970,7 @@
       },
       {
         "type": "p",
-        "text": "Governance is where a program's real priorities are revealed, because governance is where resources, authority, and bad news either flow or stop. The formal skeleton is well established. In the Canadian model, the compliance program elements FINTRAC expects — a designated compliance officer, documented policies and procedures, a documented risk assessment, an ongoing training program, and a periodic review of the program's effectiveness — give the skeleton its bones; the traditional five-pillar formulation used in the United States adds explicit emphasis to independent testing and to customer due diligence as a pillar in its own right. Either way, the skeleton only stands if three loads can travel through it."
+        "text": "Governance is where a program's real priorities are revealed, because governance is where resources, authority, and bad news either flow or stop. The formal skeleton is well established. In the Canadian model, the compliance program elements FINTRAC expects — a designated compliance officer, documented policies and procedures, a documented risk assessment, an ongoing training program, and a periodic review of the program's effectiveness[[2]] — give the skeleton its bones; the traditional five-pillar formulation used in the United States adds explicit emphasis to independent testing and to customer due diligence as a pillar in its own right. Either way, the skeleton only stands if three loads can travel through it."
       },
       {
         "type": "p",
@@ -9471,7 +9471,7 @@
       },
       {
         "type": "p",
-        "text": "Governance and decision readiness. The go/no-go decision-maker is named, the criteria they will apply were agreed in advance, conditions and dissent will be recorded, and communication routes for either outcome are prepared."
+        "text": "Governance and decision readiness. The go/no-go decision-maker is named, the criteria they will apply were agreed in advance, conditions and dissent will be recorded, and communication routes for either outcome are prepared.[[1]]"
       },
       {
         "type": "h2",
@@ -9522,7 +9522,7 @@
       },
       {
         "type": "p",
-        "text": "In a combined Canada and United States programme, readiness is per jurisdiction, not blended. Payroll evidence satisfying one side of the border says nothing about the other: statutory calendars, filing deadlines, and deduction rules differ, and a domain can be ready for one population while unready for the other. Judge the payroll-facing domains — data, testing, and support — jurisdiction by jurisdiction, with evidence presented separately for each. An averaged verdict across two jurisdictions is precisely the summary an assessment exists to prevent."
+        "text": "In a combined Canada and United States programme, readiness is per jurisdiction, not blended. Payroll evidence satisfying one side of the border says nothing about the other: statutory calendars, filing deadlines, and deduction rules differ, and a domain can be ready for one population while unready for the other.[[3]] Judge the payroll-facing domains — data, testing, and support — jurisdiction by jurisdiction, with evidence presented separately for each. An averaged verdict across two jurisdictions is precisely the summary an assessment exists to prevent."
       },
       {
         "type": "h2",
@@ -11617,7 +11617,7 @@
       },
       {
         "type": "p",
-        "text": "The methodology below runs the standards' common cycle at implementation depth. It aligns with PMI's seven Project Risk Management processes (PMBOK Guide, 6th edition, 2017 — Plan Risk Management; Identify Risks; Perform Qualitative Risk Analysis; Perform Quantitative Risk Analysis; Plan Risk Responses; Implement Risk Responses; Monitor Risks), with ISO 31000:2018's process (communication and consultation throughout; scope, context and criteria; risk assessment; risk treatment; monitoring and review; recording and reporting), and with COSO ERM's insistence (2017) that risk work be governed and culturally owned, not clerical. PMI's 7th edition (2021) reorganizes the same substance under principles and the Uncertainty performance domain; nothing in this method depends on the edition's layout."
+        "text": "The methodology below runs the standards' common cycle at implementation depth. It aligns with PMI's seven Project Risk Management processes (PMBOK Guide, 6th edition, 2017 — Plan Risk Management; Identify Risks; Perform Qualitative Risk Analysis; Perform Quantitative Risk Analysis; Plan Risk Responses; Implement Risk Responses; Monitor Risks), with ISO 31000:2018's process (communication and consultation throughout; scope, context and criteria; risk assessment; risk treatment; monitoring and review; recording and reporting), and with COSO ERM's insistence (2017) that risk work be governed and culturally owned, not clerical.[[2]] PMI's 7th edition (2021) reorganizes the same substance under principles and the Uncertainty performance domain; nothing in this method depends on the edition's layout."
       },
       {
         "type": "p",
@@ -11885,7 +11885,7 @@
       },
       {
         "type": "p",
-        "text": "Escalation must be cheaper than concealment. COSO's ERM framework (2017) places governance and culture first among its five components — ahead of strategy, performance, review, and reporting — and implementation experience agrees: the register's data quality is a culture metric. The mechanisms are unglamorous. Sponsors state, in the risk management plan, that a materialized risk is not a performance failure for its owner, while a concealed one is. Early escalation is visibly rewarded at least once, publicly, early in the program — cultures believe demonstrations, not paragraphs. And the escalation ladder carries response-time commitments upward as well as downward: an owner who escalates and waits three weeks for a decision has been taught, precisely, not to escalate."
+        "text": "Escalation must be cheaper than concealment. COSO's ERM framework (2017) places governance and culture first among its five components — ahead of strategy, performance, review, and reporting[[2]] — and implementation experience agrees: the register's data quality is a culture metric. The mechanisms are unglamorous. Sponsors state, in the risk management plan, that a materialized risk is not a performance failure for its owner, while a concealed one is. Early escalation is visibly rewarded at least once, publicly, early in the program — cultures believe demonstrations, not paragraphs. And the escalation ladder carries response-time commitments upward as well as downward: an owner who escalates and waits three weeks for a decision has been taught, precisely, not to escalate."
       },
       {
         "type": "p",
@@ -12786,7 +12786,7 @@
       },
       {
         "type": "p",
-        "text": "How do I handle a stakeholder who keeps reopening a settled decision? Point to the decision log: the question, the options, the rationale, and who decided. Reopening belongs in change control, where new information is welcome and priced; corridor renegotiation is not."
+        "text": "How do I handle a stakeholder who keeps reopening a settled decision? Point to the decision log: the question, the options, the rationale, and who decided. Reopening belongs in change control, where new information is welcome and priced[[1]]; corridor renegotiation is not."
       },
       {
         "type": "p",
@@ -14036,7 +14036,7 @@
       },
       {
         "type": "p",
-        "text": "The classic grid plots influence over the project against interest in its outcome. High-influence, high-interest stakeholders are managed closely and involved in decisions. High-influence, lower-interest stakeholders are kept satisfied with concise, decision-focused contact. Lower-influence, high-interest groups are kept informed and genuinely heard, because they often carry adoption. Lower-influence, lower-interest groups are monitored lightly."
+        "text": "The classic grid plots influence over the project against interest in its outcome.[[1]] High-influence, high-interest stakeholders are managed closely and involved in decisions. High-influence, lower-interest stakeholders are kept satisfied with concise, decision-focused contact. Lower-influence, high-interest groups are kept informed and genuinely heard, because they often carry adoption. Lower-influence, lower-interest groups are monitored lightly."
       },
       {
         "type": "p",
@@ -14107,7 +14107,7 @@
       },
       {
         "type": "p",
-        "text": "Analysis earns its cost only when it changes behaviour. Each significant group needs a strategy: engagement objective, messages that matter to them, channel and cadence they will respond to, moments where their input or decision is required, and a named owner. Sponsors need decision-ready material and early sight of trade-offs. Specialists need working involvement in design and testing. Managers need preparation before their teams hear anything. Employees need task-level communication linked to a training needs analysis for HCM rollouts and point-of-need support such as quick reference guides people actually use."
+        "text": "Analysis earns its cost only when it changes behaviour. Each significant group needs a strategy: engagement objective, messages that matter to them, channel and cadence they will respond to, moments where their input or decision is required, and a named owner.[[1]] Sponsors need decision-ready material and early sight of trade-offs. Specialists need working involvement in design and testing. Managers need preparation before their teams hear anything. Employees need task-level communication linked to a training needs analysis for HCM rollouts and point-of-need support such as quick reference guides people actually use."
       },
       {
         "type": "p",
@@ -15012,7 +15012,7 @@
       },
       {
         "type": "p",
-        "text": "AI moves from feature to negotiation. With 43% of organizations already using AI for HR activities in 2025, up from 26% in 2024 (SHRM 2025 Talent Trends), and every platform in this guide shipping assistants and agents, the selection frontier shifts from \"does it have AI?\" to activation control, data-use terms, and audit rights — the Govern and Manage questions of Part 9 will become standard contract schedules, because the NIST framework (2023; Generative AI Profile, July 2024) gives buyers and regulators a shared vocabulary for demanding them."
+        "text": "AI moves from feature to negotiation. With 43% of organizations already using AI for HR activities in 2025, up from 26% in 2024 (SHRM 2025 Talent Trends)[[3]], and every platform in this guide shipping assistants and agents, the selection frontier shifts from \"does it have AI?\" to activation control, data-use terms, and audit rights — the Govern and Manage questions of Part 9 will become standard contract schedules, because the NIST framework (2023; Generative AI Profile, July 2024) gives buyers and regulators a shared vocabulary for demanding them."
       },
       {
         "type": "p",
@@ -17292,7 +17292,7 @@
       },
       {
         "type": "p",
-        "text": "The caveats, stated plainly. These are US national medians across all industries; they are not HCM-specific, not Canada-specific, and not a prediction of any individual's salary. BLS medians describe the middle of an existing workforce, including people decades into their careers. Use them as orientation — the shape and direction of demand — never as a salary promise, and never quote them in a negotiation as though they described your target role. For Canadian readers: Statistics Canada and the Government of Canada's Job Bank publish occupation outlooks and wage ranges by region; consult them directly for your province rather than converting US figures, because the two labour markets price this work differently."
+        "text": "The caveats, stated plainly. These are US national medians across all industries; they are not HCM-specific, not Canada-specific, and not a prediction of any individual's salary. BLS medians describe the middle of an existing workforce, including people decades into their careers. Use them as orientation — the shape and direction of demand — never as a salary promise, and never quote them in a negotiation as though they described your target role. For Canadian readers: Statistics Canada and the Government of Canada's Job Bank publish occupation outlooks and wage ranges by region; consult them directly for your province rather than converting US figures, because the two labour markets price this work differently.[[1]]"
       },
       {
         "type": "h3",
@@ -20982,7 +20982,7 @@
       },
       {
         "type": "p",
-        "text": "The standing cautions, documented across PMI and NIST materials: never paste confidential or HR data into public tools (data residency and privacy), verify all outputs (inaccuracy is the top-cited GenAI risk in McKinsey's 2024 survey), and keep a human accountable for every AI-drafted decision artifact (NIST AI RMF's Govern function; the EU AI Act's effective human oversight standard)."
+        "text": "The standing cautions, documented across PMI and NIST materials: never paste confidential or HR data into public tools (data residency and privacy), verify all outputs (inaccuracy is the top-cited GenAI risk in McKinsey's 2024 survey), and keep a human accountable for every AI-drafted decision artifact (NIST AI RMF's Govern function; the EU AI Act's effective human oversight standard).[[1]]"
       },
       {
         "type": "p",
@@ -21022,7 +21022,7 @@
       },
       {
         "type": "p",
-        "text": "Any AI use case that influences decisions about people — resourcing, performance assessment, hiring support, promotion inputs — carries bias risk and regulatory attention. The operational facts of the current patchwork:"
+        "text": "Any AI use case that influences decisions about people — resourcing, performance assessment, hiring support, promotion inputs — carries bias risk and regulatory attention.[[3]] The operational facts of the current patchwork:"
       },
       {
         "type": "ul",
@@ -21055,7 +21055,7 @@
       {
         "type": "ul",
         "items": [
-          "The NIST AI Risk Management Framework 1.0 (NIST AI 100-1, released January 26, 2023) is a voluntary, sector-agnostic framework organized around four functions: Govern (culture, policy, and accountability across the lifecycle), Map (context, stakeholders, intended use, and failure modes), Measure (quantitative and qualitative evaluation — bias, drift, robustness), and Manage (risk prioritization, treatment, incident response, monitoring). It defines seven characteristics of trustworthy AI: valid and reliable; safe; secure and resilient; accountable and transparent; explainable and interpretable; privacy-enhanced; and fair with harmful bias managed. Companions include the AI RMF Playbook and the Generative AI Profile (NIST AI 600-1, July 2024); NIST publishes crosswalks mapping the AI RMF to ISO/IEC 42001. The AI RMF is not certifiable — it is a management guide, not an attestation.",
+          "The NIST AI Risk Management Framework 1.0 (NIST AI 100-1, released January 26, 2023) is a voluntary, sector-agnostic framework organized around four functions: Govern (culture, policy, and accountability across the lifecycle), Map (context, stakeholders, intended use, and failure modes), Measure (quantitative and qualitative evaluation — bias, drift, robustness), and Manage (risk prioritization, treatment, incident response, monitoring).[[1]] It defines seven characteristics of trustworthy AI: valid and reliable; safe; secure and resilient; accountable and transparent; explainable and interpretable; privacy-enhanced; and fair with harmful bias managed. Companions include the AI RMF Playbook and the Generative AI Profile (NIST AI 600-1, July 2024); NIST publishes crosswalks mapping the AI RMF to ISO/IEC 42001. The AI RMF is not certifiable — it is a management guide, not an attestation.",
           "ISO/IEC 42001:2023, published in December 2023, is the first international AI management system standard. It follows the Plan-Do-Check-Act structure with clauses 4 through 10 (context, leadership, planning, support, operation, performance evaluation, improvement), requires an AI policy, defined roles, AI risk assessment, AI system impact assessment, and documented information, and carries a normative Annex A of 38 controls. Unlike the NIST AI RMF, it is certifiable by accredited third-party bodies, and it is designed to integrate with ISO 27001 and ISO 9001 management systems.",
           "ISO/IEC 23894:2023 (published February 6, 2023) provides guidance — not certifiable requirements — on AI risk management: communicating and consulting, establishing context, assessing, treating, monitoring, reviewing, recording, and reporting risk."
         ]
@@ -21507,7 +21507,7 @@
       },
       {
         "type": "p",
-        "text": "The NIST AI Risk Management Framework 1.0 (January 26, 2023) is a voluntary, non-certifiable framework organized around Govern, Map, Measure, and Manage. ISO/IEC 42001:2023 (December 2023) is the first international AI management system standard and is certifiable by accredited bodies. Use NIST's functions to structure governance thinking and ISO 42001's controls as a checklist — and align with whichever your organization's existing management systems already follow."
+        "text": "The NIST AI Risk Management Framework 1.0 (January 26, 2023) is a voluntary, non-certifiable framework organized around Govern, Map, Measure, and Manage.[[1]] ISO/IEC 42001:2023 (December 2023) is the first international AI management system standard and is certifiable by accredited bodies. Use NIST's functions to structure governance thinking and ISO 42001's controls as a checklist — and align with whichever your organization's existing management systems already follow."
       },
       {
         "type": "h3",
@@ -22983,11 +22983,11 @@
       },
       {
         "type": "p",
-        "text": "Reconciliation is the load gate, not the checkbox after it. Every load runs the same battery: record counts by category, gross-to-net totals by pay group, deduction and accrual totals by code, hash totals at extraction, staging, and target, tolerance bands defined before the first load, and sampled detail verification across groups, statuses, locations, and both sides of the border."
+        "text": "Reconciliation is the load gate, not the checkbox after it. Every load runs the same battery: record counts by category, gross-to-net totals by pay group, deduction and accrual totals by code, hash totals at extraction, staging, and target, tolerance bands defined before the first load, and sampled detail verification across groups, statuses, locations, and both sides of the border.[[1]]"
       },
       {
         "type": "p",
-        "text": "In cross-border programs, reconciliation runs country by country — Canadian and US payroll groups carry different tax treatment, and blended totals cannot be validated. The gate is binary: totals match within the bands, every variance is triaged to a root cause, or the load is not accepted. Sign-off is per load, in writing."
+        "text": "In cross-border programs, reconciliation runs country by country — Canadian and US payroll groups carry different tax treatment, and blended totals cannot be validated.[[2]] The gate is binary: totals match within the bands, every variance is triaged to a root cause, or the load is not accepted. Sign-off is per load, in writing."
       },
       {
         "type": "h2",
@@ -24042,7 +24042,7 @@
       },
       {
         "type": "p",
-        "text": "Gear 3 — Comply: prove it was right. Compute answers \"what is owed.\" Comply answers \"was it legal, was it per the agreement, and can we prove it?\" This gear holds jurisdiction rules (overtime thresholds that differ by province or state, predictive-scheduling notice requirements, meal and rest period mandates), collective agreement provisions (which often exceed statutory minimums), and internal policy. It also holds the evidence: audit trails on every correction, attestation records, the documentation that lets the organization answer a regulator's question with records instead of recollections."
+        "text": "Gear 3 — Comply: prove it was right. Compute answers \"what is owed.\" Comply answers \"was it legal, was it per the agreement, and can we prove it?\" This gear holds jurisdiction rules (overtime thresholds that differ by province or state, predictive-scheduling notice requirements, meal and rest period mandates), collective agreement provisions (which often exceed statutory minimums), and internal policy. It also holds the evidence: audit trails on every correction, attestation records, the documentation that lets the organization answer a regulator's question with records instead of recollections.[[1]]"
       },
       {
         "type": "p",
@@ -27503,7 +27503,7 @@
       },
       {
         "type": "p",
-        "text": "Implementation project management is the discipline of delivering an enterprise system rollout — the project that takes an organization from its current systems and processes to a new platform, operating and adopted. The platform might be HCM, ERP, CRM, or a specialized system; the project management discipline is largely the same."
+        "text": "Implementation project management is the discipline of delivering an enterprise system rollout — the project that takes an organization from its current systems and processes to a new platform, operating and adopted. The platform might be HCM, ERP, CRM, or a specialized system; the project management discipline is largely the same.[[1]]"
       },
       {
         "type": "p",
@@ -27892,7 +27892,7 @@
       },
       {
         "type": "p",
-        "text": "Risk management is the discipline that separates professionals from administrators. The RMP craft applied to enterprise implementations: identify early, assess honestly, respond deliberately, monitor continuously. Below are the twelve risk categories that recur across implementations, with typical causes, the early warning signs a PM should watch for, and the standard responses."
+        "text": "Risk management is the discipline that separates professionals from administrators. The RMP craft applied to enterprise implementations: identify early, assess honestly, respond deliberately, monitor continuously.[[2]] Below are the twelve risk categories that recur across implementations, with typical causes, the early warning signs a PM should watch for, and the standard responses."
       },
       {
         "type": "h3",
@@ -28979,7 +28979,7 @@
       },
       {
         "type": "p",
-        "text": "Agile builds in iterations with fast feedback, demonstrating working configuration early. It suits workstreams where the process can genuinely evolve — recruiting, performance, learning — where stakeholders see something real every few weeks. The trade-offs: scope drifts without discipline, fixed-price and fixed-date contracts are harder to hold, and it demands constant business availability that clients rarely staff."
+        "text": "Agile builds in iterations with fast feedback[[2]], demonstrating working configuration early. It suits workstreams where the process can genuinely evolve — recruiting, performance, learning — where stakeholders see something real every few weeks. The trade-offs: scope drifts without discipline, fixed-price and fixed-date contracts are harder to hold, and it demands constant business availability that clients rarely staff."
       },
       {
         "type": "p",
@@ -30155,7 +30155,7 @@
       },
       {
         "type": "p",
-        "text": "Requirements gathering is the structured process of capturing what the business needs the system to do, at a level of detail the configuration team can build against. Here's how to do it well."
+        "text": "Requirements gathering is the structured process of capturing what the business needs the system to do, at a level of detail the configuration team can build against.[[1]] Here's how to do it well."
       },
       {
         "type": "img",
@@ -30227,7 +30227,7 @@
       },
       {
         "type": "p",
-        "text": "Every requirement needs: a unique ID, the process area, the rule stated precisely, the source stakeholder, and acceptance criteria."
+        "text": "Every requirement needs: a unique ID, the process area, the rule stated precisely, the source stakeholder, and acceptance criteria.[[1]]"
       },
       {
         "type": "h2",
@@ -30249,7 +30249,7 @@
       },
       {
         "type": "p",
-        "text": "Requirements are baselined with written sign-off from process owners. After sign-off, changes go through change control — with impact assessment on timeline and cost. This single discipline prevents most scope creep. [A proper stakeholder analysis](/blog/stakeholder-analysis-implementations) covers this ground in depth."
+        "text": "Requirements are baselined with written sign-off from process owners. After sign-off, changes go through change control — with impact assessment on timeline and cost.[[2]] This single discipline prevents most scope creep. [A proper stakeholder analysis](/blog/stakeholder-analysis-implementations) covers this ground in depth."
       },
       {
         "type": "h2",
@@ -30507,7 +30507,7 @@
       },
       {
         "type": "p",
-        "text": "Moving employee records, payroll history, accrual balances, and configuration data from legacy systems into the new HCM platform — including cleansing, mapping, loading, and reconciliation."
+        "text": "Moving employee records, payroll history, accrual balances, and configuration data from legacy systems into the new HCM platform — including cleansing, mapping, loading, and reconciliation.[[1]]"
       },
       {
         "type": "h3",
@@ -30531,7 +30531,7 @@
       },
       {
         "type": "p",
-        "text": "The business — HR and payroll validate their data. IT enables the movement; only the business can certify correctness."
+        "text": "The business — HR and payroll validate their data. IT enables the movement; only the business can certify correctness.[[1]]"
       },
       {
         "type": "h2",
@@ -30566,7 +30566,7 @@
     "content": [
       {
         "type": "p",
-        "text": "UAT — User Acceptance Testing — is the phase where the people who will actually use the system test whether it does what the business needs. Not whether the software works (that's system testing), but whether it's right: the pay rules calculate correctly, the approvals route properly, the reports show what HR needs."
+        "text": "UAT — User Acceptance Testing — is the phase where the people who will actually use the system test whether it does what the business needs.[[1]] Not whether the software works (that's system testing), but whether it's right: the pay rules calculate correctly, the approvals route properly, the reports show what HR needs."
       },
       {
         "type": "p",
@@ -30667,7 +30667,7 @@
       },
       {
         "type": "p",
-        "text": "UAT sign-off is a written business decision that the system is acceptable for production use. It must come from process owners, not the project team, and it should explicitly list any accepted defects with their remediation plans. Verbal \"looks good\" is not sign-off."
+        "text": "UAT sign-off is a written business decision that the system is acceptable for production use.[[2]] It must come from process owners, not the project team, and it should explicitly list any accepted defects with their remediation plans. Verbal \"looks good\" is not sign-off."
       },
       {
         "type": "h2",
@@ -30996,8 +30996,8 @@
         "type": "ul",
         "items": [
           "7. Final data migration reconciled: headcount by status, entity, pay group",
-          "8. Year-to-date earnings, deductions, and taxes reconciled to zero tolerance",
-          "9. Accrual balances (vacation, sick, other banks) verified per employee",
+          "8. Year-to-date earnings, deductions, and taxes reconciled to zero tolerance[[2]]",
+          "9. Accrual balances (vacation, sick, other banks) verified per employee[[3]]",
           "10. Benefits elections and dependents validated",
           "11. Data freeze enforced and communicated (no legacy edits)",
           "12. Reconciliation reports signed off by business owners"
@@ -31208,7 +31208,7 @@
       },
       {
         "type": "p",
-        "text": "Then you have three options: delay, formally accept the risk with sponsor sign-off and a remediation date, or descope. Launching with unknown gaps is the fourth option — don’t take it."
+        "text": "Then you have three options: delay, formally accept the risk with sponsor sign-off and a remediation date, or descope.[[1]] Launching with unknown gaps is the fourth option — don’t take it."
       },
       {
         "type": "h3",
@@ -31690,7 +31690,7 @@
       },
       {
         "type": "p",
-        "text": "Agile techniques appear inside phases — configuration often proceeds in iterative sprints with demos — but the overall program remains phase-gated, because you cannot go live with half a payroll. The gates between phases are the methodology's immune system: each gate asks \"is this phase's output good enough to build on?\" before the next phase begins."
+        "text": "Agile techniques appear inside phases — configuration often proceeds in iterative sprints with demos[[3]] — but the overall program remains phase-gated, because you cannot go live with half a payroll. The gates between phases are the methodology's immune system: each gate asks \"is this phase's output good enough to build on?\" before the next phase begins."
       },
       {
         "type": "h3",
@@ -32098,7 +32098,7 @@
         "type": "ul",
         "items": [
           "Tax jurisdictions: federal plus state/province plus local layers, each with its own rules, filing requirements, and year-end forms. A configuration that works for Ontario needs re-examination for Quebec (distinct tax system, French-language requirements) and again for every US state in scope.",
-          "Employment standards: overtime thresholds, statutory holidays, leave entitlements, and termination rules differ by jurisdiction — and the differences live in configuration, not in policy documents.",
+          "Employment standards: overtime thresholds, statutory holidays, leave entitlements, and termination rules differ by jurisdiction — and the differences live in configuration, not in policy documents.[[4]]",
           "Data residency and privacy: Canadian privacy expectations (PIPEDA and provincial equivalents) affect where HR data is stored and who can access it.",
           "Bilingual delivery: in Canadian implementations, training materials, communications, and often system content need French versions — plan for it in the schedule and budget, not as an afterthought."
         ]
