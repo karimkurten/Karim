@@ -27,7 +27,7 @@
       },
       {
         "type": "p",
-        "text": "The central artefact is a compliance register with one complete entry for every jurisdiction in scope — every place whose rules touch an employee's pay. For each jurisdiction, the register records: how income tax is withheld and on what basis, which statutory deductions apply and who bears them, the permitted pay frequencies and rules about when pay must be delivered, the statutory leave and public holiday entitlements that affect pay, the reporting and remittance deadlines the employer must meet, and how long payroll records must be retained. Each entry also records its source and who confirmed it."
+        "text": "The central artefact is a compliance register with one complete entry for every jurisdiction in scope — every place whose rules touch an employee's pay. For each jurisdiction, the register records: how income tax is withheld and on what basis, which statutory deductions apply and who bears them, the permitted pay frequencies and rules about when pay must be delivered, the statutory leave and public holiday entitlements that affect pay[[4]], the reporting and remittance deadlines the employer must meet, and how long payroll records must be retained.[[1]] Each entry also records its source and who confirmed it."
       },
       {
         "type": "p",
@@ -76,7 +76,7 @@
       },
       {
         "type": "p",
-        "text": "A jurisdiction without a named owner drifts. Requirements get confirmed by whoever attended a workshop, questions wait, and rule changes are noticed late or not at all. The register therefore names one owner per jurisdiction: accountable for confirming its requirements with qualified advisers where needed, answering design questions, reviewing its test results, and flagging changes after go-live. The owner need not be a legal expert — only clear on what is confirmed, what is still open, and where authoritative answers come from."
+        "text": "A jurisdiction without a named owner drifts. Requirements get confirmed by whoever attended a workshop, questions wait, and rule changes are noticed late or not at all. The register therefore names one owner per jurisdiction: accountable for confirming its requirements with qualified advisers where needed, answering design questions, reviewing its test results, and flagging changes after go-live. The owner need not be a legal expert — only clear on what is confirmed, what is still open, and where authoritative answers come from.[[1]][[2]]"
       },
       {
         "type": "p",
@@ -122,7 +122,7 @@
       },
       {
         "type": "p",
-        "text": "A compliance register is accurate on the day it is written and decays from that day forward. Tax rates and thresholds change, deduction rates are revised, reporting deadlines shift, and leave entitlements are amended — rarely all at once, and usually on each jurisdiction's own calendar. The implementation should therefore hand over not just a register but a monitoring routine: each owner watches that jurisdiction's official sources, logs every announced change with its effective date, and triggers an impact assessment covering the affected pay elements, deadlines, and test cases."
+        "text": "A compliance register is accurate on the day it is written and decays from that day forward. Tax rates and thresholds change, deduction rates are revised, reporting deadlines shift, and leave entitlements are amended — rarely all at once, and usually on each jurisdiction's own calendar. The implementation should therefore hand over not just a register but a monitoring routine: each owner watches that jurisdiction's official sources[[2]][[3]], logs every announced change with its effective date, and triggers an impact assessment covering the affected pay elements, deadlines, and test cases."
       },
       {
         "type": "p",
