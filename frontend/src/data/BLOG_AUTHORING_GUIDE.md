@@ -158,6 +158,8 @@ Every article ends with ONE `refs` block (rendered small and muted under the hea
 
 Rules: 3–6 items; authoritative publishers only (official bodies, regulators, standards and professional bodies — e.g. PMI, CRA, IRS, FINTRAC, SHRM, ISO); every URL must be verified reachable (HTTP 200) in the same run before inclusion; never invent a source, title, or URL; items are plain text with one markdown link each.
 
+**In-text citation markers:** where a body statement is directly backed by one of the article's references, end that sentence with a marker token `[[n]]` (n = the reference's number in the refs list order), e.g. `...records must be retained.[[1]]`. The renderer turns it into a small superscript number linking to the references list, and the list renders numbered to match. Place markers ONLY where the source genuinely supports the statement (typically 3–8 per article); never decorate general practice commentary with markers.
+
 <!-- CI nudge: retrigger Vercel build after article-09 publish (2026-09-24) -->
 
 <!-- deploy nudge 2026-10-01: force Vercel rebuild for article-16 -->
