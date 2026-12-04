@@ -20042,7 +20042,7 @@
       },
       {
         "type": "p",
-        "text": "An HCM test program has six phases, each answering a distinct question. Unit testing: does each configured element work as designed? System testing: do the in-scope business processes work inside the new system? Integration testing: does the new system work with everything it touches — payroll service, bank, general ledger, benefits carriers? User acceptance testing: can the business do its work on day one? The parallel run: does pay come out right, check after check? Cutover readiness: is the organization prepared to switch over?"
+        "text": "An HCM test program has six phases, each answering a distinct question. Unit testing: does each configured element work as designed? System testing: do the in-scope business processes work inside the new system? Integration testing: does the new system work with everything it touches — payroll service, bank, general ledger, benefits carriers? User acceptance testing: can the business do its work on day one?[[1]] The parallel run: does pay come out right, check after check? Cutover readiness: is the organization prepared to switch over?"
       },
       {
         "type": "p",
@@ -20098,7 +20098,7 @@
       },
       {
         "type": "p",
-        "text": "Define four severity levels, each tied to a response time and a go-live consequence. Severity 1: the process cannot proceed — pay cannot be calculated, employees cannot be hired. Severity 2: the process proceeds only with an unacceptable workaround. Severity 3: a workaround is acceptable until after go-live. Severity 4: cosmetic. The go-live gate is expressed in these terms — zero unresolved severity-1 or severity-2 defects — and any deferred defect becomes a named hypercare entry with an owner and a fix date."
+        "text": "Define four severity levels, each tied to a response time and a go-live consequence.[[2]] Severity 1: the process cannot proceed — pay cannot be calculated, employees cannot be hired. Severity 2: the process proceeds only with an unacceptable workaround. Severity 3: a workaround is acceptable until after go-live. Severity 4: cosmetic. The go-live gate is expressed in these terms — zero unresolved severity-1 or severity-2 defects — and any deferred defect becomes a named hypercare entry with an owner and a fix date."
       },
       {
         "type": "p",
@@ -20137,7 +20137,7 @@
       },
       {
         "type": "p",
-        "text": "Test data is where the testing strategy meets the privacy strategy. The most efficient test data is a copy of production — and the most dangerous, since test environments routinely hold real employee records: names, social insurance numbers, bank details, compensation history, accommodation records. The strategy must require de-identified or synthetic test data, with masking rules for fields that cannot be avoided."
+        "text": "Test data is where the testing strategy meets the privacy strategy. The most efficient test data is a copy of production — and the most dangerous, since test environments routinely hold real employee records: names, social insurance numbers, bank details, compensation history, accommodation records. The strategy must require de-identified or synthetic test data, with masking rules for fields that cannot be avoided.[[4]]"
       },
       {
         "type": "p",
@@ -20226,7 +20226,7 @@
       },
       {
         "type": "p",
-        "text": "What is the difference between retesting and regression testing? Retesting verifies that a specific defect is fixed, using the same steps that found it. Regression testing verifies that the fix — or any configuration change or data refresh — did not break anything that previously passed. Both are required; retesting without regression leaves the blast radius of every change unexamined."
+        "text": "What is the difference between retesting and regression testing? Retesting verifies that a specific defect is fixed, using the same steps that found it. Regression testing verifies that the fix — or any configuration change or data refresh — did not break anything that previously passed.[[3]] Both are required; retesting without regression leaves the blast radius of every change unexamined."
       },
       {
         "type": "h2",
@@ -20305,6 +20305,15 @@
       {
         "type": "p",
         "text": "---"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[ISTQB Glossary](https://glossary.istqb.org/en_US/term/acceptance-testing) — ISTQB",
+          "[ISTQB Glossary](https://glossary.istqb.org/en_US/term/defect) — ISTQB",
+          "[ISTQB Glossary](https://glossary.istqb.org/en_US/term/regression-testing) — ISTQB",
+          "[Privacy Framework](https://www.nist.gov/privacy-framework) — NIST"
+        ]
       }
     ]
   },
@@ -20336,7 +20345,7 @@
       },
       {
         "type": "p",
-        "text": "Canada's private-sector privacy framework is built around PIPEDA — the Personal Information Protection and Electronic Documents Act. In force since 2001, PIPEDA sets out ten fair information principles (its Schedule 1) governing the collection, use, and disclosure of personal information in commercial activities. It applies where no substantially similar provincial law exists."
+        "text": "Canada's private-sector privacy framework is built around PIPEDA — the Personal Information Protection and Electronic Documents Act. In force since 2001, PIPEDA sets out ten fair information principles (its Schedule 1) governing the collection, use, and disclosure of personal information in commercial activities.[[1]] It applies where no substantially similar provincial law exists."
       },
       {
         "type": "p",
@@ -20344,7 +20353,7 @@
       },
       {
         "type": "p",
-        "text": "Two cross-cutting obligations matter most for migrations. First, accountability: under PIPEDA, an organization remains responsible for personal information transferred to a third party for processing, and must use contractual or other means to provide a comparable level of protection. Alberta's PIPA adds a notice obligation to individuals when their information is used by a service provider outside Canada; Quebec's Law 25 requires a privacy impact assessment before personal information is communicated outside Quebec. Second, breach response: since November 2018, PIPEDA requires notifying the Privacy Commissioner and affected individuals when a breach of security safeguards creates a real risk of significant harm, and keeping records of all breaches for 24 months."
+        "text": "Two cross-cutting obligations matter most for migrations. First, accountability: under PIPEDA, an organization remains responsible for personal information transferred to a third party for processing, and must use contractual or other means to provide a comparable level of protection.[[1]] Alberta's PIPA adds a notice obligation to individuals when their information is used by a service provider outside Canada; Quebec's Law 25 requires a privacy impact assessment before personal information is communicated outside Quebec.[[2]] Second, breach response: since November 2018, PIPEDA requires notifying the Privacy Commissioner and affected individuals when a breach of security safeguards creates a real risk of significant harm, and keeping records of all breaches for 24 months.[[3]]"
       },
       {
         "type": "p",
@@ -20428,7 +20437,7 @@
       },
       {
         "type": "p",
-        "text": "The discipline is de-identification proportionate to what the test needs. Test scenarios do not need real SINs to verify that a tax field maps correctly — a fabricated number in the right format works just as well. They do not need real bank account numbers to prove direct deposit flows — a patterned test value exercises the same code path. Replace direct identifiers with realistic-but-fake values, and mask fields that testers must see in format but never in substance. Any small set of real records kept for reconciliation tie-outs stays in a restricted environment with named access — never in the shared test tenant."
+        "text": "The discipline is de-identification proportionate to what the test needs.[[4]] Test scenarios do not need real SINs to verify that a tax field maps correctly — a fabricated number in the right format works just as well. They do not need real bank account numbers to prove direct deposit flows — a patterned test value exercises the same code path. Replace direct identifiers with realistic-but-fake values, and mask fields that testers must see in format but never in substance. Any small set of real records kept for reconciliation tie-outs stays in a restricted environment with named access — never in the shared test tenant."
       },
       {
         "type": "p",
@@ -20638,6 +20647,15 @@
       {
         "type": "p",
         "text": "Build the privacy-by-design workflow into your project plan: inventory the personal data in Discover, classify it with the business in Design, get counsel's review before extraction, control the copies during Build and Test, verify the protections in Validate, and decommission every copy at Cutover. Log privacy risks — unclassified data, unmasked test environments, cross-border flows without assessments — in your risk register alongside the technical ones. Then review the migration guide and cleansing playbook for the data tasks these privacy decisions shape. Privacy is one obligation family among many on an enterprise programme; [the complete guide to compliance and governance for enterprise implementations](/blog/complete-guide-compliance-governance-enterprise-implementations) shows how to register every obligation, assign its owner, and keep the evidence an auditor will eventually ask for. The same governed-data discipline extends to financial-crime data: [the complete guide to anti-money laundering and financial crime prevention](/blog/complete-guide-aml-financial-crime-prevention) sets out the record-keeping, retention, and reporting duties that govern customer data on that side of the institution."
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[The Personal Information Protection and Electronic Documents Act (PIPEDA)](https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/) — Office of the Privacy Commissioner of Canada",
+          "[Privacy Impact Assessments (PIAs)](https://www.priv.gc.ca/en/privacy-topics/privacy-impact-assessments/) — Office of the Privacy Commissioner of Canada",
+          "[Privacy breaches at your business](https://www.priv.gc.ca/en/privacy-topics/privacy-breaches/) — Office of the Privacy Commissioner of Canada",
+          "[Privacy Framework](https://www.nist.gov/privacy-framework) — NIST"
+        ]
       }
     ]
   },
@@ -22042,7 +22060,7 @@
           "System testing validates configuration inside one module — e.g. an overtime rule firing correctly. It proves the system does what it was configured to do.",
           "Integration testing validates one connection at a time — e.g. a demographic feed running on schedule with the expected record count. It proves data crosses the boundary intact.",
           "End-to-end integration testing validates the complete process across all connected systems in realistic sequence. It proves the business process works across systems, in order, with real timing.",
-          "UAT is owned by the client's business users and runs after E2E. It proves the business can operate the system and accepts it."
+          "UAT is owned by the client's business users and runs after E2E. It proves the business can operate the system and accepts it.[[1]]"
         ]
       },
       {
@@ -22085,7 +22103,7 @@
       },
       {
         "type": "p",
-        "text": "Establish severity definitions before testing begins: critical defects block payroll accuracy, tax compliance, or GL posting integrity and stop the cycle; high defects break a scenario but a workaround exists or the population is limited; medium defects are functional annoyances; low defects are cosmetic or documentation issues."
+        "text": "Establish severity definitions before testing begins: critical defects block payroll accuracy, tax compliance, or GL posting integrity and stop the cycle;[[2]] high defects break a scenario but a workaround exists or the population is limited; medium defects are functional annoyances; low defects are cosmetic or documentation issues."
       },
       {
         "type": "p",
@@ -22154,11 +22172,11 @@
       },
       {
         "type": "p",
-        "text": "Treat jurisdiction as a first-class scenario dimension: payroll rules differ materially between the US and Canada and exercise different integration paths. Include employees paid in each country, mid-cycle cross-border transfers, and populations subject to distinct withholding or reporting obligations."
+        "text": "Treat jurisdiction as a first-class scenario dimension: payroll rules differ materially between the US and Canada and exercise different integration paths. Include employees paid in each country, mid-cycle cross-border transfers, and populations subject to distinct withholding or reporting obligations.[[4]]"
       },
       {
         "type": "p",
-        "text": "Give cross-border threads their own scenarios. A cross-border transfer tests whether tax jurisdictions update correctly, prior balances close cleanly, and the employee lands in the right pay group. Statutory-deduction scenarios should verify amounts are calculated under the correct jurisdiction's rules, not merely that a deduction line appeared."
+        "text": "Give cross-border threads their own scenarios. A cross-border transfer tests whether tax jurisdictions update correctly, prior balances close cleanly, and the employee lands in the right pay group. Statutory-deduction scenarios should verify amounts are calculated under the correct jurisdiction's rules, not merely that a deduction line appeared.[[3]]"
       },
       {
         "type": "h2",
@@ -22348,6 +22366,15 @@
       {
         "type": "p",
         "text": "Map your integration landscape and draft scenario threads early — do not rush scenario design at the start of the test window. Pair this guide with the go-live checklist and the data reconciliation techniques guide for the tie-outs your scenarios need. If E2E keeps surfacing the same defect class, log it in your risk register — a pattern of defects is a risk with evidence. When the thread reaches business acceptance, continue to [What Is UAT in an HCM Implementation?](/blog/what-is-uat-hcm-implementation) — the hub that ties this testing series together."
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[ISTQB Glossary](https://glossary.istqb.org/en_US/term/acceptance-testing) — ISTQB",
+          "[ISTQB Glossary](https://glossary.istqb.org/en_US/term/defect) — ISTQB",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency",
+          "[Employment taxes](https://www.irs.gov/businesses/small-businesses-self-employed/employment-taxes) — IRS"
+        ]
       }
     ]
   },
@@ -22436,7 +22463,7 @@
       },
       {
         "type": "p",
-        "text": "Ownership of the pipeline. A file pipeline — scheduler, SFTP account, format spec, reconciliation step — needs a named owner, as do API credentials, rate limits, and idempotency semantics. Neither pattern is owner-free."
+        "text": "Ownership of the pipeline. A file pipeline — scheduler, SFTP account, format spec, reconciliation step — needs a named owner, as do API credentials, rate limits, and idempotency semantics.[[3]] Neither pattern is owner-free."
       },
       {
         "type": "p",
@@ -22482,7 +22509,7 @@
       },
       {
         "type": "p",
-        "text": "Reconciliation is the file pattern's core control: control totals proving the complete payload moved, record-count matching between extract and load, a defined review cadence. Rejected records are captured individually with the business key and reason, routed to a queue with a business owner, and reprocessed with sequence control so the re-run cannot duplicate successes. And ownership is where file pipelines rot — when the scheduler, the SFTP credentials, and the counterparty contact are orphaned, a rotated password becomes a missed payroll feed. Name the owner during design and transfer ownership formally to operations after go-live. Platform integration styles differ sharply — see [HCM platforms compared: a project manager's guide](/blog/hcm-platforms-compared-project-managers-guide)."
+        "text": "Reconciliation is the file pattern's core control: control totals proving the complete payload moved, record-count matching between extract and load, a defined review cadence. Rejected records are captured individually with the business key and reason, routed to a queue with a business owner, and reprocessed with sequence control so the re-run cannot duplicate successes. And ownership is where file pipelines rot — when the scheduler, the SFTP credentials, and the counterparty contact are orphaned, a rotated password becomes a missed payroll feed. Name the owner during design and transfer ownership formally to operations after go-live.[[2]] Platform integration styles differ sharply — see [HCM platforms compared: a project manager's guide](/blog/hcm-platforms-compared-project-managers-guide)."
       },
       {
         "type": "h2",
@@ -22560,7 +22587,7 @@
         "type": "ul",
         "items": [
           "For each endpoint in the integration map, run the decision framework in order: latency requirement, counterparty capability (confirmed with the actual contact), volume and frequency, directionality, error visibility, pipeline ownership, and idempotency for event-driven interfaces.",
-          "Document the pattern and its rationale per endpoint in the integration map — a decision without a recorded reason will be relitigated during build.",
+          "Document the pattern and its rationale per endpoint in the integration map — a decision without a recorded reason will be relitigated during build.[[1]]",
           "For every API, specify idempotency, ordering, retry policy, and the rejection handling in writing; for every file, specify the schedule, format, SFTP path, control totals, and the named owner.",
           "Where hybrids are chosen, draw the channel boundary explicitly: which data moves through which channel, what happens when they disagree, and which one wins.",
           "Write the test plan per pattern: APIs get duplicate-event, out-of-sequence, and receiver-down scenarios; files get on-schedule runs with deliberate failures, absence detection, and reconciliation sign-off.",
@@ -22680,6 +22707,14 @@
       {
         "type": "p",
         "text": "---"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Business Analysis Global Standards of Practice](https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/) — IIBA",
+          "[COBIT 7 IT Enterprise Governance Framework](https://www.isaca.org/resources/cobit) — ISACA",
+          "[Cybersecurity Framework](https://www.nist.gov/cyberframework) — NIST"
+        ]
       }
     ]
   },
@@ -22756,7 +22791,7 @@
       },
       {
         "type": "p",
-        "text": "Decide on concrete factors: latency, volume, error visibility, and counterparty capability — many carriers and banks still run on scheduled files, and the architecture accommodates that fact. Hybrids are normal: an event-driven API for the hire event plus a nightly flat file for reconciliation. Document the pattern and rationale per interface — and specify idempotency in writing for every event-driven interface: what happens when the same message arrives twice or out of sequence."
+        "text": "Decide on concrete factors: latency, volume, error visibility, and counterparty capability — many carriers and banks still run on scheduled files, and the architecture accommodates that fact. Hybrids are normal: an event-driven API for the hire event plus a nightly flat file for reconciliation. Document the pattern and rationale per interface — and specify idempotency in writing for every event-driven interface: what happens when the same message arrives twice or out of sequence.[[1]]"
       },
       {
         "type": "h2",
@@ -22814,7 +22849,7 @@
       },
       {
         "type": "p",
-        "text": "After go-live, an integration without monitoring is a hope with a schedule. Confirm scheduled runs, route failures to the named owner, reconcile on a defined cadence — and transfer ownership formally to operations with runbooks and escalation paths. The platform differences behind these endpoints are compared in [HCM platforms compared: a project manager's guide](/blog/hcm-platforms-compared-project-managers-guide). See also [API vs flat-file: the per-interface decision](/blog/api-vs-flat-file-integrations)."
+        "text": "After go-live, an integration without monitoring is a hope with a schedule. Confirm scheduled runs, route failures to the named owner, reconcile on a defined cadence — and transfer ownership formally to operations with runbooks and escalation paths.[[2]] The platform differences behind these endpoints are compared in [HCM platforms compared: a project manager's guide](/blog/hcm-platforms-compared-project-managers-guide). See also [API vs flat-file: the per-interface decision](/blog/api-vs-flat-file-integrations)."
       },
       {
         "type": "h2",
@@ -22884,7 +22919,7 @@
       },
       {
         "type": "p",
-        "text": "Failed records are captured individually, routed to a queue with a named business owner, and reprocessed through a designed path — with idempotency specified per interface so retries are safe."
+        "text": "Failed records are captured individually, routed to a queue with a named business owner, and reprocessed through a designed path[[3]] — with idempotency specified per interface so retries are safe."
       },
       {
         "type": "h2",
@@ -22952,6 +22987,14 @@
       {
         "type": "p",
         "text": "---"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Business Analysis Global Standards of Practice](https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/) — IIBA",
+          "[COBIT 7 IT Enterprise Governance Framework](https://www.isaca.org/resources/cobit) — ISACA",
+          "[ISTQB Glossary](https://glossary.istqb.org/en_US/term/defect) — ISTQB"
+        ]
       }
     ]
   },
@@ -23048,7 +23091,7 @@
       },
       {
         "type": "p",
-        "text": "The privacy dimension is separate and non-negotiable. National identifiers — Social Security numbers, Social Insurance numbers — are never the primary key. Using them as the join key spreads sensitive data through mapping files, staging tables, and reconciliation spreadsheets that are far harder to secure than production. Canadian programs also operate under PIPEDA constraints when personal data crosses the border, so document where identity data is extracted, staged, and loaded — not just what it looks like."
+        "text": "The privacy dimension is separate and non-negotiable. National identifiers — Social Security numbers, Social Insurance numbers — are never the primary key.[[2]] Using them as the join key spreads sensitive data through mapping files, staging tables, and reconciliation spreadsheets that are far harder to secure than production. Canadian programs also operate under PIPEDA constraints when personal data crosses the border, so document where identity data is extracted, staged, and loaded — not just what it looks like.[[1]]"
       },
       {
         "type": "h2",
@@ -23074,7 +23117,7 @@
       },
       {
         "type": "p",
-        "text": "The ID mapping table — source system, source ID, target ID, record type, decision applied — is the controlled artifact at the center of the strategy. It is generated, not hand-edited, and it must be deterministic: the same input produces the same ID on every run. An unseeded sequence or a random suffix means mock load two assigns different IDs than mock load one, and every reconciliation run starts over from zero."
+        "text": "The ID mapping table — source system, source ID, target ID, record type, decision applied — is the controlled artifact at the center of the strategy. It is generated, not hand-edited, and it must be deterministic: the same input produces the same ID on every run.[[3]] An unseeded sequence or a random suffix means mock load two assigns different IDs than mock load one, and every reconciliation run starts over from zero."
       },
       {
         "type": "p",
@@ -23278,6 +23321,14 @@
       {
         "type": "p",
         "text": "---"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[The Personal Information Protection and Electronic Documents Act (PIPEDA)](https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/) — Office of the Privacy Commissioner of Canada",
+          "[Privacy Framework](https://www.nist.gov/privacy-framework) — NIST",
+          "[DAMA® Data Management Body of Knowledge (DAMA-DMBOK®)](https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/) — DAMA"
+        ]
       }
     ]
   },
@@ -23641,7 +23692,7 @@
       },
       {
         "type": "p",
-        "text": "That is the scenario reconciliation exists to prevent. A clean load only proves the data was structurally acceptable to the new system — not that it is right. Validation asks whether each record was acceptable; reconciliation asks whether the whole population matches the legacy source. Practitioners treat reconciliation as the load gate, not the checkbox after it. A load without signed reconciliation results has not finished — it has only stopped."
+        "text": "That is the scenario reconciliation exists to prevent. A clean load only proves the data was structurally acceptable to the new system — not that it is right. Validation asks whether each record was acceptable; reconciliation asks whether the whole population matches the legacy source.[[1]] Practitioners treat reconciliation as the load gate, not the checkbox after it. A load without signed reconciliation results has not finished — it has only stopped."
       },
       {
         "type": "h2",
@@ -23677,7 +23728,7 @@
       },
       {
         "type": "p",
-        "text": "The financial heart of reconciliation. Sum gross pay, deductions, taxes, and net pay from the source pay run and compare against the same figures in the new system. Gross-to-net catches the quietly dropped deduction — the record-level error that record counts cannot see. Run the comparison by payroll group, because a match at the company level can hide offsetting errors. In cross-border conversions, keep Canadian and US payroll groups separated; the tax treatment differs."
+        "text": "The financial heart of reconciliation. Sum gross pay, deductions, taxes, and net pay from the source pay run and compare against the same figures in the new system. Gross-to-net catches the quietly dropped deduction — the record-level error that record counts cannot see. Run the comparison by payroll group, because a match at the company level can hide offsetting errors. In cross-border conversions, keep Canadian and US payroll groups separated; the tax treatment differs.[[2]]"
       },
       {
         "type": "h3",
@@ -23727,7 +23778,7 @@
       },
       {
         "type": "p",
-        "text": "Payroll data reconciles to financial precision: gross-to-net totals, per-code deduction totals, and tax balances are the core checks, with tight bands because these numbers hit paychecks and tax filings. In cross-border programs, separate reconciliation by country from the start — Canadian and US payroll run on different source systems and calendars, and blending them produces totals nobody can validate."
+        "text": "Payroll data reconciles to financial precision: gross-to-net totals, per-code deduction totals, and tax balances are the core checks, with tight bands because these numbers hit paychecks and tax filings. In cross-border programs, separate reconciliation by country from the start — Canadian and US payroll run on different source systems and calendars, and blending them produces totals nobody can validate.[[3]]"
       },
       {
         "type": "p",
@@ -23989,6 +24040,14 @@
       {
         "type": "p",
         "text": "---"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[DAMA® Data Management Body of Knowledge (DAMA-DMBOK®)](https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/) — DAMA",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency",
+          "[Employment taxes](https://www.irs.gov/businesses/small-businesses-self-employed/employment-taxes) — IRS"
+        ]
       }
     ]
   },
@@ -24031,7 +24090,7 @@
       },
       {
         "type": "p",
-        "text": "The scoping conversation starts with consumers, not years. Payroll needs recent history — typically the current and prior year — for retros, corrections, and year-end. Finance needs summary totals for reconciliations and accruals, not per-paycheck detail. Auditors ask for specific records on demand, which is an archive question, not a conversion question. Employees expect recent stubs and tax slips in self-service; nobody checks a five-year-old stub in the new portal. Analytics wants trend baselines, which aggregate figures serve."
+        "text": "The scoping conversation starts with consumers, not years. Payroll needs recent history — typically the current and prior year — for retros, corrections, and year-end.[[2]] Finance needs summary totals for reconciliations and accruals, not per-paycheck detail. Auditors ask for specific records on demand, which is an archive question, not a conversion question. Employees expect recent stubs and tax slips in self-service; nobody checks a five-year-old stub in the new portal. Analytics wants trend baselines, which aggregate figures serve."
       },
       {
         "type": "p",
@@ -24055,7 +24114,7 @@
       },
       {
         "type": "p",
-        "text": "Tier 3: Read-only archive — everything older, kept in the legacy system or a static archive, accessible for audits and legal holds but never loaded into the new platform. The archive needs an owner, access controls, and a retention schedule — but zero cleansing, mapping, or parallel testing. Forgetting it is how teams destroy records they are required to keep."
+        "text": "Tier 3: Read-only archive — everything older, kept in the legacy system or a static archive, accessible for audits and legal holds but never loaded into the new platform. The archive needs an owner, access controls, and a retention schedule — but zero cleansing, mapping, or parallel testing.[[3]] Forgetting it is how teams destroy records they are required to keep."
       },
       {
         "type": "img",
@@ -24081,7 +24140,7 @@
       },
       {
         "type": "p",
-        "text": "Retention expectations differ by jurisdiction. In Canada, payroll records are commonly retained for six years from the end of the tax year; in the United States, employment tax records commonly for at least four years after the tax becomes due or is paid. These describe common practice, not legal advice — the binding source is the retention policy, reviewed with legal. The key point: retention is an archive requirement, not a conversion requirement. No policy says records must live inside the new HCM platform, and that distinction frees the team to tier aggressively."
+        "text": "Retention expectations differ by jurisdiction. In Canada, payroll records are commonly retained for six years from the end of the tax year; in the United States, employment tax records commonly for at least four years after the tax becomes due or is paid.[[1]] These describe common practice, not legal advice — the binding source is the retention policy, reviewed with legal. The key point: retention is an archive requirement, not a conversion requirement. No policy says records must live inside the new HCM platform, and that distinction frees the team to tier aggressively."
       },
       {
         "type": "h2",
@@ -24236,6 +24295,14 @@
       {
         "type": "p",
         "text": "---"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency",
+          "[Employment taxes](https://www.irs.gov/businesses/small-businesses-self-employed/employment-taxes) — IRS",
+          "[DAMA® Data Management Body of Knowledge (DAMA-DMBOK®)](https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/) — DAMA"
+        ]
       }
     ]
   },
@@ -25506,7 +25573,7 @@
       },
       {
         "type": "p",
-        "text": "One controlled workbook, trusted by payroll and the team. The columns that matter: legacy code and description; behavior notes — taxability, GL posting, frequency, arrears, reporting; target code — the counterpart, or \"no counterpart\"; mapping type; tax treatment — agreed in the new platform's terms, confirmed by payroll, never assumed; GL account — finance-signed; owner and sign-off. Unapproved mappings do not load into test."
+        "text": "One controlled workbook, trusted by payroll and the team.[[3]] The columns that matter: legacy code and description; behavior notes — taxability, GL posting, frequency, arrears, reporting; target code — the counterpart, or \"no counterpart\"; mapping type; tax treatment — agreed in the new platform's terms, confirmed by payroll, never assumed; GL account — finance-signed; owner and sign-off. Unapproved mappings do not load into test."
       },
       {
         "type": "h2",
@@ -25538,7 +25605,7 @@
       },
       {
         "type": "p",
-        "text": "Each code's tax treatment must be reconfirmed in the new platform's language: a code that reduced taxable income in the legacy system but does not in the new one creates under-withholding that compounds every pay period. Cross-border scope multiplies this — Canadian and US withholding rules differ, and one country's granularity can be insufficient for the other. On the GL side, finance owns the sign-off: each target code must post to the correct account."
+        "text": "Each code's tax treatment must be reconfirmed in the new platform's language: a code that reduced taxable income in the legacy system but does not in the new one creates under-withholding that compounds every pay period.[[2]] Cross-border scope multiplies this — Canadian and US withholding rules differ, and one country's granularity can be insufficient for the other.[[1]] On the GL side, finance owns the sign-off: each target code must post to the correct account."
       },
       {
         "type": "h2",
@@ -25711,6 +25778,14 @@
       {
         "type": "p",
         "text": "---"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency",
+          "[Employment taxes](https://www.irs.gov/businesses/small-businesses-self-employed/employment-taxes) — IRS",
+          "[DAMA® Data Management Body of Knowledge (DAMA-DMBOK®)](https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/) — DAMA"
+        ]
       }
     ]
   },
@@ -25733,7 +25808,7 @@
       },
       {
         "type": "p",
-        "text": "Programs burn months re-running test cycles because the data in the test environment was dirty and nobody owned cleaning it. Configuration gets blamed, rebuilt, retested — against the same dirty data — until someone profiles the dataset and finds duplicates, phantom actives, inconsistent pay codes, and blank mandatory fields. None of that is a configuration problem. This playbook covers the defect taxonomy, the cleanse-in-legacy versus cleanse-in-staging decision, the five-phase process, and the ownership model that keeps the work honest."
+        "text": "Programs burn months re-running test cycles because the data in the test environment was dirty and nobody owned cleaning it.[[3]] Configuration gets blamed, rebuilt, retested — against the same dirty data — until someone profiles the dataset and finds duplicates, phantom actives, inconsistent pay codes, and blank mandatory fields. None of that is a configuration problem. This playbook covers the defect taxonomy, the cleanse-in-legacy versus cleanse-in-staging decision, the five-phase process, and the ownership model that keeps the work honest."
       },
       {
         "type": "h2",
@@ -25772,7 +25847,7 @@
       },
       {
         "type": "p",
-        "text": "Profiling looks like delay; it is the only phase that makes everything after it efficient. Analyze the legacy dataset before any cleansing decision — counts, value distributions, null rates, duplicate candidates, code inventories, referential integrity."
+        "text": "Profiling looks like delay; it is the only phase that makes everything after it efficient. Analyze the legacy dataset before any cleansing decision — counts, value distributions, null rates, duplicate candidates, code inventories, referential integrity.[[1]]"
       },
       {
         "type": "p",
@@ -25872,7 +25947,7 @@
       },
       {
         "type": "p",
-        "text": "Not all fields are equal: a missing preferred name is an annoyance; a missing tax jurisdiction is a filing failure. Before cleansing begins, payroll names the payroll-critical fields per jurisdiction — tax identifiers, pay groups, work locations, rates, deductions — and those get the strictest checks."
+        "text": "Not all fields are equal: a missing preferred name is an annoyance; a missing tax jurisdiction is a filing failure. Before cleansing begins, payroll names the payroll-critical fields per jurisdiction — tax identifiers, pay groups, work locations, rates, deductions[[2]] — and those get the strictest checks."
       },
       {
         "type": "p",
@@ -26073,6 +26148,14 @@
       {
         "type": "p",
         "text": "---"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[DAMA® Data Management Body of Knowledge (DAMA-DMBOK®)](https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/) — DAMA",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency",
+          "[ISTQB Glossary](https://glossary.istqb.org/en_US/term/test-data) — ISTQB"
+        ]
       }
     ]
   },
@@ -26153,7 +26236,7 @@
       },
       {
         "type": "p",
-        "text": "Big-bang concentrates operational risk — payroll, in particular — into a single event. If payroll is in scope, the question is not whether the system works but whether the organization can absorb a bad first pay cycle across every entity at once. Where payroll accuracy is non-negotiable and reconciliation bandwidth is finite, concentration is the single largest risk on the board."
+        "text": "Big-bang concentrates operational risk — payroll, in particular — into a single event. If payroll is in scope, the question is not whether the system works but whether the organization can absorb a bad first pay cycle across every entity at once.[[2]] Where payroll accuracy is non-negotiable and reconciliation bandwidth is finite, concentration is the single largest risk on the board."
       },
       {
         "type": "h3",
@@ -26217,7 +26300,7 @@
       },
       {
         "type": "p",
-        "text": "Phased is the answer when the scope cannot be made safe in a single event. Multi-country programs with divergent payroll compliance are the classic case: each jurisdiction's rules, filing deadlines, and parallel-run cycles deserve their own cutover window. Large entity counts, acquired companies on different systems, or modules with wildly different readiness levels all point the same way — and so does a payroll operation that cannot risk a synchronized bad cycle across every site."
+        "text": "Phased is the answer when the scope cannot be made safe in a single event. Multi-country programs with divergent payroll compliance are the classic case: each jurisdiction's rules, filing deadlines, and parallel-run cycles deserve their own cutover window.[[3]] Large entity counts, acquired companies on different systems, or modules with wildly different readiness levels all point the same way — and so does a payroll operation that cannot risk a synchronized bad cycle across every site."
       },
       {
         "type": "p",
@@ -26233,7 +26316,7 @@
       },
       {
         "type": "p",
-        "text": "Run the strategy decision as a disciplined exercise, not a debate of preferences. Score each dimension, let the pattern emerge, and document the rationale — because the question will be asked again, louder, when the first schedule slips."
+        "text": "Run the strategy decision as a disciplined exercise, not a debate of preferences. Score each dimension, let the pattern emerge, and document the rationale — because the question will be asked again, louder, when the first schedule slips.[[1]]"
       },
       {
         "type": "steps",
@@ -26452,6 +26535,14 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM",
+          "[What is risk management?](https://www.apm.org.uk/resources/what-is-project-management/what-is-risk-management/) — APM",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency"
+        ]
       }
     ]
   },
@@ -26474,7 +26565,7 @@
       },
       {
         "type": "p",
-        "text": "Resource planning is the unglamorous half of project planning: the timeline says what happens; the staffing model says who is there when it happens. This guide covers the role-by-role staffing model, the allocation math nobody does honestly, ramp curves across phases, and the client-team constraint that decides whether your plan survives contact with reality."
+        "text": "Resource planning is the unglamorous half of project planning: the timeline says what happens; the staffing model says who is there when it happens.[[1]] This guide covers the role-by-role staffing model, the allocation math nobody does honestly, ramp curves across phases, and the client-team constraint that decides whether your plan survives contact with reality."
       },
       {
         "type": "h2",
@@ -26793,7 +26884,7 @@
       },
       {
         "type": "p",
-        "text": "Escalate early, with options: backfill the day job, narrow the SME's scope to decisions only, or move the schedule. Unavailable SMEs are a project risk to govern, not a personal failing to work around."
+        "text": "Escalate early, with options: backfill the day job, narrow the SME's scope to decisions only, or move the schedule. Unavailable SMEs are a project risk to govern, not a personal failing to work around.[[3]]"
       },
       {
         "type": "h2",
@@ -26808,6 +26899,14 @@
           "Price the plan into the timeline with the timeline estimation guide, then lock it into the project plan.",
           "Define hypercare staffing and exit criteria alongside your go-live checklist — before the project starts, not the week it ends.",
           "Staffing models like this one depend on people building the right skills on both sides of the plan — [How to Build a Career in HCM and Implementation Consulting](/blog/building-a-career-in-hcm-implementation-consulting) maps those roles and career paths."
+        ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM",
+          "[What is risk management?](https://www.apm.org.uk/resources/what-is-project-management/what-is-risk-management/) — APM"
         ]
       }
     ]
@@ -26855,7 +26954,7 @@
       },
       {
         "type": "p",
-        "text": "Fourth, decision latency. Design decisions wait on stakeholders whose signatures arrive on their own schedule; a decision logged “due Friday” that takes three weeks compresses everything downstream. Cross-border programs feel this twice — Canadian and US payroll stakeholders often sit in different organizations, and dual-jurisdiction statutory payrolls absorb no delay."
+        "text": "Fourth, decision latency. Design decisions wait on stakeholders whose signatures arrive on their own schedule; a decision logged “due Friday” that takes three weeks compresses everything downstream. Cross-border programs feel this twice — Canadian and US payroll stakeholders often sit in different organizations, and dual-jurisdiction statutory payrolls absorb no delay.[[3]]"
       },
       {
         "type": "p",
@@ -26905,7 +27004,7 @@
       },
       {
         "type": "p",
-        "text": "For every uncertain task, collect optimistic, most-likely, and pessimistic numbers. The weighted average — (optimistic + 4 × most-likely + pessimistic) ÷ 6 — replaces a single guess with an honest band. The failure mode is behavioral: teams drift optimistic values toward wishes and pessimistic ones toward padding. Calibrate against past actuals."
+        "text": "For every uncertain task, collect optimistic, most-likely, and pessimistic numbers. The weighted average — (optimistic + 4 × most-likely + pessimistic) ÷ 6 — replaces a single guess with an honest band.[[1]] The failure mode is behavioral: teams drift optimistic values toward wishes and pessimistic ones toward padding. Calibrate against past actuals."
       },
       {
         "type": "h3",
@@ -26929,7 +27028,7 @@
       },
       {
         "type": "p",
-        "text": "The alternative: estimate tasks at most-likely, then size contingency explicitly from the risk register — a time exposure per top risk. Keep management reserve separate for unknown-unknowns. Contingency is owned by the PM, released by decision, tracked like a burn-down. “We carry six weeks against these four risks” is a governance conversation; a padded task list is a hope."
+        "text": "The alternative: estimate tasks at most-likely, then size contingency explicitly from the risk register — a time exposure per top risk.[[2]] Keep management reserve separate for unknown-unknowns. Contingency is owned by the PM, released by decision, tracked like a burn-down. “We carry six weeks against these four risks” is a governance conversation; a padded task list is a hope."
       },
       {
         "type": "quiz",
@@ -27162,6 +27261,14 @@
           "Set phase gates and re-estimation discipline inside your implementation methodology.",
           "Honest estimation is a career-defining skill for consultants — [How to Build a Career in HCM and Implementation Consulting](/blog/building-a-career-in-hcm-implementation-consulting) covers how practitioners build that reputation."
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM",
+          "[What is risk management?](https://www.apm.org.uk/resources/what-is-project-management/what-is-risk-management/) — APM",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency"
+        ]
       }
     ]
   },
@@ -27249,7 +27356,7 @@
         "items": [
           "Gate 1: Is the requirement real, or is it the old process talking? — The most common \"requirement\" for customization is a habit. A company I worked with insisted the system allow retroactive pay adjustments going back two full years, like their legacy process; the platform supported thirteen months — and the payroll team had used the ability twice in five years, both times for cleanup that shouldn't have happened. A process change eliminated the customization before it was ever debated. Challenge the requirement against the future-state maps first.",
           "Gate 2: Can the standard capability deliver the outcome, even if the path looks different? — Teams compare mechanics instead of outcomes. The standard approval routes differently than the legacy one — but does it approve the same things, with the same controls, on the same timeline? If the outcome holds, the difference is training, not a gap.",
-          "Gate 3: Is it mandated by law, regulation, or a genuine differentiator? — Multi-jurisdiction payroll rules the standard engine can't compute. A statutory reporting format that must be produced exactly as specified. If the requirement is neither legally mandated nor differentiating, the burden of proof should be extremely high.",
+          "Gate 3: Is it mandated by law, regulation, or a genuine differentiator? — Multi-jurisdiction payroll rules the standard engine can't compute. A statutory reporting format that must be produced exactly as specified.[[2]] If the requirement is neither legally mandated nor differentiating, the burden of proof should be extremely high.",
           "Gate 4: Is the full lifecycle priced, with a named owner? — The customization gets a cost model — build, testing, annual maintenance, upgrade regression, documentation — and a named owner who carries it after hypercare. This gate alone kills most casual customizations."
         ]
       },
@@ -27366,7 +27473,7 @@
       },
       {
         "type": "p",
-        "text": "Approval must sit above the workstream level: a workstream lead optimizing for their own timeline will approve a customization the program would reject. Require program-level approval with the four-gate evidence presented."
+        "text": "Approval must sit above the workstream level: a workstream lead optimizing for their own timeline will approve a customization the program would reject. Require program-level approval with the four-gate evidence presented.[[1]]"
       },
       {
         "type": "p",
@@ -27476,9 +27583,17 @@
         "items": [
           "Define your spectrum. Agree in writing what counts as configuration, workaround, extension, and customization.",
           "Set up the register and the four-gate evaluation inside the solution design process.",
-          "Link every customization to a risk register entry — upgrade regression is a risk the risk framework should track.",
+          "Link every customization to a risk register entry — upgrade regression is a risk the risk framework should track.[[3]]",
           "Schedule the retirement reviews now, phase by phase, so they actually happen.",
           "Budget the maintenance tail in your project plan."
+        ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency",
+          "[What is risk management?](https://www.apm.org.uk/resources/what-is-project-management/what-is-risk-management/) — APM"
         ]
       }
     ]
@@ -27642,11 +27757,11 @@
       },
       {
         "type": "p",
-        "text": "Every design statement should trace backward to a requirement and forward to a build item and a test — the chain that makes the document operational instead of decorative."
+        "text": "Every design statement should trace backward to a requirement and forward to a build item and a test — the chain that makes the document operational instead of decorative.[[1]]"
       },
       {
         "type": "p",
-        "text": "Forward: an overtime requirement is designed in the SDD, configured as a rule set, proven by a test script. Backward: a failed UAT test traces to the behavior, to the decision, to the requirement — and the team sees which link broke."
+        "text": "Forward: an overtime requirement is designed in the SDD, configured as a rule set, proven by a test script.[[3]] Backward: a failed UAT test traces to the behavior, to the decision, to the requirement — and the team sees which link broke."
       },
       {
         "type": "p",
@@ -27672,7 +27787,7 @@
       },
       {
         "type": "p",
-        "text": "Sign off in stages, not in one mega-review: build can begin on signed sections while later ones are still designed — which is how the project plan stays honest. Attach every sign-off to a version. After sign-off the document is baselined, and every change goes through change control: logged, impact-assessed, approved."
+        "text": "Sign off in stages, not in one mega-review: build can begin on signed sections while later ones are still designed — which is how the project plan stays honest. Attach every sign-off to a version. After sign-off the document is baselined, and every change goes through change control: logged, impact-assessed, approved.[[2]]"
       },
       {
         "type": "steps",
@@ -27813,6 +27928,14 @@
           "Build the traceability chain from requirements through design to test scripts.",
           "Set up staged sign-off with named process owners, versioned baselines, and change control.",
           "Plan the as-built handover to support."
+        ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Business Analysis Global Standards of Practice](https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/) — IIBA",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM",
+          "[ISTQB Glossary](https://glossary.istqb.org/en_US/term/acceptance-testing) — ISTQB"
         ]
       }
     ]
