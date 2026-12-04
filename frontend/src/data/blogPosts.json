@@ -309,7 +309,7 @@
     "content": [
       {
         "type": "p",
-        "text": "Payroll data validation is the disciplined check that the data a new payroll will pay from is complete, accurate, internally consistent, and traceable to an approved source. It is not a final glance at a few records. It is a framework run in layers, because different kinds of error hide in different places: a missing record, a wrong rate, a balance that does not reconcile, and a control total that agrees while individual pays are wrong are four different failures, and no single check catches all of them."
+        "text": "Payroll data validation is the disciplined check that the data a new payroll will pay from is complete, accurate, internally consistent, and traceable to an approved source.[[4]] It is not a final glance at a few records. It is a framework run in layers, because different kinds of error hide in different places: a missing record, a wrong rate, a balance that does not reconcile, and a control total that agrees while individual pays are wrong are four different failures, and no single check catches all of them."
       },
       {
         "type": "p",
@@ -333,7 +333,7 @@
       },
       {
         "type": "p",
-        "text": "Completeness checks ask whether the expected population and records arrived intact. Count employees by status, pay group, location, and employment type in the source and in the new system, and explain every difference in count before looking at values. Check that every active employee has the records pay depends on: an assignment, a pay rate or salary, tax elections, a payment method, and the deductions and balances their situation requires. Check terminated employees too — they may still be owed final pay, accrued amounts, or year-end reporting, and a record dropped because someone has left is a common and expensive omission."
+        "text": "Completeness checks ask whether the expected population and records arrived intact. Count employees by status, pay group, location, and employment type in the source and in the new system, and explain every difference in count before looking at values. Check that every active employee has the records pay depends on: an assignment, a pay rate or salary, tax elections, a payment method, and the deductions and balances their situation requires.[[3]] Check terminated employees too — they may still be owed final pay, accrued amounts, or year-end reporting, and a record dropped because someone has left is a common and expensive omission."
       },
       {
         "type": "p",
@@ -382,7 +382,7 @@
       },
       {
         "type": "p",
-        "text": "Accuracy checks compare values, not counts. Prioritise the fields where a single wrong value changes pay or creates a legal problem: pay rates and salaries, pay frequency and scheduled hours, tax jurisdiction and elections, pension and benefit deductions, garnishments and other court-ordered deductions, bank account details, and start, termination, and leave dates. Where systems allow it, run these comparisons across the full population rather than a sample, because automated comparison is cheap and sampling a field that can be checked completely adds risk without saving meaningful effort."
+        "text": "Accuracy checks compare values, not counts. Prioritise the fields where a single wrong value changes pay or creates a legal problem: pay rates and salaries, pay frequency and scheduled hours, tax jurisdiction and elections, pension and benefit deductions, garnishments and other court-ordered deductions, bank account details, and start, termination, and leave dates.[[1]] Where systems allow it, run these comparisons across the full population rather than a sample, because automated comparison is cheap and sampling a field that can be checked completely adds risk without saving meaningful effort."
       },
       {
         "type": "p",
@@ -394,7 +394,7 @@
       },
       {
         "type": "p",
-        "text": "Cumulative balances decide tax calculations, deduction limits, and year-end reporting, so they deserve their own layer. Reconcile opening and year-to-date balances in the new system to the prior system's final reports by employee and by balance type, using the discipline in [data reconciliation techniques](/blog/data-reconciliation-techniques). Work from control totals down to individuals: a total that ties is a starting point, while a total that does not tie tells the team exactly where to dig, by pay group or balance type, until the difference is named."
+        "text": "Cumulative balances decide tax calculations, deduction limits, and year-end reporting, so they deserve their own layer.[[2]] Reconcile opening and year-to-date balances in the new system to the prior system's final reports by employee and by balance type, using the discipline in [data reconciliation techniques](/blog/data-reconciliation-techniques). Work from control totals down to individuals: a total that ties is a starting point, while a total that does not tie tells the team exactly where to dig, by pay group or balance type, until the difference is named."
       },
       {
         "type": "p",
@@ -571,6 +571,15 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency",
+          "[Payroll Deductions Contributions](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions.html) — Canada Revenue Agency",
+          "[Employment taxes](https://www.irs.gov/businesses/small-businesses-self-employed/employment-taxes) — Internal Revenue Service",
+          "[DAMA® Data Management Body of Knowledge (DAMA-DMBOK®)](https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/) — DAMA International"
+        ]
       }
     ]
   },
@@ -606,7 +615,7 @@
       },
       {
         "type": "p",
-        "text": "Decide explicitly between a full-population parallel and a sampled one. A full parallel — every employee, every pay code — is the default, because a sample can miss the one record type that is broken: the garnishment, the multi-jurisdiction employee, the termination with final-pay rules. Sampling belongs only in early cycles; the final parallel covers the whole population."
+        "text": "Decide explicitly between a full-population parallel and a sampled one. A full parallel — every employee, every pay code — is the default, because a sample can miss the one record type that is broken: the garnishment, the multi-jurisdiction employee, the termination with final-pay rules.[[3]] Sampling belongs only in early cycles; the final parallel covers the whole population."
       },
       {
         "type": "steps",
@@ -663,7 +672,7 @@
       },
       {
         "type": "p",
-        "text": "The comparison is the deliverable of a parallel run, and its granularity decides its value. Compare at three levels, in order. First, control totals: employee count, gross pay, total deductions, employer costs, and net pay — totals that disagree tell the team where to dig, while totals that agree prove almost nothing. Second, employee level: every person's gross, each deduction family, and net, flagged wherever old and new differ. Third, pay-code level: for each flagged employee, which code carries the difference, and by how much."
+        "text": "The comparison is the deliverable of a parallel run, and its granularity decides its value. Compare at three levels, in order. First, control totals: employee count, gross pay, total deductions, employer costs, and net pay — totals that disagree tell the team where to dig, while totals that agree prove almost nothing.[[1]] Second, employee level: every person's gross, each deduction family, and net, flagged wherever old and new differ.[[2]] Third, pay-code level: for each flagged employee, which code carries the difference, and by how much."
       },
       {
         "type": "p",
@@ -705,7 +714,7 @@
       },
       {
         "type": "p",
-        "text": "Exit criteria belong in the plan, agreed before schedule pressure arrives. A workable set: all defect variances fixed and re-checked; all remaining variances classified, explained, and individually accepted in writing by payroll; no unexplained difference on any individual's net pay; the operational rehearsal completed on the real timetable, including bank file production and reconciliation; and a complete variance log. Sign-off is payroll's, given on that evidence, and it feeds the wider readiness picture in [the HCM go-live checklist](/blog/hcm-go-live-checklist). Asking for sign-off on a summary slide instead of the log asks payroll to carry risk the project should have retired."
+        "text": "Exit criteria belong in the plan, agreed before schedule pressure arrives.[[4]] A workable set: all defect variances fixed and re-checked; all remaining variances classified, explained, and individually accepted in writing by payroll; no unexplained difference on any individual's net pay; the operational rehearsal completed on the real timetable, including bank file production and reconciliation; and a complete variance log. Sign-off is payroll's, given on that evidence, and it feeds the wider readiness picture in [the HCM go-live checklist](/blog/hcm-go-live-checklist). Asking for sign-off on a summary slide instead of the log asks payroll to carry risk the project should have retired."
       },
       {
         "type": "p",
@@ -856,6 +865,15 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency",
+          "[Payroll Deductions Contributions](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions.html) — Canada Revenue Agency",
+          "[Your guide to the Employment Standards Act](https://www.ontario.ca/document/your-guide-employment-standards-act-0) — Government of Ontario",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM"
+        ]
       }
     ]
   },
@@ -886,11 +904,11 @@
       },
       {
         "type": "p",
-        "text": "Discovery in payroll is not a requirements workshop; it is a census. Before anything is configured, the project must state in writing who gets paid, where they work, how often, under which jurisdiction's rules, and through which exceptions. Each location brings its own tax treatment, statutory deductions, and payment timing, and cross-border populations add a second layer: an employee who lives in one jurisdiction and works in another is a design input from week one."
+        "text": "Discovery in payroll is not a requirements workshop; it is a census. Before anything is configured, the project must state in writing who gets paid, where they work, how often, under which jurisdiction's rules, and through which exceptions. Each location brings its own tax treatment, statutory deductions, and payment timing, and cross-border populations add a second layer: an employee who lives in one jurisdiction and works in another is a design input from week one.[[1]]"
       },
       {
         "type": "p",
-        "text": "Build three artefacts in discovery, under change control. A jurisdiction map: every location, its taxes and statutory items, who owns the interpretation, and where the source guidance lives. A pay calendar for every pay group: period start and end, input cutoff, processing days, pay date, and compressing holidays. And a population inventory: pay groups, frequencies, employee types, and exception populations — expatriates, employees on leave, terminations with final-pay rules, anyone paid off-cycle."
+        "text": "Build three artefacts in discovery, under change control. A jurisdiction map: every location, its taxes and statutory items, who owns the interpretation, and where the source guidance lives. A pay calendar for every pay group: period start and end, input cutoff, processing days, pay date, and compressing holidays. And a population inventory: pay groups, frequencies, employee types, and exception populations — expatriates, employees on leave, terminations with final-pay rules, anyone paid off-cycle.[[4]]"
       },
       {
         "type": "steps",
@@ -943,7 +961,7 @@
       },
       {
         "type": "p",
-        "text": "Sequencing matters as much as the codes. Gross-to-net order, deduction limits, garnishment handling, and rounding decide real outcomes, so state the intended order in the register and test it with difficult pays: competing deductions in one period, earnings crossing a threshold mid-cycle, a retroactive change. Tax treatment comes from source guidance owned by the organisation's payroll and compliance experts; the project manager ensures every decision is recorded, sourced, and testable — never improvised."
+        "text": "Sequencing matters as much as the codes. Gross-to-net order, deduction limits, garnishment handling, and rounding decide real outcomes, so state the intended order in the register and test it with difficult pays: competing deductions in one period, earnings crossing a threshold mid-cycle, a retroactive change. Tax treatment comes from source guidance owned by the organisation's payroll and compliance experts; the project manager ensures every decision is recorded, sourced, and testable — never improvised.[[3]]"
       },
       {
         "type": "h2",
@@ -1001,7 +1019,7 @@
       },
       {
         "type": "p",
-        "text": "Compliance ownership must be explicit: name who owns each recurring obligation — filings, remittances, reporting deadlines, record retention — who performs it, who checks it, and where the calendar lives after the project disbands. This is general practice only, not legal or tax advice; each organisation's own experts own the interpretation."
+        "text": "Compliance ownership must be explicit: name who owns each recurring obligation — filings, remittances, reporting deadlines, record retention — who performs it, who checks it, and where the calendar lives after the project disbands.[[2]] This is general practice only, not legal or tax advice; each organisation's own experts own the interpretation."
       },
       {
         "type": "p",
@@ -1148,6 +1166,16 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency",
+          "[Payroll Deductions Contributions](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions.html) — Canada Revenue Agency",
+          "[Employment taxes](https://www.irs.gov/businesses/small-businesses-self-employed/employment-taxes) — Internal Revenue Service",
+          "[Your guide to the Employment Standards Act](https://www.ontario.ca/document/your-guide-employment-standards-act-0) — Government of Ontario",
+          "[Federal labour standards](https://www.canada.ca/en/services/jobs/workplace/federal-labour-standards.html) — Employment and Social Development Canada"
+        ]
       }
     ]
   },
@@ -1183,7 +1211,7 @@
       },
       {
         "type": "p",
-        "text": "Write each rule down in plain language before configuration begins, with its source document and a named owner: who qualifies, when coverage starts and ends, which life events reopen eligibility mid-year, and how rehires, class transfers, and leaves are treated. Rules that cannot be stated plainly cannot be configured reliably."
+        "text": "Write each rule down in plain language before configuration begins, with its source document and a named owner: who qualifies, when coverage starts and ends, which life events reopen eligibility mid-year, and how rehires, class transfers, and leaves are treated.[[1]] Rules that cannot be stated plainly cannot be configured reliably."
       },
       {
         "type": "steps",
@@ -1240,7 +1268,7 @@
       },
       {
         "type": "p",
-        "text": "Test feeds with the same seriousness as configuration. Send elections for new hires, changes, life-event updates, and terminations, then confirm — with the carrier, not from the send log — that each record was accepted with the right coverage dates. Test the failure paths too: a rejected record, a missing dependent, a late correction. File timing deserves its own test calendar, aligned to payroll dates and carrier cutoffs, because an enrollment that misses a feed cycle usually misses a deduction cycle as well."
+        "text": "Test feeds with the same seriousness as configuration. Send elections for new hires, changes, life-event updates, and terminations, then confirm — with the carrier, not from the send log — that each record was accepted with the right coverage dates. Test the failure paths too: a rejected record, a missing dependent, a late correction. File timing deserves its own test calendar, aligned to payroll dates and carrier cutoffs, because an enrollment that misses a feed cycle usually misses a deduction cycle as well.[[2]]"
       },
       {
         "type": "img",
@@ -1258,7 +1286,7 @@
       },
       {
         "type": "p",
-        "text": "The cases that break in production are the untidy ones, so test them deliberately. When a deduction cannot be taken — unpaid leave is the common example — the design must state whether arrears accrue and how they are recovered, within policy and applicable rules. When an election is recorded late, retroactive adjustments must collect or refund the difference without producing a single surprising pay. Build a scenario set covering a late-enrolling new hire, a mid-period termination, an employee on leave, and a retroactive life-event change, and run it through a full payroll cycle. Payroll should sign off results case by case, not from totals, because totals can agree while individual employees are wrong."
+        "text": "The cases that break in production are the untidy ones, so test them deliberately. When a deduction cannot be taken — unpaid leave is the common example — the design must state whether arrears accrue and how they are recovered, within policy and applicable rules.[[4]] When an election is recorded late, retroactive adjustments must collect or refund the difference without producing a single surprising pay. Build a scenario set covering a late-enrolling new hire, a mid-period termination, an employee on leave, and a retroactive life-event change, and run it through a full payroll cycle. Payroll should sign off results case by case, not from totals, because totals can agree while individual employees are wrong."
       },
       {
         "type": "h2",
@@ -1346,7 +1374,7 @@
       },
       {
         "type": "p",
-        "text": "How should payroll deductions for benefits be tested? Across the full life of an election, not just its first pay: correct start period, clean stops, arrears handling when a deduction cannot be taken, and retroactive adjustments for late elections — run through a full payroll cycle and signed off case by case."
+        "text": "How should payroll deductions for benefits be tested? Across the full life of an election, not just its first pay: correct start period, clean stops, arrears handling when a deduction cannot be taken, and retroactive adjustments for late elections — run through a full payroll cycle and signed off case by case.[[3]]"
       },
       {
         "type": "p",
@@ -1429,6 +1457,15 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency",
+          "[Employment taxes](https://www.irs.gov/businesses/small-businesses-self-employed/employment-taxes) — Internal Revenue Service",
+          "[Your guide to the Employment Standards Act](https://www.ontario.ca/document/your-guide-employment-standards-act-0) — Government of Ontario"
+        ]
       }
     ]
   },
@@ -1464,7 +1501,7 @@
       },
       {
         "type": "p",
-        "text": "Write the questions down before any build begins, in the audience's own words, and attach each question to the metrics that answer it. That document becomes the scope of the implementation. When a new request arrives mid-project — and it will — assess it against the decision list: which decision does this serve, and whose? Requests that serve no decision wait. The discipline feels slow in week one and pays off for years."
+        "text": "Write the questions down before any build begins, in the audience's own words, and attach each question to the metrics that answer it. That document becomes the scope of the implementation.[[4]] When a new request arrives mid-project — and it will — assess it against the decision list: which decision does this serve, and whose? Requests that serve no decision wait. The discipline feels slow in week one and pays off for years."
       },
       {
         "type": "steps",
@@ -1505,7 +1542,7 @@
       },
       {
         "type": "p",
-        "text": "A metric is a definition before it is a number. Headcount sounds simple until someone asks whether it includes employees on leave, contractors, or staff starting next month. Turnover sounds simple until the argument starts over voluntary and involuntary exits, internal transfers, and the period covered. These are ownership questions, not technical ones. Every metric needs a written definition — formula, inclusions and exclusions, date handling, named owner — held in one register."
+        "text": "A metric is a definition before it is a number. Headcount sounds simple until someone asks whether it includes employees on leave, contractors, or staff starting next month. Turnover sounds simple until the argument starts over voluntary and involuntary exits, internal transfers, and the period covered. These are ownership questions, not technical ones. Every metric needs a written definition — formula, inclusions and exclusions, date handling, named owner — held in one register.[[1]]"
       },
       {
         "type": "p",
@@ -1619,7 +1656,7 @@
       },
       {
         "type": "p",
-        "text": "What should be defined before any workforce dashboard is built? The decisions each audience must make, the questions that inform them, and the metrics that answer each question. That list scopes the build and gives later requests something to be assessed against."
+        "text": "What should be defined before any workforce dashboard is built? The decisions each audience must make, the questions that inform them, and the metrics that answer each question.[[3]] That list scopes the build and gives later requests something to be assessed against."
       },
       {
         "type": "p",
@@ -1627,7 +1664,7 @@
       },
       {
         "type": "p",
-        "text": "How do aggregation thresholds protect sensitive workforce data? A threshold sets a minimum group size below which a report shows nothing, so a metric about a very small team cannot expose facts about identifiable individuals. Set thresholds per data type before go-live and test them on the smallest real teams."
+        "text": "How do aggregation thresholds protect sensitive workforce data? A threshold sets a minimum group size below which a report shows nothing, so a metric about a very small team cannot expose facts about identifiable individuals.[[2]] Set thresholds per data type before go-live and test them on the smallest real teams."
       },
       {
         "type": "p",
@@ -1705,6 +1742,15 @@
               }
             ]
           }
+        ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[DAMA® Data Management Body of Knowledge (DAMA-DMBOK®)](https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/) — DAMA International",
+          "[Privacy Framework](https://www.nist.gov/privacy-framework) — NIST",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM"
         ]
       }
     ]
@@ -1786,7 +1832,7 @@
       },
       {
         "type": "p",
-        "text": "Design the workflow from the manager's chair. A manager needs one screen: current pay, position in range, the performance outcome where the design uses one, and the effect of a proposal on the remaining budget. Recommendations draw on [a performance module implementation](/blog/performance-module-implementation) where outcomes feed the decision — decide explicitly how that link works: a required input, a guideline reference, or not at all, because an undocumented link becomes an argument in every calibration meeting. Build in a calibration step where leaders review recommendations across teams before approval, while changes are still proposals. Test a mid-cycle job change, a leave spanning the window, and a late recommendation."
+        "text": "Design the workflow from the manager's chair. A manager needs one screen: current pay, position in range, the performance outcome where the design uses one, and the effect of a proposal on the remaining budget. Recommendations draw on [a performance module implementation](/blog/performance-module-implementation) where outcomes feed the decision — decide explicitly how that link works: a required input, a guideline reference, or not at all, because an undocumented link becomes an argument in every calibration meeting. Build in a calibration step where leaders review recommendations across teams before approval, while changes are still proposals. Test a mid-cycle job change, a leave spanning the window, and a late recommendation.[[3]]"
       },
       {
         "type": "h2",
@@ -1812,7 +1858,7 @@
       },
       {
         "type": "p",
-        "text": "Compensation data is the most sensitive data the system holds, so access design is part of configuration, not a policy document filed afterwards. Decide who can see what, field by field: a manager sees their own team's pay because the cycle requires it, not other teams or the wider population. Build role-based visibility that follows actual cycle responsibility, and review it before the cycle opens, because access granted for configuration convenience survives into production. Build that handling on the same discipline as [data privacy in HR migrations](/blog/data-privacy-hr-migrations): expose only what each role's decision needs, and review access on a schedule."
+        "text": "Compensation data is the most sensitive data the system holds, so access design is part of configuration, not a policy document filed afterwards. Decide who can see what, field by field: a manager sees their own team's pay because the cycle requires it, not other teams or the wider population.[[4]] Build role-based visibility that follows actual cycle responsibility, and review it before the cycle opens, because access granted for configuration convenience survives into production. Build that handling on the same discipline as [data privacy in HR migrations](/blog/data-privacy-hr-migrations): expose only what each role's decision needs, and review access on a schedule."
       },
       {
         "type": "p",
@@ -1824,7 +1870,7 @@
       },
       {
         "type": "p",
-        "text": "The integration that matters most is the payroll handoff, and it should be boring. Approved changes — new salary amounts, bonus payments, effective dates — pass to payroll as a controlled, traceable transfer, with totals reconciled before payroll accepts them and a clear rule for changes approved after the payroll cutoff. Test the handoff end to end in the pilot, including a correction: an approved amount that must be reversed is where undocumented handoffs fail. Keep the design vendor-neutral: decide what data moves, when, and who confirms receipt."
+        "text": "The integration that matters most is the payroll handoff, and it should be boring. Approved changes — new salary amounts, bonus payments, effective dates — pass to payroll as a controlled, traceable transfer, with totals reconciled before payroll accepts them and a clear rule for changes approved after the payroll cutoff.[[2]] Test the handoff end to end in the pilot, including a correction: an approved amount that must be reversed is where undocumented handoffs fail. Keep the design vendor-neutral: decide what data moves, when, and who confirms receipt."
       },
       {
         "type": "p",
@@ -1896,7 +1942,7 @@
       },
       {
         "type": "p",
-        "text": "What must be settled before a compensation cycle is configured? The salary structure itself: grades or bands, range components, range ownership, and a reconciled job catalogue, so every employee maps to a real job and grade."
+        "text": "What must be settled before a compensation cycle is configured? The salary structure itself: grades or bands, range components, range ownership, and a reconciled job catalogue, so every employee maps to a real job and grade.[[1]]"
       },
       {
         "type": "p",
@@ -1982,6 +2028,15 @@
               }
             ]
           }
+        ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency",
+          "[Your guide to the Employment Standards Act](https://www.ontario.ca/document/your-guide-employment-standards-act-0) — Government of Ontario",
+          "[Privacy Framework](https://www.nist.gov/privacy-framework) — NIST"
         ]
       }
     ]
@@ -2071,11 +2126,11 @@
       },
       {
         "type": "p",
-        "text": "The pipeline is the shared language of the hiring round, so keep it small. A common pattern uses stages such as applied, screening, interview, offer, and hired, with disposition reasons recorded whenever a candidate leaves. Decide what moving a candidate forward requires and who may move them. When one team adds private stages and another works from email, nobody can say where a requisition stands."
+        "text": "The pipeline is the shared language of the hiring round, so keep it small. A common pattern uses stages such as applied, screening, interview, offer, and hired, with disposition reasons recorded whenever a candidate leaves.[[1]] Decide what moving a candidate forward requires and who may move them. When one team adds private stages and another works from email, nobody can say where a requisition stands."
       },
       {
         "type": "p",
-        "text": "Screening and knockout questions need the same discipline. Tie every screening question to a requirement in the approved job template, and use knockouts only for genuine minimum requirements — a required licence, a legal eligibility the role depends on, a non-negotiable working pattern — stated in the posting itself. A knockout used for a preference quietly removes candidates the hiring manager would have wanted to see, and nobody notices because rejected candidates are invisible by default. Review the knockout set before the posting opens, and check in the pilot who the questions removed. Candidate communication belongs here too: acknowledgements, updates, and respectful closure."
+        "text": "Screening and knockout questions need the same discipline. Tie every screening question to a requirement in the approved job template, and use knockouts only for genuine minimum requirements — a required licence, a legal eligibility the role depends on, a non-negotiable working pattern — stated in the posting itself.[[1]] A knockout used for a preference quietly removes candidates the hiring manager would have wanted to see, and nobody notices because rejected candidates are invisible by default. Review the knockout set before the posting opens, and check in the pilot who the questions removed. Candidate communication belongs here too: acknowledgements, updates, and respectful closure.[[2]]"
       },
       {
         "type": "img",
@@ -2101,7 +2156,7 @@
       },
       {
         "type": "p",
-        "text": "A recruiting module holds personal data about people who may never become employees, so privacy design is part of configuration, not a policy document filed afterwards. Decide who can see candidate records, how long unsuccessful applications are retained, and how a candidate's request about their own data would be handled. Build that handling on the same discipline as [data privacy in HR migrations](/blog/data-privacy-hr-migrations): collect only what the hiring decision needs, restrict access by role, and review retention on a schedule. This article describes implementation practice only; the privacy and employment obligations in each jurisdiction are questions for your own advisors."
+        "text": "A recruiting module holds personal data about people who may never become employees, so privacy design is part of configuration, not a policy document filed afterwards. Decide who can see candidate records, how long unsuccessful applications are retained, and how a candidate's request about their own data would be handled.[[3]] Build that handling on the same discipline as [data privacy in HR migrations](/blog/data-privacy-hr-migrations): collect only what the hiring decision needs, restrict access by role, and review retention on a schedule. This article describes implementation practice only; the privacy and employment obligations in each jurisdiction are questions for your own advisors."
       },
       {
         "type": "p",
@@ -2260,6 +2315,15 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Recruiting](https://www.shrm.org/topics-tools/topics/talent-acquisition) — SHRM",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM",
+          "[The Personal Information Protection and Electronic Documents Act (PIPEDA)](https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/) — Office of the Privacy Commissioner of Canada",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM"
+        ]
       }
     ]
   },
@@ -2295,7 +2359,7 @@
       },
       {
         "type": "p",
-        "text": "Goal design follows the cycle. Decide how goals cascade from organisational priorities to teams and individuals, how many goals a person can carry, whether goals can be revised mid-cycle, and how completion is evidenced. Managers should see the team goals their own goals support, and employees how their work connects upward. These decisions depend on accurate data from [a Core HR implementation](/blog/core-hr-implementation-guide) — job, manager, and organisational unit — because a review routed to the wrong manager or a vacant position is a cycle defect, not a user error. Freeze the calendar early — goal setting, check-ins, self-review, manager review, calibration, sign-off — and test it against payroll and peak periods before anyone configures a notification."
+        "text": "Goal design follows the cycle. Decide how goals cascade from organisational priorities to teams and individuals, how many goals a person can carry, whether goals can be revised mid-cycle, and how completion is evidenced.[[1]] Managers should see the team goals their own goals support, and employees how their work connects upward. These decisions depend on accurate data from [a Core HR implementation](/blog/core-hr-implementation-guide) — job, manager, and organisational unit — because a review routed to the wrong manager or a vacant position is a cycle defect, not a user error. Freeze the calendar early — goal setting, check-ins, self-review, manager review, calibration, sign-off — and test it against payroll and peak periods before anyone configures a notification.[[2]]"
       },
       {
         "type": "steps",
@@ -2370,7 +2434,7 @@
       },
       {
         "type": "p",
-        "text": "Historical reviews force a judgement call. Old forms carry old scales, departed managers, and uneven quality, and the migration effort is real. A common pattern: migrate the most recent completed cycle in structured form, archive older material as read-only documents where retention policy requires, and start clean beyond that. State plainly what employees and new managers will see, and what was not carried over. Performance data is among the most sensitive the organisation holds, so design visibility explicitly: who sees a review, a rating, and calibration notes at each stage, and how access changes when someone moves teams. This article describes implementation practice only; retention and access obligations in each jurisdiction are questions for your own advisors. Finally, handle the compensation linkage with care: decide whether ratings feed pay decisions directly, as one input among several, or not at all in the first cycle, and set the timing so calibration completes before any pay process reads the outcomes. Ambiguity here is the fastest route to managers rating for the budget instead of the evidence."
+        "text": "Historical reviews force a judgement call. Old forms carry old scales, departed managers, and uneven quality, and the migration effort is real. A common pattern: migrate the most recent completed cycle in structured form, archive older material as read-only documents where retention policy requires, and start clean beyond that. State plainly what employees and new managers will see, and what was not carried over. Performance data is among the most sensitive the organisation holds, so design visibility explicitly: who sees a review, a rating, and calibration notes at each stage, and how access changes when someone moves teams.[[3]] This article describes implementation practice only; retention and access obligations in each jurisdiction are questions for your own advisors. Finally, handle the compensation linkage with care: decide whether ratings feed pay decisions directly, as one input among several, or not at all in the first cycle, and set the timing so calibration completes before any pay process reads the outcomes. Ambiguity here is the fastest route to managers rating for the budget instead of the evidence."
       },
       {
         "type": "h2",
@@ -2525,6 +2589,14 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM",
+          "[Privacy Framework](https://www.nist.gov/privacy-framework) — NIST"
+        ]
       }
     ]
   },
@@ -2617,7 +2689,7 @@
       },
       {
         "type": "p",
-        "text": "Manager workflows decide whether the rollout survives a real week. Supervisors are rarely at a desk either, so approvals, swaps, exception reviews, and absence responses must be workable on a phone, in short sessions, with a queue that shows what needs a decision today. Notifications need discipline: notify for decisions and deadlines that require action, batch the rest, and never message workers at all hours for matters that can wait until a shift — people who mute the application have, in practice, left the rollout. Training must fit the same reality: short, task-based, at the site, and scheduled as paid work time, with workers learning on the clock rather than training unpaid in their own time. This article describes implementation practice only; how working time and training obligations apply in each setting is a question for your own advisors. Build sessions from [a training needs analysis for HCM](/blog/training-needs-analysis-hcm) — a picker, a cashier, and a supervisor do not need the same session — and leave one-page guides in the site's languages, with a named person on each shift workers can ask."
+        "text": "Manager workflows decide whether the rollout survives a real week. Supervisors are rarely at a desk either, so approvals, swaps, exception reviews, and absence responses must be workable on a phone, in short sessions, with a queue that shows what needs a decision today. Notifications need discipline: notify for decisions and deadlines that require action, batch the rest, and never message workers at all hours for matters that can wait until a shift — people who mute the application have, in practice, left the rollout. Training must fit the same reality: short, task-based, at the site, and scheduled as paid work time, with workers learning on the clock rather than training unpaid in their own time.[[3]] This article describes implementation practice only; how working time and training obligations apply in each setting is a question for your own advisors. Build sessions from [a training needs analysis for HCM](/blog/training-needs-analysis-hcm) — a picker, a cashier, and a supervisor do not need the same session — and leave one-page guides in the site's languages, with a named person on each shift workers can ask."
       },
       {
         "type": "img",
@@ -2631,7 +2703,7 @@
       },
       {
         "type": "p",
-        "text": "Some mobile features collect more than a task requires, and each is a deliberate decision, not a configuration default. Location is the clearest example: in some settings, confirming a punch happened at a work site serves a real, stated purpose; in many more, it adds surveillance without improving pay accuracy or safety. Decide site by site whether location is used at all, state the purpose in plain language before enrolment, and limit collection to the moment of the relevant task rather than continuous tracking. Biometric sign-in needs the same treatment: what is collected, why, how long it is kept, and what non-biometric alternative exists, following your policies and advice in each jurisdiction. This is implementation practice, not legal advice — a privacy commitment should never be created accidentally by a toggle nobody discussed. Withdrawing from personal-device use should lead to the shared or assisted route, not exclusion from schedules, requests, or pay information."
+        "text": "Some mobile features collect more than a task requires, and each is a deliberate decision, not a configuration default. Location is the clearest example: in some settings, confirming a punch happened at a work site serves a real, stated purpose; in many more, it adds surveillance without improving pay accuracy or safety. Decide site by site whether location is used at all, state the purpose in plain language before enrolment, and limit collection to the moment of the relevant task rather than continuous tracking.[[1]] Biometric sign-in needs the same treatment: what is collected, why, how long it is kept, and what non-biometric alternative exists, following your policies and advice in each jurisdiction.[[2]] This is implementation practice, not legal advice — a privacy commitment should never be created accidentally by a toggle nobody discussed. Withdrawing from personal-device use should lead to the shared or assisted route, not exclusion from schedules, requests, or pay information."
       },
       {
         "type": "h2",
@@ -2790,6 +2862,15 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Privacy Framework](https://www.nist.gov/privacy-framework) — NIST",
+          "[The Personal Information Protection and Electronic Documents Act (PIPEDA)](https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/) — Office of the Privacy Commissioner of Canada",
+          "[Your guide to the Employment Standards Act](https://www.ontario.ca/document/your-guide-employment-standards-act-0) — Government of Ontario",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM"
+        ]
       }
     ]
   },
@@ -2866,7 +2947,7 @@
       },
       {
         "type": "p",
-        "text": "Begin with the rules, gathered from policy documents, collective agreements, and payroll's working practice — not from the software's default rule set. Most organisations need clear, written positions on regular hours, daily and weekly overtime triggers, shift and weekend premiums, rounding, meal and rest break handling, statutory holiday treatment, and how travel or on-call time is treated. This article describes implementation practice only; what employment standards and agreements require in each jurisdiction is a question for your own advisors, and the configuration must follow those answers."
+        "text": "Begin with the rules, gathered from policy documents, collective agreements, and payroll's working practice — not from the software's default rule set. Most organisations need clear, written positions on regular hours, daily and weekly overtime triggers, shift and weekend premiums, rounding, meal and rest break handling, statutory holiday treatment, and how travel or on-call time is treated.[[1]] This article describes implementation practice only; what employment standards and agreements require in each jurisdiction is a question for your own advisors, and the configuration must follow those answers."
       },
       {
         "type": "p",
@@ -2924,7 +3005,7 @@
       },
       {
         "type": "p",
-        "text": "Parallel running with payroll is the final proof, and it needs an agreed tolerance and an investigation rule before it starts: every difference above the tolerance is traced to a rule, a schedule, or a data cause — never explained away as rounding. Historical time data migration is usually limited compared with balances in other modules, but rule-group assignments, schedules in progress, and any open time records at cutover must be reconciled and agreed with operations and payroll in writing before go-live."
+        "text": "Parallel running with payroll is the final proof, and it needs an agreed tolerance and an investigation rule before it starts: every difference above the tolerance is traced to a rule, a schedule, or a data cause — never explained away as rounding.[[3]] Historical time data migration is usually limited compared with balances in other modules, but rule-group assignments, schedules in progress, and any open time records at cutover must be reconciled and agreed with operations and payroll in writing before go-live."
       },
       {
         "type": "h2",
@@ -2972,7 +3053,7 @@
         "type": "ul",
         "items": [
           "Time and attendance is a pay-rules discipline: capture only records the event — rules, comparisons, and approvals turn it into pay.",
-          "Write every pay rule in plain language with a worked example, including rounding and the order in which overlapping rules apply.",
+          "Write every pay rule in plain language with a worked example, including rounding and the order in which overlapping rules apply.[[1]]",
           "Match capture methods to each work setting, design openly for edits, and treat biometric collection as a deliberate privacy decision.",
           "Tune exceptions by consequence so supervisors read the queue, and publish what happens to unapproved time at the payroll deadline.",
           "Test the difficult shifts end to end and reconcile parallel results to hand-worked figures before go-live."
@@ -3071,6 +3152,15 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Your guide to the Employment Standards Act](https://www.ontario.ca/document/your-guide-employment-standards-act-0) — Government of Ontario",
+          "[Federal labour standards](https://www.canada.ca/en/services/jobs/workplace/federal-labour-standards.html) — Employment and Social Development Canada",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM"
+        ]
       }
     ]
   },
@@ -3147,7 +3237,7 @@
       },
       {
         "type": "p",
-        "text": "Begin with the absence employees actually take, gathered from policy documents, collective agreements, and HR's records — not from the software's default type list. Most organisations need, at minimum, clear definitions for vacation, sick absence, statutory and protected leaves provided under applicable employment legislation, bereavement, and unpaid leave; many need more, such as jury duty and parental leaves. This article describes implementation practice only; which leaves are statutory and what job protection attaches are legal questions for your own advisors in each jurisdiction, and the configuration must follow those answers."
+        "text": "Begin with the absence employees actually take, gathered from policy documents, collective agreements, and HR's records — not from the software's default type list. Most organisations need, at minimum, clear definitions for vacation, sick absence, statutory and protected leaves provided under applicable employment legislation, bereavement, and unpaid leave; many need more, such as jury duty and parental leaves.[[1]] This article describes implementation practice only; which leaves are statutory and what job protection attaches are legal questions for your own advisors in each jurisdiction, and the configuration must follow those answers."
       },
       {
         "type": "p",
@@ -3183,7 +3273,7 @@
       },
       {
         "type": "p",
-        "text": "An approved absence is an event in three other modules, and each connection must be designed and tested. In scheduling, following [the scheduling module implementation guide](/blog/scheduling-module-implementation), it should appear as a roster gap immediately. In time capture, following [the time tracking implementation guide](/blog/time-tracking-implementation-guide), it must land on the timesheet with the right code for each day covered, including partial days. In payroll, it must produce the intended pay treatment: paid from a balance, unpaid, or split."
+        "text": "An approved absence is an event in three other modules, and each connection must be designed and tested. In scheduling, following [the scheduling module implementation guide](/blog/scheduling-module-implementation), it should appear as a roster gap immediately. In time capture, following [the time tracking implementation guide](/blog/time-tracking-implementation-guide), it must land on the timesheet with the right code for each day covered, including partial days. In payroll, it must produce the intended pay treatment: paid from a balance, unpaid, or split.[[3]]"
       },
       {
         "type": "p",
@@ -3253,7 +3343,7 @@
         "type": "ul",
         "items": [
           "Absence is a rules discipline: type definitions, accruals, eligibility, and privacy handling decide whether it works — the request form only displays them.",
-          "Define every absence type in plain language, traced to a policy, agreement, or legal requirement.",
+          "Define every absence type in plain language, traced to a policy, agreement, or legal requirement.[[2]]",
           "Work accrual maths by hand for representative employees, and decide negative balances, carryover, and year-end during the implementation.",
           "Match the workflow to the absence: genuine approval where it belongs, prompt recording where it does not, medical detail kept out of routine screens.",
           "Test the awkward cases end to end and reconcile every migrated balance before go-live."
@@ -3265,7 +3355,7 @@
       },
       {
         "type": "p",
-        "text": "How many absence types should a system have? As many as your policies, agreements, and legal obligations genuinely distinguish — and no more. Each type should exist because its eligibility, pay treatment, balance effect, or privacy handling differs."
+        "text": "How many absence types should a system have? As many as your policies, agreements, and legal obligations genuinely distinguish — and no more.[[4]] Each type should exist because its eligibility, pay treatment, balance effect, or privacy handling differs."
       },
       {
         "type": "p",
@@ -3352,6 +3442,15 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Your guide to the Employment Standards Act](https://www.ontario.ca/document/your-guide-employment-standards-act-0) — Government of Ontario",
+          "[Federal labour standards](https://www.canada.ca/en/services/jobs/workplace/federal-labour-standards.html) — Employment and Social Development Canada",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM"
+        ]
       }
     ]
   },
@@ -3428,7 +3527,7 @@
       },
       {
         "type": "p",
-        "text": "Begin with the work, gathered from operations — rosters, service patterns, opening hours, and supervisors — not from last month's schedule alone. For each location and role, describe the coverage actually needed: when doors open and close, which hours peak, what minimum staffing keeps the service safe and lawful, and which tasks need a qualified person rather than any available person. A schedule built to a headcount rather than to demand will be overstaffed in quiet hours and short at the peak, every week, by design."
+        "text": "Begin with the work, gathered from operations — rosters, service patterns, opening hours, and supervisors — not from last month's schedule alone. For each location and role, describe the coverage actually needed: when doors open and close, which hours peak, what minimum staffing keeps the service safe and lawful, and which tasks need a qualified person rather than any available person.[[2]] A schedule built to a headcount rather than to demand will be overstaffed in quiet hours and short at the peak, every week, by design."
       },
       {
         "type": "p",
@@ -3448,7 +3547,7 @@
       },
       {
         "type": "p",
-        "text": "Rest and maximum-hour rules deserve plain-language decisions, tested on real historical rosters. Minimum rest between shifts, limits on consecutive days, and weekly hour ceilings are protections, not inconveniences, and they interact: a late finish followed by an early start may satisfy each rule in isolation and still exhaust a team. Document each rule, test it on the busiest historical week, and be able to explain why a requested shift was refused."
+        "text": "Rest and maximum-hour rules deserve plain-language decisions, tested on real historical rosters. Minimum rest between shifts, limits on consecutive days, and weekly hour ceilings are protections, not inconveniences, and they interact: a late finish followed by an early start may satisfy each rule in isolation and still exhaust a team.[[1]] Document each rule, test it on the busiest historical week, and be able to explain why a requested shift was refused."
       },
       {
         "type": "p",
@@ -3558,7 +3657,7 @@
       },
       {
         "type": "p",
-        "text": "How should shift swaps be handled? Through a single in-system route: an employee offers or requests, the system re-checks qualification, rest, and hours for both people, a manager approves where the design requires it, and both employees are notified of the confirmed result. Email and message-thread swaps recreate the roster outside the record."
+        "text": "How should shift swaps be handled? Through a single in-system route: an employee offers or requests, the system re-checks qualification, rest, and hours for both people, a manager approves where the design requires it, and both employees are notified of the confirmed result. Email and message-thread swaps recreate the roster outside the record.[[3]]"
       },
       {
         "type": "p",
@@ -3637,6 +3736,15 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Your guide to the Employment Standards Act](https://www.ontario.ca/document/your-guide-employment-standards-act-0) — Government of Ontario",
+          "[Federal labour standards](https://www.canada.ca/en/services/jobs/workplace/federal-labour-standards.html) — Employment and Social Development Canada",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM"
+        ]
       }
     ]
   },
@@ -3713,7 +3821,7 @@
       },
       {
         "type": "p",
-        "text": "Begin with an inventory of how time is actually worked, gathered from schedules, payroll practice, and supervisors — not from the policy document alone. Capture the patterns that repeat: standard weeks, rotating shifts, part-time arrangements, seasonal peaks, and informal practices such as a supervisor adjusting time after an outage. Each pattern needs an explicit answer for start and end, breaks paid or unpaid, rounding, grace periods at shift edges, and when overtime begins."
+        "text": "Begin with an inventory of how time is actually worked, gathered from schedules, payroll practice, and supervisors — not from the policy document alone. Capture the patterns that repeat: standard weeks, rotating shifts, part-time arrangements, seasonal peaks, and informal practices such as a supervisor adjusting time after an outage. Each pattern needs an explicit answer for start and end, breaks paid or unpaid, rounding, grace periods at shift edges, and when overtime begins.[[2]]"
       },
       {
         "type": "p",
@@ -3771,7 +3879,7 @@
       },
       {
         "type": "p",
-        "text": "Parallel running is the decisive proof. Run old and new methods together for at least one full pay period and reconcile outcomes employee by employee: hours by type, overtime, and pay elements. The approach in [parallel testing beyond payroll](/blog/parallel-testing-beyond-payroll) applies directly — define in advance what counts as an explained difference, such as a deliberate rule change, versus a defect. A difference nobody can explain is a stop signal for go-live."
+        "text": "Parallel running is the decisive proof. Run old and new methods together for at least one full pay period and reconcile outcomes employee by employee: hours by type, overtime, and pay elements.[[3]] The approach in [parallel testing beyond payroll](/blog/parallel-testing-beyond-payroll) applies directly — define in advance what counts as an explained difference, such as a deliberate rule change, versus a defect. A difference nobody can explain is a stop signal for go-live."
       },
       {
         "type": "p",
@@ -3839,7 +3947,7 @@
       },
       {
         "type": "p",
-        "text": "How should rounding work? With a single documented rule, applied consistently, whose effect has been tested on real historical time before go-live. The team must be able to explain it plainly, and it must comply with the employment standards in each jurisdiction — take local advice where the rule is in doubt."
+        "text": "How should rounding work? With a single documented rule, applied consistently, whose effect has been tested on real historical time before go-live. The team must be able to explain it plainly, and it must comply with the employment standards in each jurisdiction — take local advice where the rule is in doubt.[[1]]"
       },
       {
         "type": "p",
@@ -3922,6 +4030,15 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Your guide to the Employment Standards Act](https://www.ontario.ca/document/your-guide-employment-standards-act-0) — Government of Ontario",
+          "[Federal labour standards](https://www.canada.ca/en/services/jobs/workplace/federal-labour-standards.html) — Employment and Social Development Canada",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM"
+        ]
       }
     ]
   },
@@ -3953,7 +4070,7 @@
       },
       {
         "type": "p",
-        "text": "Every other user group mainly completes its own tasks. Managers complete other people's tasks as well. One manager with a full approval queue can delay leave, overtime, and data changes for an entire team, visibly. Managers also see more sensitive information than employees do, so a visibility error is a privacy incident waiting for the wrong screen."
+        "text": "Every other user group mainly completes its own tasks. Managers complete other people's tasks as well. One manager with a full approval queue can delay leave, overtime, and data changes for an entire team, visibly. Managers also see more sensitive information than employees do, so a visibility error is a privacy incident waiting for the wrong screen.[[2]]"
       },
       {
         "type": "p",
@@ -3998,7 +4115,7 @@
       },
       {
         "type": "p",
-        "text": "Start with an inventory of manager tasks, not the vendor feature list. View tasks include team calendars, balances, schedules, and request status. Decision tasks include approving time off, overtime, and data changes. A smaller set of direct actions — confirming a schedule change, for example — may take effect without a second reviewer. Each category deserves its own control: a wrong view exposes data, a wrong approval commits the organisation, and a wrong direct action may be hard to reverse."
+        "text": "Start with an inventory of manager tasks, not the vendor feature list. View tasks include team calendars, balances, schedules, and request status. Decision tasks include approving time off, overtime, and data changes.[[1]] A smaller set of direct actions — confirming a schedule change, for example — may take effect without a second reviewer. Each category deserves its own control: a wrong view exposes data, a wrong approval commits the organisation, and a wrong direct action may be hard to reverse."
       },
       {
         "type": "p",
@@ -4132,7 +4249,7 @@
       },
       {
         "type": "p",
-        "text": "What should managers be able to see in the first release? Their current team's requests, calendars, balances, and request status — what the decisions in scope require — and nothing beyond their team. Widen visibility only when a decision genuinely requires it."
+        "text": "What should managers be able to see in the first release? Their current team's requests, calendars, balances, and request status — what the decisions in scope require — and nothing beyond their team.[[1]] Widen visibility only when a decision genuinely requires it."
       },
       {
         "type": "p",
@@ -4219,6 +4336,14 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM",
+          "[Privacy Framework](https://www.nist.gov/privacy-framework) — NIST",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM"
+        ]
       }
     ]
   },
@@ -4295,7 +4420,7 @@
       },
       {
         "type": "p",
-        "text": "Start with an inventory, not the feature list. Common view tasks include pay statements, schedules, and balances. Common change tasks include addresses, bank details, and time-off requests. Each category deserves a separate decision: viewing a wrong balance causes frustration, while changing bank details without control risks fraud and a missed pay day."
+        "text": "Start with an inventory, not the feature list. Common view tasks include pay statements, schedules, and balances. Common change tasks include addresses, bank details, and time-off requests.[[1]] Each category deserves a separate decision: viewing a wrong balance causes frustration, while changing bank details without control risks fraud and a missed pay day."
       },
       {
         "type": "p",
@@ -4333,7 +4458,7 @@
       },
       {
         "type": "p",
-        "text": "Self-service widens the user base from dozens of trained staff to the entire workforce, so identity design cannot be an afterthought. Decide how employees sign in, how a forgotten credential is recovered without a help-desk bottleneck, and what extra verification protects sensitive changes such as bank details. Session behaviour on shared devices — common in warehouses, stores, and plants — needs an explicit rule: short timeouts, no saved credentials, and a sign-out that actually ends the session."
+        "text": "Self-service widens the user base from dozens of trained staff to the entire workforce, so identity design cannot be an afterthought. Decide how employees sign in, how a forgotten credential is recovered without a help-desk bottleneck, and what extra verification protects sensitive changes such as bank details.[[2]] Session behaviour on shared devices — common in warehouses, stores, and plants — needs an explicit rule: short timeouts, no saved credentials, and a sign-out that actually ends the session.[[3]]"
       },
       {
         "type": "p",
@@ -4341,7 +4466,7 @@
       },
       {
         "type": "p",
-        "text": "Accessibility and language are access issues too. The portal must work on the phones employees actually own, in the languages the workforce uses — in Canada, English and French for many employers — and with assistive technology. Deskless workers may have no work email and no desk; their invitation, training, and support must be designed for that reality, not adapted as an exception. New joiners meet the system here first, which connects rollout design to [onboarding module implementation](/blog/onboarding-module-implementation): a good first login during preboarding sets the habit the rollout depends on."
+        "text": "Accessibility and language are access issues too. The portal must work on the phones employees actually own, in the languages the workforce uses — in Canada, English and French for many employers — and with assistive technology. Deskless workers may have no work email and no desk; their invitation, training, and support must be designed for that reality, not adapted as an exception. New joiners meet the system here first, which connects rollout design to [onboarding module implementation](/blog/onboarding-module-implementation): a good first login during preboarding sets the habit the rollout depends on.[[4]]"
       },
       {
         "type": "h2",
@@ -4515,6 +4640,15 @@
               }
             ]
           }
+        ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM",
+          "[The Personal Information Protection and Electronic Documents Act (PIPEDA)](https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/) — Office of the Privacy Commissioner of Canada",
+          "[Privacy Framework](https://www.nist.gov/privacy-framework) — NIST",
+          "[Complete Employee Onboarding Guide](https://www.shrm.org/topics-tools/topics/onboarding) — SHRM"
         ]
       }
     ]
