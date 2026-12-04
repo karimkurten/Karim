@@ -29162,7 +29162,7 @@
       },
       {
         "type": "p",
-        "text": "The WBS enforces the 100% rule: the children of any element must account for all of that element's work — nothing in scope left out, nothing duplicated. This is where amateur plans fail quietly: data cleansing estimated at zero because \"the client handles data,\" hypercare staffing forgotten until go-live week. Walking the breakdown with every workstream lead and asking \"what's missing\" is the cheapest quality control the project will ever buy."
+        "text": "The WBS enforces the 100% rule: the children of any element must account for all of that element's work — nothing in scope left out, nothing duplicated.[[1]] This is where amateur plans fail quietly: data cleansing estimated at zero because \"the client handles data,\" hypercare staffing forgotten until go-live week. Walking the breakdown with every workstream lead and asking \"what's missing\" is the cheapest quality control the project will ever buy."
       },
       {
         "type": "h2",
@@ -29192,7 +29192,7 @@
       },
       {
         "type": "p",
-        "text": "Once dependencies are set, the schedule reveals its critical path: the longest chain of dependent work, which determines the earliest the project can finish. Everything off the path has float — slack that absorbs delay without moving the end date. This is the single most useful thing a schedule produces: crashing a non-critical task buys nothing, while a two-week delay on the critical path moves go-live by two weeks, full stop. Recompute it every status cycle — the path shifts as work progresses."
+        "text": "Once dependencies are set, the schedule reveals its critical path: the longest chain of dependent work, which determines the earliest the project can finish.[[1]] Everything off the path has float — slack that absorbs delay without moving the end date. This is the single most useful thing a schedule produces: crashing a non-critical task buys nothing, while a two-week delay on the critical path moves go-live by two weeks, full stop. Recompute it every status cycle — the path shifts as work progresses."
       },
       {
         "type": "img",
@@ -29218,7 +29218,7 @@
       },
       {
         "type": "p",
-        "text": "Some dates do not negotiate. Payroll cycles are the classic immovable constraint: in a cross-border US/Canada deployment, for example, parallel payroll testing must align with both countries' processing calendars, and a missed parallel run cannot simply happen \"next week\" — the next window is a full cycle away. Year-end is a hard blackout for most payroll go-lives; fiscal boundaries, benefits enrollment, and union contract dates can each pin a go-live window shut."
+        "text": "Some dates do not negotiate. Payroll cycles are the classic immovable constraint: in a cross-border US/Canada deployment, for example, parallel payroll testing must align with both countries' processing calendars, and a missed parallel run cannot simply happen \"next week\" — the next window is a full cycle away.[[3]] Year-end is a hard blackout for most payroll go-lives; fiscal boundaries, benefits enrollment, and union contract dates can each pin a go-live window shut."
       },
       {
         "type": "p",
@@ -29367,8 +29367,16 @@
           "Place milestones at every phase boundary with gate criteria from the delivery methodology.",
           "Map dependencies honestly, find the critical path, and protect it.",
           "Load named resources against real calendars and anchor to the payroll cycle — see the go-live checklist for cutover detail.",
-          "Baseline with steering approval, link risks to your risk register, and review the full journey.",
+          "Baseline with steering approval, link risks to your risk register, and review the full journey.[[2]]",
           "If you want to build a career on delivery work like this, read [How to Build a Career in HCM and Implementation Consulting](/blog/building-a-career-in-hcm-implementation-consulting) — the roles, skills, and certifications behind a durable implementation career."
+        ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM",
+          "[What is risk management?](https://www.apm.org.uk/resources/what-is-project-management/what-is-risk-management/) — APM",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency"
         ]
       }
     ]
@@ -29721,7 +29729,7 @@
       },
       {
         "type": "p",
-        "text": "Fit-gap sits between requirements and detailed design. It needs three inputs to be worth running. First, a requirements baseline that is precise enough to compare against something — vague requirements (\"the system should handle approvals\") cannot be matched to capabilities and will produce false fits. Second, an honest understanding of the system's standard capabilities, demonstrated rather than asserted: if the capability has not been shown working, it is not a fit yet. Third, decision-makers in the room — people authorized to change a process or approve a customization, not just describe one."
+        "text": "Fit-gap sits between requirements and detailed design. It needs three inputs to be worth running. First, a requirements baseline that is precise enough to compare against something — vague requirements (\"the system should handle approvals\") cannot be matched to capabilities and will produce false fits.[[1]] Second, an honest understanding of the system's standard capabilities, demonstrated rather than asserted: if the capability has not been shown working, it is not a fit yet. Third, decision-makers in the room — people authorized to change a process or approve a customization, not just describe one."
       },
       {
         "type": "p",
@@ -29729,7 +29737,7 @@
       },
       {
         "type": "p",
-        "text": "One scheduling note from experience: separate jurisdiction-specific sessions when the project spans the US and Canada. Payroll rules, statutory deductions, and leave entitlements differ enough that mixing jurisdictions in one fit-gap session doubles the discussion time and halves the decision quality."
+        "text": "One scheduling note from experience: separate jurisdiction-specific sessions when the project spans the US and Canada. Payroll rules, statutory deductions, and leave entitlements differ enough[[2]] that mixing jurisdictions in one fit-gap session doubles the discussion time and halves the decision quality."
       },
       {
         "type": "h2",
@@ -29816,7 +29824,7 @@
       },
       {
         "type": "p",
-        "text": "Statutory payroll rules, labor-law obligations, audit and segregation-of-duties requirements — these are non-negotiable and justify investment. A tax calculation that must be exact is not the same category as a preferred report layout."
+        "text": "Statutory payroll rules, labor-law obligations, audit and segregation-of-duties requirements — these are non-negotiable and justify investment.[[3]] A tax calculation that must be exact is not the same category as a preferred report layout."
       },
       {
         "type": "h3",
@@ -30015,6 +30023,14 @@
           "Build traceability from the gap log into configuration and UAT scripts.",
           "Govern scope through the log — and for the full journey, see The Complete Guide to HCM Implementation."
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Business Analysis Global Standards of Practice](https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/) — IIBA",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency",
+          "[labour standards](https://www.canada.ca/en/employment-social-development/services/labour-standards.html) — Employment and Social Development Canada"
+        ]
       }
     ]
   },
@@ -30053,7 +30069,7 @@
       },
       {
         "type": "p",
-        "text": "Capture happens in facilitated discovery workshops: small groups, process by process, walked end to end from trigger to outcome, with the people who do the work in the room. The facilitator keeps asking \"and then what happens?\" until the process is genuinely complete — noting every manual step, duplicate entry, and \"we wait\" moment."
+        "text": "Capture happens in facilitated discovery workshops: small groups, process by process, walked end to end from trigger to outcome, with the people who do the work in the room.[[1]] The facilitator keeps asking \"and then what happens?\" until the process is genuinely complete — noting every manual step, duplicate entry, and \"we wait\" moment."
       },
       {
         "type": "h2",
@@ -30180,7 +30196,7 @@
       },
       {
         "type": "p",
-        "text": "Close with validation: read the map back to the room, walk it end to end, and ask, \"if the system worked exactly like this, would it handle your hardest case?\" Then get formal sign-off within days, not weeks. Stale maps lose authority; sign-off turns the map into a design commitment the whole project builds against."
+        "text": "Close with validation: read the map back to the room, walk it end to end, and ask, \"if the system worked exactly like this, would it handle your hardest case?\" Then get formal sign-off within days, not weeks. Stale maps lose authority; sign-off turns the map into a design commitment the whole project builds against.[[2]]"
       },
       {
         "type": "h2",
@@ -30188,7 +30204,7 @@
       },
       {
         "type": "p",
-        "text": "Maps earn their cost through reuse. In design, every configuration decision traces to a step on a map. In data migration, the maps reveal which data each process actually needs — the input the migration plan depends on. In testing, every branch, exception path, and handoff becomes a script; UAT coverage can be measured directly against the maps, which is why UAT planning should start from them. In training, the swimlanes become role curricula. In hypercare, \"which step on the map failed?\" is the fastest diagnostic question you can ask. After go-live, the maps anchor continuous improvement. Maps filed away after design are a sunk cost; maps referenced in every phase are project infrastructure."
+        "text": "Maps earn their cost through reuse. In design, every configuration decision traces to a step on a map. In data migration, the maps reveal which data each process actually needs — the input the migration plan depends on. In testing, every branch, exception path, and handoff becomes a script; UAT coverage can be measured directly against the maps, which is why UAT planning should start from them.[[3]] In training, the swimlanes become role curricula. In hypercare, \"which step on the map failed?\" is the fastest diagnostic question you can ask. After go-live, the maps anchor continuous improvement. Maps filed away after design are a sunk cost; maps referenced in every phase are project infrastructure."
       },
       {
         "type": "img",
@@ -30350,6 +30366,14 @@
           "Design with decisions attached. Every step earns its place; link mapping-surfaced risks to your risk register.",
           "Carry the maps forward into configuration, data migration, UAT, training, and the go-live checklist. For the full journey, see The Complete Guide to HCM Implementation."
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Business Analysis Global Standards of Practice](https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/) — IIBA",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM",
+          "[ISTQB Glossary](https://glossary.istqb.org/en_US/term/acceptance-testing) — ISTQB"
+        ]
       }
     ]
   },
@@ -30372,7 +30396,7 @@
       },
       {
         "type": "p",
-        "text": "As a PMI-certified Risk Management Professional (RMP) leading enterprise HCM implementations, I treat risk management as the operating system of the project, not a document produced at kickoff and forgotten. This is the framework I use."
+        "text": "As a PMI-certified Risk Management Professional (RMP) leading enterprise HCM implementations, I treat risk management as the operating system of the project, not a document produced at kickoff and forgotten. This is the framework I use.[[2]]"
       },
       {
         "type": "img",
@@ -30566,7 +30590,7 @@
       },
       {
         "type": "p",
-        "text": "Put risks first on the steering agenda. When risks go last, they get the leftover five minutes, and the register becomes theater. For the enterprise-wide treatment — risk appetite, reserves, quantitative analysis, and governance — see [the complete guide to risk management for enterprise implementations](/blog/risk-management-for-enterprise-implementations)."
+        "text": "Put risks first on the steering agenda. When risks go last, they get the leftover five minutes, and the register becomes theater.[[3]] For the enterprise-wide treatment — risk appetite, reserves, quantitative analysis, and governance — see [the complete guide to risk management for enterprise implementations](/blog/risk-management-for-enterprise-implementations)."
       },
       {
         "type": "h2",
@@ -30606,7 +30630,7 @@
       },
       {
         "type": "p",
-        "text": "The continuous practice of identifying, assessing, planning responses for, and monitoring the uncertainties that could derail the rollout — from scope creep and data quality to resource constraints and cutover failures."
+        "text": "The continuous practice of identifying, assessing, planning responses for, and monitoring the uncertainties that could derail the rollout — from scope creep and data quality to resource constraints and cutover failures.[[1]]"
       },
       {
         "type": "h3",
@@ -30647,6 +30671,14 @@
       {
         "type": "p",
         "text": "Get the companion Implementation Risk Register Template (Oct 7). Read the Complete Guide to HCM Implementation for the full delivery picture. Planning a rollout or rescuing one? contact Karim."
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is risk management?](https://www.apm.org.uk/resources/what-is-project-management/what-is-risk-management/) — APM",
+          "[Enterprise Risk Management](https://www.coso.org/guidance-erm) — COSO",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM"
+        ]
       }
     ]
   },
@@ -31403,7 +31435,7 @@
       },
       {
         "type": "p",
-        "text": "A risk stays open until its mitigation is verified — the parallel run reconciled, the training completed, the freeze held. \"Plan in progress\" is not \"mitigated.\" This register is one instrument in the wider discipline covered by [the complete guide to risk management for enterprise implementations](/blog/risk-management-for-enterprise-implementations)."
+        "text": "A risk stays open until its mitigation is verified — the parallel run reconciled, the training completed, the freeze held.[[1]] \"Plan in progress\" is not \"mitigated.\" This register is one instrument in the wider discipline covered by [the complete guide to risk management for enterprise implementations](/blog/risk-management-for-enterprise-implementations)."
       },
       {
         "type": "h2",
@@ -31428,7 +31460,7 @@
       },
       {
         "type": "p",
-        "text": "Risk statements, category, probability/impact scores, named owner, response plan, trigger, and status — reviewed on a fixed cadence."
+        "text": "Risk statements, category, probability/impact scores, named owner, response plan, trigger, and status — reviewed on a fixed cadence.[[2]]"
       },
       {
         "type": "h3",
@@ -31444,7 +31476,7 @@
       },
       {
         "type": "p",
-        "text": "Named individuals, never \"the team.\" The project manager maintains the register; owners execute responses."
+        "text": "Named individuals, never \"the team.\" The project manager maintains the register; owners execute responses.[[3]]"
       },
       {
         "type": "h3",
@@ -31461,6 +31493,14 @@
       {
         "type": "p",
         "text": "Continue to HCM Implementation Risk Management Framework · What Should a Risk Register Contain? · or contact Karim."
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is risk management?](https://www.apm.org.uk/resources/what-is-project-management/what-is-risk-management/) — APM",
+          "[Enterprise Risk Management](https://www.coso.org/guidance-erm) — COSO",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM"
+        ]
       }
     ]
   },
@@ -31872,7 +31912,7 @@
       },
       {
         "type": "p",
-        "text": "For cross-border implementations, run jurisdiction-specific breakouts. Ontario overtime rules (overtime after 44 hours per week under provincial employment standards) and US federal rules (overtime after 40 hours under the FLSA) should not be designed in the same conversation — separate the sessions, then reconcile the shared processes."
+        "text": "For cross-border implementations, run jurisdiction-specific breakouts. Ontario overtime rules (overtime after 44 hours per week under provincial employment standards)[[1]] and US federal rules (overtime after 40 hours under the FLSA) should not be designed in the same conversation — separate the sessions, then reconcile the shared processes."
       },
       {
         "type": "h2",
@@ -31988,7 +32028,7 @@
       },
       {
         "type": "p",
-        "text": "Workshops are the primary technique within requirements gathering: the sessions where requirements are surfaced, debated, and agreed. Requirements gathering also includes document review, stakeholder interviews, and fit-gap analysis."
+        "text": "Workshops are the primary technique within requirements gathering: the sessions where requirements are surfaced, debated, and agreed.[[2]] Requirements gathering also includes document review, stakeholder interviews, and fit-gap analysis."
       },
       {
         "type": "h2",
@@ -31997,6 +32037,14 @@
       {
         "type": "p",
         "text": "Continue to Requirements Gathering for HCM Implementation, Current-State vs Future-State Process Mapping, Fit-Gap Analysis in HCM Projects, or contact Karim."
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Your guide to the Employment Standards Act](https://www.ontario.ca/document/your-guide-employment-standards-act-0) — Government of Ontario",
+          "[Business Analysis Global Standards of Practice](https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/) — IIBA",
+          "[labour standards](https://www.canada.ca/en/employment-social-development/services/labour-standards.html) — Employment and Social Development Canada"
+        ]
       }
     ]
   },
@@ -33436,7 +33484,7 @@
       },
       {
         "type": "p",
-        "text": "Change isn't the enemy — uncontrolled change is. A structured change control process ensures that any proposed additions or modifications are evaluated and approved before they're acted upon. Here's how to set it up:"
+        "text": "Change isn't the enemy — uncontrolled change is. A structured change control process ensures that any proposed additions or modifications are evaluated and approved before they're acted upon.[[1]] Here's how to set it up:"
       },
       {
         "type": "ul",
@@ -33485,7 +33533,7 @@
           "Track Milestones — use Asana, Jira, or MS Project to ensure you're hitting key deadlines.",
           "Review Deliverables — compare outputs against the original scope.",
           "Hold Check-Ins — schedule weekly or bi-weekly reviews to catch issues early.",
-          "Leverage Metrics — tools like Earned Value Management (EVM) can quantify performance and flag deviations."
+          "Leverage Metrics — tools like Earned Value Management (EVM) can quantify performance and flag deviations.[[2]]"
         ]
       },
       {
@@ -33521,6 +33569,14 @@
         "type": "quote",
         "text": "Take a hard look at your current projects. Are there signs of scope creep? Don't wait for it to escalate. Your next project win starts with saying \"no\" to creep and \"yes\" to control.",
         "cite": "Karim Chaouki"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM",
+          "[What is risk management?](https://www.apm.org.uk/resources/what-is-project-management/what-is-risk-management/) — APM",
+          "[Business Analysis Global Standards of Practice](https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/) — IIBA"
+        ]
       }
     ]
   },
@@ -33550,7 +33606,7 @@
       },
       {
         "type": "p",
-        "text": "Every successful project starts with clarity. As a PM, your first task is to understand why the project exists and what it aims to achieve. A 2023 PMI report found that 37% of project failures stem from unclear objectives. Meet with stakeholders early to define goals, deliverables, and success criteria. Use tools like a project charter to document the scope and refer to it often to avoid scope creep."
+        "text": "Every successful project starts with clarity. As a PM, your first task is to understand why the project exists and what it aims to achieve. A 2023 PMI report found that 37% of project failures stem from unclear objectives. Meet with stakeholders early to define goals, deliverables, and success criteria. Use tools like a project charter to document the scope and refer to it often to avoid scope creep.[[1]]"
       },
       {
         "type": "p",
@@ -33562,7 +33618,7 @@
       },
       {
         "type": "p",
-        "text": "Communication is the backbone of project management. A Standish Group study revealed that 56% of project failures are linked to poor communication. As a PM, you must ensure everyone — team members, stakeholders, and clients — is on the same page. Use tools like Slack, Microsoft Teams, or Asana for real-time updates, and establish regular check-ins, such as weekly status meetings or daily stand-ups."
+        "text": "Communication is the backbone of project management. A Standish Group study revealed that 56% of project failures are linked to poor communication. As a PM, you must ensure everyone — team members, stakeholders, and clients — is on the same page. Use tools like Slack, Microsoft Teams, or Asana for real-time updates, and establish regular check-ins, such as weekly status meetings or daily stand-ups.[[3]]"
       },
       {
         "type": "p",
@@ -33586,7 +33642,7 @@
       },
       {
         "type": "p",
-        "text": "No project is risk-free. A 2022 study by KPMG found that 69% of project managers who proactively manage risks deliver successful outcomes, compared to 43% who don't. Conduct a risk assessment early, identifying potential issues like budget overruns, resource shortages, or technical failures. Create a risk register to track these and develop mitigation plans."
+        "text": "No project is risk-free. A 2022 study by KPMG found that 69% of project managers who proactively manage risks deliver successful outcomes, compared to 43% who don't. Conduct a risk assessment early, identifying potential issues like budget overruns, resource shortages, or technical failures. Create a risk register to track these and develop mitigation plans.[[2]]"
       },
       {
         "type": "p",
@@ -33687,6 +33743,14 @@
       {
         "type": "p",
         "text": "Becoming a successful project manager is a journey of continuous improvement. By clarifying objectives, communicating effectively, managing time and risks, fostering team collaboration, leveraging data, and staying adaptable, you can master the role. With 70% of organizations prioritizing project management skills in 2025 (PMI), your ability to lead with confidence will set you apart. Start small, learn from each project, and watch your success rate soar."
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM",
+          "[What is risk management?](https://www.apm.org.uk/resources/what-is-project-management/what-is-risk-management/) — APM",
+          "[Scrum Guide](https://scrumguides.org/scrum-guide.html) — Scrum Guides"
+        ]
       }
     ]
   },
@@ -33723,7 +33787,7 @@
       },
       {
         "type": "p",
-        "text": "AI's value in HCM lies in its ability to automate repetitive tasks, reduce human error, and provide predictive analytics that empower proactive decision-making. For time tracking, AI can detect anomalies and streamline reporting. In payroll, it automates complex calculations and ensures compliance. For workforce management, AI enables predictive scheduling and talent optimization."
+        "text": "AI's value in HCM lies in its ability to automate repetitive tasks, reduce human error, and provide predictive analytics that empower proactive decision-making. For time tracking, AI can detect anomalies and streamline reporting. In payroll, it automates complex calculations and ensures compliance. For workforce management, AI enables predictive scheduling and talent optimization.[[3]]"
       },
       {
         "type": "h2",
@@ -33793,7 +33857,7 @@
       },
       {
         "type": "p",
-        "text": "Track KPIs: processing time, error rates, compliance accuracy, schedule adherence, turnover rates. Use Tableau or Power BI dashboards. Conduct quarterly reviews. Audit AI systems for bias using Fairlearn or AI Fairness 360. A 2024 EY survey found 60% of organizations lack robust AI governance frameworks."
+        "text": "Track KPIs: processing time, error rates, compliance accuracy, schedule adherence, turnover rates. Use Tableau or Power BI dashboards. Conduct quarterly reviews. Audit AI systems for bias using Fairlearn or AI Fairness 360.[[1]] A 2024 EY survey found 60% of organizations lack robust AI governance frameworks."
       },
       {
         "type": "h3",
@@ -33801,7 +33865,7 @@
       },
       {
         "type": "p",
-        "text": "Balance automation with human judgment. 50% of employees fear job displacement due to AI (Deloitte 2024). Communicate AI's role as augmenting, not replacing, human work. Involve employees through focus groups and feedback surveys."
+        "text": "Balance automation with human judgment. 50% of employees fear job displacement due to AI (Deloitte 2024). Communicate AI's role as augmenting, not replacing, human work.[[2]] Involve employees through focus groups and feedback surveys."
       },
       {
         "type": "h2",
@@ -33840,6 +33904,14 @@
       {
         "type": "p",
         "text": "AI is no longer a futuristic concept — it's a practical, transformative force reshaping HCM today. By automating repetitive tasks, enhancing accuracy, and delivering predictive insights, AI empowers organizations to optimize time tracking, payroll, and workforce management. Start with a clear vision, choose the right tools, upskill your teams, and prioritize human-centric strategies to ensure long-term success."
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) — NIST",
+          "[AI Principles Overview](https://oecd.ai/en/ai-principles) — OECD",
+          "[Artificial Intelligence in the Workplace](https://www.shrm.org/topics-tools/topics/artificial-intelligence-in-the-workplace) — SHRM"
+        ]
       }
     ]
   },
@@ -33905,7 +33977,7 @@
       },
       {
         "type": "p",
-        "text": "Using multiple cloud providers can help mitigate the risk of a single point of failure. If one provider experiences an outage, your services can continue running on another provider's infrastructure. Ensure applications and data are designed to be interoperable and portable across different cloud environments."
+        "text": "Using multiple cloud providers can help mitigate the risk of a single point of failure. If one provider experiences an outage, your services can continue running on another provider's infrastructure.[[2]] Ensure applications and data are designed to be interoperable and portable across different cloud environments."
       },
       {
         "type": "h2",
@@ -33913,7 +33985,7 @@
       },
       {
         "type": "p",
-        "text": "Conduct regular security audits to identify and address vulnerabilities. This includes penetration testing and code reviews. Implement a multi-layered security approach that includes firewalls, intrusion detection/prevention systems (IDS/IPS), and regular patch management."
+        "text": "Conduct regular security audits to identify and address vulnerabilities.[[1]] This includes penetration testing and code reviews. Implement a multi-layered security approach that includes firewalls, intrusion detection/prevention systems (IDS/IPS), and regular patch management."
       },
       {
         "type": "h2",
@@ -33921,7 +33993,7 @@
       },
       {
         "type": "p",
-        "text": "Post-Incident Reviews: Conduct thorough post-incident reviews after any outage to identify root causes and implement corrective actions. This helps prevent recurrence and improves overall system resilience."
+        "text": "Post-Incident Reviews: Conduct thorough post-incident reviews after any outage to identify root causes and implement corrective actions. This helps prevent recurrence and improves overall system resilience.[[3]]"
       },
       {
         "type": "p",
@@ -33942,6 +34014,14 @@
       {
         "type": "p",
         "text": "The recent global IT outages serve as a stark reminder of the vulnerabilities in our interconnected world. By investing in robust infrastructure, implementing comprehensive monitoring, developing disaster recovery plans, adopting a multi-cloud strategy, enhancing cybersecurity, fostering a culture of continuous improvement, and engaging effectively with vendors and partners, organizations can significantly mitigate the risk of outages and ensure uninterrupted service delivery."
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Cybersecurity Framework](https://www.nist.gov/cyberframework) — NIST",
+          "[SP 800-145, The NIST Definition of Cloud Computing](https://csrc.nist.gov/pubs/sp/800/145/final) — NIST CSRC",
+          "[Home Page](https://www.cisa.gov/) — CISA"
+        ]
       }
     ]
   },
@@ -33967,7 +34047,7 @@
       },
       {
         "type": "p",
-        "text": "One of the most common frauds is identity theft, where criminals use stolen personal information to open credit cards or bank accounts. Online scams, such as phishing and smishing, are also on the rise. Phishing involves sending emails pretending to be from a legitimate company in order to get personal information. Smishing involves sending text messages with malicious links, also with the intention of stealing personal information."
+        "text": "One of the most common frauds is identity theft, where criminals use stolen personal information to open credit cards or bank accounts. Online scams, such as phishing and smishing, are also on the rise. Phishing involves sending emails pretending to be from a legitimate company in order to get personal information. Smishing involves sending text messages with malicious links, also with the intention of stealing personal information.[[1]]"
       },
       {
         "type": "p",
@@ -33979,7 +34059,7 @@
       },
       {
         "type": "p",
-        "text": "Before making any purchase, do research to ensure that the business is legitimate and that the product or service is genuine. Look for customer reviews and ratings, and read the company's terms and conditions."
+        "text": "Before making any purchase, do research to ensure that the business is legitimate and that the product or service is genuine. Look for customer reviews and ratings, and read the company's terms and conditions.[[2]]"
       },
       {
         "type": "h2",
@@ -34011,7 +34091,7 @@
       },
       {
         "type": "p",
-        "text": "Be sure to only use secure payment methods and don't provide payment information to untrusted sources. Also, beware of any suspicious requests for cash or payment through gift cards."
+        "text": "Be sure to only use secure payment methods and don't provide payment information to untrusted sources. Also, beware of any suspicious requests for cash or payment through gift cards.[[1]]"
       },
       {
         "type": "h2",
@@ -34024,6 +34104,14 @@
       {
         "type": "p",
         "text": "By following these steps and sharing them with your community, you can minimize the risk to be scammed and help fight these criminals."
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Canadian Anti-Fraud Centre](https://www.antifraudcentre-centreantifraude.ca/index-eng.htm) — Canadian Anti-Fraud Centre",
+          "[Your rights under the Consumer Protection Act](https://www.ontario.ca/page/your-rights-under-consumer-protection-act) — Government of Ontario",
+          "[The Personal Information Protection and Electronic Documents Act (PIPEDA)](https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/) — Office of the Privacy Commissioner of Canada"
+        ]
       }
     ]
   },
@@ -34057,7 +34145,7 @@
       },
       {
         "type": "p",
-        "text": "The first challenge will be the implementation of a comprehensive AML and KYC (Know Your Customer) framework. Currently, most institutional investors have a very poor understanding of cryptos. Therefore, there are a lot of challenges from an AML perspective. There is also a huge need for competent KYC/AML teams and experts. KYC/AML specialists can help both crypto exchanges and investors comply with AML and KYC laws. With the right combination of legal expertise and technological know-how, KYC/AML teams can also try to use artificial intelligence to automate the whole process."
+        "text": "The first challenge will be the implementation of a comprehensive AML and KYC (Know Your Customer) framework. Currently, most institutional investors have a very poor understanding of cryptos. Therefore, there are a lot of challenges from an AML perspective. There is also a huge need for competent KYC/AML teams and experts. KYC/AML specialists can help both crypto exchanges and investors comply with AML and KYC laws.[[1]] With the right combination of legal expertise and technological know-how, KYC/AML teams can also try to use artificial intelligence to automate the whole process."
       },
       {
         "type": "h2",
@@ -34065,7 +34153,7 @@
       },
       {
         "type": "p",
-        "text": "Another challenge will be the need for a better understanding of the digital footprint. Right now, most people just use their Coinbase or their account to buy and sell cryptos. They do not realize all the information that these companies have on them. Even if the person uses a third-party service, the exchange has the right to share their information with the government. With the right digital footprint, KYC/AML teams can track down and investigate suspicious activity."
+        "text": "Another challenge will be the need for a better understanding of the digital footprint. Right now, most people just use their Coinbase or their account to buy and sell cryptos. They do not realize all the information that these companies have on them. Even if the person uses a third-party service, the exchange has the right to share their information with the government.[[2]] With the right digital footprint, KYC/AML teams can track down and investigate suspicious activity."
       },
       {
         "type": "h2",
@@ -34073,7 +34161,7 @@
       },
       {
         "type": "p",
-        "text": "KYC/AML teams will also need to focus on monitoring transactions and activities. Most exchanges only let you buy cryptos with US dollars. This means that they will have to look at a lot of transactions. Therefore, it is important for exchanges to have robust compliance tools and procedures. Moreover, compliance teams need to work closely with auditors and regulators. An AML team can help with this by tracking down and investigating any suspicious activity."
+        "text": "KYC/AML teams will also need to focus on monitoring transactions and activities. Most exchanges only let you buy cryptos with US dollars. This means that they will have to look at a lot of transactions. Therefore, it is important for exchanges to have robust compliance tools and procedures.[[3]] Moreover, compliance teams need to work closely with auditors and regulators. An AML team can help with this by tracking down and investigating any suspicious activity."
       },
       {
         "type": "h2",
@@ -34090,6 +34178,14 @@
       {
         "type": "p",
         "text": "Cryptocurrencies are here to stay. However, they are not going to be accepted everywhere. It is important to understand the challenges that come with using cryptos. KYC/AML teams will have to work harder to keep the ecosystem safe and compliant with government regulations. For the full programme picture behind these challenges — governance, customer due diligence, transaction monitoring, and reporting — see [The Complete Guide to Anti-Money Laundering and Financial Crime Prevention](/blog/complete-guide-aml-financial-crime-prevention)."
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Obligations and guidance](https://fintrac-canafe.canada.ca/guidance-directives/guidance-directives-eng) — FINTRAC",
+          "[Reporting large virtual currency transactions to FINTRAC](https://fintrac-canafe.canada.ca/guidance-directives/transaction-operation/lvctr/lvctr-eng) — FINTRAC",
+          "[Compliance program requirements](https://fintrac-canafe.canada.ca/guidance-directives/compliance-conformite/Guide4/4-eng) — FINTRAC"
+        ]
       }
     ]
   },
@@ -34143,7 +34239,7 @@
       },
       {
         "type": "p",
-        "text": "As the owner of a business, you need to be very careful when making promises to your customers. It's normal to try to resolve the complaint as soon as possible, and you can also offer discounts or other forms of compensation to make up for the issue. However, you shouldn't make false promises or offer discounts that you can't actually provide — including those that violate company policies or don't make sense for the products and services you're offering."
+        "text": "As the owner of a business, you need to be very careful when making promises to your customers. It's normal to try to resolve the complaint as soon as possible, and you can also offer discounts or other forms of compensation to make up for the issue. However, you shouldn't make false promises or offer discounts that you can't actually provide[[1]] — including those that violate company policies or don't make sense for the products and services you're offering."
       },
       {
         "type": "h2",
@@ -34160,6 +34256,13 @@
       {
         "type": "p",
         "text": "If you want to get ahead of the game and ensure that your business reputation stays in the positive territory, then handling customer complaints properly is a must. Make it as simple as possible for customers to contact you, respond to their emails promptly, keep your processes clearly defined, stay in contact, and always respond to their questions and inquiries."
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Your rights under the Consumer Protection Act](https://www.ontario.ca/page/your-rights-under-consumer-protection-act) — Government of Ontario",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM"
+        ]
       }
     ]
   },
@@ -34181,7 +34284,7 @@
     "content": [
       {
         "type": "p",
-        "text": "Project management is one of the most popular job categories right now. Almost all companies have a project department right now. Project management involves managing others, planning, and monitoring work. This makes it perfect for companies that want to become more efficient. Project management is also a great way to improve your skills and learn new things."
+        "text": "Project management is one of the most popular job categories right now. Almost all companies have a project department right now. Project management involves managing others, planning, and monitoring work.[[3]] This makes it perfect for companies that want to become more efficient. Project management is also a great way to improve your skills and learn new things."
       },
       {
         "type": "h2",
@@ -34197,7 +34300,7 @@
       },
       {
         "type": "p",
-        "text": "If you want to land a job as a project manager, you'll need to ace the interview. First, read the job description. You'll want to know all the requirements for the job and the company. Second, make sure you understand the job and the company. This means researching the company's goals, culture, and processes. Finally, show that you can fit into the role and the company — that you can be a team player and do the job."
+        "text": "If you want to land a job as a project manager, you'll need to ace the interview. First, read the job description. You'll want to know all the requirements for the job and the company.[[1]] Second, make sure you understand the job and the company. This means researching the company's goals, culture, and processes. Finally, show that you can fit into the role and the company — that you can be a team player and do the job."
       },
       {
         "type": "h2",
@@ -34229,7 +34332,15 @@
       },
       {
         "type": "p",
-        "text": "Project management is one of the hottest job sectors right now. If you want to get into this field, you'll need a solid set of skills: communication, problem-solving, and project management skills. Use your network to help you find opportunities that will fit your skills and your career goals. For a fuller roadmap — the roles, certifications, and how an implementation career actually progresses — read [How to Build a Career in HCM and Implementation Consulting](/blog/building-a-career-in-hcm-implementation-consulting)."
+        "text": "Project management is one of the hottest job sectors right now. If you want to get into this field, you'll need a solid set of skills: communication, problem-solving, and project management skills.[[2]] Use your network to help you find opportunities that will fit your skills and your career goals. For a fuller roadmap — the roles, certifications, and how an implementation career actually progresses — read [How to Build a Career in HCM and Implementation Consulting](/blog/building-a-career-in-hcm-implementation-consulting)."
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Training and careers - Choose a career](https://www.jobbank.gc.ca/career-planning) — Job Bank",
+          "[O*NET OnLine](https://www.onetonline.org/) — O*NET",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM"
+        ]
       }
     ]
   }
