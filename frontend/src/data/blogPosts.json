@@ -13456,7 +13456,7 @@
       },
       {
         "type": "p",
-        "text": "That reframing changes the project’s job. The question is no longer how to overcome people, but what each group believes it will lose, whether that belief is accurate, and what the project can do about it. Some losses are real and deserve a design response. Some rest on missing information. Some are the unavoidable cost of a better process, and honesty about that earns more cooperation than pretending there is no cost."
+        "text": "That reframing changes the project’s job. The question is no longer how to overcome people, but what each group believes it will lose, whether that belief is accurate, and what the project can do about it.[[1]] Some losses are real and deserve a design response. Some rest on missing information. Some are the unavoidable cost of a better process, and honesty about that earns more cooperation than pretending there is no cost."
       },
       {
         "type": "h2",
@@ -13703,6 +13703,14 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM",
+          "[What is risk management?](https://www.apm.org.uk/resources/what-is-project-management/what-is-risk-management/) — APM"
+        ]
       }
     ]
   },
@@ -13821,7 +13829,7 @@
       },
       {
         "type": "p",
-        "text": "Training evidence needs the same honesty. Completion shows who attended or clicked through, not who can perform the task unaided on a busy shift. Demonstrated competence is the better standard: observed completion, first-attempt success, and correction rates after training. Where completion is high and competence low, the answer is rarely more of the same training — it is point-of-need help such as quick reference guides people actually use, a manager who can coach the task, or a step simplified."
+        "text": "Training evidence needs the same honesty. Completion shows who attended or clicked through, not who can perform the task unaided on a busy shift. Demonstrated competence is the better standard: observed completion, first-attempt success, and correction rates after training.[[2]] Where completion is high and competence low, the answer is rarely more of the same training — it is point-of-need help such as quick reference guides people actually use, a manager who can coach the task, or a step simplified."
       },
       {
         "type": "h2",
@@ -13829,7 +13837,7 @@
       },
       {
         "type": "p",
-        "text": "Targets only discipline behaviour if set before go-live, against a baseline, with the process owner who will act on them. Record how work is done today, agree what good looks like — framed as the project's own illustrative threshold, never as an industry benchmark — and agree in advance what happens below it. Without that agreement, every disappointing number becomes a negotiation."
+        "text": "Targets only discipline behaviour if set before go-live, against a baseline, with the process owner who will act on them. Record how work is done today, agree what good looks like — framed as the project's own illustrative threshold, never as an industry benchmark — and agree in advance what happens below it.[[1]] Without that agreement, every disappointing number becomes a negotiation."
       },
       {
         "type": "p",
@@ -13985,6 +13993,13 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM"
+        ]
       }
     ]
   },
@@ -14012,7 +14027,7 @@
       },
       {
         "type": "p",
-        "text": "Useful planning begins with audiences, not messages. A message-first plan produces a calendar of broadcasts and discovers too late that some groups needed preparation weeks earlier while others needed nothing until go-live morning. An audience-first plan starts from the groups identified in the stakeholder analysis and asks, for each one, what changes for them, what they must do differently, what they are likely to worry about, and who they will turn to when something is unclear. Those answers decide the message, channel, sender, and timing, in that order."
+        "text": "Useful planning begins with audiences, not messages.[[1]] A message-first plan produces a calendar of broadcasts and discovers too late that some groups needed preparation weeks earlier while others needed nothing until go-live morning. An audience-first plan starts from the groups identified in the stakeholder analysis and asks, for each one, what changes for them, what they must do differently, what they are likely to worry about, and who they will turn to when something is unclear. Those answers decide the message, channel, sender, and timing, in that order."
       },
       {
         "type": "p",
@@ -14028,7 +14043,7 @@
       },
       {
         "type": "p",
-        "text": "Payroll and HR operations teams need the deepest technical layer: cutover steps, freeze periods, validation checks, and escalation routes, because their work carries the first pay cycle. The support desk needs expected themes, approved answers, and triage rules agreed before the phones start. Partners need interface timings and contact points. In cross-border Canada–United States programmes, repeat this by jurisdiction and language where needed: pay dates, statutory messages, and working patterns do not land identically on both sides of the border, and one undifferentiated broadcast will be wrong somewhere."
+        "text": "Payroll and HR operations teams need the deepest technical layer: cutover steps, freeze periods, validation checks, and escalation routes, because their work carries the first pay cycle.[[2]] The support desk needs expected themes, approved answers, and triage rules agreed before the phones start. Partners need interface timings and contact points. In cross-border Canada–United States programmes, repeat this by jurisdiction and language where needed: pay dates, statutory messages, and working patterns do not land identically on both sides of the border, and one undifferentiated broadcast will be wrong somewhere.[[3]]"
       },
       {
         "type": "img",
@@ -14262,6 +14277,14 @@
               }
             ]
           }
+        ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency",
+          "[Federal labour standards](https://www.canada.ca/en/services/jobs/workplace/federal-labour-standards.html) — Employment and Social Development Canada"
         ]
       }
     ]
@@ -15426,7 +15449,7 @@
       },
       {
         "type": "p",
-        "text": "A quick reference guide supports performance; it does not teach. Training builds understanding over hours, with explanation, practice, and feedback, as set out in a training needs analysis for HCM rollouts. A full manual documents a process completely — rationale, policy, every variant — as the record people consult when they need depth. A guide does something narrower and harder: it answers one task, in the order the task is performed, in the time it takes to glance down and back up. If the reader must study it, it has failed at its only job."
+        "text": "A quick reference guide supports performance; it does not teach. Training builds understanding over hours, with explanation, practice, and feedback, as set out in a training needs analysis for HCM rollouts.[[2]] A full manual documents a process completely — rationale, policy, every variant — as the record people consult when they need depth. A guide does something narrower and harder: it answers one task, in the order the task is performed, in the time it takes to glance down and back up. If the reader must study it, it has failed at its only job."
       },
       {
         "type": "p",
@@ -15529,7 +15552,7 @@
       },
       {
         "type": "p",
-        "text": "Accessibility and format close the loop. Guides must work printed and on screen: clean contrast, readable type, structure a screen reader can follow, and language versions maintained as first-class editions, not late translations. Ownership also means measurement — not downloads, which measure curiosity, but use at the moment of need: which tasks still generate tickets a guide should have prevented, and which guides nobody can find. Those signals, reviewed against the HCM go-live checklist during hypercare, tell the owner where revision effort belongs."
+        "text": "Accessibility and format close the loop. Guides must work printed and on screen: clean contrast, readable type, structure a screen reader can follow, and language versions maintained as first-class editions, not late translations.[[1]] Ownership also means measurement — not downloads, which measure curiosity, but use at the moment of need: which tasks still generate tickets a guide should have prevented, and which guides nobody can find. Those signals, reviewed against the HCM go-live checklist during hypercare, tell the owner where revision effort belongs."
       },
       {
         "type": "h2",
@@ -15677,6 +15700,14 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[WCAG 2 Overview](https://www.w3.org/WAI/standards-guidelines/wcag/) — W3C",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM"
+        ]
       }
     ]
   },
@@ -15696,7 +15727,7 @@
     "content": [
       {
         "type": "p",
-        "text": "An enterprise HCM rollout rarely fails because the project team cannot teach. It fails to scale because the project team is the only group that can. One central team cannot deliver credible training to every site, shift, and language group in the weeks before go-live — and it will not be there when the next cohort of new hires arrives. A train-the-trainer programme solves that arithmetic by building a network of internal trainers who learn the system more deeply than any end user, learn how to teach it, and are certified and sustained to keep teaching it after the project team has left."
+        "text": "An enterprise HCM rollout rarely fails because the project team cannot teach. It fails to scale because the project team is the only group that can. One central team cannot deliver credible training to every site, shift, and language group in the weeks before go-live — and it will not be there when the next cohort of new hires arrives. A train-the-trainer programme solves that arithmetic by building a network of internal trainers who learn the system more deeply than any end user, learn how to teach it, and are certified and sustained to keep teaching it after the project team has left.[[1]]"
       },
       {
         "type": "p",
@@ -15803,7 +15834,7 @@
       },
       {
         "type": "p",
-        "text": "If the deck lives in a departing consultant's files, exercises use data nobody refreshes, or the practice environment is reclaimed at go-live, capability evaporates. Before hypercare ends, transfer ownership formally: a version-controlled materials library with a named owner, resettable exercise data for new-hire cohorts, environment access that survives the project, and a route by which each release triggers a materials review and trainer briefing. Test the transfer while help is available: trainers run a complete new-hire cycle unaided before the project team demobilises, and anything they cannot run is an open cutover item under the HCM go-live checklist."
+        "text": "If the deck lives in a departing consultant's files, exercises use data nobody refreshes, or the practice environment is reclaimed at go-live, capability evaporates. Before hypercare ends, transfer ownership formally: a version-controlled materials library with a named owner, resettable exercise data for new-hire cohorts, environment access that survives the project, and a route by which each release triggers a materials review and trainer briefing. Test the transfer while help is available: trainers run a complete new-hire cycle unaided before the project team demobilises, and anything they cannot run is an open cutover item under the HCM go-live checklist.[[2]]"
       },
       {
         "type": "h2",
@@ -15959,6 +15990,14 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM",
+          "[Complete Employee Onboarding Guide](https://www.shrm.org/topics-tools/topics/onboarding) — SHRM",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM"
+        ]
       }
     ]
   },
@@ -15978,7 +16017,7 @@
     "content": [
       {
         "type": "p",
-        "text": "Most HCM training plans fail before a single session is delivered, because they are built from the organisation chart instead of from the work. The plan lists departments, assigns everyone the same generic course, and measures success in attendance — then go-live arrives and the support queue fills with people who sat through training but cannot perform the tasks their jobs now require. A training needs analysis (TNA) prevents that failure by answering a harder, more useful question first: who must be able to do what, unaided, on the first day the new system is live — and what stands between them and that standard today?"
+        "text": "Most HCM training plans fail before a single session is delivered, because they are built from the organisation chart instead of from the work. The plan lists departments, assigns everyone the same generic course, and measures success in attendance — then go-live arrives and the support queue fills with people who sat through training but cannot perform the tasks their jobs now require. A training needs analysis (TNA) prevents that failure by answering a harder, more useful question first: who must be able to do what, unaided, on the first day the new system is live — and what stands between them and that standard today?[[1]]"
       },
       {
         "type": "p",
@@ -16077,7 +16116,7 @@
       },
       {
         "type": "p",
-        "text": "The audience-by-task matrix is also the budgeting tool. Depth is expensive: scenario-based payroll training with a protected practice environment costs far more per person than an employee self-service briefing, and the matrix shows why that spend is justified — error cost and time criticality sit in those audiences. Assign one owner per audience, responsible for attendance, completion of practice exercises, and readiness reporting into the go-live gate. Finally, plan the sustaining route at the same time: who trains new hires and internal movers after hypercare ends, and where the practice environment and materials live once the project team disbands. Training that exists only for go-live week decays into folklore within a year; what happens during an HCM implementation shows how often that decay surfaces later as data-quality problems."
+        "text": "The audience-by-task matrix is also the budgeting tool. Depth is expensive: scenario-based payroll training with a protected practice environment costs far more per person than an employee self-service briefing, and the matrix shows why that spend is justified — error cost and time criticality sit in those audiences. Assign one owner per audience, responsible for attendance, completion of practice exercises, and readiness reporting into the go-live gate. Finally, plan the sustaining route at the same time: who trains new hires and internal movers after hypercare ends, and where the practice environment and materials live once the project team disbands.[[2]] Training that exists only for go-live week decays into folklore within a year; what happens during an HCM implementation shows how often that decay surfaces later as data-quality problems."
       },
       {
         "type": "h2",
@@ -16221,6 +16260,14 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM",
+          "[Complete Employee Onboarding Guide](https://www.shrm.org/topics-tools/topics/onboarding) — SHRM",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM"
+        ]
       }
     ]
   },
@@ -16240,7 +16287,7 @@
     "content": [
       {
         "type": "p",
-        "text": "Every credible HCM implementation, whatever the platform or partner, moves through the same eight phases. Vendors rename them; the logic does not change: each phase answers a specific question, produces specific deliverables, and earns the right to proceed at a formal gate. This reference defines each phase on those terms — purpose, entry criteria, key activities, deliverables, exit criteria, and owner."
+        "text": "Every credible HCM implementation, whatever the platform or partner, moves through the same eight phases.[[1]] Vendors rename them; the logic does not change: each phase answers a specific question, produces specific deliverables, and earns the right to proceed at a formal gate. This reference defines each phase on those terms — purpose, entry criteria, key activities, deliverables, exit criteria, and owner."
       },
       {
         "type": "p",
@@ -16305,7 +16352,7 @@
       },
       {
         "type": "p",
-        "text": "Purpose. Convert a signed contract into a governed programme, with scope, decision rights, team, and plan set first. Entry criteria: contract signed, sponsor named, funding and internal availability confirmed. Key activities: charter and scope statement; governance and escalation agreement; integrated plan and milestones; logs opened; environments and access confirmed. Deliverables: signed charter, project plan, governance model, RAID log. Exit criteria / gate: sponsor signs the charter, both project managers in post, plan baseline agreed. Owner: sponsor (the decision); project managers (the artefacts)."
+        "text": "Purpose. Convert a signed contract into a governed programme, with scope, decision rights, team, and plan set first. Entry criteria: contract signed, sponsor named, funding and internal availability confirmed. Key activities: charter and scope statement; governance and escalation agreement; integrated plan and milestones; logs opened; environments and access confirmed. Deliverables: signed charter, project plan, governance model, RAID log.[[2]] Exit criteria / gate: sponsor signs the charter, both project managers in post, plan baseline agreed. Owner: sponsor (the decision); project managers (the artefacts)."
       },
       {
         "type": "h2",
@@ -16321,7 +16368,7 @@
       },
       {
         "type": "p",
-        "text": "Purpose. Decide, process by process, how work will operate in the new system, in terms configuration can follow literally. Entry criteria: discovery gate passed, participants holding decision authority, requirements baselined. Key activities: future-state design of processes, pay and time rules, and security; fit-gap analysis, each gap given a recorded disposition — configure, adapt the process, or accept a workaround. Cross-border designs add weight where US and Canadian payroll rules diverge. Deliverables: signed design documents, decision log, updated scope baseline. Exit criteria / gate: accountable owners sign; anything unsigned is listed as an explicit risk. Owner: business process owners (decisions); consultants (documents)."
+        "text": "Purpose. Decide, process by process, how work will operate in the new system, in terms configuration can follow literally. Entry criteria: discovery gate passed, participants holding decision authority, requirements baselined. Key activities: future-state design of processes, pay and time rules, and security; fit-gap analysis, each gap given a recorded disposition — configure, adapt the process, or accept a workaround. Cross-border designs add weight where US and Canadian payroll rules diverge.[[4]] Deliverables: signed design documents, decision log, updated scope baseline. Exit criteria / gate: accountable owners sign; anything unsigned is listed as an explicit risk. Owner: business process owners (decisions); consultants (documents)."
       },
       {
         "type": "h2",
@@ -16345,7 +16392,7 @@
       },
       {
         "type": "p",
-        "text": "Purpose. Prove, in layers, that the configured system and its data handle real work correctly. Entry criteria: build gate passed, test data and scenarios prepared, testers named with protected time — the full entry set is in the UAT readiness checklist. Key activities: system and integration testing against the design; parallel payroll runs compared employee by employee against legacy; user acceptance testing on realistic scenarios — hires, transfers, retroactive corrections, terminations — with defects logged by severity. Deliverables: test evidence, defect log, parallel-run reconciliation, UAT sign-off. Exit criteria / gate: exit thresholds met, no critical defects open, business owners sign UAT formally. Owner: test lead (the process); business owners (the sign-off)."
+        "text": "Purpose. Prove, in layers, that the configured system and its data handle real work correctly. Entry criteria: build gate passed, test data and scenarios prepared, testers named with protected time — the full entry set is in the UAT readiness checklist. Key activities: system and integration testing against the design; parallel payroll runs compared employee by employee against legacy; user acceptance testing on realistic scenarios — hires, transfers, retroactive corrections, terminations — with defects logged by severity.[[3]] Deliverables: test evidence, defect log, parallel-run reconciliation, UAT sign-off. Exit criteria / gate: exit thresholds met, no critical defects open, business owners sign UAT formally. Owner: test lead (the process); business owners (the sign-off)."
       },
       {
         "type": "h2",
@@ -16522,6 +16569,15 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM",
+          "[What is risk management?](https://www.apm.org.uk/resources/what-is-project-management/what-is-risk-management/) — APM",
+          "[ISTQB Glossary](https://glossary.istqb.org/en_US/term/acceptance-testing) — ISTQB",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency"
+        ]
       }
     ]
   },
@@ -16557,7 +16613,7 @@
       },
       {
         "type": "p",
-        "text": "Two rhythms run underneath. The project rhythm is governance: plans, milestones, status reporting, risk management, and sign-offs at phase gates. The human rhythm is attention: the same small group of HR, payroll, and operations experts is needed at every stage, alongside their normal jobs."
+        "text": "Two rhythms run underneath. The project rhythm is governance: plans, milestones, status reporting, risk management, and sign-offs at phase gates.[[1]] The human rhythm is attention: the same small group of HR, payroll, and operations experts is needed at every stage, alongside their normal jobs."
       },
       {
         "type": "img",
@@ -16614,7 +16670,7 @@
       },
       {
         "type": "p",
-        "text": "Design converts that understanding into decisions. Working process by process — hire to retire — the team agrees how each will operate: which approvals are required, which rules are automated, which reports replace which spreadsheets, and who may see which data. Cross-border programmes carry extra weight here, because US and Canada payroll differ in tax treatment, statutory reporting, and year-end forms. The phase ends with signed design documents: configuration follows them, and changing them later costs time."
+        "text": "Design converts that understanding into decisions. Working process by process — hire to retire — the team agrees how each will operate: which approvals are required, which rules are automated, which reports replace which spreadsheets, and who may see which data. Cross-border programmes carry extra weight here, because US and Canada payroll differ in tax treatment, statutory reporting, and year-end forms.[[3]] The phase ends with signed design documents: configuration follows them, and changing them later costs time."
       },
       {
         "type": "h2",
@@ -16638,7 +16694,7 @@
       },
       {
         "type": "p",
-        "text": "User acceptance testing, explained fully in what is UAT in an HCM implementation, hands the system to the business. HR and payroll users execute realistic scenarios — a hire, a transfer, a retroactive correction, a termination with final pay — and log defects by severity. In parallel, training and change prepares the wider organisation: managers learn approvals, employees learn self-service, and communications explain what changes and why, in both languages where the workforce is bilingual."
+        "text": "User acceptance testing, explained fully in what is UAT in an HCM implementation, hands the system to the business.[[2]] HR and payroll users execute realistic scenarios — a hire, a transfer, a retroactive correction, a termination with final pay — and log defects by severity. In parallel, training and change prepares the wider organisation: managers learn approvals, employees learn self-service, and communications explain what changes and why, in both languages where the workforce is bilingual."
       },
       {
         "type": "h2",
@@ -16827,6 +16883,14 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM",
+          "[ISTQB Glossary](https://glossary.istqb.org/en_US/term/acceptance-testing) — ISTQB",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency"
+        ]
       }
     ]
   },
@@ -16850,7 +16914,7 @@
       },
       {
         "type": "p",
-        "text": "Test data management is the discipline of deciding, deliberately, which records testing needs, where they come from, who may see them, how they stay stable, and when they are destroyed. It sits underneath the wider HCM system testing strategy. Managed well, it makes defects reproducible and sign-off defensible. Managed casually, it produces false passes that hide defects and false failures that waste triage time."
+        "text": "Test data management is the discipline of deciding, deliberately, which records testing needs, where they come from, who may see them, how they stay stable, and when they are destroyed.[[1]] It sits underneath the wider HCM system testing strategy. Managed well, it makes defects reproducible and sign-off defensible. Managed casually, it produces false passes that hide defects and false failures that waste triage time."
       },
       {
         "type": "h2",
@@ -16876,11 +16940,11 @@
       },
       {
         "type": "p",
-        "text": "Good test data has to behave like real data, but it does not have to be real data. Employee records carry some of the most sensitive information an organisation holds: pay, bank details, government identifiers, health-related absence reasons, beneficiary information. Copying production into a test environment for convenience exposes all of it to far wider, less controlled access. See data privacy for HR migrations."
+        "text": "Good test data has to behave like real data, but it does not have to be real data. Employee records carry some of the most sensitive information an organisation holds: pay, bank details, government identifiers, health-related absence reasons, beneficiary information. Copying production into a test environment for convenience exposes all of it to far wider, less controlled access.[[2]] See data privacy for HR migrations."
       },
       {
         "type": "p",
-        "text": "Two sourcing routes cover most needs, and mature programmes use both. Synthetic data is built from scratch: the record is invented, so it can be shared and screenshotted without exposing anyone, and shaped to hit edge conditions real populations may not contain. Its risk is unrealism — invented records can be too tidy, missing the history real records carry. Masked copies take the opposite trade: a production extract, irreversibly altered — names, identifiers, bank details, and contact fields scrambled while relationships stay realistic. Its risk is process failure: partial or reversible masking leaves real people exposed."
+        "text": "Two sourcing routes cover most needs, and mature programmes use both. Synthetic data is built from scratch: the record is invented, so it can be shared and screenshotted without exposing anyone, and shaped to hit edge conditions real populations may not contain. Its risk is unrealism — invented records can be too tidy, missing the history real records carry. Masked copies take the opposite trade: a production extract, irreversibly altered — names, identifiers, bank details, and contact fields scrambled while relationships stay realistic.[[2]] Its risk is process failure: partial or reversible masking leaves real people exposed."
       },
       {
         "type": "p",
@@ -16896,7 +16960,7 @@
       },
       {
         "type": "p",
-        "text": "Payroll coverage needs deliberate multi-jurisdiction design. In cross-border US and Canada programmes, records must represent each tax jurisdiction in scope, employees who move between jurisdictions mid-year, and workers whose residence and work location differ — each combination can drive different withholding and year-end behaviour. Edge populations deserve named attention: casual and seasonal workers, multiple assignments, rehires with prior history, and records sitting exactly on thresholds — waiting periods, accrual caps, overtime boundaries, where rules fail first."
+        "text": "Payroll coverage needs deliberate multi-jurisdiction design. In cross-border US and Canada programmes, records must represent each tax jurisdiction in scope, employees who move between jurisdictions mid-year, and workers whose residence and work location differ — each combination can drive different withholding and year-end behaviour.[[3]] Edge populations deserve named attention: casual and seasonal workers, multiple assignments, rehires with prior history, and records sitting exactly on thresholds — waiting periods, accrual caps, overtime boundaries, where rules fail first."
       },
       {
         "type": "steps",
@@ -17117,6 +17181,14 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[ISTQB Glossary](https://glossary.istqb.org/en_US/term/test-data) — ISTQB",
+          "[Privacy Framework](https://www.nist.gov/privacy-framework) — NIST",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency"
+        ]
       }
     ]
   },
@@ -17178,7 +17250,7 @@
       },
       {
         "type": "p",
-        "text": "The parallel period must be a real, completed period in the legacy system, because the legacy result is the expected result. For time, choose a period that includes the patterns that stress the rules: overtime, a statutory holiday where one falls, shift differentials, and at least some approved leave. A perfectly ordinary period proves the ordinary case, which was rarely in doubt. For benefits, align the run to a deduction cycle and include employees whose coverage changed in that cycle. For balances, compare at a clean boundary — a period end or month end — where both systems should state the same entitlement for the same person."
+        "text": "The parallel period must be a real, completed period in the legacy system, because the legacy result is the expected result. For time, choose a period that includes the patterns that stress the rules: overtime, a statutory holiday where one falls, shift differentials, and at least some approved leave.[[1]] A perfectly ordinary period proves the ordinary case, which was rarely in doubt. For benefits, align the run to a deduction cycle and include employees whose coverage changed in that cycle. For balances, compare at a clean boundary — a period end or month end — where both systems should state the same entitlement for the same person."
       },
       {
         "type": "p",
@@ -17237,7 +17309,7 @@
       },
       {
         "type": "p",
-        "text": "Absence parallel is a balance exercise. For the chosen boundary, compare leave taken, accruals earned under each plan's rule, adjustments applied, and the closing balance, employee by employee. Balances are where small rule differences compound invisibly: a rounding choice, a proration basis, or a cap applied in the wrong sequence will each move the closing balance slightly for many people, and the aggregate drift is the signal. Investigate patterns — fifty small differences in the same direction are one defect, not fifty coincidences."
+        "text": "Absence parallel is a balance exercise. For the chosen boundary, compare leave taken, accruals earned under each plan's rule, adjustments applied, and the closing balance, employee by employee.[[2]] Balances are where small rule differences compound invisibly: a rounding choice, a proration basis, or a cap applied in the wrong sequence will each move the closing balance slightly for many people, and the aggregate drift is the signal. Investigate patterns — fifty small differences in the same direction are one defect, not fifty coincidences."
       },
       {
         "type": "img",
@@ -17255,7 +17327,7 @@
       },
       {
         "type": "p",
-        "text": "Fixes found by parallel testing also feed the regression discipline. A corrected accrual or eligibility rule changes behaviour beyond the record that exposed it, so the affected scope is re-proved as regression testing after configuration changes requires — parallel finds the difference, regression proves the fix did not move anything else. Time and attendance is one of the domains covered in [the complete guide to workforce management implementation](/blog/workforce-management-implementation-guide). Related reading: [reading variances with control totals](/blog/data-reconciliation-techniques)."
+        "text": "Fixes found by parallel testing also feed the regression discipline. A corrected accrual or eligibility rule changes behaviour beyond the record that exposed it, so the affected scope is re-proved as regression testing after configuration changes requires — parallel finds the difference, regression proves the fix did not move anything else.[[3]] Time and attendance is one of the domains covered in [the complete guide to workforce management implementation](/blog/workforce-management-implementation-guide). Related reading: [reading variances with control totals](/blog/data-reconciliation-techniques)."
       },
       {
         "type": "h2",
@@ -17402,6 +17474,14 @@
               }
             ]
           }
+        ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Your guide to the Employment Standards Act](https://www.ontario.ca/document/your-guide-employment-standards-act-0) — Government of Ontario",
+          "[labour standards](https://www.canada.ca/en/employment-social-development/services/labour-standards.html) — Employment and Social Development Canada",
+          "[ISTQB Glossary](https://glossary.istqb.org/en_US/term/regression-testing) — ISTQB"
         ]
       }
     ]
@@ -18369,7 +18449,7 @@
       },
       {
         "type": "p",
-        "text": "Regression testing means re-running previously passed tests to confirm that behaviour which worked before still works after a change. In HCM work that needs sharpening in two ways. First, the priority is not screens; it is outcomes — above all pay outcomes, because a screen can look unchanged while its number has moved. Regression therefore centres on calculated results: gross-to-net pay, statutory deductions, employer contributions, and accrual balances."
+        "text": "Regression testing means re-running previously passed tests to confirm that behaviour which worked before still works after a change.[[1]] In HCM work that needs sharpening in two ways. First, the priority is not screens; it is outcomes — above all pay outcomes, because a screen can look unchanged while its number has moved. Regression therefore centres on calculated results: gross-to-net pay, statutory deductions, employer contributions, and accrual balances.[[3]]"
       },
       {
         "type": "p",
@@ -18484,7 +18564,7 @@
       },
       {
         "type": "p",
-        "text": "A regression failure is useful information at the cheapest possible moment, and should be handled like any other significant defect. Log it against the change batch, state the before-and-after behaviour with evidence, and route it through UAT defect triage for severity and ownership: a broken statutory calculation or stopped pay population outranks a cosmetic variance."
+        "text": "A regression failure is useful information at the cheapest possible moment, and should be handled like any other significant defect. Log it against the change batch, state the before-and-after behaviour with evidence, and route it through UAT defect triage for severity and ownership: a broken statutory calculation or stopped pay population outranks a cosmetic variance.[[2]]"
       },
       {
         "type": "p",
@@ -18637,6 +18717,14 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[ISTQB Glossary](https://glossary.istqb.org/en_US/term/regression-testing) — ISTQB",
+          "[ISTQB Glossary](https://glossary.istqb.org/en_US/term/defect) — ISTQB",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency"
+        ]
       }
     ]
   },
@@ -18700,7 +18788,7 @@
       },
       {
         "type": "p",
-        "text": "Data is realistic, sufficient, and controlled. Testers need records behaving like real life — joiners, leavers, transfers, varied pay elements, edge cases — in volume enough to exercise queues and approvals. Data has an owner, a refresh route, and a rule for what testers may change; payroll data must support full, reconcilable cycles. Ready test: a tester finds a script's named data without asking anyone to build it."
+        "text": "Data is realistic, sufficient, and controlled.[[2]] Testers need records behaving like real life — joiners, leavers, transfers, varied pay elements, edge cases — in volume enough to exercise queues and approvals. Data has an owner, a refresh route, and a rule for what testers may change; payroll data must support full, reconcilable cycles. Ready test: a tester finds a script's named data without asking anyone to build it."
       },
       {
         "type": "p",
@@ -18712,7 +18800,7 @@
       },
       {
         "type": "p",
-        "text": "Process is agreed before the first defect arrives. Execution recording, defect logging, severities, and the UAT defect triage rhythm are defined now, while abstract and easy to agree. Entry and exit criteria are written, checkpoints scheduled, escalation clear. Ready test: walk one imaginary defect to a triage decision; every handoff has an owner."
+        "text": "Process is agreed before the first defect arrives. Execution recording, defect logging, severities, and the UAT defect triage rhythm are defined now, while abstract and easy to agree.[[3]] Entry and exit criteria are written, checkpoints scheduled, escalation clear. Ready test: walk one imaginary defect to a triage decision; every handoff has an owner."
       },
       {
         "type": "img",
@@ -18765,7 +18853,7 @@
       },
       {
         "type": "p",
-        "text": "Ready with conditions is the outcome most real cycles earn, respectable when conditions are specific: the gap, its owner, its fix date, and what testing may not do until it closes. Starting core HR scenarios while one integration is stubbed can be sound, if dependent payroll scenarios wait — and everyone knows it. \"Data to follow\" is not a condition; it is a hope. Conditions live in the project record — the implementation risk register template — reviewed until they close."
+        "text": "Ready with conditions is the outcome most real cycles earn, respectable when conditions are specific: the gap, its owner, its fix date, and what testing may not do until it closes. Starting core HR scenarios while one integration is stubbed can be sound, if dependent payroll scenarios wait — and everyone knows it. \"Data to follow\" is not a condition; it is a hope. Conditions live in the project record — the implementation risk register template — reviewed until they close.[[4]]"
       },
       {
         "type": "p",
@@ -18783,7 +18871,7 @@
       },
       {
         "type": "p",
-        "text": "Readiness is produced by many hands but owned by one. The test lead assembles evidence and runs the gate, stopping five domains becoming five opinions. Process owners confirm their own domains, because they later sign off what testing produced, and what UAT is in an HCM implementation makes business ownership the point of the phase. The project manager owns the decision record; the sponsor, a not-ready call."
+        "text": "Readiness is produced by many hands but owned by one. The test lead assembles evidence and runs the gate, stopping five domains becoming five opinions. Process owners confirm their own domains, because they later sign off what testing produced, and what UAT is in an HCM implementation makes business ownership the point of the phase.[[1]] The project manager owns the decision record; the sponsor, a not-ready call."
       },
       {
         "type": "p",
@@ -18948,6 +19036,15 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[ISTQB Glossary](https://glossary.istqb.org/en_US/term/acceptance-testing) — ISTQB",
+          "[ISTQB Glossary](https://glossary.istqb.org/en_US/term/test-data) — ISTQB",
+          "[ISTQB Glossary](https://glossary.istqb.org/en_US/term/defect) — ISTQB",
+          "[What is risk management?](https://www.apm.org.uk/resources/what-is-project-management/what-is-risk-management/) — APM"
+        ]
       }
     ]
   },
@@ -18991,7 +19088,7 @@
       },
       {
         "type": "p",
-        "text": "A signature on a UAT sign-off form certifies something specific: the business has tested the system against its agreed requirements and accepts the result — including any documented exceptions — as fit to proceed toward go-live. It does not certify that the system is perfect, that every possible case was tried, or that no defect will ever appear in production."
+        "text": "A signature on a UAT sign-off form certifies something specific: the business has tested the system against its agreed requirements and accepts the result — including any documented exceptions — as fit to proceed toward go-live.[[1]] It does not certify that the system is perfect, that every possible case was tried, or that no defect will ever appear in production."
       },
       {
         "type": "p",
@@ -19011,7 +19108,7 @@
       },
       {
         "type": "p",
-        "text": "Defect position. The open defect list meets the gates agreed with triage: no critical defects open, major defects fixed or carrying a tested workaround, a named owner, and written risk acceptance, and minor and cosmetic defects logged with a post-go-live plan. The count matters less than the position — one unowned major defect weakens a sign-off more than a longer list where every item is understood."
+        "text": "Defect position. The open defect list meets the gates agreed with triage: no critical defects open, major defects fixed or carrying a tested workaround, a named owner, and written risk acceptance, and minor and cosmetic defects logged with a post-go-live plan.[[2]] The count matters less than the position — one unowned major defect weakens a sign-off more than a longer list where every item is understood."
       },
       {
         "type": "p",
@@ -19106,7 +19203,7 @@
       },
       {
         "type": "p",
-        "text": "In cross-border implementations, the same process must be accepted separately for each jurisdiction it serves. A payroll cycle that passes for one country's tax and statutory output proves nothing about the other's, and a single global signature can hide the fact that one jurisdiction's scenarios were thin, late, or run with the wrong data. Structure the criteria per jurisdiction — coverage, defect position, and reconciliation evidence for each — and let each payroll owner sign for their own scope."
+        "text": "In cross-border implementations, the same process must be accepted separately for each jurisdiction it serves. A payroll cycle that passes for one country's tax and statutory output proves nothing about the other's, and a single global signature can hide the fact that one jurisdiction's scenarios were thin, late, or run with the wrong data.[[3]] Structure the criteria per jurisdiction — coverage, defect position, and reconciliation evidence for each — and let each payroll owner sign for their own scope."
       },
       {
         "type": "p",
@@ -19259,6 +19356,14 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[ISTQB Glossary](https://glossary.istqb.org/en_US/term/acceptance-testing) — ISTQB",
+          "[ISTQB Glossary](https://glossary.istqb.org/en_US/term/defect) — ISTQB",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency"
+        ]
       }
     ]
   },
@@ -19282,7 +19387,7 @@
       },
       {
         "type": "p",
-        "text": "Triage is the discipline that prevents that drift: a short, structured review that confirms each defect is real, assigns severity from business impact, sets priority from urgency and timing, and records a decision — fix now, defer with a workaround, or reject with reasons. Done poorly, triage becomes a negotiation where every defect is critical until nothing is."
+        "text": "Triage is the discipline that prevents that drift: a short, structured review that confirms each defect is real, assigns severity from business impact, sets priority from urgency and timing, and records a decision — fix now, defer with a workaround, or reject with reasons.[[1]] Done poorly, triage becomes a negotiation where every defect is critical until nothing is."
       },
       {
         "type": "h2",
@@ -19391,7 +19496,7 @@
       },
       {
         "type": "p",
-        "text": "Deferral is a legitimate decision; silent deferral is not. A defect may be deferred only when its severity and workaround are understood, the business owner accepts the residual risk in writing, and the item enters the risk register with a fix plan and date. Deferred critical defects should not exist at go-live: by definition they block a core process or corrupt pay, so deferring one means moving go-live, narrowing scope, or accepting an explicitly approved temporary manual process."
+        "text": "Deferral is a legitimate decision; silent deferral is not. A defect may be deferred only when its severity and workaround are understood, the business owner accepts the residual risk in writing, and the item enters the risk register with a fix plan and date.[[2]] Deferred critical defects should not exist at go-live: by definition they block a core process or corrupt pay, so deferring one means moving go-live, narrowing scope, or accepting an explicitly approved temporary manual process."
       },
       {
         "type": "p",
@@ -19421,7 +19526,7 @@
       },
       {
         "type": "p",
-        "text": "Typical examples show how the model holds under pressure. A tax calculation correct for one jurisdiction and wrong for employees working across a border is major or critical depending on whether a manual correction can produce correct pay before the deadline — the workaround test, not the error size, decides. A statutory report rejected because a required field is empty for a small group is major: pay can run, but filing cannot wait indefinitely. A deduction shown in an unexpected order on the pay statement, with correct amounts, is cosmetic. Testing examples against the definitions keeps severity a judgment about impact, not embarrassment."
+        "text": "Typical examples show how the model holds under pressure. A tax calculation correct for one jurisdiction and wrong for employees working across a border is major or critical depending on whether a manual correction can produce correct pay before the deadline — the workaround test, not the error size, decides.[[3]] A statutory report rejected because a required field is empty for a small group is major: pay can run, but filing cannot wait indefinitely. A deduction shown in an unexpected order on the pay statement, with correct amounts, is cosmetic. Testing examples against the definitions keeps severity a judgment about impact, not embarrassment."
       },
       {
         "type": "h2",
@@ -19570,6 +19675,14 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[ISTQB Glossary](https://glossary.istqb.org/en_US/term/defect) — ISTQB",
+          "[What is risk management?](https://www.apm.org.uk/resources/what-is-project-management/what-is-risk-management/) — APM",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency"
+        ]
       }
     ]
   },
@@ -19589,7 +19702,7 @@
     "content": [
       {
         "type": "p",
-        "text": "A test script is the difference between acceptance and accident. In an HCM implementation, acceptance testing is executed by business people — payroll analysts, HR partners, benefits administrators — who know the work cold but not the test method. Hand them a vague scenario and they test what is familiar, skip what is new, and sign off on a process they never truly exercised."
+        "text": "A test script is the difference between acceptance and accident. In an HCM implementation, acceptance testing is executed by business people — payroll analysts, HR partners, benefits administrators — who know the work cold but not the test method.[[1]] Hand them a vague scenario and they test what is familiar, skip what is new, and sign off on a process they never truly exercised."
       },
       {
         "type": "p",
@@ -19682,7 +19795,7 @@
       },
       {
         "type": "p",
-        "text": "Data setup is part of authoring: name the records, values, and dates; confirm they exist before execution starts. Two rules. First, never let testers invent data at execution time — two testers with different salaries get different expected results. Second, keep test data de-identified: production identifiers, bank details, and compensation figures have no place in a test environment. Masked or synthetic datasets take planning — data setup belongs in authoring, not the week UAT starts."
+        "text": "Data setup is part of authoring: name the records, values, and dates; confirm they exist before execution starts.[[2]] Two rules. First, never let testers invent data at execution time — two testers with different salaries get different expected results. Second, keep test data de-identified: production identifiers, bank details, and compensation figures have no place in a test environment.[[3]] Masked or synthetic datasets take planning — data setup belongs in authoring, not the week UAT starts."
       },
       {
         "type": "h2",
@@ -19877,6 +19990,14 @@
               }
             ]
           }
+        ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[ISTQB Glossary](https://glossary.istqb.org/en_US/term/acceptance-testing) — ISTQB",
+          "[ISTQB Glossary](https://glossary.istqb.org/en_US/term/test-data) — ISTQB",
+          "[Privacy Framework](https://www.nist.gov/privacy-framework) — NIST"
         ]
       }
     ]
