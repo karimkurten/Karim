@@ -1,5 +1,299 @@
 [
   {
+    "slug": "payroll-bank-file-integrations",
+    "title": "Payroll Bank File Integrations",
+    "excerpt": "Integrate payroll bank files safely: agree the format, balance every file, encrypt and control release, test rejects, and reconcile acknowledgements.",
+    "publishedAt": "2026-12-04",
+    "readingTime": "8 min read",
+    "cover": "/images/blog/payroll-bank-file-integrations-cover.webp",
+    "tags": [
+      "HCM",
+      "Implementation",
+      "Payroll",
+      "Integrations"
+    ],
+    "content": [
+      {
+        "type": "p",
+        "text": "A payroll bank file integration looks deceptively simple: the payroll produces a file, the bank accepts it, and employees are paid. In practice it is one of the highest-consequence integrations in the whole implementation, because the file carries real money, real bank account details, and a hard deadline. A formatting error that would be a minor defect in a report becomes, in a payment file, a rejected batch, a late payday, or — worse — payments sent to the wrong accounts in the wrong amounts."
+      },
+      {
+        "type": "p",
+        "text": "This work sits inside [the payroll implementation guide](/blog/payroll-implementation-guide), alongside validation and parallel testing. The project's role is to agree the file specification with the bank, build the file from confirmed pay results, prove its totals and its failure paths in testing, and hand over a controlled release process. It does not replace the bank's own onboarding, security review, or account agreements, which the employer completes directly with its bank."
+      },
+      {
+        "type": "h2",
+        "text": "Start with the file specification, agreed in writing"
+      },
+      {
+        "type": "p",
+        "text": "Every bank file integration begins with a specification, not with configuration. The specification records the file format the bank requires, the record layout and field rules, how employee bank details are validated, the cut-off times for submission, the funding and settlement timing, and what the bank returns after processing — acknowledgements, reject reports, and return notifications. In the United States, most payroll direct deposit moves over the ACH Network, the electronic network that moves money and payment information between bank accounts [[1]]. In Canada, payments infrastructure and its rules are overseen nationally by Payments Canada [[3]]. The details differ by country and by bank, which is exactly why the specification must be the bank's documented requirement for this employer, not a layout copied from a previous project."
+      },
+      {
+        "type": "p",
+        "text": "A useful specification also names what happens after cut-off, how one invalid account in a large batch is handled, who at the bank can confirm receipt, and how long reports are retained. Confirm the answers with the bank and treat the specification as a design document testing will be built against."
+      },
+      {
+        "type": "steps",
+        "label": "Building a payroll bank file integration, in order",
+        "intro": "Six moves that turn a file layout into a controlled, tested payment process.",
+        "items": [
+          {
+            "title": "Agree the file specification with the bank",
+            "text": "Document the required format, record layout, account validation, cut-off times, funding timing, and the acknowledgements and reports the bank returns, confirmed by both sides."
+          },
+          {
+            "title": "Validate the bank data before any file is built",
+            "text": "Check every employee's bank details for completeness, format, and obvious errors, and resolve missing or suspect details with the employee before testing begins."
+          },
+          {
+            "title": "Balance every file to the payroll register",
+            "text": "Prove record counts, control totals, and debit and credit totals in the file against the approved payroll register before the file is released."
+          },
+          {
+            "title": "Encrypt, transmit, and control release",
+            "text": "Send files only through the bank's approved secure channel, with named releasers, separation between preparing and releasing, and no payment data in ordinary email."
+          },
+          {
+            "title": "Test the failure paths on purpose",
+            "text": "Deliberately test a rejected file, an invalid account, a duplicate submission, and a missed cut-off, so the team practises recovery before a live payday depends on it."
+          },
+          {
+            "title": "Reconcile every acknowledgement and return",
+            "text": "Match the bank's acknowledgement to the file sent, investigate every reject or return to its cause, and record the resolution before the next pay run."
+          }
+        ]
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/payroll-bank-file-integrations-1.svg",
+        "alt": "Payroll bank file anatomy diagram: a header record, payment detail records for each employee payment, and a control trailer with record counts and totals that must balance to the approved payroll register.",
+        "caption": "Anatomy of a payroll bank file: a header identifying the employer and effective date, detail records for each payment, and a control trailer with record counts and totals that must balance to the approved payroll register before release."
+      },
+      {
+        "type": "h2",
+        "text": "Validate bank details before the first file, not after the first reject"
+      },
+      {
+        "type": "p",
+        "text": "The file can only be as good as the bank details inside it. Employee account information arrives from onboarding forms, self-service entry, and migrated legacy data, and each route introduces its own errors: transposed digits, closed accounts, details for the wrong person, and fields that pass a length check while still being wrong. A pre-implementation cleanse checks every record for completeness and format, flags accounts that fail the bank's validation rules, and gives employees a controlled way to confirm or correct their details before any money moves."
+      },
+      {
+        "type": "p",
+        "text": "Bank details also deserve the handling discipline in [data privacy in HR migrations](/blog/data-privacy-hr-migrations): limit who can see full account numbers, keep test files inside the secure channel, and decide whether testing uses masked, synthetic, or bank-provided accounts. Where the bank offers account validation or pre-notification, use it — an invalid account found in testing costs an email; on payday it costs trust."
+      },
+      {
+        "type": "h2",
+        "text": "Balance every file: counts, totals, and the register"
+      },
+      {
+        "type": "p",
+        "text": "The core control in a bank file integration is balancing. Before a file is released, its record count and its money totals — total credits to employees, any offsetting debit to the employer's account, and totals by batch where the format uses batches — must agree exactly with the approved payroll register for that run. Not approximately, and not after rounding is explained away: exactly, with any difference investigated to a named cause before release. Nacha's operating rules govern how ACH entries are handled by the institutions that process them [[2]], and a file whose internal totals disagree with its detail records is a file built to be questioned or rejected downstream."
+      },
+      {
+        "type": "p",
+        "text": "Balancing should be designed: the payroll produces control figures at file creation, a second person compares them with the register, and the comparison is recorded. Use [the payroll data validation framework](/blog/payroll-data-validation-framework) upstream too — balancing proves the file matches the register; validation proves the register was built from correct data. Neither substitutes for the other."
+      },
+      {
+        "type": "h2",
+        "text": "Security, transmission, and who is allowed to press release"
+      },
+      {
+        "type": "p",
+        "text": "A payment file is a concentrated target: one file can redirect an entire payroll. The integration design therefore covers how the file is protected in transit and at rest, which channel it travels through, and who may release it. Files move only through the bank's approved secure transmission method, protected in transit; the wider payment system depends on many institutions following shared rules and safeguards, a point the Federal Reserve's overview of payment systems makes in describing how those systems are overseen [[4]]. Standing rules for the project and for business as usual should be blunt: no payment files by ordinary email, no live files on personal devices or shared drives, and no single person both creating and releasing a file without an independent check."
+      },
+      {
+        "type": "p",
+        "text": "Name the releasers and their deputies, and define the evidence they must see: the balanced comparison, the effective date, and confirmation the file is not a duplicate. A re-sent file after an uncertain transmission can pay everyone twice, so every file's state — created, sent, acknowledged — must be visible to the whole team."
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/payroll-bank-file-integrations-2.svg",
+        "alt": "Controlled release and reconciliation flow diagram: a payroll bank file is created and balanced, independently checked, securely transmitted, acknowledged by the bank, and reconciled, with rejects and returns corrected before the next run.",
+        "caption": "Controlled release and reconciliation flow: the file is created and balanced to the register, independently checked, transmitted through the bank's secure channel, acknowledged, and reconciled, while rejects and returns are investigated and corrected before the next pay run."
+      },
+      {
+        "type": "h2",
+        "text": "Test the failure paths on purpose"
+      },
+      {
+        "type": "p",
+        "text": "Happy-path testing — one clean file, accepted — proves very little about a bank file integration. The testing that protects payday is the failure testing: a file with a deliberate formatting error, a batch containing one invalid account, a duplicate of a file already acknowledged, a submission after cut-off, and a bank return arriving days after settlement because an account was closed. Each scenario needs an expected result, a named person who practises the recovery, and a runbook entry written while the lesson is fresh. Integration testing of this kind belongs beside [parallel payroll testing](/blog/parallel-payroll-testing): parallel runs prove the amounts are right, while bank file testing proves the money can actually move, be confirmed, and be recovered when it cannot."
+      },
+      {
+        "type": "p",
+        "text": "Testing needs the bank's test process, agreed in the specification phase, at realistic volumes: a ten-payment test can pass while a production file exposes record limits or timing problems. Test the largest volume the bank allows and record any residual risk explicitly."
+      },
+      {
+        "type": "h2",
+        "text": "Reconcile acknowledgements, rejects, and returns — every run"
+      },
+      {
+        "type": "p",
+        "text": "The integration is not finished when the file is sent; it is finished when the bank's response is reconciled. Match every acknowledgement to the file, its counts, and its totals. Investigate rejects the same day — the reason determines whether the fix is data, format, timing, or funding. Returns can arrive after payday, and each needs an owner and a corrected payment method before the next run."
+      },
+      {
+        "type": "p",
+        "text": "Build this reconciliation into the pay-run calendar with time actually reserved for it, and feed the signed-off evidence into [the HCM go-live checklist](/blog/hcm-go-live-checklist). Go-live readiness for a bank file integration means the team has sent, balanced, secured, recovered, and reconciled in testing — not merely that a file was once accepted."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "accordion",
+        "label": "Payroll bank file integration mistakes, as a diagnostic",
+        "items": [
+          {
+            "q": "Copying a file layout from a previous project or employer",
+            "a": "Formats, validation rules, cut-offs, and return handling differ by bank and by country. Build from the bank's documented specification for this employer, confirmed in writing by both sides."
+          },
+          {
+            "q": "Testing only the happy path",
+            "a": "One clean accepted file proves almost nothing. Deliberately test a reject, an invalid account, a duplicate submission, and a missed cut-off, and write the recovery into the runbook while it is practised."
+          },
+          {
+            "q": "Releasing a file whose totals were never balanced to the register",
+            "a": "Record counts and money totals must agree exactly with the approved payroll register before release, checked by a second person and recorded. A difference explained away is a defect shipped."
+          },
+          {
+            "q": "Letting one person create and release the file unchecked",
+            "a": "Payment files concentrate risk. Separate preparation from release, name releasers and deputies, and require the balanced comparison and duplicate check as release evidence."
+          },
+          {
+            "q": "Sending live payment data through ordinary channels",
+            "a": "Bank details and payment files move only through the bank's approved secure channel. No files by ordinary email, no live data on shared drives, and testing uses masked, synthetic, or bank-provided accounts where possible."
+          },
+          {
+            "q": "Treating transmission as completion",
+            "a": "Sent is not paid. Match every acknowledgement to the file sent, investigate rejects the same day, and give every return an owner and a correction before the next run."
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Key Takeaways"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Agree the bank's file specification in writing first: format, validation, cut-offs, funding timing, and the reports the bank returns.",
+          "Cleanse and validate employee bank details before testing, and handle them as sensitive data throughout.",
+          "Balance every file exactly to the approved payroll register — counts and totals, independently checked and recorded.",
+          "Secure the channel and separate creating a file from releasing it; make every file's state visible to prevent duplicates.",
+          "Test failure paths on purpose, and reconcile every acknowledgement, reject, and return on every run."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Frequently Asked Questions"
+      },
+      {
+        "type": "p",
+        "text": "What is a payroll bank file? It is the structured file a payroll sends to a bank instructing it to pay employees, typically by direct deposit. It identifies the employer, the effective pay date, each payment's bank details and amount, and control totals the bank and the payroll use to prove the file is complete."
+      },
+      {
+        "type": "p",
+        "text": "What should be tested before the first live file? The clean path at realistic volume, plus the failure paths: a formatting reject, an invalid account, a duplicate submission, a missed cut-off, and a post-settlement return. Each scenario needs an expected result and a practised recovery, agreed with the bank's test process."
+      },
+      {
+        "type": "p",
+        "text": "Why balance the file to the payroll register? Balancing proves the file the bank received is the payroll that was approved: the same number of payments and the same totals. It catches truncation, duplication, and transformation errors between the register and the file before money moves."
+      },
+      {
+        "type": "p",
+        "text": "Who should be able to release a payment file? Only named, authorised releasers, with a deputy for absence, and never the same person who created the file without an independent check. Release should require the balanced register comparison, the correct effective date, and confirmation the file is not a duplicate."
+      },
+      {
+        "type": "h2",
+        "text": "Next Steps"
+      },
+      {
+        "type": "p",
+        "text": "This week, request the bank's current file specification and test process, run a completeness and format check over every employee's bank details, and draft the release checklist — balanced totals, independent check, secure transmission, acknowledgement matched — before configuration begins."
+      },
+      {
+        "type": "quiz",
+        "label": "Check your understanding",
+        "questions": [
+          {
+            "q": "A test file was accepted by the bank on the first attempt. What does that prove?",
+            "options": [
+              {
+                "text": "The integration is ready for go-live",
+                "correct": false,
+                "why": "One clean file proves the happy path only. Rejects, invalid accounts, duplicates, cut-off behaviour, and returns are still untested, and those are the paths that protect payday."
+              },
+              {
+                "text": "The format basics work, and the failure paths, balancing control, release control, and reconciliation still need deliberate testing",
+                "correct": true,
+                "why": "Acceptance is a starting point. Readiness means the team has balanced, secured, recovered, and reconciled in testing, not merely sent one file successfully."
+              },
+              {
+                "text": "Only volume testing remains",
+                "correct": false,
+                "why": "Volume matters, but it is one dimension. Failure handling and release control fail more paydays than record counts do."
+              }
+            ]
+          },
+          {
+            "q": "The file totals differ from the payroll register by a small amount the preparer attributes to rounding. What should happen?",
+            "options": [
+              {
+                "text": "Release the file; small differences resolve at the bank",
+                "correct": false,
+                "why": "A difference is a defect until its cause is named. Releasing an unbalanced file ships that defect into real payments."
+              },
+              {
+                "text": "Release it if the pay date is at risk",
+                "correct": false,
+                "why": "Deadline pressure is exactly when controls matter most. An unexplained difference can mean a missing, duplicated, or altered payment."
+              },
+              {
+                "text": "Hold the file, investigate the difference to a named cause, correct it, and re-balance before release",
+                "correct": true,
+                "why": "Balancing requires exact agreement with the approved register, independently checked and recorded. That discipline is what makes the control worth having."
+              }
+            ]
+          },
+          {
+            "q": "After transmission, the team cannot tell whether the bank received the file. What is the safest next step?",
+            "options": [
+              {
+                "text": "Send the file again immediately so payday is protected",
+                "correct": false,
+                "why": "Re-sending without confirmation risks paying everyone twice. Duplicate submission is a designed-against failure mode, not a remedy."
+              },
+              {
+                "text": "Confirm receipt through the bank's agreed contact and acknowledgement process, and only re-send on the bank's confirmed instruction",
+                "correct": true,
+                "why": "The file's state — created, sent, acknowledged — must be established before any second transmission. The bank's acknowledgement is the evidence that closes the question."
+              },
+              {
+                "text": "Wait until payday and see whether employees are paid",
+                "correct": false,
+                "why": "Payday is the worst possible detection point. Acknowledgement reconciliation exists precisely so problems surface while there is still time to act."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "References and further reading"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is ACH?](https://www.nacha.org/content/what-ach) — Nacha",
+          "[Nacha Operating Rules](https://www.nacha.org/newrules) — Nacha",
+          "[Payments Canada](https://www.payments.ca/) — Payments Canada",
+          "[Payment Systems](https://www.federalreserve.gov/paymentsystems.htm) — Board of Governors of the Federal Reserve System"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "multi-jurisdiction-payroll-compliance",
     "title": "Payroll Compliance Across Jurisdictions",
     "excerpt": "Build payroll compliance across jurisdictions: a register per jurisdiction, named owners, local pay rules, targeted testing, and monitored change.",
