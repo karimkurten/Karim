@@ -4746,7 +4746,7 @@
       },
       {
         "type": "p",
-        "text": "HR tasks carry verification and coordination: confirming dates and exit category, checking documents, and holding the closure list. Manager tasks carry continuity: confirming handover quality, naming cover, and communicating changes at the right time. IT tasks carry access and assets: closing accounts at the agreed time, recovering devices and badges, and confirming closure rather than assuming it. Payroll tasks carry final pay inputs: last-day accuracy, balances and deductions as confirmed rules define them, and the correct pay cycle. Departing employee tasks carry supply and return: handover notes, returned property, and information only the person holds."
+        "text": "HR tasks carry verification and coordination: confirming dates and exit category, checking documents, and holding the closure list. Manager tasks carry continuity: confirming handover quality, naming cover, and communicating changes at the right time.[[1]] IT tasks carry access and assets: closing accounts at the agreed time, recovering devices and badges, and confirming closure rather than assuming it. Payroll tasks carry final pay inputs: last-day accuracy, balances and deductions as confirmed rules define them, and the correct pay cycle.[[2]] Departing employee tasks carry supply and return: handover notes, returned property, and information only the person holds."
       },
       {
         "type": "p",
@@ -4772,7 +4772,7 @@
       },
       {
         "type": "p",
-        "text": "Records and privacy close the workflow. The closed record needs the correct status, dates, and reason category, retained for the period policy and local requirements define, with access limited to those who need it. Personal data should not linger in shared drives and side spreadsheets assembled during the exit. The principles in [data privacy in HR migrations](/blog/data-privacy-hr-migrations) apply here too: share only what the exit genuinely needs, and clean up working copies at closure."
+        "text": "Records and privacy close the workflow. The closed record needs the correct status, dates, and reason category, retained for the period policy and local requirements define, with access limited to those who need it.[[4]] Personal data should not linger in shared drives and side spreadsheets assembled during the exit. The principles in [data privacy in HR migrations](/blog/data-privacy-hr-migrations) apply here too: share only what the exit genuinely needs, and clean up working copies at closure."
       },
       {
         "type": "h2",
@@ -4784,7 +4784,7 @@
       },
       {
         "type": "p",
-        "text": "Other scenarios expose different breaks. A retirement tests long-service records and knowledge held by one person for years. A moved last day, after access closure has been scheduled, tests re-timing and notification. A rehire scenario confirms a correctly closed record can be reused as the organisation defines it, without resurrecting old access by accident. Cross-border exits between Canada and the United States need their own scenarios: final pay timing, documents, and retention differ, so a blended workflow usually serves neither population well."
+        "text": "Other scenarios expose different breaks. A retirement tests long-service records and knowledge held by one person for years. A moved last day, after access closure has been scheduled, tests re-timing and notification. A rehire scenario confirms a correctly closed record can be reused as the organisation defines it, without resurrecting old access by accident. Cross-border exits between Canada and the United States need their own scenarios: final pay timing, documents, and retention differ, so a blended workflow usually serves neither population well.[[3]]"
       },
       {
         "type": "h2",
@@ -4931,6 +4931,15 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency",
+          "[Your guide to the Employment Standards Act](https://www.ontario.ca/document/your-guide-employment-standards-act-0) — Government of Ontario",
+          "[The Personal Information Protection and Electronic Documents Act (PIPEDA)](https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/) — Office of the Privacy Commissioner of Canada"
+        ]
       }
     ]
   },
@@ -5007,7 +5016,7 @@
       },
       {
         "type": "p",
-        "text": "Preboarding covers the period between offer acceptance and the first working day. Its purpose is to remove avoidable friction before the start date: personal details and banking information where the process requires them, signed documents, policy acknowledgements, and early introductions. Each form should exist because a legal, payroll, safety, or access need requires it then, not because collecting everything early feels tidy."
+        "text": "Preboarding covers the period between offer acceptance and the first working day.[[1]] Its purpose is to remove avoidable friction before the start date: personal details and banking information where the process requires them, signed documents, policy acknowledgements, and early introductions. Each form should exist because a legal, payroll, safety, or access need requires it then, not because collecting everything early feels tidy."
       },
       {
         "type": "p",
@@ -5015,7 +5024,7 @@
       },
       {
         "type": "p",
-        "text": "The first 90 days extend onboarding beyond logistics into performance and belonging: role training, later compliance steps, goal setting, scheduled check-ins, and feedback conversations. A better design keeps a light structure in place: tasks that surface at the right week, and a clear point where onboarding closes."
+        "text": "The first 90 days extend onboarding beyond logistics into performance and belonging: role training, later compliance steps, goal setting, scheduled check-ins, and feedback conversations.[[2]] A better design keeps a light structure in place: tasks that surface at the right week, and a clear point where onboarding closes."
       },
       {
         "type": "h2",
@@ -5027,7 +5036,7 @@
       },
       {
         "type": "p",
-        "text": "HR tasks carry verification and compliance: confirming eligibility documents and work authorisation steps at a practice level, checking forms, and validating payroll inputs. Manager tasks carry judgement and welcome: confirming role expectations, preparing the first-week schedule, assigning a buddy, and holding early check-ins. IT tasks carry provisioning: accounts, devices, and application access driven by the position, location, and manager held in Core HR. Buddy tasks carry orientation: introductions, team norms, and practical questions. New hire tasks carry supply and acknowledgement: providing information, reading policies, and completing required training."
+        "text": "HR tasks carry verification and compliance: confirming eligibility documents and work authorisation steps at a practice level, checking forms, and validating payroll inputs.[[3]] Manager tasks carry judgement and welcome: confirming role expectations, preparing the first-week schedule, assigning a buddy, and holding early check-ins. IT tasks carry provisioning: accounts, devices, and application access driven by the position, location, and manager held in Core HR. Buddy tasks carry orientation: introductions, team norms, and practical questions. New hire tasks carry supply and acknowledgement: providing information, reading policies, and completing required training."
       },
       {
         "type": "p",
@@ -5053,7 +5062,7 @@
       },
       {
         "type": "p",
-        "text": "Finally, phase the population deliberately. Start with one or two well-understood hire types or locations, prove the workflow, then extend to more complex populations such as shift-based roles or additional countries. Each phase needs its own announcement and support plan, in the spirit of [a go-live communication plan](/blog/go-live-communication-plan)."
+        "text": "Finally, phase the population deliberately. Start with one or two well-understood hire types or locations, prove the workflow, then extend to more complex populations such as shift-based roles or additional countries.[[4]] Each phase needs its own announcement and support plan, in the spirit of [a go-live communication plan](/blog/go-live-communication-plan)."
       },
       {
         "type": "h2",
@@ -5211,6 +5220,15 @@
               }
             ]
           }
+        ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Complete Employee Onboarding Guide](https://www.shrm.org/topics-tools/topics/onboarding) — SHRM",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM"
         ]
       }
     ]
@@ -7029,7 +7047,7 @@
       },
       {
         "type": "p",
-        "text": "A managed transition starts well before the project ends, while the people who built the solution are still available to be questioned and corrected. It has a plan, a named transition lead on each side, and a timetable tied to the service calendar rather than to the project closure date. Work moves in stages, each stage produces evidence, and nothing counts as transferred until the receiving team has demonstrated it on real work."
+        "text": "A managed transition starts well before the project ends, while the people who built the solution are still available to be questioned and corrected. It has a plan, a named transition lead on each side, and a timetable tied to the service calendar rather than to the project closure date.[[1]] Work moves in stages, each stage produces evidence, and nothing counts as transferred until the receiving team has demonstrated it on real work."
       },
       {
         "type": "p",
@@ -7082,7 +7100,7 @@
       },
       {
         "type": "p",
-        "text": "In a cross-border Canada and United States service, readiness is per country as well as per domain. Pay dates, deadlines, and correction rules differ, so a team proven on one country's cycle is not proven on the other's."
+        "text": "In a cross-border Canada and United States service, readiness is per country as well as per domain. Pay dates, deadlines, and correction rules differ, so a team proven on one country's cycle is not proven on the other's.[[4]]"
       },
       {
         "type": "h2",
@@ -7124,7 +7142,7 @@
       },
       {
         "type": "p",
-        "text": "The backlog transfer deserves the same rigour. Every open item moves with a named owner, a priority, a next step, and its history intact, so nothing restarts from a user's retelling. Draw a clear line between what moves and what stays: the project retains closure reporting, benefits tracking, and any contracted remediation it still owns; support takes live cases, recurring operations, and the owned backlog from the acceptance date. Finally, close the practical transfer: support credentials and access confirmed working, project-only access reviewed and removed, and support routes pointing at the receiving team. Done well, this makes transition the disciplined final stage of [the complete guide to HCM implementation](/blog/complete-guide-hcm-implementation)."
+        "text": "The backlog transfer deserves the same rigour. Every open item moves with a named owner, a priority, a next step, and its history intact, so nothing restarts from a user's retelling. Draw a clear line between what moves and what stays: the project retains closure reporting, benefits tracking, and any contracted remediation it still owns; support takes live cases, recurring operations, and the owned backlog from the acceptance date. Finally, close the practical transfer: support credentials and access confirmed working, project-only access reviewed and removed, and support routes pointing at the receiving team.[[3]] Done well, this makes transition the disciplined final stage of [the complete guide to HCM implementation](/blog/complete-guide-hcm-implementation)."
       },
       {
         "type": "h2",
@@ -7271,6 +7289,15 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM",
+          "[Cybersecurity Framework](https://www.nist.gov/cyberframework) — NIST",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency"
+        ]
       }
     ]
   },
@@ -7302,11 +7329,11 @@
       },
       {
         "type": "p",
-        "text": "Ninety days is not a promise that support ends on day ninety. It is a planning horizon long enough to contain several complete cycles, the first month-end and quarter-end routines, and the quirks a fortnight of cover would never see. Planning across it forces honest questions early: which cycles fall inside the window, and which key dates collide with holidays or freezes. In a cross-border Canada and United States programme, that matters twice over: each country brings its own pay dates and statutory deadlines, and a quiet week in one can be the busiest week in the other."
+        "text": "Ninety days is not a promise that support ends on day ninety. It is a planning horizon long enough to contain several complete cycles, the first month-end and quarter-end routines, and the quirks a fortnight of cover would never see. Planning across it forces honest questions early: which cycles fall inside the window, and which key dates collide with holidays or freezes. In a cross-border Canada and United States programme, that matters twice over: each country brings its own pay dates and statutory deadlines, and a quiet week in one can be the busiest week in the other.[[2]]"
       },
       {
         "type": "p",
-        "text": "A good plan also tapers deliberately. Cover held at go-live intensity exhausts the team and teaches dependence; cover dropped sharply after two weeks abandons users just as harder, less frequent processes appear. Write the taper down in advance — which roles reduce first, which stay until a named cycle is proven, which reviews authorise each reduction. Pre-agreed, stepping down reads as the plan working; improvised, it reads as leaving early."
+        "text": "A good plan also tapers deliberately. Cover held at go-live intensity exhausts the team and teaches dependence; cover dropped sharply after two weeks abandons users just as harder, less frequent processes appear. Write the taper down in advance — which roles reduce first, which stay until a named cycle is proven, which reviews authorise each reduction.[[1]] Pre-agreed, stepping down reads as the plan working; improvised, it reads as leaving early."
       },
       {
         "type": "img",
@@ -7461,11 +7488,11 @@
       },
       {
         "type": "p",
-        "text": "Who owns the plan after the project team steps down? Support leadership owns the service, business owners own their cycles and remaining backlog, and a named owner holds the review dates and the trigger for restoring cover."
+        "text": "Who owns the plan after the project team steps down? Support leadership owns the service, business owners own their cycles and remaining backlog, and a named owner holds the review dates and the trigger for restoring cover.[[4]]"
       },
       {
         "type": "p",
-        "text": "How is a cross-border programme planned differently? Phases and governance are shared, but the calendar, proof, and step-down decisions are per country. Canadian and United States cycles, deadlines, and statutory tasks differ, so each country proves its own cycles under its own owners."
+        "text": "How is a cross-border programme planned differently? Phases and governance are shared, but the calendar, proof, and step-down decisions are per country. Canadian and United States cycles, deadlines, and statutory tasks differ, so each country proves its own cycles under its own owners.[[3]]"
       },
       {
         "type": "h2",
@@ -7540,6 +7567,15 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency",
+          "[Your guide to the Employment Standards Act](https://www.ontario.ca/document/your-guide-employment-standards-act-0) — Government of Ontario",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM"
+        ]
       }
     ]
   },
@@ -7575,7 +7611,7 @@
       },
       {
         "type": "p",
-        "text": "Keep the checklist short enough to finish. A daily list that takes ten focused minutes will be run honestly for weeks; a forty-item ritual will be pencil-whipped by the second week. Where a check repeatedly finds nothing, record that finding rather than deleting the check — a run of clean results is itself evidence the exit gate will later ask for. Where a check repeatedly finds problems, the answer is not a longer checklist but a fix, an owner, and a review date in triage."
+        "text": "Keep the checklist short enough to finish. A daily list that takes ten focused minutes will be run honestly for weeks; a forty-item ritual will be pencil-whipped by the second week. Where a check repeatedly finds nothing, record that finding rather than deleting the check — a run of clean results is itself evidence the exit gate will later ask for. Where a check repeatedly finds problems, the answer is not a longer checklist but a fix, an owner, and a review date in triage.[[1]]"
       },
       {
         "type": "img",
@@ -7644,7 +7680,7 @@
       },
       {
         "type": "p",
-        "text": "Support readiness is checked by watching support work, not by asking whether the team feels ready. Each week, confirm that support has received, routed, and resolved real cases through the normal routes, with the project observing rather than leading — the practical test of [knowledge transfer planning](/blog/knowledge-transfer-planning). Check the knowledge base as a user would: pick the week's three most common questions and find their answers using only the published guides. If an answer lives in a chat thread, a personal notebook, or a project member's memory, transfer it that week. Also check the boundary cases support finds hardest, such as retroactive pay corrections, leaver processing, and year-to-date adjustments, and schedule guided practice on them before the cycle forces the lesson."
+        "text": "Support readiness is checked by watching support work, not by asking whether the team feels ready. Each week, confirm that support has received, routed, and resolved real cases through the normal routes, with the project observing rather than leading — the practical test of [knowledge transfer planning](/blog/knowledge-transfer-planning). Check the knowledge base as a user would: pick the week's three most common questions and find their answers using only the published guides. If an answer lives in a chat thread, a personal notebook, or a project member's memory, transfer it that week. Also check the boundary cases support finds hardest, such as retroactive pay corrections, leaver processing, and year-to-date adjustments, and schedule guided practice on them before the cycle forces the lesson.[[3]]"
       },
       {
         "type": "p",
@@ -7738,7 +7774,7 @@
       },
       {
         "type": "p",
-        "text": "Does one checklist work for both Canada and the United States in a cross-border programme? The rhythm is shared, but the cycle checks are not. Each country's pay cycle, deadlines, and statutory tasks need their own before, during, and after checks, proven separately under that country's business owners."
+        "text": "Does one checklist work for both Canada and the United States in a cross-border programme? The rhythm is shared, but the cycle checks are not. Each country's pay cycle, deadlines, and statutory tasks need their own before, during, and after checks, proven separately under that country's business owners.[[2]]"
       },
       {
         "type": "h2",
@@ -7813,6 +7849,14 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM"
+        ]
       }
     ]
   },
@@ -7852,7 +7896,7 @@
       },
       {
         "type": "p",
-        "text": "Treat exit as the mirror of the go-live decision inside [the project manager's guide to go-live](/blog/project-managers-guide-to-go-live): a gate with stated criteria, reviewed evidence, and a recorded outcome. The gate can be passed, passed for part of the scope, or not yet passed — all three respectable when the evidence supports them."
+        "text": "Treat exit as the mirror of the go-live decision inside [the project manager's guide to go-live](/blog/project-managers-guide-to-go-live): a gate with stated criteria, reviewed evidence, and a recorded outcome.[[1]] The gate can be passed, passed for part of the scope, or not yet passed — all three respectable when the evidence supports them."
       },
       {
         "type": "img",
@@ -7870,7 +7914,7 @@
       },
       {
         "type": "p",
-        "text": "Proving the cycle means the business ran it, with support available but not leading. The payroll team handled the awkward cases that always arrive — a late timesheet, a retroactive change, a leaver with a tangled record — through the new process rather than around it. Managers completed approvals on time because they understood them, not because hypercare chased each one individually. Where the cycle exposed defects, they entered [the post-go-live issue triage process](/blog/post-go-live-issue-triage) and were resolved or honestly workarounded. In cross-border programmes the proof is needed on both sides: a cycle proven for Canada does not prove the United States cycle."
+        "text": "Proving the cycle means the business ran it, with support available but not leading. The payroll team handled the awkward cases that always arrive — a late timesheet, a retroactive change, a leaver with a tangled record — through the new process rather than around it.[[2]] Managers completed approvals on time because they understood them, not because hypercare chased each one individually. Where the cycle exposed defects, they entered [the post-go-live issue triage process](/blog/post-go-live-issue-triage) and were resolved or honestly workarounded. In cross-border programmes the proof is needed on both sides: a cycle proven for Canada does not prove the United States cycle."
       },
       {
         "type": "steps",
@@ -7913,7 +7957,7 @@
       },
       {
         "type": "p",
-        "text": "Fourth, adoption and user confidence: users work in the new process, questions have shifted from survival to how-to, and local champions answer more than they escalate. Fifth, backlog and ownership: every remaining defect, enhancement idea, and deferred question has a named owner, a priority, and a home in normal governance. The evidence habit is the same one practised in [the go-live readiness assessment](/blog/go-live-readiness-assessment): claims are shown, not asserted, and anyone at the gate can ask to see the underlying record."
+        "text": "Fourth, adoption and user confidence: users work in the new process, questions have shifted from survival to how-to, and local champions answer more than they escalate.[[3]] Fifth, backlog and ownership: every remaining defect, enhancement idea, and deferred question has a named owner, a priority, and a home in normal governance. The evidence habit is the same one practised in [the go-live readiness assessment](/blog/go-live-readiness-assessment): claims are shown, not asserted, and anyone at the gate can ask to see the underlying record."
       },
       {
         "type": "h2",
@@ -8090,6 +8134,14 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM"
+        ]
       }
     ]
   },
@@ -8125,7 +8177,7 @@
       },
       {
         "type": "p",
-        "text": "That is why triage belongs inside the wider discipline of [the project manager's guide to go-live](/blog/project-managers-guide-to-go-live): triage is the mechanism the PM's go-live rhythm runs on, and it is a decision process, not a sorting chore. Every report should leave with a judgement — how serious it is, who owns it, what happens next, and when the reporter hears back. An unjudged report is worse than one waiting with a stated reason, because silence invites side channels, and side channels destroy the single view of the truth."
+        "text": "That is why triage belongs inside the wider discipline of [the project manager's guide to go-live](/blog/project-managers-guide-to-go-live): triage is the mechanism the PM's go-live rhythm runs on, and it is a decision process, not a sorting chore. Every report should leave with a judgement — how serious it is, who owns it, what happens next, and when the reporter hears back.[[1]] An unjudged report is worse than one waiting with a stated reason, because silence invites side channels, and side channels destroy the single view of the truth."
       },
       {
         "type": "img",
@@ -8194,11 +8246,11 @@
       },
       {
         "type": "p",
-        "text": "A rated issue still needs one named owner — a person, not a team — who carries it to its next decision. Ownership means routing the analysis, chasing the inputs, and reporting back at the promised time — not fixing everything personally. Hypercare issues fall into recognisable families: configuration behaving differently with live data, migrated data proving incomplete, access roles that miss a real job, integrations on a live schedule, and the large family that is not a defect at all — users meeting a new process for the first time. Routed to training and communications, that family resolves faster and more honestly than via a developer queue."
+        "text": "A rated issue still needs one named owner — a person, not a team — who carries it to its next decision. Ownership means routing the analysis, chasing the inputs, and reporting back at the promised time — not fixing everything personally. Hypercare issues fall into recognisable families: configuration behaving differently with live data, migrated data proving incomplete, access roles that miss a real job, integrations on a live schedule, and the large family that is not a defect at all — users meeting a new process for the first time.[[2]] Routed to training and communications, that family resolves faster and more honestly than via a developer queue."
       },
       {
         "type": "p",
-        "text": "For genuine defects, triage decides explicitly between three outcomes. Fix now, when impact justifies interrupting other work and the change can be tested safely. Work around and schedule, when a documented workaround keeps the business running and the proper fix deserves a controlled slot. Or defer a real but minor issue to the post-hypercare backlog, with the reporter's knowledge. What triage must never do is let the decision happen by default, through delay. In cross-border programmes the caution doubles: a pay issue spanning Canada and the United States may need different treatment each side of the border, and the triage lead never improvises that judgement — payroll and tax questions go to each jurisdiction's specialists, and the item waits, visibly, for their answer."
+        "text": "For genuine defects, triage decides explicitly between three outcomes. Fix now, when impact justifies interrupting other work and the change can be tested safely. Work around and schedule, when a documented workaround keeps the business running and the proper fix deserves a controlled slot. Or defer a real but minor issue to the post-hypercare backlog, with the reporter's knowledge. What triage must never do is let the decision happen by default, through delay. In cross-border programmes the caution doubles: a pay issue spanning Canada and the United States may need different treatment each side of the border, and the triage lead never improvises that judgement — payroll and tax questions go to each jurisdiction's specialists, and the item waits, visibly, for their answer.[[3]]"
       },
       {
         "type": "img",
@@ -8362,6 +8414,14 @@
               }
             ]
           }
+        ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency"
         ]
       }
     ]
@@ -9890,7 +9950,7 @@
       },
       {
         "type": "p",
-        "text": "The freeze covers the data the conversion will carry: employee records, job and organisational assignments, compensation, benefit elections, balances, and the reference tables they depend on. From the freeze point, the legacy system becomes a read-only record of the state the new system was built from. Any later change is invisible to the conversion unless someone deliberately carries it across — precisely the failure the freeze exists to prevent."
+        "text": "The freeze covers the data the conversion will carry: employee records, job and organisational assignments, compensation, benefit elections, balances, and the reference tables they depend on.[[1]] From the freeze point, the legacy system becomes a read-only record of the state the new system was built from. Any later change is invisible to the conversion unless someone deliberately carries it across — precisely the failure the freeze exists to prevent."
       },
       {
         "type": "p",
@@ -9908,11 +9968,11 @@
       },
       {
         "type": "p",
-        "text": "Three categories cover almost every programme. First, what freezes outright: in-scope employee, job, and pay data as of the freeze timestamp, with the configuration and reference data the conversion maps from. Second, what continues only as a controlled exception: urgent changes that cannot wait — a statutory correction, a termination that must be processed, a court-ordered deduction — each approved, logged, and queued to be re-applied or reconciled in the new system. Third, what never freezes: time capture for hours still being worked, in-flight transactions already mid-process, and downstream feeds whose owners need a defined handling rule rather than a surprise."
+        "text": "Three categories cover almost every programme. First, what freezes outright: in-scope employee, job, and pay data as of the freeze timestamp, with the configuration and reference data the conversion maps from. Second, what continues only as a controlled exception: urgent changes that cannot wait — a statutory correction, a termination that must be processed, a court-ordered deduction — each approved, logged, and queued to be re-applied or reconciled in the new system.[[2]] Third, what never freezes: time capture for hours still being worked, in-flight transactions already mid-process, and downstream feeds whose owners need a defined handling rule rather than a surprise."
       },
       {
         "type": "p",
-        "text": "The cross-border dimension sharpens the second category. In a combined Canada and United States payroll, a statutory correction carries different deadlines on each side of the border, and a change merely urgent in one jurisdiction can be compliance-critical in the other. The exception criteria should name those cases explicitly, with a payroll owner per jurisdiction to judge them, rather than leaving a generic urgency test to be argued at midnight during cutover."
+        "text": "The cross-border dimension sharpens the second category. In a combined Canada and United States payroll, a statutory correction carries different deadlines on each side of the border, and a change merely urgent in one jurisdiction can be compliance-critical in the other.[[2]] The exception criteria should name those cases explicitly, with a payroll owner per jurisdiction to judge them, rather than leaving a generic urgency test to be argued at midnight during cutover."
       },
       {
         "type": "h2",
@@ -10061,7 +10121,7 @@
       },
       {
         "type": "p",
-        "text": "Who should approve freeze exceptions? A named owner with the standing to judge urgency — typically the payroll or HR operations lead for the affected population, with the cutover lead informed so the log stays complete. In cross-border programmes, name the approver per jurisdiction."
+        "text": "Who should approve freeze exceptions? A named owner with the standing to judge urgency — typically the payroll or HR operations lead for the affected population, with the cutover lead informed so the log stays complete.[[3]] In cross-border programmes, name the approver per jurisdiction."
       },
       {
         "type": "p",
@@ -10140,6 +10200,14 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[DAMA® Data Management Body of Knowledge (DAMA-DMBOK®)](https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/) — DAMA International",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM"
+        ]
       }
     ]
   },
@@ -10167,11 +10235,11 @@
       },
       {
         "type": "p",
-        "text": "A mock go-live is a timed execution of the real cutover sequence, in the real order, by the people who will own each task on the weekend itself. The team freezes a copy of the legacy data, runs the conversion, verifies the configuration, executes the smoke journeys, and assembles the evidence for a go, no-go decision — all against the clock, with durations logged against the runbook's estimates. The output is not a pass. It is a corrected runbook and a short list of findings no read-through could have produced."
+        "text": "A mock go-live is a timed execution of the real cutover sequence, in the real order, by the people who will own each task on the weekend itself. The team freezes a copy of the legacy data, runs the conversion, verifies the configuration, executes the smoke journeys, and assembles the evidence for a go, no-go decision — all against the clock, with durations logged against the runbook's estimates. The output is not a pass. It is a corrected runbook and a short list of findings no read-through could have produced.[[1]]"
       },
       {
         "type": "p",
-        "text": "It is worth being precise about what a rehearsal is not. It is not a system test cycle — the layered testing that proves configuration and integrations belongs to [the HCM system testing strategy](/blog/hcm-system-testing-strategy), and the rehearsal assumes that work is substantially done. It is not a training session, and it is not a demonstration for stakeholders. A rehearsal staged to reassure an audience is steered away from the awkward steps; a rehearsal run to expose weakness deliberately walks into them, because every weakness found in rehearsal is one that will not be found at 02:00 on the real weekend."
+        "text": "It is worth being precise about what a rehearsal is not. It is not a system test cycle — the layered testing that proves configuration and integrations belongs to [the HCM system testing strategy](/blog/hcm-system-testing-strategy), and the rehearsal assumes that work is substantially done.[[2]] It is not a training session, and it is not a demonstration for stakeholders. A rehearsal staged to reassure an audience is steered away from the awkward steps; a rehearsal run to expose weakness deliberately walks into them, because every weakness found in rehearsal is one that will not be found at 02:00 on the real weekend."
       },
       {
         "type": "h2",
@@ -10342,7 +10410,7 @@
       },
       {
         "type": "p",
-        "text": "Should the rehearsal include a payroll validation? Where a pay run falls inside or just after the go-live window, yes — a defined sample of calculated results compared against the legacy baseline belongs in the sequence, in the same position it will occupy on the real weekend, so its duration and evidence are practised too."
+        "text": "Should the rehearsal include a payroll validation? Where a pay run falls inside or just after the go-live window, yes — a defined sample of calculated results compared against the legacy baseline belongs in the sequence, in the same position it will occupy on the real weekend, so its duration and evidence are practised too.[[3]]"
       },
       {
         "type": "p",
@@ -10421,6 +10489,14 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM",
+          "[ISTQB Glossary](https://glossary.istqb.org/en_US/term/acceptance-testing) — ISTQB",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency"
+        ]
       }
     ]
   },
@@ -10466,7 +10542,7 @@
       },
       {
         "type": "p",
-        "text": "A runbook is only as strong as its weakest row, so every task is written to the same standard. Each row names the task in plain operational language, a single owner who performs or directs it, and a deputy who can act if that owner is unreachable — weekends involve illness, fatigue, and phones that die. Each row carries a planned start time and duration, the predecessor that must be complete first, and the evidence of completion: a reconciliation total, a verified setting, a signed count. \"Done\" is not evidence; a number that matches is."
+        "text": "A runbook is only as strong as its weakest row, so every task is written to the same standard. Each row names the task in plain operational language, a single owner who performs or directs it, and a deputy who can act if that owner is unreachable — weekends involve illness, fatigue, and phones that die. Each row carries a planned start time and duration, the predecessor that must be complete first, and the evidence of completion: a reconciliation total, a verified setting, a signed count. \"Done\" is not evidence; a number that matches is.[[3]]"
       },
       {
         "type": "p",
@@ -10478,7 +10554,7 @@
       },
       {
         "type": "p",
-        "text": "The sequence below is the typical shape for an enterprise HCM cutover; exact times flex with data volumes, time zones, and whether more than one country is involved. Cross-border programmes add a layer: Canadian and US populations may freeze on different payroll calendars, and the runbook must show which population each task touches. The order, however, is stable: nothing verified before it is converted, nothing opened before it is tested, and the decision point sits after the evidence."
+        "text": "The sequence below is the typical shape for an enterprise HCM cutover; exact times flex with data volumes, time zones, and whether more than one country is involved. Cross-border programmes add a layer: Canadian and US populations may freeze on different payroll calendars, and the runbook must show which population each task touches.[[2]] The order, however, is stable: nothing verified before it is converted, nothing opened before it is tested, and the decision point sits after the evidence."
       },
       {
         "type": "steps",
@@ -10543,7 +10619,7 @@
       },
       {
         "type": "p",
-        "text": "The go/no-go decision should be the least dramatic moment of the weekend, because its criteria were agreed weeks earlier. Those criteria live alongside [the HCM go-live checklist](/blog/hcm-go-live-checklist): critical defects closed or formally accepted, reconciliations signed, smoke tests passed, support staffed. The runbook adds the timing: decision scheduled, decision-maker named, evidence pack defined in advance."
+        "text": "The go/no-go decision should be the least dramatic moment of the weekend, because its criteria were agreed weeks earlier.[[1]] Those criteria live alongside [the HCM go-live checklist](/blog/hcm-go-live-checklist): critical defects closed or formally accepted, reconciliations signed, smoke tests passed, support staffed. The runbook adds the timing: decision scheduled, decision-maker named, evidence pack defined in advance."
       },
       {
         "type": "p",
@@ -10702,6 +10778,14 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency",
+          "[DAMA® Data Management Body of Knowledge (DAMA-DMBOK®)](https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/) — DAMA International"
+        ]
       }
     ]
   },
@@ -10751,7 +10835,7 @@
       },
       {
         "type": "p",
-        "text": "The counter-move is unglamorous: settle scope in writing, name a decision owner for each design area, and set a decision clock that matches the pace of design. That discipline is the real subject of [requirements gathering for HCM implementation](/blog/requirements-gathering-hcm-implementation): a requirement is not gathered until someone with authority has agreed it, and a change is not small until its effect on configuration, data, testing, and training has been priced. Cross-border programmes feel this first: Canadian and US payroll rules, tax calendars, and language needs each require their own decisions."
+        "text": "The counter-move is unglamorous: settle scope in writing, name a decision owner for each design area, and set a decision clock that matches the pace of design.[[1]] That discipline is the real subject of [requirements gathering for HCM implementation](/blog/requirements-gathering-hcm-implementation): a requirement is not gathered until someone with authority has agreed it, and a change is not small until its effect on configuration, data, testing, and training has been priced.[[3]] Cross-border programmes feel this first: Canadian and US payroll rules, tax calendars, and language needs each require their own decisions."
       },
       {
         "type": "h2",
@@ -10810,7 +10894,7 @@
       },
       {
         "type": "p",
-        "text": "A technically sound system still fails if the people who run payroll, approve time, and answer employee questions meet it unprepared. Yet change and training are routinely planned as a short burst near go-live: a communication, a training session, a set of guides. Managers approve differently, HR cases route differently, employees find pay and leave information in new places — and every shift lands in the same week the system itself is new. Under-prepared populations do not complain in proportion to design quality; they complain in proportion to their surprise."
+        "text": "A technically sound system still fails if the people who run payroll, approve time, and answer employee questions meet it unprepared. Yet change and training are routinely planned as a short burst near go-live: a communication, a training session, a set of guides. Managers approve differently, HR cases route differently, employees find pay and leave information in new places — and every shift lands in the same week the system itself is new.[[4]] Under-prepared populations do not complain in proportion to design quality; they complain in proportion to their surprise."
       },
       {
         "type": "p",
@@ -10832,7 +10916,7 @@
       },
       {
         "type": "p",
-        "text": "The counter-move is to agree the readiness criteria before the decision is emotional: which defect severities must be closed, which reconciliations must be signed, which populations must be trained, and who holds the authority to say the evidence is not there. [The HCM go-live checklist](/blog/hcm-go-live-checklist) exists to make that conversation concrete. A short, planned delay taken on evidence is a governance success. A date kept against the evidence is remembered by every employee whose first pay on the new system was wrong."
+        "text": "The counter-move is to agree the readiness criteria before the decision is emotional: which defect severities must be closed, which reconciliations must be signed, which populations must be trained, and who holds the authority to say the evidence is not there. [The HCM go-live checklist](/blog/hcm-go-live-checklist) exists to make that conversation concrete. A short, planned delay taken on evidence is a governance success.[[2]] A date kept against the evidence is remembered by every employee whose first pay on the new system was wrong."
       },
       {
         "type": "h2",
@@ -10979,6 +11063,15 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM",
+          "[What is risk management?](https://www.apm.org.uk/resources/what-is-project-management/what-is-risk-management/) — APM",
+          "[Business Analysis Global Standards of Practice](https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/) — IIBA",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM"
+        ]
       }
     ]
   },
@@ -10998,7 +11091,7 @@
     "content": [
       {
         "type": "p",
-        "text": "The honest answer to how much an HCM implementation costs is that no responsible person can give a figure before knowing the scope. Any single number offered early — before modules, populations, countries, integrations and data are understood — is not an estimate. It is a guess that will harden into an expectation, and the project will spend its life being judged against it. What can be done early, and done well, is a driver-based budget: a structure that prices each cost family by the factors that actually move it, so the total that emerges is explainable, challengeable and governable. That structure sits inside [the complete guide to HCM implementation](/blog/complete-guide-hcm-implementation), and building it is project work, not procurement paperwork."
+        "text": "The honest answer to how much an HCM implementation costs is that no responsible person can give a figure before knowing the scope. Any single number offered early — before modules, populations, countries, integrations and data are understood — is not an estimate. It is a guess that will harden into an expectation, and the project will spend its life being judged against it. What can be done early, and done well, is a driver-based budget: a structure that prices each cost family by the factors that actually move it, so the total that emerges is explainable, challengeable and governable.[[1]] That structure sits inside [the complete guide to HCM implementation](/blog/complete-guide-hcm-implementation), and building it is project work, not procurement paperwork."
       },
       {
         "type": "h2",
@@ -11036,7 +11129,7 @@
       },
       {
         "type": "p",
-        "text": "Implementation services — discovery, design, configuration, project management, testing and go-live support — are driven by scope clarity and decision speed. Vague requirements and slow decisions multiply design effort, because workshops are rerun and configurations revisited. That is why [requirements gathering for HCM implementation](/blog/requirements-gathering-hcm-implementation) is a cost control, not a documentation exercise: every requirement settled once is effort not bought twice."
+        "text": "Implementation services — discovery, design, configuration, project management, testing and go-live support — are driven by scope clarity and decision speed. Vague requirements and slow decisions multiply design effort, because workshops are rerun and configurations revisited. That is why [requirements gathering for HCM implementation](/blog/requirements-gathering-hcm-implementation) is a cost control, not a documentation exercise: every requirement settled once is effort not bought twice.[[4]]"
       },
       {
         "type": "p",
@@ -11052,7 +11145,7 @@
       },
       {
         "type": "p",
-        "text": "The family most often missing entirely is change, training and internal time. Communications, training, super-user networks, backfill for experts pulled from payroll and HR operations, and the temporary productivity dip while people learn new processes are real costs, even when no invoice arrives. A budget counting only external spend looks cheaper — until operational teams absorb the difference unplanned."
+        "text": "The family most often missing entirely is change, training and internal time. Communications, training, super-user networks, backfill for experts pulled from payroll and HR operations, and the temporary productivity dip while people learn new processes are real costs, even when no invoice arrives.[[3]] A budget counting only external spend looks cheaper — until operational teams absorb the difference unplanned."
       },
       {
         "type": "p",
@@ -11099,7 +11192,7 @@
       },
       {
         "type": "p",
-        "text": "Cross-border programmes feel this most sharply. Canadian and US payroll obligations, tax and reporting calendars, and language requirements each add design, testing and compliance effort a single-country template understates. The honest treatment is pricing each jurisdiction's actual requirements as their own scope, with their own owners — not a multiplier invented for the occasion."
+        "text": "Cross-border programmes feel this most sharply. Canadian and US payroll obligations, tax and reporting calendars, and language requirements each add design, testing and compliance effort a single-country template understates.[[2]] The honest treatment is pricing each jurisdiction's actual requirements as their own scope, with their own owners — not a multiplier invented for the occasion."
       },
       {
         "type": "img",
@@ -11248,6 +11341,15 @@
             ]
           }
         ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM",
+          "[Payroll](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html) — Canada Revenue Agency",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM",
+          "[Business Analysis Global Standards of Practice](https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/) — IIBA"
+        ]
       }
     ]
   },
@@ -11305,7 +11407,7 @@
       },
       {
         "type": "p",
-        "text": "A useful assessment is organised into domains, because readiness fails in specific places. Six cover most starting conditions. Executive sponsorship and decision rights come first: a sponsor who will make trade-offs, settle cross-functional disputes, and protect the project under operational pressure, supported by clear decision rights below that level. Scope and objectives clarity follows: leaders should state consistently what problem the implementation solves, what is in and out of scope, and how success will be recognised, because that clarity underpins [requirements gathering for HCM implementation](/blog/requirements-gathering-hcm-implementation) once design begins."
+        "text": "A useful assessment is organised into domains, because readiness fails in specific places. Six cover most starting conditions. Executive sponsorship and decision rights come first: a sponsor who will make trade-offs, settle cross-functional disputes, and protect the project under operational pressure, supported by clear decision rights below that level.[[1]] Scope and objectives clarity follows: leaders should state consistently what problem the implementation solves, what is in and out of scope, and how success will be recognised, because that clarity underpins [requirements gathering for HCM implementation](/blog/requirements-gathering-hcm-implementation) once design begins.[[3]]"
       },
       {
         "type": "p",
@@ -11313,7 +11415,7 @@
       },
       {
         "type": "p",
-        "text": "People and capacity, the fifth domain, is where good intentions meet reality. Experts and HR leads have operational jobs, and payroll follows immovable cycles. Readiness means backfill is arranged, not merely promised, and the plan respects peak periods and year-end. Sixth, governance and change: a decision cadence matching the project's pace, escalation routes that work in days not weeks, and knowledge of the integration landscape and its owners."
+        "text": "People and capacity, the fifth domain, is where good intentions meet reality. Experts and HR leads have operational jobs, and payroll follows immovable cycles.[[4]] Readiness means backfill is arranged, not merely promised, and the plan respects peak periods and year-end. Sixth, governance and change: a decision cadence matching the project's pace, escalation routes that work in days not weeks, and knowledge of the integration landscape and its owners."
       },
       {
         "type": "h2",
@@ -11360,7 +11462,7 @@
       },
       {
         "type": "p",
-        "text": "Consider a composite, hypothetical example. An organisation rates itself ready overall: sponsor engaged, objectives documented, vendor team available. The data domain, however, rests on assurance. Nobody has profiled the legacy payroll data, ownership of historical records is unclear, and two source systems hold conflicting job structures. Proceeding on the average means design workshops stall when real data contradicts assumed structures, and conversion becomes a crisis, when timelines are fixed. Treating data as a gating finding — profiling and ownership as named fixes before design — turns a hidden risk into manageable work."
+        "text": "Consider a composite, hypothetical example. An organisation rates itself ready overall: sponsor engaged, objectives documented, vendor team available. The data domain, however, rests on assurance. Nobody has profiled the legacy payroll data, ownership of historical records is unclear, and two source systems hold conflicting job structures. Proceeding on the average means design workshops stall when real data contradicts assumed structures, and conversion becomes a crisis, when timelines are fixed. Treating data as a gating finding — profiling and ownership as named fixes before design — turns a hidden risk into manageable work.[[2]]"
       },
       {
         "type": "h2",
@@ -11537,6 +11639,15 @@
               }
             ]
           }
+        ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM",
+          "[What is risk management?](https://www.apm.org.uk/resources/what-is-project-management/what-is-risk-management/) — APM",
+          "[Business Analysis Global Standards of Practice](https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/) — IIBA",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM"
         ]
       }
     ]
@@ -12475,11 +12586,11 @@
       },
       {
         "type": "p",
-        "text": "Effective transfer begins with the receiver, not the expert. Ask what each receiving role must know, do, and decide without help on a normal day, on a difficult day, and in an emergency. A payroll administrator needs the cycle procedure, but also the judgement to handle retroactive pay, a missed approval, and a file that fails near a cut-off. A system administrator needs configuration settings, but also the rationale for those settings, the risks of changing them, and the test to run afterwards. An HR operations lead needs escalation paths and the context behind policy exceptions that were agreed during design."
+        "text": "Effective transfer begins with the receiver, not the expert. Ask what each receiving role must know, do, and decide without help on a normal day, on a difficult day, and in an emergency. A payroll administrator needs the cycle procedure, but also the judgement to handle retroactive pay, a missed approval, and a file that fails near a cut-off.[[1]] A system administrator needs configuration settings, but also the rationale for those settings, the risks of changing them, and the test to run afterwards. An HR operations lead needs escalation paths and the context behind policy exceptions that were agreed during design."
       },
       {
         "type": "p",
-        "text": "That receiver-first view produces a knowledge inventory: a practical map of domains, topics, holders, receivers, and criticality. Build it with the same care as the [stakeholder analysis for implementations](/blog/stakeholder-analysis-implementations), because the holder of critical knowledge is not always the most senior person. Sometimes it is the tester who discovered an edge case, the payroll specialist who reconciled a difficult parallel run, or the integrator who knows why a field is mapped in a counterintuitive way. If that knowledge is not named early, it leaves quietly when that person moves on."
+        "text": "That receiver-first view produces a knowledge inventory: a practical map of domains, topics, holders, receivers, and criticality.[[3]] Build it with the same care as the [stakeholder analysis for implementations](/blog/stakeholder-analysis-implementations), because the holder of critical knowledge is not always the most senior person. Sometimes it is the tester who discovered an edge case, the payroll specialist who reconciled a difficult parallel run, or the integrator who knows why a field is mapped in a counterintuitive way. If that knowledge is not named early, it leaves quietly when that person moves on."
       },
       {
         "type": "h2",
@@ -12505,7 +12616,7 @@
       },
       {
         "type": "p",
-        "text": "Knowledge transfer that starts in the final week is already late. By then experts are closing defects and preparing cutover, and receivers are absorbing training while doing their day jobs. The plan should instead grow alongside delivery, following the rhythm in [HCM implementation phases](/blog/hcm-implementation-phases): identify critical knowledge during design, capture decisions as they are made, involve future owners in testing, and use hypercare as supervised practice rather than a support queue the project team works through alone."
+        "text": "Knowledge transfer that starts in the final week is already late.[[2]] By then experts are closing defects and preparing cutover, and receivers are absorbing training while doing their day jobs. The plan should instead grow alongside delivery, following the rhythm in [HCM implementation phases](/blog/hcm-implementation-phases): identify critical knowledge during design, capture decisions as they are made, involve future owners in testing, and use hypercare as supervised practice rather than a support queue the project team works through alone."
       },
       {
         "type": "p",
@@ -12663,7 +12774,7 @@
       },
       {
         "type": "p",
-        "text": "How is tacit knowledge — judgement and experience — transferred? Through people, not pages: shadowing, paired work on real examples, experts thinking aloud, and teach-back where the receiver explains their reasoning. Documents support that process but cannot replace it."
+        "text": "How is tacit knowledge — judgement and experience — transferred? Through people, not pages: shadowing, paired work on real examples, experts thinking aloud, and teach-back where the receiver explains their reasoning.[[1]] Documents support that process but cannot replace it."
       },
       {
         "type": "h2",
@@ -12737,6 +12848,14 @@
               }
             ]
           }
+        ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM",
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM",
+          "[Business Analysis Global Standards of Practice](https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/) — IIBA"
         ]
       }
     ]
@@ -13043,7 +13162,7 @@
       },
       {
         "type": "p",
-        "text": "An executive sponsor does the work the project team cannot do itself. The first job is deciding: scope trade-offs, policy exceptions, sequencing between countries or units, and the go or no-go call — belong where consequences are owned, not recommended. The second is unblocking — removing barriers outside the team's authority — a shared service unable to release testing staff, departments defending incompatible processes. The third is legitimacy: when the sponsor owns the change, other leaders align; when silent, local priorities outrank the project."
+        "text": "An executive sponsor does the work the project team cannot do itself. The first job is deciding: scope trade-offs, policy exceptions, sequencing between countries or units, and the go or no-go call — belong where consequences are owned, not recommended.[[1]] The second is unblocking — removing barriers outside the team's authority — a shared service unable to release testing staff, departments defending incompatible processes. The third is legitimacy: when the sponsor owns the change, other leaders align; when silent, local priorities outrank the project."
       },
       {
         "type": "p",
@@ -13112,7 +13231,7 @@
       },
       {
         "type": "p",
-        "text": "Steering committees drift into status theatre when nothing in the room requires a decision. Discipline reverses that: every agenda item is framed as a decision, an escalation, or a risk the committee owns, while status travels in the pre-read. Decisions are recorded with owner and date, reopened only through change control, not corridor conversation. The sponsor chairs actively: inviting dissent, testing whether the working level exhausted its options, then deciding. In cross-border Canada–United States programmes this matters doubly: a trade-off settled for one jurisdiction has payroll or compliance consequences in the other, and only the sponsor level can weigh both. Leaders who watch decisions honoured bring their next problem to the forum, not around it."
+        "text": "Steering committees drift into status theatre when nothing in the room requires a decision. Discipline reverses that: every agenda item is framed as a decision, an escalation, or a risk the committee owns, while status travels in the pre-read. Decisions are recorded with owner and date, reopened only through change control, not corridor conversation.[[1]] The sponsor chairs actively: inviting dissent, testing whether the working level exhausted its options, then deciding. In cross-border Canada–United States programmes this matters doubly: a trade-off settled for one jurisdiction has payroll or compliance consequences in the other, and only the sponsor level can weigh both. Leaders who watch decisions honoured bring their next problem to the forum, not around it."
       },
       {
         "type": "h2",
@@ -13126,7 +13245,7 @@
       },
       {
         "type": "p",
-        "text": "Visibility is not publicity; it is evidence. At kickoff, the sponsor states why the change matters and what success protects, in their own words — a message no project manager can deliver with the same authority. At design sign-off, the sponsor confirms the direction and the trade-offs it locks in, which is what stops settled questions from reopening. At go/no-go, the sponsor chairs the readiness decision and owns its outcome, including the courage to delay. In hypercare, the sponsor stays present: thanking teams, hearing early problems openly, keeping escalation paths fast while confidence is fragile."
+        "text": "Visibility is not publicity; it is evidence. At kickoff, the sponsor states why the change matters and what success protects, in their own words — a message no project manager can deliver with the same authority.[[2]] At design sign-off, the sponsor confirms the direction and the trade-offs it locks in, which is what stops settled questions from reopening. At go/no-go, the sponsor chairs the readiness decision and owns its outcome, including the courage to delay. In hypercare, the sponsor stays present: thanking teams, hearing early problems openly, keeping escalation paths fast while confidence is fragile."
       },
       {
         "type": "h2",
@@ -13297,6 +13416,14 @@
               }
             ]
           }
+        ]
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://www.apm.org.uk/resources/what-is-project-management/) — APM",
+          "[HR Topics - News + Resources](https://www.shrm.org/topics-tools/topics) — SHRM",
+          "[Business Analysis Global Standards of Practice](https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/) — IIBA"
         ]
       }
     ]
