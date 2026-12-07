@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img">
+<defs><linearGradient id="h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e3a5f"/></linearGradient></defs>
+<rect width="1200" height="620" fill="#ffffff"/>
+<rect x="0" y="0" width="1200" height="86" fill="url(#h)"/>
+<text x="48" y="52" font-family="Georgia, serif" font-size="30" fill="#ffffff">Cross-Border Program Structure: One Board, Two Sign-Offs</text>
+<rect x="300" y="116" width="600" height="92" rx="12" fill="#F0F4F8" stroke="#2B6CB0" stroke-width="2"/>
+<text x="600" y="156" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#1A202C">Program board</text>
+<text x="600" y="186" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#475569">Scope &#183; sequence &#183; budget &#183; common design</text>
+<line x1="420" y1="208" x2="300" y2="248" stroke="#2B6CB0" stroke-width="3"/>
+<line x1="780" y1="208" x2="900" y2="248" stroke="#2B6CB0" stroke-width="3"/>
+<rect x="48" y="248" width="536" height="170" rx="12" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="76" y="288" font-family="Georgia, serif" font-size="24" fill="#1A202C">United States stream</text>
+<text x="76" y="324" font-family="Arial, sans-serif" font-size="19" fill="#475569">Own payroll design and parallel testing</text>
+<text x="76" y="352" font-family="Arial, sans-serif" font-size="19" fill="#475569">Own rule owner and readiness sign-off</text>
+<text x="76" y="380" font-family="Arial, sans-serif" font-size="19" fill="#475569">Own go-live date and hypercare</text>
+<rect x="616" y="248" width="536" height="170" rx="12" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="644" y="288" font-family="Georgia, serif" font-size="24" fill="#1A202C">Canada stream</text>
+<text x="644" y="324" font-family="Arial, sans-serif" font-size="19" fill="#475569">Own payroll design and parallel testing</text>
+<text x="644" y="352" font-family="Arial, sans-serif" font-size="19" fill="#475569">Own rule owner and readiness sign-off</text>
+<text x="644" y="380" font-family="Arial, sans-serif" font-size="19" fill="#475569">Own go-live date and hypercare</text>
+<rect x="48" y="448" width="1104" height="120" rx="12" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="76" y="488" font-family="Georgia, serif" font-size="24" fill="#1A202C">Joint decision log — the questions that cross the border</text>
+<text x="76" y="524" font-family="Arial, sans-serif" font-size="19" fill="#475569">Data hosting and access &#183; sequencing &#183; shared configuration &#183; cross-border employee cases</text>
+<text x="76" y="552" font-family="Arial, sans-serif" font-size="19" fill="#64748B">Status is reported by country as well as for the program — a green country never lends its status to the other.</text>
+</svg>
