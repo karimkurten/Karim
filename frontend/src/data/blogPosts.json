@@ -27,7 +27,7 @@
       },
       {
         "type": "p",
-        "text": "Every bank file integration begins with a specification, not with configuration. The specification records the file format the bank requires, the record layout and field rules, how employee bank details are validated, the cut-off times for submission, the funding and settlement timing, and what the bank returns after processing — acknowledgements, reject reports, and return notifications. In the United States, most payroll direct deposit moves over the ACH Network, the electronic network that moves money and payment information between bank accounts [[1]]. In Canada, payments infrastructure and its rules are overseen nationally by Payments Canada [[3]]. The details differ by country and by bank, which is exactly why the specification must be the bank's documented requirement for this employer, not a layout copied from a previous project."
+        "text": "Every bank file integration begins with a specification, not with configuration. The specification records the file format the bank requires, the record layout and field rules, how employee bank details are validated, the cut-off times for submission, the funding and settlement timing, and what the bank returns after processing — acknowledgements, reject reports, and return notifications. In the United States, most payroll direct deposit moves over the ACH Network, the electronic network that moves money and payment information between bank accounts [[1]]. In Canada, payments infrastructure and its rules are overseen nationally by Payments Canada [[3]]. The details differ by country and by bank, which is exactly why the specification must be the bank's documented requirement for this employer, not a layout copied from a previous project. The specification also varies by jurisdiction: withholding and remittance rules decide what the file must carry and when it may move, so the formats here have to be read against [Payroll Compliance Across Jurisdictions](/blog/multi-jurisdiction-payroll-compliance) — bank-file failures are where multi-jurisdiction compliance breaks first."
       },
       {
         "type": "p",
@@ -210,7 +210,7 @@
       },
       {
         "type": "p",
-        "text": "This week, request the bank's current file specification and test process, run a completeness and format check over every employee's bank details, and draft the release checklist — balanced totals, independent check, secure transmission, acknowledgement matched — before configuration begins."
+        "text": "This week, request the bank's current file specification and test process, run a completeness and format check over every employee's bank details, and draft the release checklist — balanced totals, independent check, secure transmission, acknowledgement matched — before configuration begins. And when a file is rejected or a payment returns, the recovery starts from data that was proven before money moved: [Payroll Data Validation: A Pre-Go-Live Framework](/blog/payroll-data-validation-framework) sets out the pre-go-live checks that keep bank details and balances trustworthy."
       },
       {
         "type": "quiz",
@@ -321,7 +321,7 @@
       },
       {
         "type": "p",
-        "text": "The central artefact is a compliance register with one complete entry for every jurisdiction in scope — every place whose rules touch an employee's pay. For each jurisdiction, the register records: how income tax is withheld and on what basis, which statutory deductions apply and who bears them, the permitted pay frequencies and rules about when pay must be delivered, the statutory leave and public holiday entitlements that affect pay[[4]], the reporting and remittance deadlines the employer must meet, and how long payroll records must be retained.[[1]] Each entry also records its source and who confirmed it."
+        "text": "The central artefact is a compliance register with one complete entry for every jurisdiction in scope — every place whose rules touch an employee's pay. For each jurisdiction, the register records: how income tax is withheld and on what basis, which statutory deductions apply and who bears them, the permitted pay frequencies and rules about when pay must be delivered, the statutory leave and public holiday entitlements that affect pay[[4]], the reporting and remittance deadlines the employer must meet, and how long payroll records must be retained.[[1]] Each entry also records its source and who confirmed it. Those delivery rules are not abstract: each jurisdiction's timing and remittance requirements land in the payment file itself, which is why [Payroll Bank File Integrations](/blog/payroll-bank-file-integrations) treats file formats, cut-off times, and remittance data as design inputs rather than afterthoughts."
       },
       {
         "type": "p",
@@ -508,7 +508,7 @@
       },
       {
         "type": "p",
-        "text": "Start the register this week: list every jurisdiction in scope, draft one complete entry for each, name its owner, and mark every unconfirmed requirement as an open item with a date — before design builds on assumptions nobody recorded."
+        "text": "Start the register this week: list every jurisdiction in scope, draft one complete entry for each, name its owner, and mark every unconfirmed requirement as an open item with a date — before design builds on assumptions nobody recorded. The register is one obligation family inside a wider system: [the complete guide to compliance and governance for enterprise implementations](/blog/complete-guide-compliance-governance-enterprise-implementations) shows how to register every obligation, assign its owner, and keep the evidence an auditor will eventually ask for."
       },
       {
         "type": "quiz",
@@ -1297,7 +1297,7 @@
       },
       {
         "type": "p",
-        "text": "Payroll sits in the middle of a flow, and each connection fails differently. Time data arrives late or approved in bulk; benefits elections start and stop deductions on dates that rarely match pay periods; the bank file must be exact to the cent on a schedule the project does not control; and the ledger must receive costs in a structure finance can close the month with. Testing each interface as a file transfer proves almost nothing — test each as a business event, on the real calendar, with the real approvers."
+        "text": "Payroll sits in the middle of a flow, and each connection fails differently. Time data arrives late or approved in bulk; benefits elections start and stop deductions on dates that rarely match pay periods; the bank file must be exact to the cent on a schedule the project does not control; and the ledger must receive costs in a structure finance can close the month with. Testing each interface as a file transfer proves almost nothing — test each as a business event, on the real calendar, with the real approvers. Those elections originate in the benefits build, whose rules and dates payroll inherits whether they were proven or not: [Benefits Enrollment Implementation](/blog/benefits-enrollment-implementation) treats enrollment as a readiness program in its own right, with deductions tested through a full payroll cycle before the first real window opens."
       },
       {
         "type": "p",
@@ -1393,7 +1393,7 @@
       },
       {
         "type": "p",
-        "text": "Start with the census: write the jurisdiction map, pay calendars, and population inventory, each with an owner. Design pay codes on paper, balance a trial conversion, schedule the first parallel on real inputs, and set cutover backwards from a pay period boundary."
+        "text": "Start with the census: write the jurisdiction map, pay calendars, and population inventory, each with an owner. Design pay codes on paper, balance a trial conversion, schedule the first parallel on real inputs, and set cutover backwards from a pay period boundary. The payroll cluster goes deeper on each discipline this guide sequences: [Payroll Data Validation: A Pre-Go-Live Framework](/blog/payroll-data-validation-framework) for proving converted data before go-live, [Payroll Compliance Across Jurisdictions](/blog/multi-jurisdiction-payroll-compliance) for running several rule sets inside one payroll, and [Payroll Bank File Integrations](/blog/payroll-bank-file-integrations) for the file that actually moves the money."
       },
       {
         "type": "quiz",
@@ -20940,7 +20940,7 @@
       },
       {
         "type": "p",
-        "text": "Build the privacy-by-design workflow into your project plan: inventory the personal data in Discover, classify it with the business in Design, get counsel's review before extraction, control the copies during Build and Test, verify the protections in Validate, and decommission every copy at Cutover. Log privacy risks — unclassified data, unmasked test environments, cross-border flows without assessments — in your risk register alongside the technical ones. Then review the migration guide and cleansing playbook for the data tasks these privacy decisions shape. Privacy is one obligation family among many on an enterprise programme; [the complete guide to compliance and governance for enterprise implementations](/blog/complete-guide-compliance-governance-enterprise-implementations) shows how to register every obligation, assign its owner, and keep the evidence an auditor will eventually ask for. The same governed-data discipline extends to financial-crime data: [the complete guide to anti-money laundering and financial crime prevention](/blog/complete-guide-aml-financial-crime-prevention) sets out the record-keeping, retention, and reporting duties that govern customer data on that side of the institution."
+        "text": "Build the privacy-by-design workflow into your project plan: inventory the personal data in Discover, classify it with the business in Design, get counsel's review before extraction, control the copies during Build and Test, verify the protections in Validate, and decommission every copy at Cutover. Log privacy risks — unclassified data, unmasked test environments, cross-border flows without assessments — in your risk register alongside the technical ones. Then review the migration guide and cleansing playbook for the data tasks these privacy decisions shape. Privacy is one obligation family among many on an enterprise programme; [the complete guide to compliance and governance for enterprise implementations](/blog/complete-guide-compliance-governance-enterprise-implementations) shows how to register every obligation, assign its owner, and keep the evidence an auditor will eventually ask for. The same governed-data discipline extends to financial-crime data: [the complete guide to anti-money laundering and financial crime prevention](/blog/complete-guide-aml-financial-crime-prevention) sets out the record-keeping, retention, and reporting duties that govern customer data on that side of the institution. Payroll carries the same pattern into a neighbouring obligation family: [Payroll Compliance Across Jurisdictions](/blog/multi-jurisdiction-payroll-compliance) builds one register entry per jurisdiction, each with a named owner and the same evidence discipline."
       },
       {
         "type": "refs",
@@ -22855,7 +22855,7 @@
       },
       {
         "type": "p",
-        "text": "Their intake, billing, and reconciliation machinery is built around scheduled file exchange, and changing it for one client is not a trade they will make. Their capability is a fixed constraint — design effort goes into the file specification, schedule, and reconciliation controls."
+        "text": "Their intake, billing, and reconciliation machinery is built around scheduled file exchange, and changing it for one client is not a trade they will make. Their capability is a fixed constraint — design effort goes into the file specification, schedule, and reconciliation controls. Payroll's bank file is the canonical case: [Payroll Bank File Integrations](/blog/payroll-bank-file-integrations) designs that scheduled exchange in full — file specification, validation, cut-off discipline, and reconciliation back to the register."
       },
       {
         "type": "h3",
@@ -23197,7 +23197,7 @@
       },
       {
         "type": "p",
-        "text": "By the data's needs: latency, volume, idempotency, error visibility, and the counterparty's capability. APIs suit low-latency transactional data; flat files suit high-volume periodic data. Document the pattern and rationale per interface."
+        "text": "By the data's needs: latency, volume, idempotency, error visibility, and the counterparty's capability. APIs suit low-latency transactional data; flat files suit high-volume periodic data. Document the pattern and rationale per interface. The worked example is payroll's payment file: [Payroll Bank File Integrations](/blog/payroll-bank-file-integrations) designs a high-volume periodic file end to end — specification, validation, cut-offs, and the reports the bank returns."
       },
       {
         "type": "h3",
