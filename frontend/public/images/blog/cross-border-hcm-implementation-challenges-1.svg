@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img">
+<defs><linearGradient id="h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e3a5f"/></linearGradient></defs>
+<rect width="1200" height="620" fill="#ffffff"/>
+<rect x="0" y="0" width="1200" height="86" fill="url(#h)"/>
+<text x="48" y="52" font-family="Georgia, serif" font-size="30" fill="#ffffff">Three-Layer Design Split for Cross-Border HCM</text>
+<rect x="48" y="116" width="1104" height="120" rx="12" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="76" y="156" font-family="Georgia, serif" font-size="24" fill="#1A202C">Layer 1 — Common core (design once)</text>
+<text x="76" y="192" font-family="Arial, sans-serif" font-size="19" fill="#475569">Job architecture &#183; organisation and position structures &#183; onboarding flow</text>
+<text x="76" y="220" font-family="Arial, sans-serif" font-size="19" fill="#475569">Program governance &#183; reporting structures &#183; shared configuration standards</text>
+<rect x="48" y="256" width="536" height="150" rx="12" fill="#F0F4F8" stroke="#2B6CB0" stroke-width="2"/>
+<text x="76" y="296" font-family="Georgia, serif" font-size="24" fill="#1A202C">Layer 2 — United States</text>
+<text x="76" y="332" font-family="Arial, sans-serif" font-size="19" fill="#475569">Federal and state payroll withholding</text>
+<text x="76" y="360" font-family="Arial, sans-serif" font-size="19" fill="#475569">Leave and overtime under US rules</text>
+<text x="76" y="388" font-family="Arial, sans-serif" font-size="19" fill="#475569">US year-end reporting and filings</text>
+<rect x="616" y="256" width="536" height="150" rx="12" fill="#F0F4F8" stroke="#2B6CB0" stroke-width="2"/>
+<text x="644" y="296" font-family="Georgia, serif" font-size="24" fill="#1A202C">Layer 2 — Canada</text>
+<text x="644" y="332" font-family="Arial, sans-serif" font-size="19" fill="#475569">Federal and provincial payroll deductions</text>
+<text x="644" y="360" font-family="Arial, sans-serif" font-size="19" fill="#475569">Leave and overtime under Canadian rules</text>
+<text x="644" y="388" font-family="Arial, sans-serif" font-size="19" fill="#475569">Canadian year-end reporting and filings</text>
+<rect x="48" y="426" width="1104" height="120" rx="12" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="76" y="466" font-family="Georgia, serif" font-size="24" fill="#1A202C">Layer 3 — Province and state variations</text>
+<text x="76" y="502" font-family="Arial, sans-serif" font-size="19" fill="#475569">Local leave entitlements &#183; language requirements &#183; regional holidays and cut-offs</text>
+<text x="76" y="530" font-family="Arial, sans-serif" font-size="19" fill="#64748B">Rule: if a requirement touches payroll, tax, leave, privacy, or reporting, it is never assumed common.</text>
+</svg>
