@@ -1,5 +1,299 @@
 [
   {
+    "slug": "time-off-configuration-pitfalls",
+    "title": "Time-Off and Leave Configuration Pitfalls",
+    "excerpt": "Configure time off and leave without the usual traps: agree accrual and eligibility first, model each leave type, reconcile balances, and test edge dates.",
+    "publishedAt": "2026-12-08",
+    "readingTime": "8 min read",
+    "cover": "/images/blog/time-off-configuration-pitfalls-cover.webp",
+    "tags": [
+      "HCM",
+      "Implementation",
+      "Time and Attendance",
+      "Leave"
+    ],
+    "content": [
+      {
+        "type": "p",
+        "text": "Time-off configuration looks deceptively simple: a handful of leave types, an accrual rate, an approval workflow. Teams schedule it as a short workstream and move on. Then the first year-end arrives, a long-serving employee's balance does not match the old spreadsheet, a parental leave overlaps a statutory holiday, and the project learns that leave is where employment rules, payroll money, scheduling reality, and employee trust meet in one balance number. Most leave defects are not software defects. They are decisions never made, made late, or made by assumption — and then configured faithfully."
+      },
+      {
+        "type": "p",
+        "text": "This article works through the pitfalls that recur on time-off and leave projects: the order decisions must be taken in, the distinctions configuration depends on, and the test cases that separate a credible go-live from a hopeful one. It extends [absence management implementation](/blog/absence-management-implementation) to the configuration layer where most of the damage is done."
+      },
+      {
+        "type": "h2",
+        "text": "Start with eligibility and accrual, not with the leave codes"
+      },
+      {
+        "type": "p",
+        "text": "The most common sequencing error is building accrual rules before the project has agreed who earns what, from when. Eligibility sounds like a policy detail; in configuration it is the foundation. Waiting periods for new hires, the date accrual starts, front-loaded versus per-period accrual, proration for part-time staff and mid-period starters, and movement between entitlement bands all change the calculation. If configuration starts while those answers are still \"we will confirm later,\" the build encodes a guess, and every correction becomes rework of rules, balances, and test evidence."
+      },
+      {
+        "type": "p",
+        "text": "Agree the entitlement model on paper first, signed by HR and payroll. Entitlements differ by jurisdiction, so confirm the rules that apply to your workforce rather than copying another organisation's setup: federally regulated Canadian workplaces, for example, set out vacation entitlements that grow with length of service [[1]], while Ontario's employment standards guide describes its own vacation rules for provincially regulated employees [[2]]. The workshop translates confirmed entitlements into system rules — it never invents them."
+      },
+      {
+        "type": "steps",
+        "label": "Configuring time off and leave, in a safe order",
+        "intro": "Six moves that prevent the usual rework, in the order the decisions depend on each other.",
+        "items": [
+          {
+            "title": "Agree eligibility and waiting periods first",
+            "text": "Confirm who earns which entitlement, from what date, with what waiting period and proration, and record it in a signed entitlement model before any rule is built."
+          },
+          {
+            "title": "Define entitlement, balance, and taken as separate concepts",
+            "text": "Document what an employee is entitled to, what the system shows as available, and what has actually been taken, and how each is calculated and displayed."
+          },
+          {
+            "title": "Decide carryover, caps, and negative balances up front",
+            "text": "Set carryover limits and expiry, maximum balances, and whether balances may go negative, with payroll's agreement, before balances are loaded."
+          },
+          {
+            "title": "Model every leave type as its own code",
+            "text": "Give vacation, sick, parental, bereavement, and other leaves their own rules for eligibility, evidence, pay treatment, and approval, instead of one generic leave code."
+          },
+          {
+            "title": "Connect leave to payroll and scheduling before testing",
+            "text": "Agree how unpaid leave, payouts on termination, and holiday overlaps reach payroll, and how approved leave appears to schedulers, then test those paths end to end."
+          },
+          {
+            "title": "Reconcile opening balances and test the edge dates",
+            "text": "Load historical balances only after a line-by-line reconciliation to source records, and test mid-period hires, year-end boundaries, and overlapping leaves before sign-off."
+          }
+        ]
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/time-off-configuration-pitfalls-1.svg",
+        "alt": "Configuration layers diagram for time off and leave: an entitlement and accrual layer, a layer modelling each leave type separately, an approval and blackout workflow layer, and a payroll and scheduling integration layer.",
+        "caption": "Configuration layers for time off and leave: entitlement and accrual rules at the base, each leave type modelled separately, approval and blackout workflows above, and payroll and scheduling integration at the top."
+      },
+      {
+        "type": "h2",
+        "text": "Keep entitlement, balance, and taken separate"
+      },
+      {
+        "type": "p",
+        "text": "Configuration conversations go wrong when three different numbers are treated as one. Entitlement is what policy and the applicable standards grant over a period. Balance is what the system calculates as available at a point in time, after accruals, carryover, adjustments, and bookings. Taken is the record of leave actually used. Employees dispute balances; payroll audits taken; HR defends entitlement. Used interchangeably in a design document, the three leave self-service, the payroll interface, and the year-end report answering different questions under the same label."
+      },
+      {
+        "type": "p",
+        "text": "Define each concept in the design, decide which number each screen and report shows, and test all three. Watch the moments they diverge: an approved future booking reduces the displayed balance before the leave is taken; a manual adjustment changes the balance without changing entitlement; leave taken in the old system must appear in taken history without being accrued twice."
+      },
+      {
+        "type": "h2",
+        "text": "Carryover and negative balances: decide them before go-live, not at year-end"
+      },
+      {
+        "type": "p",
+        "text": "Carryover is the rule projects most often leave vague — \"some carryover is allowed\" — and vagueness here has a date attached: the first year-end after go-live, when the system must carry balances forward, cap them, expire the excess, or pay it out, visibly to every employee at once. Decide the carryover amount, expiry window, maximum balance, and consumption order while there is still time to configure and communicate them calmly."
+      },
+      {
+        "type": "p",
+        "text": "Negative balances need the same early treatment. Allowing leave before it accrues is a legitimate policy choice, but it interacts with payroll the moment someone leaves owing time, so recovery rules must exist before the first resignation tests them. In the United States, job-protected leave under the Family and Medical Leave Act has its own eligibility conditions, including employer coverage and employee service and hours requirements [[3]], and the detailed fact sheet on that law sets out how its entitlement and job protection work [[4]]. Rules of that kind also shape whether a balance may be charged during a protected absence. Confirm the current rules for your jurisdiction with your own legal or HR advisors; this article describes project practice, not legal advice."
+      },
+      {
+        "type": "h2",
+        "text": "Do not conflate statutory holidays with vacation, or model all leave as one code"
+      },
+      {
+        "type": "p",
+        "text": "Two modelling shortcuts cause disproportionate pain. The first is treating statutory holidays as a kind of vacation. Holidays are calendar events that apply by jurisdiction and eligibility, interact with schedules and premium pay, and shift when they fall on rest days; vacation is an individual, accruing entitlement. Loaded as leave balances, holidays produce exceptions for part-time staff, shift workers, and employees on leave over a holiday. Model the holiday calendar as a calendar, per location, and let leave rules reference it — including what happens when approved leave overlaps a holiday."
+      },
+      {
+        "type": "p",
+        "text": "The second shortcut is one generic leave code with differences handled by approvers. Vacation, sick, parental, bereavement, jury, and unpaid leave differ in eligibility, evidence, pay treatment, and reporting. A single code makes reporting meaningless and forces payroll to guess pay treatment. Model each leave type as its own code; merging later is easy, splitting a year of history is not. This is also where [the time tracking implementation guide](/blog/time-tracking-implementation-guide) matters: leave and time codes must tell one consistent story about a day."
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/time-off-configuration-pitfalls-2.svg",
+        "alt": "Accrual lifecycle flow diagram: entitlement granted, accrual earned, leave requested and approved, time taken and recorded, and the closing balance carried over, capped, expired, or paid out at period end.",
+        "caption": "Accrual lifecycle flow: entitlement granted, accrual earned, leave requested and approved, time taken and recorded, and the closing balance carried over, capped, expired, or paid out, with payroll kept in step."
+      },
+      {
+        "type": "h2",
+        "text": "Approvals, blackout periods, and the payroll connection"
+      },
+      {
+        "type": "p",
+        "text": "Workflow configuration fails quietly. Approval chains copied from the organisation chart break for acting managers, matrix teams, and employees whose approver is themselves on leave. Decide delegation, escalation when an approver does not act, who may enter leave on an employee's behalf, and how far ahead requests may be made. Blackout and minimum-staffing rules belong in the design as warnings or hard stops by leave type, not as folklore managers enforce by memory."
+      },
+      {
+        "type": "p",
+        "text": "Leave is also payroll data. Leave without pay must reach payroll in the right period; termination payouts must follow the confirmed entitlement and balance at the leaving date; protected leave must not trigger deductions the rules do not allow. Build these paths with [the payroll implementation guide](/blog/payroll-implementation-guide) beside the leave design, and test them at real period boundaries — leave spanning two pay periods is the normal case. Scheduling needs the same care: approved leave invisible to roster builders gets double-booked."
+      },
+      {
+        "type": "h2",
+        "text": "Opening balances and testing: reconcile first, test the edges"
+      },
+      {
+        "type": "p",
+        "text": "Historical balances are the highest-risk data in the workstream. A spreadsheet balance blends entitlement, carryover, adjustments, and error into one number; loading it unreconciled imports every past mistake into the new system on day one. Reconcile opening balances person by person against source records, agree the treatment of disputed balances before load, and have HR sign the reconciled file."
+      },
+      {
+        "type": "p",
+        "text": "Finally, test the edges, not the demo path. A standard mid-period request proves almost nothing. The scenarios that earn sign-off are the mid-period hire with prorated entitlement, the employee crossing an entitlement band mid-year, the year-end carryover run, overlapping leaves, a holiday inside approved vacation, a leaver with a negative balance, and a retroactive correction after payroll has run. Close against [the HCM go-live checklist](/blog/hcm-go-live-checklist) with those cases evidenced — full context in [the complete guide to HCM implementation](/blog/complete-guide-hcm-implementation)."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "accordion",
+        "label": "Time-off and leave configuration mistakes, as a diagnostic",
+        "items": [
+          {
+            "q": "Building accrual rules before eligibility is agreed",
+            "a": "Waiting periods, start dates, proration, and entitlement bands determine the calculation. Agree and sign the entitlement model first; configuring against a guess guarantees rework of rules, balances, and test evidence."
+          },
+          {
+            "q": "Using entitlement, balance, and taken as if they were one number",
+            "a": "Entitlement is what policy grants, balance is what the system shows as available, and taken is the record of use. Define each, decide which number each screen and report shows, and test the moments they diverge."
+          },
+          {
+            "q": "Leaving carryover and negative-balance rules until year-end",
+            "a": "Carryover caps, expiry, and recovery of negative balances on leaving are policy and payroll decisions with fixed deadlines. Decide them during design, configure them, and communicate them before the first year-end run."
+          },
+          {
+            "q": "Loading statutory holidays as vacation balances",
+            "a": "Holidays are jurisdiction calendar events with their own eligibility and schedule interactions; vacation is an individual accruing entitlement. Model the holiday calendar separately and let leave rules reference it."
+          },
+          {
+            "q": "Modelling every kind of leave as one generic code",
+            "a": "Leave types differ in eligibility, evidence, pay treatment, and reporting. Give each type its own code and rules; merging later is easy, splitting a year of combined history is not."
+          },
+          {
+            "q": "Testing only straightforward requests",
+            "a": "A mid-period, full-year request proves almost nothing. Test mid-period hires, band changes, year-end carryover, overlapping leaves, holidays inside vacation, leavers with negative balances, and retroactive corrections."
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Key Takeaways"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Agree eligibility, waiting periods, and accrual in a signed entitlement model before configuration begins.",
+          "Keep entitlement, balance, and taken as three defined, separately tested concepts.",
+          "Decide carryover, caps, expiry, and negative balances during design — year-end will not wait.",
+          "Model statutory holidays as a calendar and every leave type as its own code, connected to payroll and scheduling.",
+          "Reconcile opening balances line by line, and earn sign-off with edge-date testing, not happy-path requests."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Frequently Asked Questions"
+      },
+      {
+        "type": "p",
+        "text": "When should carryover rules be decided? During design, before balances are loaded. Carryover amount, expiry window, maximum balance, and consumption order affect configuration, communication, and the year-end process. Deciding them at the first live year-end turns a design question into an incident."
+      },
+      {
+        "type": "p",
+        "text": "Should employees be allowed to go into a negative leave balance? That is a policy decision, not a system setting to copy. If leave may be taken before it accrues, agree the limit, the approval required, and what happens if the employee leaves owing time — with payroll involved — before configuring it."
+      },
+      {
+        "type": "p",
+        "text": "Why not use one leave code and let managers apply judgement? Because eligibility, evidence, pay treatment, balance effects, and reporting differ by leave type. One code pushes those distinctions onto approvers and payroll, and cannot be split retrospectively once history accumulates."
+      },
+      {
+        "type": "p",
+        "text": "How should opening balances be handled at go-live? Reconcile them person by person against source records, agree the treatment of disputed amounts, and have HR sign the reconciled load file. An unreconciled spreadsheet imports its errors into the new system, where employees find them on day one."
+      },
+      {
+        "type": "h2",
+        "text": "Next Steps"
+      },
+      {
+        "type": "p",
+        "text": "This week, draft the one-page entitlement model for each employee group, list every leave type in actual use, write down the carryover and negative-balance rules, and build the edge-date test list before the next workshop."
+      },
+      {
+        "type": "quiz",
+        "label": "Check your understanding",
+        "questions": [
+          {
+            "q": "Configuration is ready to start, but eligibility and waiting periods are still being debated. What is the sound response?",
+            "options": [
+              {
+                "text": "Build the accrual rules on the most likely answers and adjust later if needed",
+                "correct": false,
+                "why": "Accrual depends on eligibility, waiting periods, and proration. Building on a guess encodes it into rules, balances, and test evidence, and every correction becomes rework."
+              },
+              {
+                "text": "Agree and sign the entitlement model first, then configure against it",
+                "correct": true,
+                "why": "Eligibility is the foundation of the calculation. A signed entitlement model, confirmed against the rules that apply to your workforce, lets configuration and testing proceed once, correctly."
+              },
+              {
+                "text": "Skip accrual and load balances manually each period",
+                "correct": false,
+                "why": "Manual balances abandon the point of the system, create a permanent operational burden, and still require the same eligibility decisions for every manual calculation."
+              }
+            ]
+          },
+          {
+            "q": "A design proposes loading statutory holidays into employee vacation balances for simplicity. What is the problem?",
+            "options": [
+              {
+                "text": "None; holidays are simply another form of paid time off",
+                "correct": false,
+                "why": "Holidays are calendar events set by jurisdiction, with their own eligibility and schedule interactions. Treating them as individual balances produces exceptions for part-time staff, shift workers, and anyone on leave over a holiday."
+              },
+              {
+                "text": "Holidays belong in a location calendar that leave rules reference, not in individual balances",
+                "correct": true,
+                "why": "A per-location holiday calendar handles eligibility, rest-day shifts, and overlaps with approved leave cleanly, while vacation remains an individual accruing entitlement."
+              },
+              {
+                "text": "Holidays should be tracked in a spreadsheet outside the system",
+                "correct": false,
+                "why": "Keeping the calendar outside the system breaks the overlap, scheduling, and pay interactions the system is meant to handle, and guarantees manual reconciliation."
+              }
+            ]
+          },
+          {
+            "q": "Which test set gives a leave workstream credible sign-off evidence?",
+            "options": [
+              {
+                "text": "Several straightforward vacation requests from full-year employees",
+                "correct": false,
+                "why": "Happy-path requests prove the demo works. They say nothing about proration, carryover, overlaps, or leavers, which is where leave defects live."
+              },
+              {
+                "text": "One request per leave type, approved by each manager",
+                "correct": false,
+                "why": "Coverage by leave type helps, but without edge dates and payroll interaction the highest-risk scenarios remain untested."
+              },
+              {
+                "text": "Edge cases: mid-period hires, band changes, year-end carryover, overlapping leaves, holidays inside vacation, leavers with negative balances, and retroactive corrections",
+                "correct": true,
+                "why": "These are the scenarios that exercise eligibility, accrual, carryover, payroll, and scheduling together. Passing them is evidence the configuration can survive the real calendar."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "References and further reading"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Vacations and general holidays — federally regulated workplaces](https://www.canada.ca/en/services/jobs/workplace/federal-labour-standards/vacations-holidays.html) — Government of Canada",
+          "[Vacation — Your guide to the Employment Standards Act, 2000](https://www.ontario.ca/document/your-guide-employment-standards-act-0/vacation) — Government of Ontario",
+          "[Family and Medical Leave Act](https://www.dol.gov/agencies/whd/fmla) — U.S. Department of Labor",
+          "[Fact Sheet #28: The Family and Medical Leave Act](https://www.dol.gov/agencies/whd/fact-sheets/28-fmla) — U.S. Department of Labor"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "cross-border-hcm-implementation-challenges",
     "title": "Cross-Border HCM Implementation Challenges",
     "excerpt": "Run a US-Canada HCM rollout as one program with two rulebooks: design payroll, privacy, and leave per country, test in both, and govern decisions jointly.",
