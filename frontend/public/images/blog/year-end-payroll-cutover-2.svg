@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+<defs><linearGradient id="h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e3a5f"/></linearGradient></defs>
+<rect width="1200" height="620" fill="#ffffff"/>
+<rect x="0" y="0" width="1200" height="84" fill="url(#h)"/>
+<text x="40" y="52" font-family="Georgia,serif" font-size="30" fill="#ffffff">What Carries Over, What Resets, What Is Reported</text>
+<g font-family="Arial,sans-serif">
+<rect x="40" y="120" width="350" height="380" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="60" y="160" font-size="20" fill="#1A202C" font-weight="bold">Carries over</text>
+<text x="60" y="200" font-size="16" fill="#475569">Leave balances and carryover</text><text x="60" y="230" font-size="16" fill="#475569">Loan and garnishment balances</text><text x="60" y="260" font-size="16" fill="#475569">Benefit enrolments in force</text><text x="60" y="290" font-size="16" fill="#475569">Banking and address details</text><text x="60" y="320" font-size="16" fill="#475569">Open retroactive adjustments</text>
+<rect x="425" y="120" width="350" height="380" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="445" y="160" font-size="20" fill="#1A202C" font-weight="bold">Resets for the new year</text>
+<text x="445" y="200" font-size="16" fill="#475569">Year-to-date earnings totals</text><text x="445" y="230" font-size="16" fill="#475569">Contribution room trackers</text><text x="445" y="260" font-size="16" fill="#475569">New tax and rate tables</text><text x="445" y="290" font-size="16" fill="#475569">New pay and holiday calendars</text><text x="445" y="320" font-size="16" fill="#475569">Accruals start a new cycle</text>
+<rect x="810" y="120" width="350" height="380" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="830" y="160" font-size="20" fill="#1A202C" font-weight="bold">Reported for the old year</text>
+<text x="830" y="200" font-size="16" fill="#475569">Employee year-end slips</text><text x="830" y="230" font-size="16" fill="#475569">Employer summaries</text><text x="830" y="260" font-size="16" fill="#475569">Remittance reconciliations</text><text x="830" y="290" font-size="16" fill="#475569">Corrections and amendments</text><text x="830" y="320" font-size="16" fill="#475569">Archived audit evidence</text>
+<text x="40" y="555" font-size="16" fill="#64748B">Confusing these three lists is the most common year-end cutover defect.</text>
+</g></svg>
