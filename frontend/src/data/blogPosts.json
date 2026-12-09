@@ -1,5 +1,287 @@
 [
   {
+    "slug": "year-end-payroll-cutover",
+    "title": "Year-End Payroll Cutover Guide",
+    "excerpt": "Plan a year-end payroll cutover that works: reconcile the old year, carry the right balances, load new rates, report on time, and prove the first pay.",
+    "publishedAt": "2026-12-09",
+    "readingTime": "8 min read",
+    "cover": "/images/blog/year-end-payroll-cutover-cover.webp",
+    "tags": [
+      "Payroll",
+      "HCM",
+      "Implementation",
+      "Cutover"
+    ],
+    "content": [
+      {
+        "type": "p",
+        "text": "Year-end is the most attractive and the most dangerous moment to change a payroll or HCM system. It is attractive because year-to-date totals reset, new tax tables take effect anyway, and a clean January start avoids splitting one tax year across two systems. It is dangerous because the cutover lands exactly when payroll teams are closing the old year, producing year-end slips, and answering employee questions — the same people, the same data, and no spare weeks. A year-end cutover succeeds when it is planned as two parallel tracks, not one: close and report the old year properly, while configuring and proving the new year beside it."
+      },
+      {
+        "type": "p",
+        "text": "This article sets out that two-track method: what to reconcile before anything moves, which balances carry over and which totals reset, how reporting stays on its statutory timetable, and how to prove the first pay of the new year before it is live. It applies the discipline of [the payroll implementation guide](/blog/payroll-implementation-guide) to the specific pressure of the calendar turning."
+      },
+      {
+        "type": "h2",
+        "text": "Why year-end helps — and why it punishes weak planning"
+      },
+      {
+        "type": "p",
+        "text": "The reset is real. When a new system starts on the first pay of a new tax year, there are no mid-year year-to-date balances to migrate for tax reporting, contribution trackers start from zero in both systems, and employees receive one set of year-end slips from one system for the year ahead. That removes an entire class of migration risk that mid-year cutovers must carry."
+      },
+      {
+        "type": "p",
+        "text": "The punishment is equally real. The final pay periods of the old year, bonus and adjustment runs, leave carryover, and new-year rate changes all collide in a few weeks. If reconciliation of the old year slips, it does not slip into empty time — it slips into the first live pays of the new year, where errors are paid, not just reported. Teams that choose year-end for the reset must therefore start earlier than teams cutting over in a quiet month, not later."
+      },
+      {
+        "type": "steps",
+        "label": "Running a year-end cutover in a safe order",
+        "intro": "Six moves across the two tracks, in the order the dependencies require.",
+        "items": [
+          {
+            "title": "Reconcile the old year before migrating anything",
+            "text": "Close the final pay periods and reconcile earnings, taxes, and deductions to source records and remittances, so the old year is provably correct before balances are taken from it."
+          },
+          {
+            "title": "Separate what carries, what resets, and what is reported",
+            "text": "List leave balances, loans, and enrolments that carry over; year-to-date totals and rate tables that reset; and slips and summaries that must be reported for the old year."
+          },
+          {
+            "title": "Freeze changes on a published date",
+            "text": "Set a freeze after which old-system changes happen only through an agreed log, so reconciled data does not move while it is being carried across."
+          },
+          {
+            "title": "Load and check the new-year configuration",
+            "text": "Load new rates, calendars, and holiday tables, and have them independently checked against the published sources for the new year."
+          },
+          {
+            "title": "Prove the first pay before it is live",
+            "text": "Run the first new-year pay as a parallel or dry run and compare it line by line against expected results for a representative sample of employees."
+          },
+          {
+            "title": "Run reporting from the reconciled old-year data",
+            "text": "Produce year-end slips and summaries from the closed old system on the statutory timetable, with a named owner separate from the first-pay team."
+          }
+        ]
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/year-end-payroll-cutover-1.svg",
+        "alt": "Year-end cutover timeline diagram: freeze and reconcile the old year, carry agreed balances, load and check new-year rates and calendars, and prove the first pay, with old-year reporting in parallel.",
+        "caption": "Year-end cutover timeline: reconcile, carry balances, load the new year, and prove the first pay, with reporting in parallel."
+      },
+      {
+        "type": "h2",
+        "text": "Reconcile first: the old year is the source of truth"
+      },
+      {
+        "type": "p",
+        "text": "Every number the new system starts with — and every slip the old year must produce — comes from the old year's final state. If that state is unreconciled, the cutover faithfully migrates its errors and the reporting inherits them too. Reconcile earnings, taxable benefits, taxes, and deductions employee by employee against source records, and reconcile total remittances against what was actually sent. In Canada, employers complete T4 information returns for their employees from those reconciled totals [[1]], and payroll deductions and contributions are governed by the Canada Revenue Agency's payroll guidance for employers [[2]]. The reconciliation is therefore not housekeeping; it is the evidence base for a statutory filing."
+      },
+      {
+        "type": "p",
+        "text": "Use [the payroll data validation framework](/blog/payroll-data-validation-framework) for the mechanics: control totals per pay code, exception reports for negative or unusual values, and a signed reconciliation file that the cutover then treats as frozen truth. Disputed amounts get a decision and a named owner before the freeze — a balance nobody will sign is a balance the new system should not silently inherit."
+      },
+      {
+        "type": "h2",
+        "text": "Carry, reset, report: three lists, never one"
+      },
+      {
+        "type": "p",
+        "text": "Cutover defects cluster where three different treatments are confused. Some items carry over: leave balances after the carryover rules run, loan and garnishment balances, benefit enrolments in force, banking details, and open retroactive adjustments. Some items reset: year-to-date earnings and deduction totals, contribution trackers, and accrual cycles, which start again under the new year's rules. And some items belong to the old year alone and must be reported from it: employee slips, employer summaries, and remittance reconciliations."
+      },
+      {
+        "type": "p",
+        "text": "Write the three lists explicitly, item by item, with payroll and HR signing each one. The leave line deserves special care, because year-end is when carryover caps, expiry, and payouts actually execute — the rules decided in [time-off and leave configuration](/blog/time-off-configuration-pitfalls) stop being design and become employee-visible balances. Test the carryover run on real balances before it executes live, and communicate the outcome to employees before they see a changed number."
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/year-end-payroll-cutover-2.svg",
+        "alt": "Three-list diagram for a year-end cutover: what carries over, what resets for the new year, and what is reported for the old year.",
+        "caption": "What carries over, what resets, and what is reported: three separate lists for a year-end cutover."
+      },
+      {
+        "type": "h2",
+        "text": "New-year configuration: rates, calendars, and the first-pay proof"
+      },
+      {
+        "type": "p",
+        "text": "A new tax year brings new rates, thresholds, and calendars whether or not the system changes, so the cutover plan must load and verify them as a distinct workstream. In the United States, the Internal Revenue Service's Publication 15 sets out employer tax responsibilities for the year [[3]], and its tax calendars publication lays out the year's filing and deposit dates [[4]]. Confirm the current published figures for your jurisdictions from the official sources, load them, and have a second person check the loaded values against the source — transcription errors in a rate table pay wrong amounts to everyone, quietly, until someone notices."
+      },
+      {
+        "type": "p",
+        "text": "Calendars need the same rigour: pay dates that shift for holidays, the holiday table per location, and accrual and processing calendars that agree with each other. Then prove the first pay. A parallel or dry run of the first new-year pay, compared line by line for a representative sample — salaried and hourly, full-time and part-time, employees on leave, employees with garnishments or loans — is the single most valuable test in the whole cutover. Run the weekend itself from [the cutover planning runbook](/blog/cutover-planning-runbook), with timed steps, named owners, and a rollback decision point agreed before anyone is tired."
+      },
+      {
+        "type": "h2",
+        "text": "Reporting does not wait for the new system"
+      },
+      {
+        "type": "p",
+        "text": "The most common planning failure is sequencing reporting after go-live, as if the team will get to it once the new system settles. Reporting has statutory deadlines that do not move for a project plan, and the employees who must produce it are the same employees stabilising the first pays. Staff the two tracks separately where possible; where the same person must serve both, schedule their time explicitly rather than assuming both will fit."
+      },
+      {
+        "type": "p",
+        "text": "Keep the old system available, read-only, until reporting, corrections, and any amendments are complete, and archive its evidence before access ends. The full programme context sits in [the complete guide to HCM implementation](/blog/complete-guide-hcm-implementation): a year-end cutover is a go-live with a filing deadline attached, and it should be governed like both."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "accordion",
+        "label": "Year-end cutover mistakes, as a diagnostic",
+        "items": [
+          {
+            "q": "Choosing year-end to save effort, then starting late",
+            "a": "The reset removes mid-year balance migration, but the work collides with closing, reporting, and rate changes. Year-end cutovers need an earlier start and a freeze date, not a later one."
+          },
+          {
+            "q": "Migrating balances from an unreconciled old year",
+            "a": "Unreconciled totals migrate their errors into the new system and into statutory reporting. Reconcile employee by employee, reconcile remittances, and have the file signed before it becomes the cutover source."
+          },
+          {
+            "q": "Treating carry, reset, and report as one list",
+            "a": "Leave balances carry, year-to-date totals reset, and slips are reported from the old year. Confusing the treatments is the most common defect source; write and sign three separate lists."
+          },
+          {
+            "q": "Loading new-year rates without an independent check",
+            "a": "A transposed rate or threshold affects every employee on the first pay. Load from the official published source and have a second person verify the loaded values against it."
+          },
+          {
+            "q": "Planning reporting after go-live stabilises",
+            "a": "Filing deadlines do not move for a project. Staff reporting as its own track with its own owner, running in parallel from reconciled old-year data."
+          },
+          {
+            "q": "Skipping the first-pay dry run because time ran out",
+            "a": "The first-pay parallel or dry run is where rate, calendar, and balance errors are found while they are still free to fix. Protect it in the plan; cut scope elsewhere first."
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Key Takeaways"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Year-end removes mid-year balance migration but collides with closing and reporting — start earlier, with a published freeze date.",
+          "Reconcile the old year employee by employee and sign it; that file is the source for both migration and statutory reporting.",
+          "Keep three signed lists: what carries over, what resets, and what is reported for the old year.",
+          "Load new-year rates and calendars from official sources and have them independently checked.",
+          "Prove the first pay with a parallel or dry run, and staff old-year reporting as its own parallel track."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Frequently Asked Questions"
+      },
+      {
+        "type": "p",
+        "text": "Is year-end always the best time to change payroll systems? No. It is best when the team can start early enough to reconcile, freeze, and test before the holiday period. A team that cannot staff both the reporting track and the go-live track is often safer with a quieter mid-year cutover and a well-managed balance migration."
+      },
+      {
+        "type": "p",
+        "text": "What should be frozen, and when? After the final old-year reconciliation is signed, changes to employee, balance, and pay data in the old system should happen only through an agreed change log that the cutover team applies to the new system as well. The freeze date belongs in the plan and in communications to everyone who can edit payroll data."
+      },
+      {
+        "type": "p",
+        "text": "Who produces year-end slips if the system changed on January 1? The old system, from its reconciled data, in the normal case — which is why it stays available read-only until reporting and corrections are complete. Agree this explicitly in the plan; do not assume the new system can report a year it never paid."
+      },
+      {
+        "type": "p",
+        "text": "How large should the first-pay dry-run sample be? Representative matters more than large. Cover every pay group and every unusual-but-real situation in your population: hourly and salaried, part-time, employees on leave, garnishments, loans, and retroactive adjustments. An error class that is not in the sample will be found on the live pay instead."
+      },
+      {
+        "type": "h2",
+        "text": "Next Steps"
+      },
+      {
+        "type": "p",
+        "text": "This week, draft the two-track plan: name the reporting owner and the go-live owner, set the freeze date, start the old-year reconciliation, and write the first version of the carry, reset, and report lists for payroll and HR to sign."
+      },
+      {
+        "type": "quiz",
+        "label": "Check your understanding",
+        "questions": [
+          {
+            "q": "A team wants a January 1 cutover but cannot staff old-year reporting and the go-live at the same time. What is the sound response?",
+            "options": [
+              {
+                "text": "Proceed anyway; reporting can catch up after go-live stabilises",
+                "correct": false,
+                "why": "Reporting deadlines are statutory and do not move for a project. An understaffed parallel track turns into late filing or a destabilised first pay."
+              },
+              {
+                "text": "Reconsider the date or add staffing, so both tracks have named owners",
+                "correct": true,
+                "why": "Year-end only works as two parallel tracks. If one track has no owner, changing the date or the staffing is the honest fix, made while there is still time."
+              },
+              {
+                "text": "Skip the old-year reconciliation to free up time",
+                "correct": false,
+                "why": "The reconciliation is the evidence base for both the migrated balances and the statutory filing. Skipping it exports its errors into both."
+              }
+            ]
+          },
+          {
+            "q": "Which treatment is correct for year-to-date earnings totals at a January 1 cutover?",
+            "options": [
+              {
+                "text": "Carry them into the new system so history is complete",
+                "correct": false,
+                "why": "Year-to-date totals belong to the old tax year and are reported from the old system. Carrying them forward corrupts the new year's trackers."
+              },
+              {
+                "text": "Reset them in the new system, and report the old year from the reconciled old system",
+                "correct": true,
+                "why": "That is the core advantage of a year-end cutover: new-year trackers start from zero, and the old year is closed and filed from its own reconciled data."
+              },
+              {
+                "text": "Load them as opening leave balances",
+                "correct": false,
+                "why": "Earnings totals and leave balances are different data with different treatments; confusing the carry, reset, and report lists is the classic cutover defect."
+              }
+            ]
+          },
+          {
+            "q": "New-year tax rates have been loaded from the official published source. What remains before the first pay?",
+            "options": [
+              {
+                "text": "Nothing; loading from the source guarantees correctness",
+                "correct": false,
+                "why": "Transcription and configuration errors happen during loading. The loaded values still need an independent check against the source."
+              },
+              {
+                "text": "An independent check of loaded values, then a first-pay dry run compared line by line",
+                "correct": true,
+                "why": "Verification catches load errors, and the dry run catches how rates, calendars, and balances interact — the two proofs a first live pay should stand on."
+              },
+              {
+                "text": "A communication to employees announcing the new rates",
+                "correct": false,
+                "why": "Communication matters, but it is not a substitute for verifying the configuration and proving the first pay before it runs live."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "References and further reading"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[T4 information for employers](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/completing-filing-information-returns/t4-information-employers.html) — Canada Revenue Agency",
+          "[Payroll deductions and contributions](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions.html) — Canada Revenue Agency",
+          "[Publication 15, Employer's Tax Guide](https://www.irs.gov/publications/p15) — Internal Revenue Service",
+          "[Publication 509, Tax Calendars](https://www.irs.gov/publications/p509) — Internal Revenue Service"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "time-off-configuration-pitfalls",
     "title": "Time-Off and Leave Configuration Pitfalls",
     "excerpt": "Configure time off and leave without the usual traps: agree accrual and eligibility first, model each leave type, reconcile balances, and test edge dates.",
