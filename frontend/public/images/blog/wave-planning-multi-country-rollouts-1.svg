@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+<defs><linearGradient id="h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e3a5f"/></linearGradient></defs>
+<rect width="1200" height="620" fill="#ffffff"/>
+<rect x="0" y="0" width="1200" height="84" fill="url(#h)"/>
+<text x="40" y="52" font-family="Georgia,serif" font-size="30" fill="#ffffff">Wave Grouping Method</text>
+<g font-family="Arial,sans-serif">
+<rect x="40" y="120" width="260" height="150" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="60" y="155" font-size="20" fill="#1A202C" font-weight="bold">1. Template first</text>
+<text x="60" y="185" font-size="16" fill="#475569">Common processes and</text><text x="60" y="210" font-size="16" fill="#475569">data standards, plus the</text><text x="60" y="235" font-size="16" fill="#475569">local variation allowed</text>
+<rect x="330" y="120" width="260" height="150" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="350" y="155" font-size="20" fill="#1A202C" font-weight="bold">2. Score countries</text>
+<text x="350" y="185" font-size="16" fill="#475569">Complexity, template fit,</text><text x="350" y="210" font-size="16" fill="#475569">readiness, capacity and</text><text x="350" y="235" font-size="16" fill="#475569">business criticality</text>
+<rect x="620" y="120" width="260" height="150" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="640" y="155" font-size="20" fill="#1A202C" font-weight="bold">3. Group into waves</text>
+<text x="640" y="185" font-size="16" fill="#475569">Similar demand together,</text><text x="640" y="210" font-size="16" fill="#475569">each wave small enough</text><text x="640" y="235" font-size="16" fill="#475569">to support properly</text>
+<rect x="910" y="120" width="250" height="150" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="930" y="155" font-size="20" fill="#1A202C" font-weight="bold">4. Pilot, then gate</text>
+<text x="930" y="185" font-size="16" fill="#475569">Representative pilot first,</text><text x="930" y="210" font-size="16" fill="#475569">later waves gated on</text><text x="930" y="235" font-size="16" fill="#475569">evidence from the last</text>
+<path d="M300 195 L330 195 M590 195 L620 195 M880 195 L910 195" stroke="#2B6CB0" stroke-width="4"/>
+<rect x="40" y="320" width="1120" height="240" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="60" y="360" font-size="20" fill="#1A202C" font-weight="bold">Re-plan after every wave</text>
+<text x="60" y="395" font-size="16" fill="#475569">Update estimates, grouping, and the template after each go-live, using actual effort, defect, and support data.</text>
+<text x="60" y="422" font-size="16" fill="#475569">A wave plan is a living sequence, not a poster produced at programme start.</text>
+<text x="60" y="465" font-size="16" fill="#64748B">Pilot wave: prove the template, migration, testing, and support model</text>
+<text x="60" y="495" font-size="16" fill="#64748B">Later waves: apply the lessons before building the next country</text>
+<text x="60" y="525" font-size="16" fill="#94A3B8">One programme, sequenced waves, named owners for each gate</text>
+</g></svg>
