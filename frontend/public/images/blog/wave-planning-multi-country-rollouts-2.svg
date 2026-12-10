@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+<defs><linearGradient id="h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e3a5f"/></linearGradient></defs>
+<rect width="1200" height="620" fill="#ffffff"/>
+<rect x="0" y="0" width="1200" height="84" fill="url(#h)"/>
+<text x="40" y="52" font-family="Georgia,serif" font-size="30" fill="#ffffff">Sequencing Later Waves: Three Constraints</text>
+<g font-family="Arial,sans-serif">
+<rect x="40" y="120" width="350" height="220" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="60" y="155" font-size="20" fill="#1A202C" font-weight="bold">Country complexity</text>
+<text x="60" y="190" font-size="16" fill="#475569">Schedule complex countries</text><text x="60" y="215" font-size="16" fill="#475569">while the team is strongest,</text><text x="60" y="240" font-size="16" fill="#475569">not at the end when energy</text><text x="60" y="265" font-size="16" fill="#475569">and budget are spent</text>
+<rect x="425" y="120" width="350" height="220" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="445" y="155" font-size="20" fill="#1A202C" font-weight="bold">Shared capacity</text>
+<text x="445" y="190" font-size="16" fill="#475569">Stagger waves so one testing</text><text x="445" y="215" font-size="16" fill="#475569">peak does not collide with</text><text x="445" y="240" font-size="16" fill="#475569">another wave's go-live for</text><text x="445" y="265" font-size="16" fill="#475569">the same specialists</text>
+<rect x="810" y="120" width="350" height="220" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="830" y="155" font-size="20" fill="#1A202C" font-weight="bold">Local calendars</text>
+<text x="830" y="190" font-size="16" fill="#475569">Payroll year-ends, shutdowns</text><text x="830" y="215" font-size="16" fill="#475569">and statutory change dates</text><text x="830" y="240" font-size="16" fill="#475569">differ by country — a quiet</text><text x="830" y="265" font-size="16" fill="#475569">global date can be impossible</text>
+<rect x="40" y="380" width="1120" height="180" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="60" y="420" font-size="20" fill="#1A202C" font-weight="bold">All three constraints, every wave</text>
+<text x="60" y="455" font-size="16" fill="#475569">A wave date is only real when complexity, capacity, and the local calendar all allow it at the same time.</text>
+<text x="60" y="495" font-size="16" fill="#64748B">Check payroll and statutory calendars country by country, wave by wave</text>
+<text x="60" y="525" font-size="16" fill="#94A3B8">Move the country, not the entry criteria, when readiness is not there</text>
+</g></svg>
