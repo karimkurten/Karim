@@ -1,5 +1,275 @@
 [
   {
+    "slug": "wave-planning-multi-country-rollouts",
+    "title": "Wave Planning for Multi-Country Rollouts",
+    "excerpt": "Plan multi-country rollout waves that work: group countries by readiness and risk, sequence a pilot first, and protect shared resources and support.",
+    "publishedAt": "2026-12-10",
+    "readingTime": "8 min read",
+    "cover": "/images/blog/wave-planning-multi-country-rollouts-cover.webp",
+    "tags": [
+      "HCM",
+      "Implementation",
+      "Program Management",
+      "Global Rollout"
+    ],
+    "content": [
+      {
+        "type": "p",
+        "text": "A multi-country rollout rarely fails because one country was hard. It fails because the sequence was wrong: the most complex country went first, several countries competed for the same specialists at the same time, or lessons from the first go-live arrived after the next three countries had already locked their designs. Wave planning is the discipline that prevents that. It groups countries into sequenced waves, decides what each wave must prove before the next one starts, and protects the shared people, template, and support model that every country depends on."
+      },
+      {
+        "type": "p",
+        "text": "This article sets out a practical method: how to group countries, how to choose and use a pilot wave, how to sequence the waves that follow, and how to gate each wave on evidence rather than on the calendar. It applies the logic of [phased versus big-bang rollouts](/blog/phased-vs-big-bang-rollouts) at the level where global programmes actually succeed or struggle — country by country, wave by wave."
+      },
+      {
+        "type": "h2",
+        "text": "Start with the template, then group by difference"
+      },
+      {
+        "type": "p",
+        "text": "Every wave plan rests on a global template: the common processes, data standards, and configuration that countries share, plus the local variation each country is allowed and required to carry. Wave planning begins by making that split explicit, because the size of a country's local variation is the single best predictor of how much effort its wave will take. A country that fits the template closely can move quickly and share testing with similar countries. A country with distinct payroll rules, works-council consultation, or a different language of record needs its own design time, its own testing depth, and usually its own place in the sequence."
+      },
+      {
+        "type": "p",
+        "text": "Group countries on evidence, not on geography alone. Neighbouring countries can be legally very different, and distant countries can be operationally almost identical. Score each country, in discussion with local HR and payroll leads, on a small set of factors: regulatory and payroll complexity, template fit, data readiness, local team capacity, language and time-zone distance from the core team, and business criticality. GOV.UK publishes dedicated guidance on running payroll for employees abroad precisely because obligations change when work crosses a border [[1]], and the European Commission sets out separate rules for workers posted temporarily to another country [[4]] — two reminders, from official sources, that country difference is structural, not a detail to discover during testing."
+      },
+      {
+        "type": "steps",
+        "label": "Building a wave plan in a safe order",
+        "intro": "Six moves, in the order the dependencies require.",
+        "items": [
+          {
+            "title": "Define the global template and the allowed local variation",
+            "text": "Agree which processes, data standards, and configuration are common to every country, and which elements a country may — or must — vary for legal or operational reasons."
+          },
+          {
+            "title": "Score every country on the same factors",
+            "text": "Rate regulatory complexity, template fit, data readiness, local capacity, language and time-zone distance, and business criticality, with local leads in the room."
+          },
+          {
+            "title": "Group countries into waves of similar demand",
+            "text": "Put countries with similar complexity and needs together, and keep any single wave small enough for the shared team to support properly."
+          },
+          {
+            "title": "Run a pilot wave that proves the model",
+            "text": "Choose a representative, manageable country or group, deliver it fully, and treat its lessons as an input to every later wave's design."
+          },
+          {
+            "title": "Gate each wave on evidence from the last",
+            "text": "Start the next wave's build only when the previous wave's exit criteria, defect pattern, and support load are understood and acted on."
+          },
+          {
+            "title": "Re-plan the remaining waves after each go-live",
+            "text": "Update estimates, grouping, and the template after every wave. A wave plan is a living sequence, not a poster produced at programme start."
+          }
+        ]
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/wave-planning-multi-country-rollouts-1.svg",
+        "alt": "Wave grouping method diagram: define the template, score countries, group them into waves, pilot first, then sequence later waves behind evidence gates.",
+        "caption": "Wave grouping method: template first, scored countries, grouped waves, pilot first, gated sequence."
+      },
+      {
+        "type": "h2",
+        "text": "The pilot wave: representative, not easiest"
+      },
+      {
+        "type": "p",
+        "text": "The most common sequencing error is choosing the easiest country as the pilot. An easy pilot proves very little: it does not test the template against real local variation, it does not stress payroll, and it produces false confidence that the harder countries then spend. Choose instead a pilot that is representative — a country of moderate complexity, with real payroll and real local requirements, a capable local team, and a business leader who will give honest feedback. The pilot's job is to prove the template, the data migration approach, the testing depth, and the support model while the cost of learning is still contained to one country."
+      },
+      {
+        "type": "p",
+        "text": "Protect the time after the pilot. Build a deliberate pause or a slower second wave into the plan so the pilot's lessons — template changes, training fixes, data issues, support gaps — are incorporated before they are replicated. A programme that schedules waves back to back with no learning interval has not planned waves at all; it has planned a big-bang rollout in instalments. The wider cross-border context is covered in [managing cross-border HCM implementation challenges](/blog/cross-border-hcm-implementation-challenges), which is the right companion reading before the pilot country is chosen."
+      },
+      {
+        "type": "h2",
+        "text": "Sequencing the later waves: complexity, capacity, and calendars"
+      },
+      {
+        "type": "p",
+        "text": "With the pilot proven, sequence the remaining waves on three constraints. First, complexity: schedule the most complex countries while the programme still has its strongest team and most management attention, not at the end when energy and budget are spent. Second, shared capacity: the core design team, integration specialists, data team, and support desk are shared across waves, so waves must be staggered enough that one wave's testing peak does not collide with another wave's go-live. Third, country calendars: payroll year-ends, holiday shutdowns, audit seasons, and statutory change dates differ by country, and a wave date that is quiet globally can be impossible locally."
+      },
+      {
+        "type": "p",
+        "text": "Payroll deserves its own line in every wave decision. In Canada, payroll deductions and contributions are governed by the Canada Revenue Agency's payroll guidance for employers [[2]], while United States employers work to Internal Revenue Service rules for their payroll and international obligations [[3]] — the same template therefore produces different pay configuration, testing, and filing work in each country. That variation is why [payroll compliance in multi-jurisdiction implementations](/blog/multi-jurisdiction-payroll-compliance) should be reviewed wave by wave, not assumed from the pilot."
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/wave-planning-multi-country-rollouts-2.svg",
+        "alt": "Three-constraint diagram for sequencing later waves: country complexity, shared team capacity, and local calendars.",
+        "caption": "Sequencing later waves: complexity, shared capacity, and local calendars."
+      },
+      {
+        "type": "h2",
+        "text": "Gate every wave, and keep support in the plan"
+      },
+      {
+        "type": "p",
+        "text": "Each wave needs entry and exit criteria of its own. Entry criteria confirm the country is ready to start: local lead named, data assessed, template gaps logged, and the previous wave's mandatory lessons applied. Exit criteria confirm the wave is actually finished: go-live proven, hypercare load falling, support handed over, and the wave's lessons written into the template and the next wave's plan. Without exit criteria, waves overlap into a permanent state of partial delivery, and the support team inherits several half-finished countries at once."
+      },
+      {
+        "type": "p",
+        "text": "Support capacity is the quiet constraint that decides how many countries can be live at once. Every new live country adds questions, incidents, and local change requests in its own language and time zone. Plan support growth wave by wave, recruit or train local super-users during — not after — their country's wave, and keep the programme's full context in view in [the complete guide to HCM implementation](/blog/complete-guide-hcm-implementation): a wave plan is how a global programme stays a programme, instead of becoming several competing projects that happen to share a template."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "accordion",
+        "label": "Wave planning mistakes, as a diagnostic",
+        "items": [
+          {
+            "q": "Choosing the easiest country as the pilot",
+            "a": "An easy pilot proves little about the template, payroll, or support model. Choose a representative country of moderate complexity so the lessons are worth having."
+          },
+          {
+            "q": "Grouping countries by geography alone",
+            "a": "Neighbouring countries can differ sharply in payroll, consultation, and language requirements. Group on scored complexity, template fit, readiness, and capacity instead."
+          },
+          {
+            "q": "Scheduling waves back to back with no learning interval",
+            "a": "Without a pause or a slower wave after the pilot, lessons are replicated as defects. Build the learning interval into the plan and protect it."
+          },
+          {
+            "q": "Saving the most complex country for last",
+            "a": "Late waves run with a tired team and a spent budget. Place complex countries while the programme still has its strongest people and attention."
+          },
+          {
+            "q": "Ignoring local calendars when setting wave dates",
+            "a": "Payroll year-ends, shutdowns, and statutory change dates differ by country. A globally quiet date can be locally impossible; check each country's calendar before committing."
+          },
+          {
+            "q": "Letting waves overlap without exit criteria",
+            "a": "Countries pile up half-finished and support inherits all of them at once. Gate each wave on entry and exit evidence, and hand support over explicitly."
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Key Takeaways"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Group countries on scored complexity, template fit, readiness, and capacity — not on geography alone.",
+          "Choose a representative pilot, not the easiest country, and protect a learning interval after it.",
+          "Sequence later waves on complexity, shared team capacity, and local calendars, including payroll year-ends.",
+          "Give every wave its own entry and exit criteria, and apply the previous wave's lessons before building the next.",
+          "Grow support capacity wave by wave, with local super-users trained during their country's wave."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Frequently Asked Questions"
+      },
+      {
+        "type": "p",
+        "text": "How many countries should be in one wave? As many as the shared team can design, test, and support properly at the same time — which is usually fewer than the first draft of the plan assumes. If testing peaks or go-lives would collide, the wave is too large, whatever the map looks like."
+      },
+      {
+        "type": "p",
+        "text": "Should similar countries always be grouped together? Generally yes for design and testing efficiency, with one caution: grouping all the complex countries together creates one very hard wave. Balance similarity against total wave demand, and spread the heaviest countries across waves when capacity requires it."
+      },
+      {
+        "type": "p",
+        "text": "What if a country misses its wave? Move the country, not the criteria. A country that is not ready joins a later wave with a clear readiness plan; lowering the entry criteria to hold a date exports the unreadiness into go-live, where it costs far more."
+      },
+      {
+        "type": "p",
+        "text": "When is the wave plan finished? Never, during the programme. Re-plan the remaining waves after every go-live, using actual effort, defect, and support data from the waves already delivered. The plan's value is in the re-planning discipline as much as in the first sequence."
+      },
+      {
+        "type": "h2",
+        "text": "Next Steps"
+      },
+      {
+        "type": "p",
+        "text": "This week, list every country in scope, score each one with its local HR and payroll leads on complexity, template fit, readiness, and capacity, and draft the grouping and pilot choice for programme review — before any wave dates are promised."
+      },
+      {
+        "type": "quiz",
+        "label": "Check your understanding",
+        "questions": [
+          {
+            "q": "Which country makes the best pilot wave?",
+            "options": [
+              {
+                "text": "The easiest country, to guarantee an early win",
+                "correct": false,
+                "why": "An easy pilot does not test the template, payroll, or support model against real variation, so its lessons do not protect the harder waves."
+              },
+              {
+                "text": "A representative country of moderate complexity with a capable local team",
+                "correct": true,
+                "why": "A representative pilot proves the template, migration, testing, and support approach while the cost of learning is still contained to one country."
+              },
+              {
+                "text": "The largest country, to get the most users live first",
+                "correct": false,
+                "why": "The largest country carries the largest blast radius for unproven approaches. Scale belongs in later waves, after the model is proven."
+              }
+            ]
+          },
+          {
+            "q": "Two waves have testing peaks in the same month and share the same specialists. What should change?",
+            "options": [
+              {
+                "text": "Nothing; shared teams can stretch for one month",
+                "correct": false,
+                "why": "Colliding peaks on a shared team produce shallow testing in both waves. The collision is a planning defect, not a motivation test."
+              },
+              {
+                "text": "Stagger the waves so the peaks no longer collide",
+                "correct": true,
+                "why": "Shared capacity is a real sequencing constraint. Staggering protects testing depth and go-live support in both waves."
+              },
+              {
+                "text": "Cut the second wave's payroll testing to fit",
+                "correct": false,
+                "why": "Payroll testing is where country variation surfaces. Cutting it moves country-specific defects into live pays."
+              }
+            ]
+          },
+          {
+            "q": "A country is not ready at its wave's entry gate. What is the sound response?",
+            "options": [
+              {
+                "text": "Lower the entry criteria so the date holds",
+                "correct": false,
+                "why": "Lowering criteria exports unreadiness into go-live, where the same gaps cost far more to fix under live pressure."
+              },
+              {
+                "text": "Move the country to a later wave with a clear readiness plan",
+                "correct": true,
+                "why": "Moving the country protects both the country and the wave. The readiness plan turns the delay into preparation instead of waiting."
+              },
+              {
+                "text": "Start anyway and add more hypercare",
+                "correct": false,
+                "why": "Hypercare supports a delivered system; it does not substitute for the design, data, and readiness work the entry gate exists to confirm."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "References and further reading"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Payroll for employees abroad](https://www.gov.uk/guidance/payroll-for-employees-abroad) — GOV.UK",
+          "[Payroll deductions and contributions](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions.html) — Canada Revenue Agency",
+          "[International taxpayers](https://www.irs.gov/businesses/small-businesses-self-employed/international-taxpayers) — Internal Revenue Service",
+          "[Posting workers](https://commission.europa.eu/business-economy-euro/doing-business-eu/posting-workers_en) — European Commission"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "year-end-payroll-cutover",
     "title": "Year-End Payroll Cutover Guide",
     "excerpt": "Plan a year-end payroll cutover that works: reconcile the old year, carry the right balances, load new rates, report on time, and prove the first pay.",
