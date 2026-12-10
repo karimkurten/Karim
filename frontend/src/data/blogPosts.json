@@ -31,7 +31,7 @@
       },
       {
         "type": "p",
-        "text": "Group countries on evidence, not on geography alone. Neighbouring countries can be legally very different, and distant countries can be operationally almost identical. Score each country, in discussion with local HR and payroll leads, on a small set of factors: regulatory and payroll complexity, template fit, data readiness, local team capacity, language and time-zone distance from the core team, and business criticality. GOV.UK publishes dedicated guidance on running payroll for employees abroad precisely because obligations change when work crosses a border [[1]], and the European Commission sets out separate rules for workers posted temporarily to another country [[4]] — two reminders, from official sources, that country difference is structural, not a detail to discover during testing."
+        "text": "Group countries on evidence, not on geography alone. Neighbouring countries can be legally very different, and distant countries can be operationally almost identical. Score each country, in discussion with local HR and payroll leads, on a small set of factors: regulatory and payroll complexity, template fit, data readiness, local team capacity, language and time-zone distance from the core team, and business criticality. GOV.UK guidance for new employees coming to work from abroad sets out distinct tax and National Insurance treatment for those employees, including different rules for seconded employees [[1]] — a reminder, from an official source, that country difference is structural, not a detail to discover during testing."
       },
       {
         "type": "steps",
@@ -92,7 +92,7 @@
       },
       {
         "type": "p",
-        "text": "Payroll deserves its own line in every wave decision. In Canada, payroll deductions and contributions are governed by the Canada Revenue Agency's payroll guidance for employers [[2]], while United States employers work to Internal Revenue Service rules for their payroll and international obligations [[3]] — the same template therefore produces different pay configuration, testing, and filing work in each country. That variation is why [payroll compliance in multi-jurisdiction implementations](/blog/multi-jurisdiction-payroll-compliance) should be reviewed wave by wave, not assumed from the pilot."
+        "text": "Payroll deserves its own line in every wave decision. In Canada, payroll deductions and contributions are governed by the Canada Revenue Agency's payroll guidance for employers [[2]], while the Internal Revenue Service's Publication 15 sets out employer tax responsibilities in the United States [[3]] — the same template therefore produces different pay configuration, testing, and filing work in each country. That variation is why [payroll compliance in multi-jurisdiction implementations](/blog/multi-jurisdiction-payroll-compliance) should be reviewed wave by wave, not assumed from the pilot."
       },
       {
         "type": "img",
@@ -261,10 +261,9 @@
       {
         "type": "refs",
         "items": [
-          "[Payroll for employees abroad](https://www.gov.uk/guidance/payroll-for-employees-abroad) — GOV.UK",
+          "[New employee coming to work from abroad](https://www.gov.uk/guidance/new-employee-coming-to-work-from-abroad) — GOV.UK",
           "[Payroll deductions and contributions](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions.html) — Canada Revenue Agency",
-          "[International taxpayers](https://www.irs.gov/businesses/small-businesses-self-employed/international-taxpayers) — Internal Revenue Service",
-          "[Posting workers](https://commission.europa.eu/business-economy-euro/doing-business-eu/posting-workers_en) — European Commission"
+          "[Publication 15, Employer's Tax Guide](https://www.irs.gov/publications/p15) — Internal Revenue Service"
         ]
       }
     ]
