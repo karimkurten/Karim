@@ -1,5 +1,278 @@
 [
   {
+    "slug": "implementation-risk-register-contents",
+    "title": "Implementation Risk Register Contents",
+    "excerpt": "What an implementation risk register should contain: the fields, scoring, owners, responses, and review discipline that keep it a working tool.",
+    "publishedAt": "2026-12-14",
+    "readingTime": "8 min read",
+    "cover": "/images/blog/implementation-risk-register-contents-cover.webp",
+    "tags": [
+      "Risk Management",
+      "Implementation",
+      "Project Management",
+      "Governance"
+    ],
+    "content": [
+      {
+        "type": "p",
+        "text": "A risk register fails in a predictable way: it starts as a workshop artefact, fills with vague worries written in inconsistent language, and then quietly stops being opened. Nobody trusts it, so nobody updates it, so it deserves even less trust. The problem is rarely effort. It is structure. A register that contains the right fields forces each risk to be described clearly, scored honestly, owned by a named person, and connected to a response with a date. A register missing those fields can hold a hundred entries and still tell a steering committee nothing it can act on."
+      },
+      {
+        "type": "p",
+        "text": "This article sets out what an implementation risk register should contain, field by field, and why each field earns its place. It is the companion to [the implementation risk register template and field guide](/blog/implementation-risk-register-template): that article gives you the template, this one explains the reasoning behind each part of it, so you can adapt the structure to your own programme without losing the discipline that makes it work."
+      },
+      {
+        "type": "h2",
+        "text": "Start with identity and a properly written risk statement"
+      },
+      {
+        "type": "p",
+        "text": "Every entry needs a unique identifier and a date raised, but the field that decides whether the register works is the risk statement itself. A useful statement names a cause, an uncertain event, and a consequence: because a specific condition exists, there is a chance that a defined event occurs, which would affect a named objective such as the go-live date, data quality, payroll accuracy, or user adoption. Entries written as single words — \"resources\", \"testing\", \"vendor\" — are topics, not risks. They cannot be scored, owned, or responded to, because nobody can tell what would actually happen or what it would damage."
+      },
+      {
+        "type": "p",
+        "text": "Good practice in formal risk assessment follows the same logic: assessment begins by identifying the sources of risk, the events that could occur, and the likelihood and impact of their consequences [[1]]. Writing the statement in cause-event-consequence form takes an extra minute per entry and saves hours later, because reviewers can challenge the reasoning instead of guessing at the meaning. Add a category field — schedule, scope, data, integration, resource, compliance, adoption, or vendor — so patterns become visible. Five medium risks in one category often matter more than one high risk standing alone, and the category field is what lets you see that concentration."
+      },
+      {
+        "type": "steps",
+        "label": "Building a register entry that can be acted on",
+        "intro": "Six moves, in the order a new risk should be worked through.",
+        "items": [
+          {
+            "title": "Write the risk in cause, event, and consequence form",
+            "text": "State the condition that creates exposure, the uncertain event, and the objective it would damage. If the entry is a single topic word, it is not ready to be scored."
+          },
+          {
+            "title": "Categorise the risk and link it to the plan",
+            "text": "Assign a category such as data, integration, or adoption, and link the entry to the milestone, workstream, or decision it threatens so the exposure is visible in planning."
+          },
+          {
+            "title": "Score probability and impact on defined scales",
+            "text": "Use the project's agreed scales, record the reasoning in a short note, and calculate the exposure so entries can be ranked and compared consistently."
+          },
+          {
+            "title": "Name one owner with authority to act",
+            "text": "Assign a single named person who can commission the response, spend the contingency, or escalate — never a team, a department, or the project itself."
+          },
+          {
+            "title": "Agree the response, its actions, and its dates",
+            "text": "Choose avoid, reduce, transfer, or accept, then record the concrete actions, who does each one, and the date by which the position will be re-checked."
+          },
+          {
+            "title": "Set the review date and the escalation trigger",
+            "text": "Record when the entry will next be reviewed and the condition — a score change, a missed action, a date reached — that escalates it without waiting for the next meeting."
+          }
+        ]
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/implementation-risk-register-contents-1.svg",
+        "alt": "Anatomy of a register entry diagram: statement, assessment, ownership, response, and review and escalation fields grouped around one risk record.",
+        "caption": "Anatomy of a register entry: statement, scoring, owner, response, and review in one record."
+      },
+      {
+        "type": "h2",
+        "text": "Assessment fields: probability, impact, and honest scoring"
+      },
+      {
+        "type": "p",
+        "text": "The assessment block normally carries probability, impact, and the combined exposure, plus the date of the assessment and who made it. The fields are simple; the discipline is in the scales behind them. Probability and impact must be defined for the project before scoring starts — what a \"high\" impact means in days of delay, cost, or operational harm — otherwise every scorer invents a private scale and the ranking is meaningless. The scoring note matters as much as the number: two or three lines recording why this probability and impact were chosen lets a later reviewer see whether the judgement still holds when conditions change."
+      },
+      {
+        "type": "p",
+        "text": "Two further fields separate a working register from a scoring exercise. The first is proximity: how soon the risk could materialise. A high-exposure risk that cannot occur for six months and a medium risk that could occur next week need different attention this week, and proximity is the field that surfaces that difference. The second is the distinction between inherent and residual exposure — the score before the response and the score expected after it. Recording both shows whether the planned response actually buys anything, and it prevents the common trick, usually unconscious, of scoring the risk as already mitigated. Public-sector risk guidance makes the same point at principle level: risk management should be integrated into decision-making and continually improved, not treated as a separate reporting exercise [[2]]."
+      },
+      {
+        "type": "h2",
+        "text": "Ownership, response, and the fields people skip"
+      },
+      {
+        "type": "p",
+        "text": "Ownership is one field with one name in it. The owner is accountable for watching the risk, executing or commissioning the response, and escalating when the position changes. \"Project team\" is not an owner. Neither is a workstream. When a risk has no single owner, its review date passes silently and its response actions belong to everyone, which in practice means no one."
+      },
+      {
+        "type": "p",
+        "text": "The response block should record the chosen strategy — avoid, reduce, transfer, or accept — and then the specific actions that strategy implies, each with its own owner and due date. Acceptance is a legitimate strategy, but only when it is recorded as a decision, with the reasoning and the contingency held against it, rather than as the absence of a plan. This is also where contingency belongs in the register: the time or budget reserve linked to the entry, so that when a risk materialises the conversation starts from an agreed position instead of a fresh funding request. Enterprise risk guidance consistently frames risk in terms of performance and decision-making rather than as a compliance list, and a register built this way supports exactly that — each entry is a small decision record, not a worry on file [[3]]."
+      },
+      {
+        "type": "p",
+        "text": "The most commonly skipped fields are the quiet ones: status and last-reviewed date, the escalation trigger, links to related issues, assumptions, and decisions, and a change history. They look administrative until the day a sponsor asks why a risk sat unchanged for two months, or an issue erupts that three closed risks had predicted. The trigger field is especially valuable. It states in advance the condition that moves the risk up — a missed response date, a failed test cycle, a vendor milestone slipping — so escalation is a rule being followed, not a judgement call someone has to defend in the room. The register sits inside the wider discipline described in [HCM implementation risk management](/blog/hcm-implementation-risk-management), and its escalation route should match the governance in [the complete guide to risk management for enterprise implementations](/blog/risk-management-for-enterprise-implementations)."
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/implementation-risk-register-contents-2.svg",
+        "alt": "Register review cycle diagram: review the entry, re-score on evidence, act on the response or escalate on the trigger, and record the decision.",
+        "caption": "The register review cycle: review, re-score, respond or escalate, and record."
+      },
+      {
+        "type": "h2",
+        "text": "Keeping the register alive after the workshop"
+      },
+      {
+        "type": "p",
+        "text": "Content alone does not keep a register useful; the review rhythm does. Set the cadence by exposure, not by convenience: high risks reviewed weekly with their owners present, medium risks on the normal project cycle, low risks swept periodically to confirm they are still low or should be closed. Every review should end with something changed on the record — a score, a date, an action, a status — because an entry reviewed five times without a single edit is usually an entry nobody is really examining. Close risks properly, too. A risk that has passed, been mitigated to an accepted level, or materialised into an issue should leave the active register with its outcome recorded. Materialised risks move to the issue log; keeping them in both places double-counts the exposure and confuses the response."
+      },
+      {
+        "type": "p",
+        "text": "Finally, protect the register's credibility. Do not let it become the place where every anxiety in the programme is parked, and do not punish honest scoring by treating a high score as a personal failure. The moment people learn that raising a serious risk creates trouble for the person who raised it, the register fills with safe, low scores and the real exposures move to corridor conversations where no response can be organised. A register with the right fields, honest scores, named owners, and a working review cycle is one of the cheapest control instruments an implementation has — and it only works as part of the delivery whole set out in [the complete guide to HCM implementation](/blog/complete-guide-hcm-implementation)."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "accordion",
+        "label": "Risk register mistakes, as a diagnostic",
+        "items": [
+          {
+            "q": "Entries written as topic words instead of risk statements",
+            "a": "A single word such as 'testing' cannot be scored, owned, or responded to. Rewrite the entry as cause, event, and consequence, naming the objective the event would damage."
+          },
+          {
+            "q": "Scoring without defined probability and impact scales",
+            "a": "Without project-wide definitions, every scorer uses a private scale and the ranking is fiction. Define the scales first, and record a short scoring note for each entry."
+          },
+          {
+            "q": "Scoring the risk as if the response had already worked",
+            "a": "That hides whether the response buys anything. Record inherent exposure before the response and residual exposure expected after it, and review whether the gap was actually delivered."
+          },
+          {
+            "q": "Owners recorded as teams or departments",
+            "a": "A team cannot be accountable in a review meeting. Name one person with the authority to act, spend, or escalate for each risk."
+          },
+          {
+            "q": "No escalation trigger on the entry",
+            "a": "Without a pre-agreed trigger, escalation depends on someone choosing to raise bad news. Record the condition that escalates the risk automatically."
+          },
+          {
+            "q": "Risks that materialised staying on the register",
+            "a": "Once a risk becomes an issue it needs issue management, not risk monitoring. Move it to the issue log, record the outcome on the register entry, and close it there."
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Key Takeaways"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "A register entry needs five blocks: identification and a cause-event-consequence statement, assessment, ownership, response, and review and escalation fields.",
+          "Probability and impact only rank risks honestly when the scales are defined for the project and each score carries a short reasoning note.",
+          "Record proximity, and both inherent and residual exposure, so the register shows urgency and whether responses actually reduce risk.",
+          "Every risk has one named owner, a chosen response strategy, dated actions, linked contingency, and a pre-agreed escalation trigger.",
+          "Review cadence follows exposure, closed risks record their outcome, and materialised risks move to the issue log."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Frequently Asked Questions"
+      },
+      {
+        "type": "p",
+        "text": "How many fields is too many? If a field never changes a decision, a score, or an action, it is a candidate for removal. Most working registers settle on the five blocks in this article. Too few fields is the more common failure: the missing owner, trigger, and review date are what let entries go stale."
+      },
+      {
+        "type": "p",
+        "text": "Should risks and issues share one log? They can share one tool, but not one status. A risk is uncertain and is managed with responses and triggers; an issue has happened and is managed with actions and resolution dates. Mixing the two states in one list hides which entries need prevention and which need fixing."
+      },
+      {
+        "type": "p",
+        "text": "How often should the register be reviewed? By exposure. High risks weekly with their owners, medium risks on the normal project reporting cycle, and low risks on a periodic sweep. The review date belongs on each entry, so the cadence survives even when a meeting is cancelled."
+      },
+      {
+        "type": "p",
+        "text": "What do you do with a risk the team chooses to accept? Record acceptance as a decision: the reasoning, who approved it, the contingency held against it, and the trigger that would reopen it. An accepted risk with no trigger is usually just an ignored one."
+      },
+      {
+        "type": "h2",
+        "text": "Next Steps"
+      },
+      {
+        "type": "p",
+        "text": "Take your five highest-scored entries and check each one against this article: a full risk statement, a scoring note, one named owner, dated response actions, and an escalation trigger. Fix those five first, then sweep the rest of the register on the same standard at the next review."
+      },
+      {
+        "type": "quiz",
+        "label": "Check your understanding",
+        "questions": [
+          {
+            "q": "An entry in the register reads simply 'Data migration'. What is the first fix?",
+            "options": [
+              {
+                "text": "Score it high so it gets attention",
+                "correct": false,
+                "why": "Scoring an undefined entry produces a number without meaning. Attention cannot fix a statement nobody can interpret the same way twice."
+              },
+              {
+                "text": "Rewrite it as cause, event, and consequence, naming the objective at risk",
+                "correct": true,
+                "why": "A statement that names the condition, the uncertain event, and the objective it would damage can be scored, owned, and responded to. A topic word cannot."
+              },
+              {
+                "text": "Assign it to the data workstream",
+                "correct": false,
+                "why": "Assignment comes after definition, and the owner must be a named person in any case. Owning an unclear risk just makes the confusion accountable."
+              }
+            ]
+          },
+          {
+            "q": "Why record both inherent and residual exposure?",
+            "options": [
+              {
+                "text": "To make the register look more complete for auditors",
+                "correct": false,
+                "why": "The pair exists to support decisions, not appearances. It shows the size of the problem and the value of the planned response."
+              },
+              {
+                "text": "To double the number of scores available for reporting",
+                "correct": false,
+                "why": "Extra numbers without a purpose add noise. The point is the gap between the two scores and whether the response delivers it."
+              },
+              {
+                "text": "To show whether the planned response actually reduces the exposure",
+                "correct": true,
+                "why": "Inherent exposure is the position before the response; residual is the expected position after it. If the two are close, the response is weak and should be rethought."
+              }
+            ]
+          },
+          {
+            "q": "A risk's response action is two weeks overdue and its score is rising. Nobody has escalated it. Which missing field allowed this?",
+            "options": [
+              {
+                "text": "The escalation trigger",
+                "correct": true,
+                "why": "A pre-agreed trigger — such as a missed response date or a rising score — escalates the risk by rule, without waiting for someone to volunteer bad news in a meeting."
+              },
+              {
+                "text": "The category field",
+                "correct": false,
+                "why": "Category helps reveal patterns across risks, but it does not move an individual overdue risk up the governance chain."
+              },
+              {
+                "text": "The date raised field",
+                "correct": false,
+                "why": "Date raised is useful history, but it carries no instruction. The trigger is the field that turns a deteriorating position into an escalation."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "References and further reading"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[SP 800-30 Rev. 1, Guide for Conducting Risk Assessments](https://csrc.nist.gov/pubs/sp/800/30/r1/final) — National Institute of Standards and Technology",
+          "[Orange Book: Management of Risk — Principles and Concepts](https://www.gov.uk/government/publications/orange-book) — GOV.UK",
+          "[Enterprise Risk Management](https://www.coso.org/guidance-erm) — COSO"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "multi-country-payroll-implementation-notes",
     "title": "Multi-Country Payroll Implementation Notes",
     "excerpt": "Implement payroll across countries on one HCM platform: template vs local design, provider choices, calendars, validation, and per-country sign-off.",
