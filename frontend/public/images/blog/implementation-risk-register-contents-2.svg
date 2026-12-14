@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+<defs><linearGradient id="h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e3a5f"/></linearGradient></defs>
+<rect width="1200" height="560" fill="#ffffff"/>
+<rect x="0" y="0" width="1200" height="84" fill="url(#h)"/>
+<text x="40" y="52" font-family="Georgia,serif" font-size="30" fill="#ffffff">The Review Cycle That Keeps a Register Alive</text>
+<g font-family="Arial,sans-serif">
+<rect x="40" y="150" width="250" height="170" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="165" y="195" font-size="20" fill="#1A202C" font-weight="bold" text-anchor="middle">1 · REVIEW</text>
+<text x="165" y="232" font-size="16" fill="#475569" text-anchor="middle">Owner presents the entry</text>
+<text x="165" y="260" font-size="16" fill="#475569" text-anchor="middle">on its review date</text>
+<text x="165" y="288" font-size="16" fill="#64748B" text-anchor="middle">High risks: weekly</text>
+<rect x="335" y="150" width="250" height="170" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="460" y="195" font-size="20" fill="#1A202C" font-weight="bold" text-anchor="middle">2 · RE-SCORE</text>
+<text x="460" y="232" font-size="16" fill="#475569" text-anchor="middle">Score again on evidence,</text>
+<text x="460" y="260" font-size="16" fill="#475569" text-anchor="middle">not on hope or habit</text>
+<text x="460" y="288" font-size="16" fill="#64748B" text-anchor="middle">Update the scoring note</text>
+<rect x="630" y="150" width="250" height="170" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="755" y="195" font-size="20" fill="#1A202C" font-weight="bold" text-anchor="middle">3 · ACT</text>
+<text x="755" y="232" font-size="16" fill="#475569" text-anchor="middle">Advance the response actions</text>
+<text x="755" y="260" font-size="16" fill="#475569" text-anchor="middle">or escalate on the trigger</text>
+<text x="755" y="288" font-size="16" fill="#64748B" text-anchor="middle">Missed date = escalation</text>
+<rect x="925" y="150" width="235" height="170" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="1042" y="195" font-size="20" fill="#1A202C" font-weight="bold" text-anchor="middle">4 · RECORD</text>
+<text x="1042" y="232" font-size="16" fill="#475569" text-anchor="middle">Log the decision and</text>
+<text x="1042" y="260" font-size="16" fill="#475569" text-anchor="middle">the next review date</text>
+<text x="1042" y="288" font-size="16" fill="#64748B" text-anchor="middle">Close or move to issues</text>
+<polygon points="300,235 325,235 325,228 335,240 325,252 325,245 300,245" fill="#2B6CB0"/>
+<polygon points="595,235 620,235 620,228 630,240 620,252 620,245 595,245" fill="#2B6CB0"/>
+<polygon points="890,235 915,235 915,228 925,240 915,252 915,245 890,245" fill="#2B6CB0"/>
+<path d="M 1042 320 L 1042 420 L 165 420 L 165 330" fill="none" stroke="#2B6CB0" stroke-width="2" stroke-dasharray="6,4"/>
+<polygon points="165,320 157,335 173,335" fill="#2B6CB0"/>
+<rect x="330" y="395" width="540" height="60" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="600" y="432" font-size="16" fill="#475569" text-anchor="middle">Every review changes something on the record — a score, a date, an action, a status</text>
+<text x="600" y="505" font-size="16" fill="#94A3B8" text-anchor="middle">Materialised risks leave the register for the issue log, with their outcome recorded</text>
+</g>
+</svg>
