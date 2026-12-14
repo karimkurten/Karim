@@ -361,7 +361,7 @@
       },
       {
         "type": "p",
-        "text": "Payroll deserves its own line in every wave decision. In Canada, payroll deductions and contributions are governed by the Canada Revenue Agency's payroll guidance for employers [[2]], while the Internal Revenue Service's Publication 15 sets out employer tax responsibilities in the United States [[3]] — the same template therefore produces different pay configuration, testing, and filing work in each country. That variation is why [payroll compliance in multi-jurisdiction implementations](/blog/multi-jurisdiction-payroll-compliance) should be reviewed wave by wave, not assumed from the pilot."
+        "text": "Payroll deserves its own line in every wave decision. In Canada, payroll deductions and contributions are governed by the Canada Revenue Agency's payroll guidance for employers [[2]], while the Internal Revenue Service's Publication 15 sets out employer tax responsibilities in the United States [[3]] — the same template therefore produces different pay configuration, testing, and filing work in each country. That variation is why [payroll compliance in multi-jurisdiction implementations](/blog/multi-jurisdiction-payroll-compliance) should be reviewed wave by wave, not assumed from the pilot. The country-level payroll lessons that accumulate across those waves are gathered in [multi-country payroll implementation notes](/blog/multi-country-payroll-implementation-notes)."
       },
       {
         "type": "img",
@@ -660,7 +660,7 @@
       },
       {
         "type": "p",
-        "text": "Keep the old system available, read-only, until reporting, corrections, and any amendments are complete, and archive its evidence before access ends. The full programme context sits in [the complete guide to HCM implementation](/blog/complete-guide-hcm-implementation): a year-end cutover is a go-live with a filing deadline attached, and it should be governed like both."
+        "text": "Keep the old system available, read-only, until reporting, corrections, and any amendments are complete, and archive its evidence before access ends. The full programme context sits in [the complete guide to HCM implementation](/blog/complete-guide-hcm-implementation): a year-end cutover is a go-live with a filing deadline attached, and it should be governed like both. The final bank files of the year sit inside that reporting track: they are balanced, released, and reconciled like any payment file, under the controls set out in [payroll bank file integrations](/blog/payroll-bank-file-integrations)."
       },
       {
         "type": "h2",
@@ -1194,7 +1194,7 @@
       },
       {
         "type": "p",
-        "text": "Cross-border employees deserve their own scenario class. People who transfer mid-year, live in one country and work in the other, or are paid in one country for work performed in the other create the cases generic scripts miss: split-year records, duplicate or missing year-end documents, and deductions under the wrong country's rules. Name these populations in discovery, count them, and write test cases for each pattern. The discipline in [payroll compliance in multi-jurisdiction implementations](/blog/multi-jurisdiction-payroll-compliance) applies with full force here."
+        "text": "Cross-border employees deserve their own scenario class. People who transfer mid-year, live in one country and work in the other, or are paid in one country for work performed in the other create the cases generic scripts miss: split-year records, duplicate or missing year-end documents, and deductions under the wrong country's rules. Name these populations in discovery, count them, and write test cases for each pattern. The discipline in [payroll compliance in multi-jurisdiction implementations](/blog/multi-jurisdiction-payroll-compliance) applies with full force here. For the operating patterns that only emerge once several countries are paying together month after month, see [multi-country payroll implementation notes](/blog/multi-country-payroll-implementation-notes)."
       },
       {
         "type": "h2",
@@ -1224,7 +1224,7 @@
       },
       {
         "type": "p",
-        "text": "Time and absence rules sit in the same category. Overtime, vacation, statutory leave, and sick leave are set by federal, provincial, and state rules that do not align neatly. Design absence as a common framework with per-jurisdiction rule sets underneath it, and test cases drawn from each jurisdiction's actual entitlements."
+        "text": "Time and absence rules sit in the same category. Overtime, vacation, statutory leave, and sick leave are set by federal, provincial, and state rules that do not align neatly. Design absence as a common framework with per-jurisdiction rule sets underneath it, and test cases drawn from each jurisdiction's actual entitlements. The traps are specific enough to deserve their own treatment: [time-off configuration pitfalls](/blog/time-off-configuration-pitfalls) walks through the accrual, carryover, and approval errors that typically surface in the first leave cycles after go-live."
       },
       {
         "type": "h2",
@@ -1236,7 +1236,7 @@
       },
       {
         "type": "p",
-        "text": "Sequencing carries real leverage. Where payroll calendars allow, staggering the go-lives lets the first country's hypercare lessons — defect patterns, training gaps, support volumes — improve the second launch. A simultaneous big-bang across a border doubles the blast radius of every shared defect; it should be a deliberate, documented choice, never the default."
+        "text": "Sequencing carries real leverage. Where payroll calendars allow, staggering the go-lives lets the first country's hypercare lessons — defect patterns, training gaps, support volumes — improve the second launch. A simultaneous big-bang across a border doubles the blast radius of every shared defect; it should be a deliberate, documented choice, never the default. One date carries special weight in that sequencing: the payroll year-end. Timing a go-live against it is a discipline of its own — [year-end payroll cutover](/blog/year-end-payroll-cutover) sets out the reconciliation, freeze, and first-pay proof work that a change at the turn of the tax year demands."
       },
       {
         "type": "h2",
@@ -1530,7 +1530,7 @@
       },
       {
         "type": "p",
-        "text": "Build this reconciliation into the pay-run calendar with time actually reserved for it, and feed the signed-off evidence into [the HCM go-live checklist](/blog/hcm-go-live-checklist). Go-live readiness for a bank file integration means the team has sent, balanced, secured, recovered, and reconciled in testing — not merely that a file was once accepted."
+        "text": "Build this reconciliation into the pay-run calendar with time actually reserved for it, and feed the signed-off evidence into [the HCM go-live checklist](/blog/hcm-go-live-checklist). Go-live readiness for a bank file integration means the team has sent, balanced, secured, recovered, and reconciled in testing — not merely that a file was once accepted. The year's final run raises the stakes on all of it — [year-end payroll cutover](/blog/year-end-payroll-cutover) covers closing the old year's balances and reporting before a new system takes over."
       },
       {
         "type": "h2",
@@ -2789,7 +2789,7 @@
       },
       {
         "type": "p",
-        "text": "Start with the census: write the jurisdiction map, pay calendars, and population inventory, each with an owner. Design pay codes on paper, balance a trial conversion, schedule the first parallel on real inputs, and set cutover backwards from a pay period boundary. The payroll cluster goes deeper on each discipline this guide sequences: [Payroll Data Validation: A Pre-Go-Live Framework](/blog/payroll-data-validation-framework) for proving converted data before go-live, [Payroll Compliance Across Jurisdictions](/blog/multi-jurisdiction-payroll-compliance) for running several rule sets inside one payroll, and [Payroll Bank File Integrations](/blog/payroll-bank-file-integrations) for the file that actually moves the money."
+        "text": "Start with the census: write the jurisdiction map, pay calendars, and population inventory, each with an owner. Design pay codes on paper, balance a trial conversion, schedule the first parallel on real inputs, and set cutover backwards from a pay period boundary. The payroll cluster goes deeper on each discipline this guide sequences: [Payroll Data Validation: A Pre-Go-Live Framework](/blog/payroll-data-validation-framework) for proving converted data before go-live, [Payroll Compliance Across Jurisdictions](/blog/multi-jurisdiction-payroll-compliance) for running several rule sets inside one payroll, and [Payroll Bank File Integrations](/blog/payroll-bank-file-integrations) for the file that actually moves the money, and [Year-End Payroll Cutover](/blog/year-end-payroll-cutover) for making the change at the turn of the tax year."
       },
       {
         "type": "quiz",
