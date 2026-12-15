@@ -1,5 +1,275 @@
 [
   {
+    "slug": "identify-implementation-risks-early",
+    "title": "Identify Implementation Risks Early",
+    "excerpt": "How to identify implementation risks before they become issues: early signals, structured techniques, and the review discipline that surfaces risk in time.",
+    "publishedAt": "2026-12-15",
+    "readingTime": "8 min read",
+    "cover": "/images/blog/identify-implementation-risks-early-cover.webp",
+    "tags": [
+      "Risk Management",
+      "Implementation",
+      "Project Management",
+      "Governance"
+    ],
+    "content": [
+      {
+        "type": "p",
+        "text": "Most implementation issues were visible weeks before they landed. A decision that kept slipping, a data extract that never quite reconciled, a key person quietly working weekends: the signals were there, but nobody named them as risks while there was still time to act. By the time the problem is undeniable, it is no longer a risk to be managed — it is an issue to be funded, escalated, and explained. Early identification is therefore not a workshop you hold once at kickoff. It is a set of habits that keep weak signals moving into the open, where they can be scored, owned, and responded to cheaply."
+      },
+      {
+        "type": "p",
+        "text": "This article sets out how to identify implementation risks before they become issues: where risks hide, which structured techniques surface them reliably, how to read early-warning signals in ordinary project reporting, and how to write what you find so it can actually be managed. It assumes the risk is then recorded properly — the companion guide on [what an implementation risk register should contain](/blog/implementation-risk-register-contents) covers the fields that make an entry actionable once it exists."
+      },
+      {
+        "type": "h2",
+        "text": "Start from the plan, not from a brainstorm"
+      },
+      {
+        "type": "p",
+        "text": "Open brainstorming produces familiar risks in familiar language, and it reliably misses the exposures that are specific to this project. A stronger starting point is the plan itself. Walk the schedule, the scope statement, the dependency map, and the resourcing model, and ask at each point what would have to be true for this element to fail. A milestone that depends on a single external approval carries a different risk profile from one the team controls directly. A workstream staffed by one expert carries a key-person risk whether or not anyone feels worried about it today. Structure creates risk before people do, so the plan documents are the first place to look."
+      },
+      {
+        "type": "p",
+        "text": "Assumptions deserve the same treatment. Every implementation plan rests on assumptions — that source data is broadly clean, that business reviewers will be available during testing, that a vendor interface will behave as documented. Formal risk assessment practice begins in exactly this place, with establishing context and identifying the sources of risk and the events that could follow from them [[1]]. Convert each material assumption into a question: how would we know, early, if this assumption were wrong? If there is no answer, the assumption is an unmonitored risk, and it belongs on the register with a check attached to it. The register itself should follow the structure in [the implementation risk register template and field guide](/blog/implementation-risk-register-template), so that each identified risk lands in a format the team already uses."
+      },
+      {
+        "type": "steps",
+        "label": "A structured scan for surfacing risks early",
+        "intro": "Six passes, in order, that a delivery lead can run with workstream leads in a single working session.",
+        "items": [
+          {
+            "title": "Walk the plan and mark every external dependency",
+            "text": "List each point where delivery depends on an approval, a vendor, a data owner, or another project. Each dependency is a candidate risk until someone shows how its failure would be absorbed."
+          },
+          {
+            "title": "Interrogate the assumptions out loud",
+            "text": "Read the plan's assumptions one by one and ask how the team would know early if each were wrong. An assumption with no early test becomes a risk entry with a monitoring action."
+          },
+          {
+            "title": "Review the near-miss and issue history",
+            "text": "Look at issues, defects, and escalations from earlier phases and similar past work. Problems that almost happened are the cheapest risk intelligence a project owns."
+          },
+          {
+            "title": "Ask each workstream for its quiet worry",
+            "text": "Ask leads privately what they are watching but have not raised. Private asking surfaces the risks that status meetings, with their pressure to report green, tend to suppress."
+          },
+          {
+            "title": "Scan the signals in current reporting",
+            "text": "Check decision ageing, defect trends, data reconciliation results, and resource loading for movement in the wrong direction. A trend is a risk announcing itself in numbers."
+          },
+          {
+            "title": "Write, score, and assign every credible find",
+            "text": "Record each risk in cause, event, and consequence form, score it on the project's scales, name one owner, and set the trigger that will escalate it if the position worsens."
+          }
+        ]
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/identify-implementation-risks-early-1.svg",
+        "alt": "Five sources of early risk identification diagram: plan and dependency review, assumption testing, history and near misses, workstream conversations, and signal monitoring in reporting.",
+        "caption": "Five sources of early identification: the plan, assumptions, history, conversations, and signals."
+      },
+      {
+        "type": "h2",
+        "text": "Use history before you use imagination"
+      },
+      {
+        "type": "p",
+        "text": "A project's own history is an underused identification tool. Defects found in an early test cycle point at the areas where later cycles will also struggle. A data load that needed three attempts is evidence about the next load, not just a story about the last one. Near misses matter even more, because they are risks that materialised partway and were absorbed informally — the reviewer who happened to catch an error, the workaround nobody documented. Each near miss should be asked a simple question: what happens when the informal save is not there next time? If the answer is an issue, the near miss is a live risk and should be logged as one."
+      },
+      {
+        "type": "p",
+        "text": "Lessons from previous implementations help, provided they are used as prompts rather than copied as entries. A risk that hurt a comparable project earns a question — could that happen here, and what would it look like in its first week? — not an automatic line in the register. Public-sector risk guidance makes the broader point that risk management should be integrated into how an organisation actually works and continually improved from experience, rather than performed as a separate periodic exercise [[2]]. Identification that feeds on real history improves with every phase; identification that starts from a blank page every time does not."
+      },
+      {
+        "type": "h2",
+        "text": "Read the signals hiding in ordinary reporting"
+      },
+      {
+        "type": "p",
+        "text": "Between formal risk reviews, risks announce themselves through movement in the numbers and queues a project already tracks. Decisions ageing beyond their agreed dates are an early signal of governance risk, because every deferred decision compresses the work that depends on it. Defect counts that stop falling, or that cluster in one integration, signal design or data problems while they are still containable. Reconciliation variances that persist across loads, even small ones, signal that a data rule is misunderstood — and misunderstood rules rarely fix themselves at cutover. Resource signals are just as telling: sustained overtime in one role, a single reviewer becoming the bottleneck for every approval, or leave being quietly cancelled are people risks presenting as dedication."
+      },
+      {
+        "type": "p",
+        "text": "None of these signals proves a risk on its own. The discipline is to treat movement as a prompt for a question, and to ask the question in the forum where the risk can be logged, not in a corridor. A useful habit is a short standing item in the weekly delivery meeting: which signal moved this week, and does it change any risk on the register — or add one? Enterprise risk practice frames this kind of monitoring as part of connecting risk to performance and decisions, not as reporting for its own sake [[3]]. The wider framework in [HCM implementation risk management](/blog/hcm-implementation-risk-management) shows how that monitoring connects to response and escalation."
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/identify-implementation-risks-early-2.svg",
+        "alt": "Early-warning signals diagram: ageing decisions, stubborn defect trends, persistent reconciliation variances, and overloaded key people, each mapped to the risk it announces.",
+        "caption": "Early-warning signals: ageing decisions, defect trends, reconciliation variances, and overloaded people."
+      },
+      {
+        "type": "h2",
+        "text": "Make it safe to name a risk early"
+      },
+      {
+        "type": "p",
+        "text": "Technique alone will not surface risks if naming one is socially expensive. Teams learn quickly what happens to the person who raises a problem: if they are thanked and the risk gets an owner, more risks surface; if they are challenged to prove it or quietly labelled negative, the next risk stays unspoken until it is undeniable. Leaders set this culture in small moments — in whether a raised risk is explored before it is scored, and in whether an early warning that turns out wrong is treated as good monitoring or as crying wolf. Professional guidance on risk management consistently describes it as a structured, comprehensive approach that depends on people applying it honestly, not just on the existence of a process [[4]]."
+      },
+      {
+        "type": "p",
+        "text": "Two practices help concretely. First, separate identification from evaluation: in a scanning session, capture every credible risk first and score them afterwards, so a plausible concern is not argued out of existence before it is written down. Second, protect a private channel as well as a public one. Some risks — a sponsor losing confidence, a vendor quietly deprioritising the account — will only be shared one-to-one at first. The delivery lead's job is to receive those carefully, test them, and bring them into the register in language the evidence supports. Identification is complete only when the risk is written, scored, and owned in the open, following the governance in [the complete guide to risk management for enterprise implementations](/blog/risk-management-for-enterprise-implementations)."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "accordion",
+        "label": "Early identification mistakes, as a diagnostic",
+        "items": [
+          {
+            "q": "Identifying risks only in a kickoff workshop",
+            "a": "A single workshop captures what is visible on day one. Risks emerge as design, data, and people realities appear, so identification must run continuously — a standing scan, not an event."
+          },
+          {
+            "q": "Brainstorming from a blank page",
+            "a": "Unstructured brainstorming repeats generic worries and misses project-specific exposure. Start from the plan, the dependencies, and the assumptions, where this project's risks actually live."
+          },
+          {
+            "q": "Ignoring near misses because nothing went wrong",
+            "a": "A near miss is a risk that materialised partway and was saved informally. Ask what happens when the save is absent next time; if the answer is an issue, log the risk."
+          },
+          {
+            "q": "Treating reporting signals as noise",
+            "a": "Ageing decisions, stubborn defect trends, and persistent variances are risks announcing themselves. Treat movement as a prompt to ask a question in a forum where the answer can be logged."
+          },
+          {
+            "q": "Scoring a risk during identification and arguing it away",
+            "a": "Evaluating while capturing suppresses plausible concerns. Capture first, score afterwards, and let the scoring note — not the volume of the objection — decide the ranking."
+          },
+          {
+            "q": "Letting raised risks disappear without an owner",
+            "a": "A risk named in a meeting but never entered, owned, or given a trigger will be rediscovered as an issue. Identification ends at a written, owned register entry, not at a conversation."
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Key Takeaways"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Early identification starts from the plan: dependencies, assumptions, and resourcing structure create risk before any individual failure does.",
+          "History is the cheapest intelligence available — defects, repeated load attempts, and near misses point directly at where the next risks live.",
+          "Ordinary reporting carries early-warning signals: ageing decisions, defect trends, reconciliation variances, and overloaded key people.",
+          "Capture risks before scoring them, and protect both public and private channels, so naming a risk early is safe and worthwhile.",
+          "Identification is only complete when the risk is written in cause-event-consequence form, scored, owned, and given an escalation trigger."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Frequently Asked Questions"
+      },
+      {
+        "type": "p",
+        "text": "How often should a project formally scan for new risks? Continuously in light form, formally at each phase gate. A short signal review belongs in the weekly delivery rhythm, and a full structured scan — plan, assumptions, history — belongs at every phase transition, when the project's shape changes."
+      },
+      {
+        "type": "p",
+        "text": "What is the difference between a risk and an early-warning signal? A signal is observable movement, such as decisions ageing or variances persisting. A risk is the uncertain event that movement suggests, written with its cause and consequence. Signals prompt the question; the register holds the answer once the risk is assessed."
+      },
+      {
+        "type": "p",
+        "text": "Should every worry raised in a scan go on the register? Every credible one should be captured and then assessed. Some will score low and be monitored or closed quickly. Filtering belongs in scoring, not in whether the concern was allowed to be written down at all."
+      },
+      {
+        "type": "p",
+        "text": "Who should own risk identification? The delivery lead owns the process, but identification itself is distributed: workstream leads, testers, data analysts, and business reviewers each see different signals first. The lead's job is to create the forums and the safety that move those sightings into the register."
+      },
+      {
+        "type": "h2",
+        "text": "Next Steps"
+      },
+      {
+        "type": "p",
+        "text": "Run the six-pass scan in this article on one active workstream this week. Take every credible find into the register in cause-event-consequence form, give each one a named owner and an escalation trigger, and add the signal review as a standing item in your weekly delivery meeting."
+      },
+      {
+        "type": "quiz",
+        "label": "Check your understanding",
+        "questions": [
+          {
+            "q": "A plan assumes business reviewers will be available throughout testing, but nobody knows how that would be checked. What is this, in risk terms?",
+            "options": [
+              {
+                "text": "A safe assumption, because it is written in the plan",
+                "correct": false,
+                "why": "Being written down does not make an assumption monitored. Without an early way to test it, its failure would only be discovered when testing stalls."
+              },
+              {
+                "text": "An unmonitored risk that belongs on the register with a check attached",
+                "correct": true,
+                "why": "An assumption with no early test is exposure in disguise. Logging it with a monitoring action turns a surprise into a managed position."
+              },
+              {
+                "text": "An issue, because testing has not started yet",
+                "correct": false,
+                "why": "Nothing has happened yet, so it is not an issue. It is a risk — uncertain, and still cheap to respond to precisely because testing has not started."
+              }
+            ]
+          },
+          {
+            "q": "A data error was caught informally by a reviewer before the last load completed. Nothing went wrong. What should happen next?",
+            "options": [
+              {
+                "text": "Nothing — the control worked",
+                "correct": false,
+                "why": "The save depended on one person noticing. That is a near miss, and near misses are evidence about what could happen when the informal save is absent."
+              },
+              {
+                "text": "Thank the reviewer and close the topic",
+                "correct": false,
+                "why": "Recognition is right, but it does not address the exposure. The question is whether the underlying risk should be logged and responded to formally."
+              },
+              {
+                "text": "Treat it as a near miss and assess the underlying risk for the register",
+                "correct": true,
+                "why": "Near misses are the cheapest risk intelligence a project owns. Assessing what would have happened without the save turns luck into a managed risk."
+              }
+            ]
+          },
+          {
+            "q": "Decisions are ageing past their agreed dates for three weeks in a row. What does this signal most directly?",
+            "options": [
+              {
+                "text": "Governance risk, because deferred decisions compress dependent work",
+                "correct": true,
+                "why": "Ageing decisions are a classic early signal: every deferral squeezes the work waiting on it, and the compression surfaces later as schedule and quality pressure."
+              },
+              {
+                "text": "Nothing — decisions often take longer than planned",
+                "correct": false,
+                "why": "A single late decision may be noise; a three-week trend is movement. Trends are exactly what signal monitoring exists to catch and question."
+              },
+              {
+                "text": "A data risk, because reporting produced the numbers",
+                "correct": false,
+                "why": "The reporting revealed the signal, but the exposure sits in governance and its effect on the schedule, not in the data itself."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "References and further reading"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[Guide for Conducting Risk Assessments (SP 800-30 Rev. 1)](https://www.nist.gov/publications/guide-conducting-risk-assessments) — National Institute of Standards and Technology",
+          "[Orange Book: Management of Risk — Principles and Concepts](https://www.gov.uk/government/publications/orange-book) — GOV.UK",
+          "[Enterprise Risk Management](https://www.coso.org/guidance-erm) — COSO",
+          "[What is risk management?](https://www.apm.org.uk/resources/what-is-project-management/what-is-risk-management/) — Association for Project Management"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "implementation-risk-register-contents",
     "title": "Implementation Risk Register Contents",
     "excerpt": "What an implementation risk register should contain: the fields, scoring, owners, responses, and review discipline that keep it a working tool.",
