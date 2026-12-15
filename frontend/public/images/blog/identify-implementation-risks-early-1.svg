@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+<defs><linearGradient id="h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e3a5f"/></linearGradient></defs>
+<rect width="1200" height="620" fill="#ffffff"/>
+<rect x="0" y="0" width="1200" height="84" fill="url(#h)"/>
+<text x="40" y="52" font-family="Georgia,serif" font-size="30" fill="#ffffff">Five Sources of Early Risk Identification</text>
+<g font-family="Arial,sans-serif">
+<rect x="440" y="250" width="320" height="120" rx="10" fill="#1e3a5f"/>
+<text x="600" y="300" font-size="22" fill="#ffffff" font-weight="bold" text-anchor="middle">EARLY RISK SCAN</text>
+<text x="600" y="332" font-size="16" fill="#E2E8F0" text-anchor="middle">Run continuously, not once</text>
+<rect x="40" y="120" width="360" height="150" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="60" y="155" font-size="20" fill="#1A202C" font-weight="bold">1 · The Plan</text>
+<text x="60" y="190" font-size="16" fill="#475569">Schedule, scope, and dependency map</text>
+<text x="60" y="218" font-size="16" fill="#475569">Every external dependency is a candidate</text>
+<text x="60" y="246" font-size="16" fill="#475569">Single-person workstreams flagged</text>
+<rect x="800" y="120" width="360" height="150" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="820" y="155" font-size="20" fill="#1A202C" font-weight="bold">2 · Assumptions</text>
+<text x="820" y="190" font-size="16" fill="#475569">Read each assumption out loud</text>
+<text x="820" y="218" font-size="16" fill="#475569">How would we know early if it were wrong?</text>
+<text x="820" y="246" font-size="16" fill="#475569">No early test means an unmonitored risk</text>
+<rect x="40" y="350" width="360" height="150" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="60" y="385" font-size="20" fill="#1A202C" font-weight="bold">3 · History</text>
+<text x="60" y="420" font-size="16" fill="#475569">Defects, repeated loads, escalations</text>
+<text x="60" y="448" font-size="16" fill="#475569">Near misses: risks saved informally</text>
+<text x="60" y="476" font-size="16" fill="#475569">Lessons used as prompts, not copies</text>
+<rect x="800" y="350" width="360" height="150" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="820" y="385" font-size="20" fill="#1A202C" font-weight="bold">4 · Conversations</text>
+<text x="820" y="420" font-size="16" fill="#475569">Ask each lead for their quiet worry</text>
+<text x="820" y="448" font-size="16" fill="#475569">Private channel as well as public forum</text>
+<text x="820" y="476" font-size="16" fill="#475569">Capture first, score afterwards</text>
+<rect x="420" y="520" width="360" height="70" rx="10" fill="#F0F4F8" stroke="#2B6CB0" stroke-width="2"/>
+<text x="600" y="550" font-size="20" fill="#1A202C" font-weight="bold" text-anchor="middle">5 · Signals in Reporting</text>
+<text x="600" y="576" font-size="16" fill="#475569" text-anchor="middle">Movement in decisions, defects, data, people</text>
+<line x1="400" y1="220" x2="440" y2="285" stroke="#2B6CB0" stroke-width="2"/>
+<line x1="800" y1="220" x2="760" y2="285" stroke="#2B6CB0" stroke-width="2"/>
+<line x1="400" y1="420" x2="440" y2="335" stroke="#2B6CB0" stroke-width="2"/>
+<line x1="800" y1="420" x2="760" y2="335" stroke="#2B6CB0" stroke-width="2"/>
+<line x1="600" y1="370" x2="600" y2="520" stroke="#2B6CB0" stroke-width="2"/>
+</g>
+</svg>
