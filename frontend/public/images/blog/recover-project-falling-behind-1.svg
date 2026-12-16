@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+<defs><linearGradient id="h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e3a5f"/></linearGradient></defs>
+<rect width="1200" height="620" fill="#ffffff"/>
+<rect x="0" y="0" width="1200" height="84" fill="url(#h)"/>
+<text x="40" y="52" font-family="Georgia,serif" font-size="30" fill="#ffffff">Recovery Diagnosis: Five Steps to an Honest Plan</text>
+<g font-family="Arial,sans-serif">
+<rect x="40" y="120" width="200" height="300" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="60" y="160" font-size="20" fill="#1A202C" font-weight="bold">1 · Restate</text>
+<text x="60" y="195" font-size="16" fill="#475569">Progress in accepted</text>
+<text x="60" y="223" font-size="16" fill="#475569">deliverables, not</text>
+<text x="60" y="251" font-size="16" fill="#475569">percentages</text>
+<text x="60" y="295" font-size="16" fill="#64748B">Accepted, in review,</text>
+<text x="60" y="323" font-size="16" fill="#64748B">in progress, not started</text>
+<rect x="270" y="120" width="200" height="300" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="290" y="160" font-size="20" fill="#1A202C" font-weight="bold">2 · Recompute</text>
+<text x="290" y="195" font-size="16" fill="#475569">Finish date from</text>
+<text x="290" y="223" font-size="16" fill="#475569">remaining work at</text>
+<text x="290" y="251" font-size="16" fill="#475569">demonstrated rates</text>
+<text x="290" y="295" font-size="16" fill="#64748B">Include dependencies</text>
+<text x="290" y="323" font-size="16" fill="#64748B">and review cycles</text>
+<rect x="500" y="120" width="200" height="300" rx="10" fill="#F0F4F8" stroke="#2B6CB0" stroke-width="2"/>
+<text x="520" y="160" font-size="20" fill="#1A202C" font-weight="bold">3 · Classify</text>
+<text x="520" y="195" font-size="16" fill="#475569">The cause of the slip:</text>
+<text x="520" y="223" font-size="16" fill="#475569">estimation, scope,</text>
+<text x="520" y="251" font-size="16" fill="#475569">dependency, resources,</text>
+<text x="520" y="279" font-size="16" fill="#475569">or decisions</text>
+<text x="520" y="323" font-size="16" fill="#64748B">Each cause, a different cure</text>
+<rect x="730" y="120" width="200" height="300" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="750" y="160" font-size="20" fill="#1A202C" font-weight="bold">4 · Cost</text>
+<text x="750" y="195" font-size="16" fill="#475569">At least two genuine</text>
+<text x="750" y="223" font-size="16" fill="#475569">options, each with date,</text>
+<text x="750" y="251" font-size="16" fill="#475569">cost, quality, and load</text>
+<text x="750" y="295" font-size="16" fill="#64748B">Consequences stated</text>
+<text x="750" y="323" font-size="16" fill="#64748B">plainly for decision-makers</text>
+<rect x="960" y="120" width="200" height="300" rx="10" fill="#1e3a5f"/>
+<text x="980" y="160" font-size="20" fill="#ffffff" font-weight="bold">5 · Agree</text>
+<text x="980" y="195" font-size="16" fill="#E2E8F0">A new baseline through</text>
+<text x="980" y="223" font-size="16" fill="#E2E8F0">governance: decision</text>
+<text x="980" y="251" font-size="16" fill="#E2E8F0">recorded, milestones</text>
+<text x="980" y="279" font-size="16" fill="#E2E8F0">and owners reset</text>
+<text x="980" y="323" font-size="16" fill="#94A3B8">Then control weekly</text>
+<text x="600" y="480" font-size="18" fill="#1A202C" font-weight="bold" text-anchor="middle">Measure first. Diagnose the cause. Only then choose the remedy.</text>
+<text x="600" y="515" font-size="16" fill="#475569" text-anchor="middle">A recovery built on optimistic reporting slips again — usually at a worse moment.</text>
+<line x1="240" y1="270" x2="270" y2="270" stroke="#2B6CB0" stroke-width="3"/>
+<line x1="470" y1="270" x2="500" y2="270" stroke="#2B6CB0" stroke-width="3"/>
+<line x1="700" y1="270" x2="730" y2="270" stroke="#2B6CB0" stroke-width="3"/>
+<line x1="930" y1="270" x2="960" y2="270" stroke="#2B6CB0" stroke-width="3"/>
+</g>
+</svg>
