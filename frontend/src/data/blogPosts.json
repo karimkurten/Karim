@@ -1,5 +1,275 @@
 [
   {
+    "slug": "recover-project-falling-behind",
+    "title": "Recover a Project Behind Schedule",
+    "excerpt": "How to recover a project falling behind schedule: diagnose the real cause, rebuild an honest plan, and protect the critical path without burning out the team.",
+    "publishedAt": "2026-12-16",
+    "readingTime": "8 min read",
+    "cover": "/images/blog/recover-project-falling-behind-cover.webp",
+    "tags": [
+      "Project Management",
+      "Schedule Management",
+      "Implementation",
+      "Governance"
+    ],
+    "content": [
+      {
+        "type": "p",
+        "text": "A project rarely falls behind all at once. It drifts: a decision arrives a week late, a dependency slips quietly, a task that was reported nearly complete stays nearly complete for a month. By the time the milestone is formally missed, the easy recovery options have usually expired with the float that used to protect them. Recovery is therefore not about urging the team to hurry. It is a disciplined sequence: establish how far behind the project truly is, find the cause rather than the symptom, rebuild a plan that arithmetic supports, and then protect that plan with tighter control than the one that slipped."
+      },
+      {
+        "type": "p",
+        "text": "This article sets out that sequence in full. It assumes the goal is an honest finish date the organisation can plan around, even when the honest answer is uncomfortable. A recovery plan that only restores confidence on paper will slip again, usually at a worse moment. The rebuilding work draws on the same foundations as [building an implementation project plan](/blog/building-implementation-project-plan) — the difference is that in recovery, every assumption has to earn its place against evidence from the work already done."
+      },
+      {
+        "type": "h2",
+        "text": "Measure the slip honestly before you try to fix it"
+      },
+      {
+        "type": "p",
+        "text": "The first recovery task is measurement, and it is harder than it sounds because reported progress is often optimistic. Tasks are marked by effort spent rather than by work completed, and a deliverable that is ninety per cent finished can remain there while the hardest tenth — review, correction, approval — is still untouched. Before proposing any remedy, restate progress in verifiable terms: which deliverables are actually accepted, which are in review, and which have not started, whatever the percentage-complete column says. The gap between that picture and the plan is the real slip, and it is frequently larger than the reported one."
+      },
+      {
+        "type": "p",
+        "text": "Then locate the slip on the critical path. Slippage on work with generous float is a warning; slippage on the critical path moves the finish date day for day. Professional practice treats the schedule as a timetable of forecast start and finish dates that has to be actively maintained against progress, not as a document produced once at approval [[1]]. Recompute the forecast finish from remaining work and remaining dependencies, using the estimation discipline in [implementation timeline estimation techniques](/blog/implementation-timeline-estimation). If the recomputed date already breaches the commitment, say so now. Every week spent protecting a date the arithmetic has abandoned is a week in which the real recovery options — scope, sequence, resources — get narrower and more expensive."
+      },
+      {
+        "type": "steps",
+        "label": "A recovery sequence that starts with the truth",
+        "intro": "Six moves, in order, that a delivery lead can run in the first two weeks after a slip is confirmed.",
+        "items": [
+          {
+            "title": "Restate progress in accepted deliverables",
+            "text": "Replace percentage-complete reporting with a simple test for each workstream: accepted, in review, in progress, or not started. The recovery plan is built on this picture, not on the optimistic one."
+          },
+          {
+            "title": "Recompute the finish date from remaining work",
+            "text": "Rebuild the forecast from what is left, at demonstrated rates of completion, including dependencies and review cycles. Publish the recomputed date internally even if it breaches the commitment."
+          },
+          {
+            "title": "Diagnose the cause before choosing a remedy",
+            "text": "Classify the slip: estimation error, scope growth, dependency failure, resource shortfall, or decision delay. Each cause has a different remedy, and the wrong remedy wastes the remaining float."
+          },
+          {
+            "title": "Build recovery options with their costs stated",
+            "text": "Prepare at least two genuine options — for example re-sequencing and scope deferral — each with its effect on date, cost, quality, and team load stated plainly for decision-makers."
+          },
+          {
+            "title": "Get the recovery plan formally agreed",
+            "text": "A recovery plan is a new baseline. Take it through the project's governance, record the decision, and reset milestones, owners, and reporting against it."
+          },
+          {
+            "title": "Control the recovery more tightly than the original plan",
+            "text": "Shorten the reporting cycle, track the critical path weekly, and escalate any new slip within days. Recovery plans fail quietly when they are monitored at the old cadence."
+          }
+        ]
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/recover-project-falling-behind-1.svg",
+        "alt": "Recovery diagnosis diagram: five steps — restate progress in accepted deliverables, recompute the finish date, classify the cause of the slip, cost the recovery options, and agree a new baseline.",
+        "caption": "Recovery diagnosis: restate, recompute, classify, cost, and agree."
+      },
+      {
+        "type": "h2",
+        "text": "Diagnose the cause, because each cause has a different cure"
+      },
+      {
+        "type": "p",
+        "text": "Schedule slips have a small number of recurring causes, and confusing them is expensive. If the estimates were simply wrong, adding people does not fix the arithmetic — the remaining work has to be re-estimated at the rate the team has actually demonstrated. If scope has grown through small, individually reasonable additions, the cure is scope discipline and deferral, not effort. If an external dependency failed, the work is escalation, re-sequencing around the dependency, and a contingency for its next promise. If decisions are the bottleneck, the recovery belongs in governance: named decision-makers, dated decisions, and a default that an undecided question escalates rather than drifts."
+      },
+      {
+        "type": "p",
+        "text": "This is also the moment to look forward, not just back. A slip is evidence that the project's risks are materialising, and the same conditions usually threaten the remaining phases. Run the early scan described in [how to identify implementation risks before they become issues](/blog/identify-implementation-risks-early) over the rest of the plan while the diagnosis is fresh. Recovery that fixes this milestone but leaves the next three exposed is a postponement, not a recovery. Public-sector delivery guidance makes the same structural point: delivery confidence depends on clear accountability, realistic planning, and active management of risk throughout the project, not on intervention only when a date is missed [[2]]."
+      },
+      {
+        "type": "h2",
+        "text": "Choose recovery levers honestly — and price each one"
+      },
+      {
+        "type": "p",
+        "text": "There are only a few real levers, and each one costs something. Re-sequencing is usually the cheapest: work that was planned in strict order can often overlap where the dependency is conventional rather than technical, and starting a review cycle before every input is perfect can return weeks. Adding resources helps only where work is divisible and the new people can be made productive faster than they slow the existing team — on late, tightly coupled work, extra hands can delay delivery further. Reducing scope is the most powerful lever and the one sponsors resist longest: deferring lower-value deliverables to a later release protects the date for what matters most, and it is far better agreed early, while deferral is still a choice, than imposed late, when it becomes a cut."
+      },
+      {
+        "type": "p",
+        "text": "Two levers should be treated with suspicion. Sustained overtime borrows against quality and against the team's remaining energy, and the debt usually arrives during testing or cutover, where it is most expensive. Compressing testing and review is the other false economy: it does not remove the work, it moves the discovery of defects to production. Enterprise risk guidance frames these trade-offs as decisions that should be taken explicitly, with their risk consequences visible, rather than absorbed silently by the delivery team [[3]]. Present each option with its consequence stated — date gained, cost incurred, risk accepted — and let governance choose. That visibility is what separates a recovery plan from a hope."
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/recover-project-falling-behind-2.svg",
+        "alt": "Recovery levers comparison diagram: re-sequencing, adding resources, deferring scope, and overtime, each with its typical gain, cost, and main risk.",
+        "caption": "Recovery levers compared: re-sequence, add resources, defer scope, or use overtime."
+      },
+      {
+        "type": "h2",
+        "text": "Re-baseline, then control the recovery tightly"
+      },
+      {
+        "type": "p",
+        "text": "A recovery plan that is not formally agreed will be quietly renegotiated in every status meeting. Take the chosen option through the project's governance, record the decision and its rationale, and reset the baseline: new milestones, named owners for every critical-path activity, and explicit float ownership so contingency is spent by decision rather than by drift. Governance practice in public delivery standards expects exactly this kind of clear, recorded accountability for plans and changes, so that later reviews can test what was agreed against what happened [[4]]. For an implementation approaching its final phase, align the recovery milestones with [the project manager's guide to go-live](/blog/project-managers-guide-to-go-live), so the recovered plan still protects cutover rather than consuming its preparation time."
+      },
+      {
+        "type": "p",
+        "text": "Control then has to change gear. Weekly critical-path tracking replaces monthly milestone reporting; every critical activity carries a named owner and a forecast finish that the owner updates personally; new slips escalate within days, while they are still small enough to absorb. Hold a short recovery review at a fixed cadence and close it only when the project has held its recovered forecast for several consecutive cycles — not when the first improved week appears. Recovery is finished when the forecast is stable and believed, not when the plan is published."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "accordion",
+        "label": "Recovery mistakes, as a diagnostic",
+        "items": [
+          {
+            "q": "Announcing a recovered date before re-measuring progress",
+            "a": "A date promised from percentage-complete reporting inherits its optimism. Restate progress in accepted deliverables and recompute the finish from remaining work first; only then discuss dates."
+          },
+          {
+            "q": "Treating every slip as a motivation problem",
+            "a": "Effort is rarely the cause. Estimation error, scope growth, dependency failure, and decision delay each need a different remedy, and exhortation fixes none of them."
+          },
+          {
+            "q": "Adding people to late, tightly coupled work",
+            "a": "New team members consume the time of the people they are meant to help before they add capacity. Add resources only where work is genuinely divisible and onboarding is short."
+          },
+          {
+            "q": "Protecting the date by compressing testing",
+            "a": "Shortened testing does not remove defects; it moves their discovery to production, where each one costs more and arrives at the worst moment. Defer scope before borrowing from quality."
+          },
+          {
+            "q": "Running recovery at the old reporting cadence",
+            "a": "Monthly reporting let the slip grow unseen. Recovery needs weekly critical-path tracking and escalation within days, sustained until the forecast has held for several cycles."
+          },
+          {
+            "q": "Letting the recovery plan stay informal",
+            "a": "An unagreed recovery is renegotiated in every meeting. Take it through governance, record the decision, and re-baseline milestones and owners against it."
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Key Takeaways"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Measure first: restate progress in accepted deliverables and recompute the finish date from remaining work before discussing remedies.",
+          "Diagnose the cause — estimation, scope, dependency, resources, or decisions — because each cause has a different cure.",
+          "Price every lever honestly: re-sequencing is cheapest, scope deferral is strongest, and overtime and compressed testing borrow from quality.",
+          "A recovery plan is a new baseline: agree it in governance, record it, and reset milestones and owners against it.",
+          "Control recovery more tightly than the original plan, and close it only when the forecast has held for several consecutive cycles."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Frequently Asked Questions"
+      },
+      {
+        "type": "p",
+        "text": "How far behind does a project have to be before it needs a formal recovery plan? When the recomputed forecast finish breaches the committed date, or when critical-path float has been consumed and the cause is still active. Small slips inside float need correction; a breached forecast needs a governed recovery."
+      },
+      {
+        "type": "p",
+        "text": "Should the sponsor be told as soon as the forecast breaches? Yes — early, with the recomputed date, the diagnosed cause, and costed options. Sponsors can act on options; what damages trust is a breach revealed after the options have expired."
+      },
+      {
+        "type": "p",
+        "text": "Is crashing the schedule with extra resources ever the right answer? Sometimes, where the remaining critical work is divisible and skilled help is genuinely available. Test it against demonstrated productivity, and state the onboarding cost in the option rather than assuming new capacity is instant."
+      },
+      {
+        "type": "p",
+        "text": "What if governance rejects every recovery option? Then the honest outcome is a re-planned date, agreed and recorded. A rejected recovery followed by silent pressure on the team produces the worst result: the late date, plus defects, plus attrition."
+      },
+      {
+        "type": "h2",
+        "text": "Next Steps"
+      },
+      {
+        "type": "p",
+        "text": "Take one slipped milestone this week. Restate its progress in accepted deliverables, recompute its finish date, classify the cause, and bring one costed recovery option to the next governance meeting. Repeat the diagnosis for the remaining critical path before the new baseline is agreed."
+      },
+      {
+        "type": "quiz",
+        "label": "Check your understanding",
+        "questions": [
+          {
+            "q": "A workstream reports 90 per cent complete for the third week running, and no deliverable has been accepted. What is the best first recovery action?",
+            "options": [
+              {
+                "text": "Add more people to the workstream immediately",
+                "correct": false,
+                "why": "Capacity may not be the problem. Without an honest measure of remaining work, extra resources are spent against an unknown gap."
+              },
+              {
+                "text": "Restate progress in accepted deliverables and recompute the finish from remaining work",
+                "correct": true,
+                "why": "Stalled percentage reporting is a measurement failure first. Recovery starts by establishing the real position, then diagnosing the cause."
+              },
+              {
+                "text": "Announce that the milestone will still be met",
+                "correct": false,
+                "why": "Reassurance without recomputation protects a date the evidence no longer supports, and it spends the weeks when real options exist."
+              }
+            ]
+          },
+          {
+            "q": "The slip was caused mainly by small scope additions approved one by one over three months. Which lever fits the cause?",
+            "options": [
+              {
+                "text": "Sustained overtime until the date is recovered",
+                "correct": false,
+                "why": "Overtime treats an effort problem. The cause here is scope growth, so overtime funds the additions while exhausting the team."
+              },
+              {
+                "text": "Compress the testing phase to win the time back",
+                "correct": false,
+                "why": "That moves defect discovery into production and leaves the scope cause untouched, so the project keeps growing into a fixed date."
+              },
+              {
+                "text": "Scope discipline and deferral of lower-value deliverables to a later release",
+                "correct": true,
+                "why": "The remedy must match the cause. Deferring lower-value scope protects the date for what matters most and stops the growth that caused the slip."
+              }
+            ]
+          },
+          {
+            "q": "When is a recovery complete?",
+            "options": [
+              {
+                "text": "When the recovery plan has been published",
+                "correct": false,
+                "why": "Publishing a plan changes nothing by itself. Many published recoveries slip again because control never tightened."
+              },
+              {
+                "text": "When the forecast has held for several consecutive reporting cycles under tighter control",
+                "correct": true,
+                "why": "Stability is the evidence of recovery: the recomputed forecast surviving repeated weekly checks shows the cause has been addressed, not just the date restated."
+              },
+              {
+                "text": "After the first week in which no milestone slips",
+                "correct": false,
+                "why": "One good week can be noise. Closing recovery early returns the project to the cadence that let the original slip grow unseen."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "References and further reading"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://apm.org.uk/resources/what-is-project-management/) — Association for Project Management",
+          "[Orange Book: Management of Risk — Principles and Concepts](https://www.gov.uk/government/publications/orange-book) — GOV.UK",
+          "[Enterprise Risk Management](https://www.coso.org/guidance-erm) — COSO",
+          "[Project Delivery Functional Standard](https://www.gov.uk/government/publications/project-delivery-functional-standard) — GOV.UK"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "identify-implementation-risks-early",
     "title": "Identify Implementation Risks Early",
     "excerpt": "How to identify implementation risks before they become issues: early signals, structured techniques, and the review discipline that surfaces risk in time.",
