@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+<defs><linearGradient id="h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e3a5f"/></linearGradient></defs>
+<rect width="1200" height="620" fill="#ffffff"/>
+<rect x="0" y="0" width="1200" height="84" fill="url(#h)"/>
+<text x="40" y="52" font-family="Georgia,serif" font-size="30" fill="#ffffff">Four Recovery Levers: Gain, Cost, and Risk</text>
+<g font-family="Arial,sans-serif">
+<rect x="40" y="120" width="540" height="200" rx="10" fill="#F0F4F8" stroke="#2B6CB0" stroke-width="2"/>
+<text x="60" y="160" font-size="20" fill="#1A202C" font-weight="bold">Re-sequence the work</text>
+<text x="60" y="195" font-size="16" fill="#475569">Gain: weeks, where dependencies are conventional</text>
+<text x="60" y="223" font-size="16" fill="#475569">Cost: replanning effort and closer coordination</text>
+<text x="60" y="251" font-size="16" fill="#475569">Risk: low — usually the cheapest lever available</text>
+<text x="60" y="290" font-size="16" fill="#64748B">Start reviews before every input is perfect</text>
+<rect x="620" y="120" width="540" height="200" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="640" y="160" font-size="20" fill="#1A202C" font-weight="bold">Add resources</text>
+<text x="640" y="195" font-size="16" fill="#475569">Gain: real only where work is genuinely divisible</text>
+<text x="640" y="223" font-size="16" fill="#475569">Cost: budget plus onboarding time from the team</text>
+<text x="640" y="251" font-size="16" fill="#475569">Risk: can delay late, tightly coupled work further</text>
+<text x="640" y="290" font-size="16" fill="#64748B">Test against demonstrated productivity first</text>
+<rect x="40" y="350" width="540" height="200" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="60" y="390" font-size="20" fill="#1A202C" font-weight="bold">Defer scope</text>
+<text x="60" y="425" font-size="16" fill="#475569">Gain: the strongest protection for the date</text>
+<text x="60" y="453" font-size="16" fill="#475569">Cost: lower-value deliverables arrive later</text>
+<text x="60" y="481" font-size="16" fill="#475569">Risk: sponsor resistance — agree it early, as a choice</text>
+<text x="60" y="520" font-size="16" fill="#64748B">Better deferred by decision than cut under pressure</text>
+<rect x="620" y="350" width="540" height="200" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="640" y="390" font-size="20" fill="#1A202C" font-weight="bold">Overtime and compressed testing</text>
+<text x="640" y="425" font-size="16" fill="#475569">Gain: short-lived, and often illusory</text>
+<text x="640" y="453" font-size="16" fill="#475569">Cost: quality, energy, and later defect discovery</text>
+<text x="640" y="481" font-size="16" fill="#475569">Risk: high — the debt arrives at testing or cutover</text>
+<text x="640" y="520" font-size="16" fill="#64748B">Treat with suspicion; state the risk if chosen</text>
+</g>
+</svg>
