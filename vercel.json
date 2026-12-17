@@ -154,6 +154,14 @@
     {
       "source": "/terms-and-conditions",
       "destination": "/index.html"
+    },
+    {
+      "source": "/pm-jobs/job/:publicId",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/pm-jobs/admin",
+      "destination": "/index.html"
     }
   ],
   "headers": [

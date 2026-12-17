@@ -24,6 +24,9 @@ const ServiceCanada = lazy(() => import('./pages/ServiceCanada'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const BlogIndex = lazy(() => import('./pages/BlogIndex'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
+const PmJobs = lazy(() => import('./pages/PmJobs'));
+const PmJobSummary = lazy(() => import('./pages/PmJobSummary'));
+const PmJobsAdmin = lazy(() => import('./pages/PmJobsAdmin'));
 const ResumeRequest = lazy(() => import('./pages/ResumeRequest'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
@@ -108,6 +111,9 @@ function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/blog" element={<BlogIndex />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="/pm-jobs" element={<PmJobs />} />
+          <Route path="/pm-jobs/job/:publicId" element={<PmJobSummary />} />
+          <Route path="/pm-jobs/admin" element={<PmJobsAdmin />} />
           <Route path="/resume" element={<ResumeRequest />} />
           <Route path="/services" element={<ServicesOverview />} />
           <Route path="/services/hcm-implementation-consultant-canada" element={<ServiceCanada />} />

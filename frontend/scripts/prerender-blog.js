@@ -50,6 +50,13 @@ const staticPages = [
   // H1: the gated resume page serves its own title + self-canonical with a
   // raw-HTML noindex (the client-side noindex only applied after hydration).
   { path: '/resume', h1: 'Request My Resume', title: 'Download Resume — Karim Chaouki', description: "Enter your name and email to access Karim Chaouki's professional resume.", noindex: true },
+  // PM & Implementation Jobs board: prerendered shell with real H1/meta;
+  // results hydrate from the board API (jobs change every few minutes and
+  // are never build-time content). Curated filtered views are URLs of this
+  // same page (query strings), so they share this shell; their unique
+  // titles/meta are set client-side by the page's SEO component and they
+  // are listed in the sitemap via build-site-data.js STATIC_PAGES.
+  { path: '/pm-jobs', h1: 'Project Management & Implementation Jobs', title: 'PM & Implementation Jobs | Karim Chaouki', description: 'Search project management and implementation jobs across fintech, payments, HCM, SaaS and more. One board, updated continuously, straight from employer career sites.' },
 ];
 
 // ---------------------------------------------------------------------------
@@ -62,6 +69,8 @@ const staticPages = [
 const OPT_OUT_ROUTES = [
   '/privacy-policy',       // Legal pages: intentionally not prerendered (robots.txt Disallow).
   '/terms-and-conditions', // Legal pages: intentionally not prerendered (robots.txt Disallow).
+  '/pm-jobs/job/:publicId', // Per-job summary: content exists only post-build (live data); noindex by design.
+  '/pm-jobs/admin',         // Owner-only dashboard: never prerendered, noindex.
   '*',                     // Catch-all 404 route: must never get a static prerendered file.
 ];
 

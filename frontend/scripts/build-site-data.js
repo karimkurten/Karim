@@ -45,6 +45,17 @@ const STATIC_PAGES = [
   { loc: '/services/adp-workforce-now-implementation', priority: '0.9', changefreq: 'monthly' },
   { loc: '/services/project-manager-payroll-systems', priority: '0.9', changefreq: 'monthly' },
   { loc: '/services/bilingual-implementation-manager', priority: '0.8', changefreq: 'monthly' },
+  // PM & Implementation Jobs board + its curated filtered views. These are
+  // build-time-known URLs of the ONE board (never separate boards, never
+  // per-job URLs — job summary pages are noindex and stay out of the
+  // sitemap by design; see ARCHITECTURE.md §7).
+  { loc: '/pm-jobs', priority: '0.9', changefreq: 'daily' },
+  { loc: '/pm-jobs?specializations=implementation-manager', priority: '0.8', changefreq: 'daily' },
+  { loc: '/pm-jobs?specializations=implementation-consultant', priority: '0.8', changefreq: 'daily' },
+  { loc: '/pm-jobs?specializations=project-manager', priority: '0.8', changefreq: 'daily' },
+  { loc: '/pm-jobs?specializations=program-manager', priority: '0.8', changefreq: 'daily' },
+  { loc: '/pm-jobs?countries=CA', priority: '0.8', changefreq: 'daily' },
+  { loc: '/pm-jobs?specializations=implementation-manager&workplace_types=remote', priority: '0.8', changefreq: 'daily' },
 ];
 
 function escXml(value) {
