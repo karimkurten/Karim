@@ -1,5 +1,283 @@
 [
   {
+    "slug": "why-hcm-implementations-fail",
+    "title": "Why HCM Implementations Fail",
+    "excerpt": "Why HCM implementations fail: the recurring patterns behind troubled rollouts, and the practical moves project managers can make to prevent them early.",
+    "publishedAt": "2026-12-17",
+    "readingTime": "8 min read",
+    "cover": "/images/blog/why-hcm-implementations-fail-cover.webp",
+    "tags": [
+      "HCM Implementation",
+      "Project Management",
+      "Risk Management",
+      "Implementation"
+    ],
+    "content": [
+      {
+        "type": "p",
+        "text": "HCM implementations rarely fail because the software does not work. They fail earlier and more quietly: the organisation was not ready, the scope was never truly agreed, the data was worse than anyone admitted, and decisions arrived too late for the plan that depended on them. By go-live, those early weaknesses surface as missed payroll accuracy, frustrated managers, and a system people work around instead of with. The encouraging truth is that the patterns repeat so reliably that a project manager who learns to spot them early can prevent most of them."
+      },
+      {
+        "type": "p",
+        "text": "This article names the recurring patterns, explains why each one is so damaging in an HCM context specifically, and sets out what a project manager can do about each — before it becomes the reason the project is remembered for the wrong thing. It builds on the pattern-level lessons in [HCM implementation mistakes](/blog/hcm-implementation-mistakes), and it treats failure honestly: not as a single dramatic event, but as a chain of small, correctable decisions made too late."
+      },
+      {
+        "type": "h2",
+        "text": "The project starts before the organisation is ready"
+      },
+      {
+        "type": "p",
+        "text": "The most common root cause is a start that outruns readiness. A contract is signed, a date is announced, and the project inherits a deadline that was set before anyone assessed whether the organisation could staff the work, clean its data, or make decisions at the pace delivery requires. Readiness is not enthusiasm. It is named process owners who have time, source data whose quality is known rather than assumed, and a sponsor who understands that their decisions are on the critical path. Running a structured [HCM readiness assessment](/blog/hcm-readiness-assessment) before mobilisation turns those questions from assumptions into evidence."
+      },
+      {
+        "type": "p",
+        "text": "When readiness is skipped, the project does not save time — it borrows it, at interest. Discovery stretches because no one can speak for the current process. Design stalls because the people who understand the exceptions are busy doing their day jobs. Professional delivery practice treats this as a planning failure, not bad luck: a project is a temporary organisation designed to deliver an agreed outcome, and that organisation has to be properly established before delivery can be managed [[1]]."
+      },
+      {
+        "type": "h2",
+        "text": "Scope is agreed in words, not in detail"
+      },
+      {
+        "type": "p",
+        "text": "The second pattern is scope that sounds settled and is not. A statement of work lists modules and phases, but the hard questions — which populations, which jurisdictions, which historical data, which integrations are in or out — are answered at a level of generality that lets every stakeholder believe their expectation is included. The disagreement does not disappear; it is deferred to design or testing, where resolving it costs far more and lands on a team that has no float left."
+      },
+      {
+        "type": "p",
+        "text": "The project manager's defence is disciplined specificity. Every scope statement should be testable: a reader should be able to say, for any given requirement, whether it is inside or outside the project. Where a decision is genuinely deferred, record it as a deferred decision with a date and an owner, not as an assumption that quietly becomes a commitment. Public delivery standards make the same point structurally — clear accountability and explicit, recorded decisions are what allow a plan to be managed rather than merely hoped for [[2]]."
+      },
+      {
+        "type": "steps",
+        "label": "Five early moves that prevent most failures",
+        "intro": "Five moves, in order, that a project manager can make in the first weeks of an HCM implementation.",
+        "items": [
+          {
+            "title": "Assess readiness before mobilising",
+            "text": "Test staffing, data quality, decision capacity, and sponsor engagement as evidence, not enthusiasm. Report gaps plainly and price them into the plan."
+          },
+          {
+            "title": "Make every scope statement testable",
+            "text": "For populations, jurisdictions, history, and integrations, write scope so a reader can judge any requirement as in or out. Log deferred decisions with owners and dates."
+          },
+          {
+            "title": "Profile the data before promising dates",
+            "text": "Sample the real source data early. Its completeness and consistency set the true migration effort, whatever the plan assumed."
+          },
+          {
+            "title": "Put decisions on the critical path visibly",
+            "text": "Name the decision-maker, the date each design decision is needed, and the consequence of delay — in the plan itself, not in meeting minutes."
+          },
+          {
+            "title": "Protect testing and adoption as delivery, not overhead",
+            "text": "Defend test cycles, training, and change work in every re-plan. Cutting them does not save the project; it moves failure into production."
+          }
+        ]
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/why-hcm-implementations-fail-1.svg",
+        "alt": "Failure patterns diagram: five patterns — starting before readiness, vague scope, poor legacy data, late decisions, and squeezed testing and adoption.",
+        "caption": "Five failure patterns: readiness, scope, data, decisions, and squeezed testing."
+      },
+      {
+        "type": "h2",
+        "text": "The data is worse than anyone said it was"
+      },
+      {
+        "type": "p",
+        "text": "Every HCM system is, at its core, a database of people, jobs, pay, and time — and it can only be as good as the records loaded into it. Legacy data usually carries years of workarounds: duplicate records, inconsistent codes, missing values that were harmless in the old system and are mandatory in the new one. Projects fail here when migration is treated as a technical transfer scheduled near the end, rather than as a cleansing programme that starts near the beginning. The first honest sample of real data often rewrites the migration plan entirely, and discovering that in month two is a manageable correction; discovering it during cutover is a crisis."
+      },
+      {
+        "type": "p",
+        "text": "The practical move is to profile early and reconcile relentlessly. Sample the source data during discovery, quantify completeness and consistency in plain terms, and give business owners — not just technical staff — responsibility for correcting their records. Each load should be reconciled back to source with control totals, so errors are found while there is still time to fix their cause rather than patched record by record under deadline pressure."
+      },
+      {
+        "type": "h2",
+        "text": "Decisions arrive later than the plan needs them"
+      },
+      {
+        "type": "p",
+        "text": "HCM design is a long chain of decisions: how jobs are structured, how time rules apply, how approvals flow, what the exceptions are. Each undecided question blocks configuration, which blocks testing, which blocks training materials. Projects rarely record decision delay as a cause of slippage — the milestone simply moves — yet in practice a two-week decision delay on a critical design question can consume the float of an entire phase. Governance exists to prevent exactly this. Enterprise risk and governance guidance frames decision-making as a structured responsibility, with clear ownership and escalation when a decision's consequences grow [[3]]."
+      },
+      {
+        "type": "p",
+        "text": "A project manager cannot make the decisions, but can make their cost visible. Maintain a decision log with the question, the owner, the date needed, and the work blocked behind it. Report the oldest open decisions at every steering meeting, in days, alongside the milestones they threaten. When decision-makers see their own delay expressed as a forecast date, decisions tend to arrive faster — not because of pressure, but because the trade-off has finally been made explicit."
+      },
+      {
+        "type": "h2",
+        "text": "Testing and adoption get squeezed to protect the date"
+      },
+      {
+        "type": "p",
+        "text": "When a project slips, testing and change work are the phases most often compressed, because their absence is invisible until after go-live. The logic is backwards. Testing is where the organisation discovers whether the configured system handles its real exceptions; adoption work is where employees and managers learn to trust and use it. Compress either and the project may hit its date while failing its purpose — the first payroll run becomes the real test, and the help desk becomes the real training programme. Risk management guidance is explicit that risks should be identified, assessed, and managed throughout delivery, with responses chosen deliberately rather than absorbed silently by the phases at the end [[4]]."
+      },
+      {
+        "type": "p",
+        "text": "Protect these phases by planning them as delivery, not overhead. Define entry criteria for testing that cannot be waived quietly, keep a realistic defect-fix capacity in the plan, and treat training completion and manager readiness as go-live criteria in the same way as data loads. The structured discipline in a [go-live checklist](/blog/hcm-go-live-checklist) helps here: when readiness criteria are written down in advance, squeezing them requires an explicit decision, recorded as such, rather than a silent drift. Pair that with the early-warning scan in [how to identify implementation risks before they become issues](/blog/identify-implementation-risks-early), run at every phase gate, so the squeeze is challenged while alternatives still exist."
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/why-hcm-implementations-fail-2.svg",
+        "alt": "Prevention diagram: moves matched to each failure pattern — assess readiness and specify scope, profile data early, make decision delay visible, and protect testing and adoption.",
+        "caption": "Prevention moves matched to each failure pattern."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "accordion",
+        "label": "Failure patterns, as a diagnostic",
+        "items": [
+          {
+            "q": "Announcing the go-live date before assessing readiness",
+            "a": "A date set before staffing, data, and decision capacity are tested is a hope, not a plan. Assess first, then commit — or commit conditionally and say what the conditions are."
+          },
+          {
+            "q": "Letting scope stay general to keep everyone comfortable",
+            "a": "General scope defers disagreement to design and testing, where it costs the most. Make scope testable early, and log deferred decisions with owners and dates."
+          },
+          {
+            "q": "Scheduling data migration as a late technical task",
+            "a": "Migration is a cleansing programme owned by the business, starting near the beginning. Profile real data early and reconcile every load to source."
+          },
+          {
+            "q": "Recording slippage but not its decision causes",
+            "a": "If decision delay is never named, it is never fixed. Keep a decision log, age the oldest items visibly, and show the milestones each one threatens."
+          },
+          {
+            "q": "Compressing testing and training to recover the date",
+            "a": "That moves discovery into production and training onto the help desk. Defer scope before borrowing from quality and adoption."
+          },
+          {
+            "q": "Treating go-live as the finish line",
+            "a": "A system nobody trusts has not succeeded. Adoption, accuracy, and support readiness in the first cycles are part of the outcome the project promised."
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Key Takeaways"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Most HCM failures begin before delivery: an unready organisation, vague scope, and unprofiled data set the project up to struggle.",
+          "Scope must be testable, deferred decisions must be logged with owners and dates, and data cleansing is business-owned work that starts early.",
+          "Decision delay is a schedule risk in its own right — make its cost visible in days and threatened milestones.",
+          "Testing and adoption are delivery, not overhead; compressing them moves failure into production.",
+          "The patterns repeat, which is good news: each one has a preventive move a project manager can make in the first weeks."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Frequently Asked Questions"
+      },
+      {
+        "type": "p",
+        "text": "What is the single most common cause of HCM implementation failure? Starting before the organisation is ready — in staffing, data quality, and decision capacity. It is rarely the software. A readiness assessment before mobilisation exposes the gap while it can still be planned for."
+      },
+      {
+        "type": "p",
+        "text": "Can a troubled HCM project be recovered mid-flight? Often, yes — by re-stating scope testably, profiling the real data position, clearing the oldest blocked decisions, and re-planning honestly around what remains. Recovery fails when it consists only of pressure to work faster."
+      },
+      {
+        "type": "p",
+        "text": "How much historical data should we migrate? Only what the business genuinely needs to operate and report, agreed explicitly and recorded as a scope decision. Migrating everything by default multiplies cleansing effort and imports years of errors into the new system."
+      },
+      {
+        "type": "p",
+        "text": "Who owns data quality — the project team or the business? The business owns the correctness of its records; the project owns the profiling, cleansing process, and reconciliation that prove the loaded data matches the agreed source. Splitting it that way prevents the late discovery that nobody owned it at all."
+      },
+      {
+        "type": "h2",
+        "text": "Next Steps"
+      },
+      {
+        "type": "p",
+        "text": "This week, test your own project against the five patterns. Where one matches, name it in the next steering report with one preventive action, an owner, and a date. That single honest conversation, held early, prevents more failures than any rescue held late."
+      },
+      {
+        "type": "quiz",
+        "label": "Check your understanding",
+        "questions": [
+          {
+            "q": "A project has a signed contract and an announced date, but no process owners have time allocated and data quality is unknown. What is the best first move?",
+            "options": [
+              {
+                "text": "Start configuration immediately to protect the date",
+                "correct": false,
+                "why": "Building on untested readiness borrows time at interest: discovery and design will stall on exactly the gaps that were never assessed."
+              },
+              {
+                "text": "Run a readiness assessment and price the gaps into the plan",
+                "correct": true,
+                "why": "Readiness — staffing, data, and decision capacity — is evidence the plan depends on. Testing it first turns assumptions into manageable actions."
+              },
+              {
+                "text": "Ask the team to work overtime until readiness improves",
+                "correct": false,
+                "why": "Effort does not create process owners or clean data. The gaps are structural, and overtime leaves them untouched."
+              }
+            ]
+          },
+          {
+            "q": "A critical design decision has been open for three weeks and configuration is blocked. What should the project manager do?",
+            "options": [
+              {
+                "text": "Configure around the question and revisit it in testing",
+                "correct": false,
+                "why": "That converts a decision delay into rework, discovered at the most expensive stage."
+              },
+              {
+                "text": "Wait quietly so as not to pressure the decision-maker",
+                "correct": false,
+                "why": "Silence hides the cost. The milestone will move without anyone having chosen that outcome."
+              },
+              {
+                "text": "Show the decision's age and the milestones it threatens at the steering meeting",
+                "correct": true,
+                "why": "Making the trade-off explicit — delay expressed as a forecast date — is what governance is for, and it is how decisions get made in time."
+              }
+            ]
+          },
+          {
+            "q": "The project has slipped and the sponsor proposes halving user acceptance testing to hold the date. What is the strongest response?",
+            "options": [
+              {
+                "text": "Accept it silently to keep the sponsor's confidence",
+                "correct": false,
+                "why": "Silent acceptance moves defect discovery into production, where the cost and visibility are far worse."
+              },
+              {
+                "text": "Present the risk explicitly and offer scope deferral as the alternative lever",
+                "correct": true,
+                "why": "The trade-off should be a recorded decision with its risk visible. Deferring lower-value scope protects the date without borrowing from quality."
+              },
+              {
+                "text": "Refuse and insist the original plan cannot change",
+                "correct": false,
+                "why": "Plans can change; what matters is that the consequence is stated and chosen, not absorbed quietly by the testing phase."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "References and further reading"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://apm.org.uk/resources/what-is-project-management/) — Association for Project Management",
+          "[Project Delivery Functional Standard](https://www.gov.uk/government/publications/project-delivery-functional-standard) — GOV.UK",
+          "[Enterprise Risk Management](https://www.coso.org/guidance-erm) — COSO",
+          "[Orange Book: Management of Risk — Principles and Concepts](https://www.gov.uk/government/publications/orange-book) — GOV.UK"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "recover-project-falling-behind",
     "title": "Recover a Project Behind Schedule",
     "excerpt": "How to recover a project falling behind schedule: diagnose the real cause, rebuild an honest plan, and protect the critical path without burning out the team.",
