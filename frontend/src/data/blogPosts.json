@@ -1,5 +1,283 @@
 [
   {
+    "slug": "stakeholder-management-framework",
+    "title": "Stakeholder Management Framework",
+    "excerpt": "Stakeholder management in complex projects: a five-step framework to identify, analyse, engage, and keep stakeholders aligned through delivery.",
+    "publishedAt": "2026-12-18",
+    "readingTime": "8 min read",
+    "cover": "/images/blog/stakeholder-management-framework-cover.webp",
+    "tags": [
+      "Stakeholder Management",
+      "Project Management",
+      "Leadership",
+      "Implementation"
+    ],
+    "content": [
+      {
+        "type": "p",
+        "text": "Complex projects do not fail only on plans, budgets, or technology. They fail in the space between people: a sponsor who assumed someone else was deciding, an operations lead who first heard about a design change in a status meeting, a front-line group whose concerns surfaced only when training began. Stakeholder management is the discipline that prevents those surprises. It is a working system for knowing who can affect the project, understanding what each person needs, and engaging them at the right depth and the right moment."
+      },
+      {
+        "type": "p",
+        "text": "This article sets out a five-step framework that scales from a single implementation to a multi-workstream programme. It builds on the analysis discipline in [stakeholder analysis for implementations](/blog/stakeholder-analysis-implementations) and treats stakeholder management as continuous delivery work, not a kickoff exercise. Professional practice makes the same point: a project exists to deliver an agreed outcome for identifiable stakeholders, and managing their expectations and influence is part of managing the project itself [[1]]."
+      },
+      {
+        "type": "h2",
+        "text": "Step 1: Identify stakeholders beyond the obvious names"
+      },
+      {
+        "type": "p",
+        "text": "Identification fails when it stops at the organisation chart. The sponsor, the steering group, and the named workstream leads are easy to list. The stakeholders who derail projects are often one layer further out: the operations supervisor whose team absorbs the change, the employee representative whose questions shape front-line trust, the finance partner who must sign off benefits, the support team that inherits the system, and external parties — auditors, regulators, vendors — whose requirements arrive as fixed constraints. Each can delay or quietly undermine delivery if engaged too late."
+      },
+      {
+        "type": "p",
+        "text": "Work outward in rings: who decides, who does the work, who is affected by the outcome, and who can block or approve from outside the project. Ask every person you interview the same closing question: who else will feel this change, and who else needs to agree before it sticks? Asked consistently, it surfaces hidden stakeholders while there is still time to plan for them. Public delivery standards reinforce the habit: clear accountability depends on knowing who holds which interest in the work [[2]]."
+      },
+      {
+        "type": "h2",
+        "text": "Step 2: Analyse interest, influence, and what each stakeholder needs"
+      },
+      {
+        "type": "p",
+        "text": "A list of names is not analysis. For each stakeholder, record three things in plain language: their interest (what outcome they care about and why), their influence (what they can actually decide, fund, block, or accelerate), and their current position (supportive, neutral, sceptical, or opposed — and the evidence for that judgement). Add a fourth field that many registers miss: what this stakeholder needs from the project in order to stay supportive, stated concretely. A need such as \"no surprises in the week before period-end close\" is actionable. A need recorded as \"keep informed\" is not."
+      },
+      {
+        "type": "p",
+        "text": "Prioritisation follows from the analysis, not from seniority alone. A mid-level operations lead with high influence over adoption may deserve more of the project manager's time than a senior figure whose interest is distant and stable. Where two stakeholders want incompatible outcomes, name the conflict early and in writing — the approach in [how to manage conflicting stakeholder priorities](/blog/managing-conflicting-stakeholder-priorities) shows how to work it openly rather than letting each party believe the project agreed with them."
+      },
+      {
+        "type": "steps",
+        "label": "The five-step stakeholder management framework",
+        "intro": "Five steps, run as a cycle for the life of the project, not as a one-time kickoff exercise.",
+        "items": [
+          {
+            "title": "Identify beyond the obvious",
+            "text": "Map deciders, doers, affected groups, and outside approvers in rings, and ask every interviewee who else will feel the change or needs to agree."
+          },
+          {
+            "title": "Analyse interest, influence, and need",
+            "text": "Record what each stakeholder cares about, what they can decide or block, their current position with evidence, and the concrete need the project must meet for them."
+          },
+          {
+            "title": "Plan engagement by stakeholder, not by broadcast",
+            "text": "Set a purpose, a forum, a frequency, and an owner for each key stakeholder. Replace generic updates with engagement that answers their specific need."
+          },
+          {
+            "title": "Engage early, honestly, and in person where it counts",
+            "text": "Bring hard news early, listen for the concern behind the objection, and confirm agreements in writing so expectations stay shared."
+          },
+          {
+            "title": "Monitor, refresh, and re-plan",
+            "text": "Review positions and influence at every phase gate and after every major change. People move, roles change, and yesterday's supporter can become today's blocker."
+          }
+        ]
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/stakeholder-management-framework-1.svg",
+        "alt": "Framework diagram: the five steps of stakeholder management — identify, analyse, plan engagement, engage, and monitor and refresh, run as a continuous cycle.",
+        "caption": "The five-step stakeholder management framework as a cycle."
+      },
+      {
+        "type": "h2",
+        "text": "Step 3: Plan engagement by stakeholder, not by broadcast"
+      },
+      {
+        "type": "p",
+        "text": "Most engagement plans are really distribution lists: a monthly newsletter, a status deck, an open invitation to a meeting few attend. That informs everyone equally and engages almost no one. A useful plan is specific: for each key stakeholder it states the purpose, the forum, the frequency, who owns the relationship, and what a good outcome looks like. The sponsor may need a short decision-focused conversation every two weeks. A sceptical operations lead may need a seat in design reviews, where concerns are answered with evidence rather than reassurance. An affected front-line group may need a named contact and a genuine route to raise problems."
+      },
+      {
+        "type": "p",
+        "text": "The plan should also distinguish informing from involving. Some stakeholders only need timely, honest information. Others need to shape decisions, and pretending a briefing is consultation when the decision is already made destroys trust faster than no engagement at all. Governance guidance treats this distinction seriously: engagement works when responsibilities and decision rights are explicit, so people know whether they are being told, asked, or deciding [[3]]. Getting the sponsor actively behind that plan matters too — the moves in [activating your executive sponsor](/blog/activating-executive-sponsor) help turn a nominal sponsor into one who visibly carries the project with their peers."
+      },
+      {
+        "type": "h2",
+        "text": "Step 4: Engage early, honestly, and in person where it counts"
+      },
+      {
+        "type": "p",
+        "text": "Engagement is where the framework meets reality. Three habits separate effective stakeholder managers from diligent administrators. First, bring hard news early. A stakeholder who hears about a delay from the project team, with options attached, usually becomes part of the solution. The same stakeholder hearing it first from someone else becomes a critic of the team's credibility. Second, listen for the concern behind the objection. Resistance is often information: a manager opposing a process change may be protecting a control the design team did not know existed. The discipline in [handling resistance to new systems](/blog/handling-resistance-hr-systems) applies well beyond system rollouts — treat pushback as data before treating it as opposition."
+      },
+      {
+        "type": "p",
+        "text": "Third, confirm what was agreed, in writing, while the meeting is fresh. Many \"stakeholder problems\" are actually memory problems: two parties leaving the same meeting with different agreements. A short written confirmation — decision taken, actions owned, open questions named — is cheap insurance. At scale, the discipline in a [go-live communication plan](/blog/go-live-communication-plan) shows how audience-specific communication keeps that honesty consistent when the audience grows into the thousands."
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/stakeholder-management-framework-2.svg",
+        "alt": "Engagement diagram: matching engagement depth to stakeholder influence and position — partner with supporters, engage sceptics directly, inform and hear affected groups, and monitor distant stakeholders.",
+        "caption": "Matching engagement depth to stakeholder influence and position."
+      },
+      {
+        "type": "h2",
+        "text": "Step 5: Monitor positions, refresh the map, and re-plan"
+      },
+      {
+        "type": "p",
+        "text": "Stakeholder management decays by default. People change roles, reorganisations redraw influence, a neutral stakeholder becomes opposed after one bad experience, and a new approver appears late with unplanned requirements. A register written at kickoff and never revisited gives false confidence in a map that no longer matches the territory. Build the refresh into the project's rhythm: review the map at every phase gate, after every significant scope or schedule change, and whenever a key person joins or leaves a group the project depends on."
+      },
+      {
+        "type": "p",
+        "text": "Monitoring means watching positions, not just attendance. Note who has gone quiet, whose questions have sharpened, and whose support the next milestone depends on most. Enterprise risk practice frames this as ongoing identification and assessment rather than a one-time exercise: conditions change, and the management response has to change with them [[4]]. When the refresh shows a position has moved, re-plan the engagement for that stakeholder explicitly — a new purpose, a new forum, or a direct conversation — rather than sending more of the same update and hoping."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "accordion",
+        "label": "Stakeholder management mistakes, as a diagnostic",
+        "items": [
+          {
+            "q": "Writing the stakeholder register once at kickoff and never reopening it",
+            "a": "Roles, influence, and positions change throughout delivery. Refresh the map at every phase gate and after every major change, or the team is navigating by an out-of-date chart."
+          },
+          {
+            "q": "Treating seniority as the same thing as influence",
+            "a": "A mid-level lead who controls adoption can matter more than a distant senior figure. Prioritise by interest, influence, and need — not by title alone."
+          },
+          {
+            "q": "Calling a briefing consultation",
+            "a": "If the decision is already made, say so honestly and explain it. Pretending to consult on a settled question destroys trust faster than no engagement at all."
+          },
+          {
+            "q": "Letting stakeholders hear bad news from someone else first",
+            "a": "Early, honest updates with options attached turn stakeholders into part of the solution. Late surprises turn them into critics of the team's credibility."
+          },
+          {
+            "q": "Recording needs as 'keep informed'",
+            "a": "That phrase cannot be acted on or checked. Record the concrete need — timing, evidence, involvement, or protection — that keeps each stakeholder able to support the project."
+          },
+          {
+            "q": "Managing every stakeholder the project team finds difficult as 'resistant'",
+            "a": "Pushback often carries information about a control, a workload, or a risk the team has missed. Investigate the concern before labelling the person."
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Key Takeaways"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Stakeholder management is a cycle — identify, analyse, plan, engage, monitor — run for the life of the project, not a kickoff register.",
+          "Identify in rings: deciders, doers, affected groups, and outside approvers, and ask everyone who else will feel the change.",
+          "Analyse interest, influence, current position, and the concrete need each stakeholder has of the project.",
+          "Plan engagement per stakeholder with a purpose, forum, frequency, and owner; never confuse informing with involving.",
+          "Refresh the map at every phase gate — positions move, and engagement must move with them."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Frequently Asked Questions"
+      },
+      {
+        "type": "p",
+        "text": "How many stakeholders should be on the register? As many as can genuinely affect or be affected by the project — but manage depth, not just count. A short list of key stakeholders with planned engagement, plus a wider monitored list, beats a long register nobody acts on."
+      },
+      {
+        "type": "p",
+        "text": "What is the difference between stakeholder analysis and stakeholder management? Analysis is the diagnostic step: interest, influence, position, and need. Management is everything that follows — the engagement plan, the conversations, and the monitoring that keeps the analysis current."
+      },
+      {
+        "type": "p",
+        "text": "How do you handle a powerful stakeholder who opposes the project? Engage directly and early, understand the interest behind the opposition, and look for the legitimate need the project can meet. Escalate through the sponsor only with evidence of the attempts made and the consequence of continued opposition for the agreed outcome."
+      },
+      {
+        "type": "p",
+        "text": "How often should the stakeholder map be reviewed? At minimum at every phase gate, after any significant scope or schedule change, and whenever a key person changes role in a group the project depends on. On fast-moving projects, a brief monthly review of the key stakeholders is a sound habit."
+      },
+      {
+        "type": "h2",
+        "text": "Next Steps"
+      },
+      {
+        "type": "p",
+        "text": "This week, rebuild your stakeholder map using the five steps. Add the stakeholders one ring beyond the obvious, write one concrete need beside each key name, and schedule the one conversation your analysis says is overdue. That conversation, held this week, is the framework working."
+      },
+      {
+        "type": "quiz",
+        "label": "Check your understanding",
+        "questions": [
+          {
+            "q": "A mid-level operations lead can block adoption of the new process, while a senior executive on the register has a distant, stable interest. Where should engagement effort go first?",
+            "options": [
+              {
+                "text": "To the senior executive, because seniority decides priority",
+                "correct": false,
+                "why": "Title is not influence. Priority follows interest, influence, and need — and adoption sits with the operations lead."
+              },
+              {
+                "text": "To the operations lead, whose influence over the outcome is real and immediate",
+                "correct": true,
+                "why": "Analysis exists to direct effort where risk and opportunity sit. The lead can block the outcome the project exists to deliver."
+              },
+              {
+                "text": "Split effort equally between everyone on the register",
+                "correct": false,
+                "why": "Equal effort is broadcast thinking. Engagement is planned per stakeholder, at the depth their position requires."
+              }
+            ]
+          },
+          {
+            "q": "A design decision has already been made, but the plan lists a 'consultation session' with an affected group. What is the honest approach?",
+            "options": [
+              {
+                "text": "Hold the session and let the group believe its input shaped the decision",
+                "correct": false,
+                "why": "Pretended consultation destroys trust when the truth surfaces — and it always surfaces."
+              },
+              {
+                "text": "Cancel all engagement with the group",
+                "correct": false,
+                "why": "The group still needs honest information, a chance to raise implementation concerns, and a route to be heard."
+              },
+              {
+                "text": "Present the decision honestly, explain it, and consult genuinely on how it is implemented",
+                "correct": true,
+                "why": "Distinguishing informing from involving keeps trust intact, and implementation detail is often where affected groups add real value."
+              }
+            ]
+          },
+          {
+            "q": "Halfway through delivery, a previously neutral approver has gone quiet and a reorganisation has changed two key roles. What should happen?",
+            "options": [
+              {
+                "text": "Keep working from the kickoff stakeholder register until the next annual review",
+                "correct": false,
+                "why": "The map no longer matches the territory. Quiet withdrawal and role changes are exactly the signals monitoring exists to catch."
+              },
+              {
+                "text": "Refresh the map, reassess positions, and re-plan engagement for the changed stakeholders",
+                "correct": true,
+                "why": "Stakeholder management is a cycle. Changed conditions require a changed engagement response, planned explicitly."
+              },
+              {
+                "text": "Send the quiet approver more copies of the standard status update",
+                "correct": false,
+                "why": "More of the same broadcast rarely re-engages anyone. The response should be a direct conversation with a clear purpose."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "References and further reading"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://apm.org.uk/resources/what-is-project-management/) — Association for Project Management",
+          "[Project Delivery Functional Standard](https://www.gov.uk/government/publications/project-delivery-functional-standard) — GOV.UK",
+          "[Enterprise Risk Management](https://www.coso.org/guidance-erm) — COSO",
+          "[Orange Book: Management of Risk — Principles and Concepts](https://www.gov.uk/government/publications/orange-book) — GOV.UK"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "why-hcm-implementations-fail",
     "title": "Why HCM Implementations Fail",
     "excerpt": "Why HCM implementations fail: the recurring patterns behind troubled rollouts, and the practical moves project managers can make to prevent them early.",
