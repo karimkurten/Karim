@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+<defs><linearGradient id="h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e3a5f"/></linearGradient></defs>
+<rect width="1200" height="620" fill="#ffffff"/>
+<rect x="0" y="0" width="1200" height="84" fill="url(#h)"/>
+<text x="40" y="52" font-family="Georgia,serif" font-size="30" fill="#ffffff">Matching Engagement Depth to Influence and Position</text>
+<g font-family="Arial,sans-serif">
+<rect x="40" y="120" width="530" height="200" rx="10" fill="#1e3a5f"/>
+<text x="60" y="160" font-size="20" fill="#ffffff" font-weight="bold">High influence · Supportive — Partner</text>
+<text x="60" y="195" font-size="16" fill="#E2E8F0">Involve them in decisions, share progress early,</text>
+<text x="60" y="223" font-size="16" fill="#E2E8F0">and let them carry the project with their peers.</text>
+<text x="60" y="265" font-size="16" fill="#94A3B8">Depth: collaborate</text>
+<rect x="630" y="120" width="530" height="200" rx="10" fill="#F0F4F8" stroke="#2B6CB0" stroke-width="2"/>
+<text x="650" y="160" font-size="20" fill="#1A202C" font-weight="bold">High influence · Sceptical — Engage directly</text>
+<text x="650" y="195" font-size="16" fill="#475569">Meet them early, hear the concern behind the</text>
+<text x="650" y="223" font-size="16" fill="#475569">objection, and answer with evidence, not reassurance.</text>
+<text x="650" y="265" font-size="16" fill="#64748B">Depth: consult and involve</text>
+<rect x="40" y="350" width="530" height="200" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="60" y="390" font-size="20" fill="#1A202C" font-weight="bold">Affected · Lower influence — Inform and hear</text>
+<text x="60" y="425" font-size="16" fill="#475569">Timely, honest information, a named contact, and</text>
+<text x="60" y="453" font-size="16" fill="#475569">a genuine route to raise problems as they arise.</text>
+<text x="60" y="495" font-size="16" fill="#64748B">Depth: inform and listen</text>
+<rect x="630" y="350" width="530" height="200" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="650" y="390" font-size="20" fill="#1A202C" font-weight="bold">Distant interest · Stable — Monitor efficiently</text>
+<text x="650" y="425" font-size="16" fill="#475569">Light-touch updates and a periodic check that</text>
+<text x="650" y="453" font-size="16" fill="#475569">their interest and position have not changed.</text>
+<text x="650" y="495" font-size="16" fill="#64748B">Depth: monitor</text>
+</g>
+</svg>
