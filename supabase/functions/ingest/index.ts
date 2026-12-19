@@ -21,6 +21,7 @@ import {
 } from "../_shared/normalize.ts";
 import type {
   ClassifiedPosting,
+  SourcePosting,
   SourceRow,
   TaxonomyTerm,
 } from "../_shared/types.ts";
@@ -56,6 +57,15 @@ function toSourceRow(row: any): SourceRow {
     company_slug: row.companies?.slug ?? "",
     company_industries: row.companies?.industries ?? [],
   };
+}
+
+function slugifyCompany(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80);
 }
 
 function jobPayload(c: ClassifiedPosting, sourceId: number) {
@@ -134,6 +144,49 @@ async function runIngest(source: SourceRow): Promise<Record<string, unknown>> {
     const seenIds = new Set<string>(result.seenIds ?? result.postings.map((p) => p.sourceJobId));
     counts.fetched = seenIds.size;
 
+    // Aggregator sources (RemoteOK / Jobicy / Himalayas) carry a real
+    // employer per posting. Resolve — or create — that company row and
+    // file the job under it; single-employer ATS sources keep the
+    // source's own company. Cached per run.
+    const companyCache = new Map<string, { id: number; slug: string }>();
+    const resolveCompany = async (
+      posting: SourcePosting,
+    ): Promise<{ id: number; slug: string }> => {
+      const fallback = { id: source.company_id, slug: source.company_slug };
+      const name = posting.companyName?.trim();
+      if (!name) return fallback;
+      const slug = slugifyCompany(name);
+      if (!slug) return fallback;
+      const hit = companyCache.get(slug);
+      if (hit) return hit;
+      const { data: found } = await db
+        .from("companies").select("id, slug").eq("slug", slug).maybeSingle();
+      if (found) {
+        const v = { id: found.id as number, slug: found.slug as string };
+        companyCache.set(slug, v);
+        return v;
+      }
+      const { data: created } = await db
+        .from("companies")
+        .insert({ name, slug, website_url: posting.companyWebsite ?? null, industries: [] })
+        .select("id, slug")
+        .single();
+      if (created) {
+        const v = { id: created.id as number, slug: created.slug as string };
+        companyCache.set(slug, v);
+        return v;
+      }
+      // Insert raced or was refused: re-read once, else fall back.
+      const { data: retry } = await db
+        .from("companies").select("id, slug").eq("slug", slug).maybeSingle();
+      if (retry) {
+        const v = { id: retry.id as number, slug: retry.slug as string };
+        companyCache.set(slug, v);
+        return v;
+      }
+      return fallback;
+    };
+
     for (const posting of result.postings) {
       // Validate (required: title, company, apply_url) — else reject.
       if (!posting.title || !isHttpsUrl(posting.applyUrl)) {
@@ -150,7 +203,8 @@ async function runIngest(source: SourceRow): Promise<Record<string, unknown>> {
         counts.rejected++;
         continue;
       }
-      classified.dedupeFingerprint = await fingerprintFor(source.company_slug, classified);
+      const resolved = await resolveCompany(posting);
+      classified.dedupeFingerprint = await fingerprintFor(resolved.slug, classified);
       classified.contentHash = await contentHashFor(classified);
 
       const { data: existing } = await db
@@ -200,7 +254,7 @@ async function runIngest(source: SourceRow): Promise<Record<string, unknown>> {
       }
 
       const payload = jobPayload(classified, source.id);
-      const insertPayload = { ...payload, company_id: source.company_id, status: "active" };
+      const insertPayload = { ...payload, company_id: resolved.id, status: "active" };
       const { data: inserted, error: insErr } = await db
         .from("jobs")
         .insert(insertPayload)

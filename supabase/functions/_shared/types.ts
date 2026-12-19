@@ -41,6 +41,13 @@ export interface SourcePosting {
   seniorityHint: Seniority | null;
   /** Permitted remote-work countries — ONLY when the source states them. */
   remoteEligibleCountries: string[];
+  /** Aggregator sources only (RemoteOK / Jobicy / Himalayas): the real
+   *  employer behind the posting. Ingest resolves — or creates — that
+   *  company row and files the job under it. Single-employer ATS
+   *  adapters leave these unset and their jobs stay under the source's
+   *  own company. */
+  companyName?: string | null;
+  companyWebsite?: string | null;
 }
 
 export interface AdapterResult {

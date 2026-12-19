@@ -7,6 +7,14 @@
 // Cost discipline: details are fetched ONLY for postings whose title
 // classifies in-scope (a small minority of any board). Expiry still
 // works off the full list via `seenIds`.
+//
+// Concurrency (added in the source-expansion round): the largest
+// boards run to ~5,000 list items (50 pages) plus hundreds of in-scope
+// details. Fetched strictly sequentially, that outlived the Edge
+// Function wall clock and the run died mid-walk. List pages after the
+// first and the detail fetches now run in small concurrent chunks —
+// same data, same merge, same seenIds; only the order of network
+// waits changes.
 
 import { fetchJson, type FetchFn } from "../http.ts";
 import { classifyPosting, mapEmployment, parseSalaryText, stripHtml } from "../normalize.ts";
@@ -21,6 +29,8 @@ import type {
 
 const PAGE_SIZE = 100;
 const MAX_PAGES = 50; // hard stop: 5,000 postings per board
+const PAGE_CHUNK = 6; // concurrent list pages after page 0
+const DETAIL_CHUNK = 8; // concurrent detail fetches
 
 // deno-lint-ignore no-explicit-any
 function seniorityHintFrom(item: any): Seniority | null {
@@ -53,31 +63,36 @@ export async function fetchSmartRecruiters(
   taxonomy: TaxonomyTerm[] = [],
 ): Promise<AdapterResult> {
   const base = `https://api.smartrecruiters.com/v1/companies/${encodeURIComponent(source.board_token)}/postings`;
-  const seenIds: string[] = [];
-  // deno-lint-ignore no-explicit-any
-  const items: any[] = [];
-  let total = Number.POSITIVE_INFINITY;
-  let offset = 0;
-  let firstEtag: string | null = null;
 
-  while (items.length < total && offset / PAGE_SIZE < MAX_PAGES) {
-    const outcome = await fetchJson(
-      `${base}?limit=${PAGE_SIZE}&offset=${offset}`,
-      offset === 0 ? etag : null,
-      fetchFn,
+  // Page 0 carries the conditional request and the total.
+  const first = await fetchJson(`${base}?limit=${PAGE_SIZE}&offset=0`, etag, fetchFn);
+  if (first.status === 304) {
+    return { httpStatus: 304, notModified: true, etag, postings: [], seenIds: [] };
+  }
+  const firstEtag = first.etag;
+  // deno-lint-ignore no-explicit-any
+  const items: any[] = Array.isArray(first.json?.content) ? [...first.json.content] : [];
+  const total = typeof first.json?.totalFound === "number"
+    ? first.json.totalFound
+    : items.length;
+  const pageCount = Math.min(Math.ceil(total / PAGE_SIZE), MAX_PAGES);
+
+  // Remaining pages in concurrent chunks (no etag beyond page 0).
+  for (let start = 1; start < pageCount; start += PAGE_CHUNK) {
+    const ends = Math.min(start + PAGE_CHUNK, pageCount);
+    const pages = await Promise.all(
+      Array.from({ length: ends - start }, (_, k) =>
+        fetchJson(`${base}?limit=${PAGE_SIZE}&offset=${(start + k) * PAGE_SIZE}`, null, fetchFn)),
     );
-    if (offset === 0 && outcome.status === 304) {
-      return { httpStatus: 304, notModified: true, etag, postings: [], seenIds: [] };
+    for (const page of pages) {
+      const content = Array.isArray(page.json?.content) ? page.json.content : [];
+      items.push(...content);
     }
-    if (offset === 0) firstEtag = outcome.etag;
-    const content = Array.isArray(outcome.json?.content) ? outcome.json.content : [];
-    total = typeof outcome.json?.totalFound === "number" ? outcome.json.totalFound : content.length;
-    items.push(...content);
-    offset += PAGE_SIZE;
-    if (content.length === 0) break;
+    if (items.length >= total) break;
   }
 
-  const postings: SourcePosting[] = [];
+  const seenIds: string[] = [];
+  const inScope: SourcePosting[] = [];
   for (const item of items) {
     const id = String(item.id);
     seenIds.push(id);
@@ -107,22 +122,31 @@ export async function fetchSmartRecruiters(
     // Detail fetch only when the title classifies in-scope.
     const probe = classifyPosting(partial, { taxonomy, companyIndustries: [] });
     if (probe.specializations.length === 0) continue;
+    inScope.push(partial);
+  }
 
-    const detail = await fetchJson(`${base}/${encodeURIComponent(id)}`, null, fetchFn);
-    // deno-lint-ignore no-explicit-any
-    const d: any = detail.json ?? {};
-    const sections = d?.jobAd?.sections ?? {};
-    const descText = stripHtml(
-      [sections.jobDescription?.text, sections.qualifications?.text]
-        .filter(Boolean).join("\n"),
-    );
-    const additional = stripHtml(sections.additionalInformation?.text ?? "");
-    partial.snippetText = descText || additional;
-    partial.applyUrl = String(d.applyUrl ?? d.postingUrl ?? "");
-    // Salary exists only as prose in additionalInformation — parse it
-    // there, never from the description body.
-    partial.salary = parseSalaryText(additional);
-    postings.push(partial);
+  // Details in concurrent chunks; results land in original list order.
+  const postings: SourcePosting[] = new Array(inScope.length);
+  for (let start = 0; start < inScope.length; start += DETAIL_CHUNK) {
+    const chunk = inScope.slice(start, start + DETAIL_CHUNK);
+    await Promise.all(chunk.map(async (partial, k) => {
+      const detail = await fetchJson(
+        `${base}/${encodeURIComponent(partial.sourceJobId)}`, null, fetchFn);
+      // deno-lint-ignore no-explicit-any
+      const d: any = detail.json ?? {};
+      const sections = d?.jobAd?.sections ?? {};
+      const descText = stripHtml(
+        [sections.jobDescription?.text, sections.qualifications?.text]
+          .filter(Boolean).join("\n"),
+      );
+      const additional = stripHtml(sections.additionalInformation?.text ?? "");
+      partial.snippetText = descText || additional;
+      partial.applyUrl = String(d.applyUrl ?? d.postingUrl ?? "");
+      // Salary exists only as prose in additionalInformation — parse it
+      // there, never from the description body.
+      partial.salary = parseSalaryText(additional);
+      postings[start + k] = partial;
+    }));
   }
 
   return { httpStatus: 200, notModified: false, etag: firstEtag, postings, seenIds };
