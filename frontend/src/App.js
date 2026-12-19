@@ -13,6 +13,7 @@ import Testimonials from './components/Testimonials';
 import FAQ from './components/FAQ';
 import Contact from './components/Contact';
 import CookieConsent from './components/CookieConsent';
+import PayhipPromoBanner from './components/PayhipPromoBanner';
 const PrivacyPolicy = lazy(() => import('./components/PrivacyPolicy'));
 const TermsConditions = lazy(() => import('./components/TermsConditions'));
 const ServiceAML = lazy(() => import('./pages/ServiceAML'));
@@ -50,11 +51,31 @@ const Portfolio = () => (
 // Site-wide call to action ("Work With Karim" band). Blog articles render
 // their own in-article CTA
 // card and the homepage closes with the full Contact section, so the band
-// is shown on every other page.
+// is shown on every other page. One exception: the job board closes with
+// the HiredOS store promo instead — its visitors are job seekers, so the
+// store's job-search tools are the relevant offer there (owner direction,
+// 2026-12-18). The synthetic "post" below lets PayhipPromoBanner's own
+// topic detection select the same Job-Search Strategy variant that blog
+// articles on job-search topics carry.
+const PM_JOBS_PROMO_POST = {
+  slug: 'pm-jobs',
+  title: 'PM & Implementation Jobs',
+  tags: ['job search'],
+};
+
 const SiteCta = () => {
   const { pathname } = useLocation();
   if (pathname === '/' || /^\/blog\/.+/.test(pathname)) {
     return null;
+  }
+  if (pathname === '/pm-jobs') {
+    return (
+      <div className="px-6">
+        <div className="max-w-6xl mx-auto">
+          <PayhipPromoBanner post={PM_JOBS_PROMO_POST} placement="end" />
+        </div>
+      </div>
+    );
   }
   return (
     <section className="px-6 py-12">
