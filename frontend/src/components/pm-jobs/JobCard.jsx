@@ -30,10 +30,16 @@ export default function JobCard({ job, taxonomy, isSaved, onToggleSave, onApplyC
   const discovered = formatDate(job.discovered_at);
   const specs = (job.specializations || []).slice(0, 3);
   const techs = (job.technologies || []).slice(0, 3);
+  // Brief plain-text excerpt from the source posting (the board API cuts
+  // it to <= 320 chars at a word boundary). Rendered as text only, never
+  // HTML; the block is omitted entirely when the source carried none.
+  const snippet = typeof job.description_snippet === 'string'
+    ? job.description_snippet.trim()
+    : '';
 
   return (
     <article
-      className="rounded-xl border bg-white dark:bg-slate-900 p-5 shadow-sm hover:shadow-md transition-shadow"
+      className="rounded-xl border bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-sm hover:shadow-md hover:-translate-y-px transition duration-200"
       style={{ borderColor: PM_JOBS_THEME.border }}
       aria-label={`${job.title} at ${job.company.name}`}
     >
@@ -117,6 +123,15 @@ export default function JobCard({ job, taxonomy, isSaved, onToggleSave, onApplyC
             </span>
           ))}
         </div>
+      )}
+
+      {snippet && (
+        <p
+          className="mt-3 text-sm leading-relaxed line-clamp-3"
+          style={{ color: PM_JOBS_THEME.body }}
+        >
+          {snippet}
+        </p>
       )}
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
