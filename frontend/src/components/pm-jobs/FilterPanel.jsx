@@ -1,36 +1,103 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { PM_JOBS_THEME, countryName, taxonomyLabel } from '../../lib/pmJobs';
 
 function toggleValue(list, value) {
   return list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
 }
 
-function CheckboxGroup({ legend, options, selected, onToggle, renderLabel }) {
+const MAX_VISIBLE_UNSELECTED = 10;
+const SEARCHABLE_GROUP_SIZE = 25;
+
+function CheckboxGroup({ legend, options, selected, onToggle, renderLabel, searchPlaceholder }) {
+  const [expanded, setExpanded] = useState(false);
+  const [query, setQuery] = useState('');
   if (!options || options.length === 0) return null;
+
+  const labelOf = (opt) => (renderLabel ? renderLabel(opt) : opt.label || opt.key);
+  const countOf = (opt) => (typeof opt.count === 'number' ? opt.count : 0);
+  const byCountThenName = (a, b) =>
+    countOf(b) - countOf(a) || String(labelOf(a)).localeCompare(String(labelOf(b)));
+
+  // Visible set: every selected option is always pinned visible; unselected
+  // options need a count of 2+ (options without a count are always eligible),
+  // sorted by count desc then name, capped at MAX_VISIBLE_UNSELECTED.
+  const selectedOptions = options.filter((o) => selected.includes(o.key)).sort(byCountThenName);
+  const unselected = options.filter((o) => !selected.includes(o.key));
+  const eligible = unselected
+    .filter((o) => typeof o.count !== 'number' || o.count >= 2)
+    .sort(byCountThenName);
+  // Edge case: no unselected option reaches count 2 (e.g. every option has a
+  // count of 1) — fall back to the first options by name so the group never
+  // renders empty behind the expander.
+  const visibleUnselected = eligible.length > 0
+    ? eligible.slice(0, MAX_VISIBLE_UNSELECTED)
+    : [...unselected].sort((a, b) => String(labelOf(a)).localeCompare(String(labelOf(b)))).slice(0, MAX_VISIBLE_UNSELECTED);
+  const visibleKeys = new Set(visibleUnselected.map((o) => o.key));
+  const hidden = unselected.filter((o) => !visibleKeys.has(o.key)).sort(byCountThenName);
+
+  const searchable = options.length > SEARCHABLE_GROUP_SIZE;
+  const shownHidden = expanded
+    ? hidden.filter((o) => !searchable || !query || String(labelOf(o)).toLowerCase().includes(query.toLowerCase()))
+    : [];
+  const shownVisible = [...selectedOptions, ...visibleUnselected];
+
+  const renderOption = (opt) => {
+    const checked = selected.includes(opt.key);
+    const id = `f-${legend.replace(/\W+/g, '-')}-${opt.key}`;
+    return (
+      <label key={opt.key} htmlFor={id} className="flex items-center gap-2 text-sm cursor-pointer" style={{ color: PM_JOBS_THEME.body }}>
+        <input
+          id={id}
+          type="checkbox"
+          checked={checked}
+          onChange={() => onToggle(opt.key)}
+          className="h-4 w-4 rounded accent-[#2B6CB0] focus-visible:outline-2"
+        />
+        <span className="flex-1">{labelOf(opt)}</span>
+        {typeof opt.count === 'number' && (
+          <span className="text-xs" style={{ color: PM_JOBS_THEME.muted }}>{opt.count}</span>
+        )}
+      </label>
+    );
+  };
+
   return (
     <fieldset className="border-t pt-4 mt-4 first:border-t-0 first:pt-0 first:mt-0" style={{ borderColor: PM_JOBS_THEME.border }}>
       <legend className="text-sm font-semibold" style={{ color: PM_JOBS_THEME.heading }}>{legend}</legend>
       <div className="mt-2 space-y-1.5">
-        {options.map((opt) => {
-          const checked = selected.includes(opt.key);
-          const id = `f-${legend.replace(/\W+/g, '-')}-${opt.key}`;
-          return (
-            <label key={opt.key} htmlFor={id} className="flex items-center gap-2 text-sm cursor-pointer" style={{ color: PM_JOBS_THEME.body }}>
-              <input
-                id={id}
-                type="checkbox"
-                checked={checked}
-                onChange={() => onToggle(opt.key)}
-                className="h-4 w-4 rounded accent-[#2B6CB0] focus-visible:outline-2"
-              />
-              <span className="flex-1">{renderLabel ? renderLabel(opt) : opt.label || opt.key}</span>
-              {typeof opt.count === 'number' && (
-                <span className="text-xs" style={{ color: PM_JOBS_THEME.muted }}>{opt.count}</span>
-              )}
-            </label>
-          );
-        })}
+        {shownVisible.map(renderOption)}
       </div>
+      {hidden.length > 0 && (
+        <>
+          {expanded && searchable && (
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={searchPlaceholder || `Search ${legend.toLowerCase()}…`}
+              aria-label={searchPlaceholder || `Search ${legend}`}
+              className="mt-2 w-full rounded-lg border px-3 py-1.5 text-sm bg-white dark:bg-slate-900 focus-visible:outline-2"
+              style={{ borderColor: PM_JOBS_THEME.border, color: PM_JOBS_THEME.body }}
+            />
+          )}
+          {expanded && (
+            <div className="mt-2 space-y-1.5">
+              {shownHidden.map(renderOption)}
+              {searchable && shownHidden.length === 0 && (
+                <p className="text-xs" style={{ color: PM_JOBS_THEME.muted }}>No matches for “{query}”.</p>
+              )}
+            </div>
+          )}
+          <button
+            type="button"
+            onClick={() => { setExpanded((v) => !v); setQuery(''); }}
+            aria-expanded={expanded}
+            className="mt-2 text-sm font-medium text-[#2B6CB0] hover:underline focus-visible:outline-2"
+          >
+            {expanded ? 'Show less' : `Show ${hidden.length} more`}
+          </button>
+        </>
+      )}
     </fieldset>
   );
 }
@@ -75,6 +142,7 @@ export default function FilterPanel({ filters, facets, taxonomy, onChange }) {
         options={withSelected(facet('companies').map((o) => ({ ...o, key: o.key, label: o.label })), filters.company_slugs)}
         selected={filters.company_slugs}
         onToggle={toggle('company_slugs')}
+        searchPlaceholder="Search companies…"
       />
       <CheckboxGroup
         legend="Country"
