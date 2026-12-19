@@ -27,15 +27,88 @@ import {
   toggleSavedJobId,
 } from '../lib/pmJobs';
 
+// Curated views are named URLs of this one board. Each carries its own
+// query-targeted title, meta description, H1 and a short editorial intro
+// (SEO program, 2026-12-18): when the current URL matches a view exactly,
+// the page presents that view's identity instead of the generic board one.
 const CURATED_VIEWS = [
-  { label: 'Implementation Manager Jobs', query: 'specializations=implementation-manager' },
-  { label: 'Implementation Consultant Jobs', query: 'specializations=implementation-consultant' },
-  { label: 'Project Manager Jobs', query: 'specializations=project-manager' },
-  { label: 'Program Manager Jobs', query: 'specializations=program-manager' },
-  { label: 'Fintech PM Jobs', query: 'industries=fintech&specializations=project-manager,program-manager,implementation-manager' },
-  { label: 'HCM Implementation Jobs', query: 'industries=hcm-hr-tech&specializations=implementation-manager,implementation-consultant,hcm-implementation-consultant' },
-  { label: 'Remote Implementation Jobs', query: 'specializations=implementation-manager&workplace_types=remote' },
-  { label: 'Canadian PM Jobs', query: 'countries=CA' },
+  {
+    label: 'Implementation Manager Jobs',
+    query: 'specializations=implementation-manager',
+    title: 'Implementation Manager Jobs',
+    h1: 'Implementation Manager Jobs',
+    description: 'Browse live implementation manager jobs across fintech, payments, HCM, SaaS and more. Every posting is sourced from the employer’s own career site and updated continuously — apply on the original listing.',
+    intro: 'Implementation managers own the stretch between a signed contract and a working system: discovery, configuration, data migration, testing, training and go-live. The openings below are collected directly from employer career sites and refreshed every few minutes, spanning fintech, payments, HCM, SaaS and other industries. Filter by country, workplace type, seniority and technology — search works in English and French.',
+  },
+  {
+    label: 'Implementation Consultant Jobs',
+    query: 'specializations=implementation-consultant',
+    title: 'Implementation Consultant Jobs',
+    h1: 'Implementation Consultant Jobs',
+    description: 'Browse live implementation consultant jobs with software vendors, consulting firms and in-house delivery teams. Sourced from employer career sites, updated continuously — apply on the original posting.',
+    intro: 'Implementation consultants deliver new platforms inside client organizations: running workshops, configuring systems, migrating data and getting users live. These openings come from software vendors, consulting firms and in-house teams, collected directly from their career sites and refreshed every few minutes. Filter by industry, location, seniority and technology to find the delivery model that fits you.',
+  },
+  {
+    label: 'Project Manager Jobs',
+    query: 'specializations=project-manager',
+    title: 'Project Manager Jobs',
+    h1: 'Project Manager Jobs',
+    description: 'Browse live project manager jobs across fintech, payments, HCM, SaaS and more — sourced directly from employer career sites, updated continuously, and apply on the original posting.',
+    intro: 'Project managers keep scope, schedule, budget and stakeholders moving in the same direction. The openings below are collected from employer career sites every few minutes and cover delivery roles across fintech, payments, HCM, SaaS and other industries — from coordinator-level roles to senior delivery leads. Narrow the list by country, city, workplace type, seniority and salary.',
+  },
+  {
+    label: 'Program Manager Jobs',
+    query: 'specializations=program-manager',
+    title: 'Program Manager Jobs',
+    h1: 'Program Manager Jobs',
+    description: 'Browse live program manager jobs — multi-project and transformation leadership roles across fintech, HCM, SaaS and more. Sourced from employer career sites and updated continuously.',
+    intro: 'Program managers coordinate portfolios of related projects and own the benefits those projects add up to. These openings are collected directly from employer career sites and refreshed every few minutes, covering transformation, platform and delivery programs across fintech, payments, HCM and SaaS. Filter by location, seniority and workplace type — and search in English or French.',
+  },
+  {
+    label: 'Fintech PM Jobs',
+    query: 'industries=fintech&specializations=project-manager,program-manager,implementation-manager',
+    title: 'Fintech Project Manager Jobs',
+    h1: 'Fintech Project Manager Jobs',
+    description: 'Browse project, program and implementation manager jobs in fintech and payments. Sourced directly from employer career sites and updated continuously — apply on the original posting.',
+    intro: 'Fintech and payments run on delivery: platform migrations, regulatory deadlines, integrations and launches that cannot slip. The roles below — project managers, program managers and implementation managers in financial technology — are collected from employer career sites and refreshed every few minutes. Filter by country, seniority and workplace type to find your next fintech delivery role.',
+  },
+  {
+    label: 'HCM Implementation Jobs',
+    query: 'industries=hcm-hr-tech&specializations=implementation-manager,implementation-consultant,hcm-implementation-consultant',
+    title: 'HCM Implementation Jobs',
+    h1: 'HCM Implementation Jobs',
+    description: 'Browse implementation manager and consultant jobs in HCM and HR technology — payroll, time, talent and core HR rollouts. Sourced from employer career sites and updated continuously.',
+    intro: 'HCM implementations put new payroll, time, talent and core HR platforms into the hands of every employee — and they need people who can deliver them. These implementation manager and consultant openings in HR technology are collected directly from employer career sites and refreshed every few minutes. Filter by location, seniority and technology, and search in English or French.',
+  },
+  {
+    label: 'Remote Implementation Jobs',
+    query: 'specializations=implementation-manager&workplace_types=remote',
+    title: 'Remote Implementation Manager Jobs',
+    h1: 'Remote Implementation Manager Jobs',
+    description: 'Browse remote implementation manager jobs — deliver client go-lives from anywhere. Sourced directly from employer career sites and updated continuously; check each posting for eligible countries.',
+    intro: 'Implementation work travels well: discovery workshops, configuration, testing and go-live support all run remotely for many employers. The openings below are remote implementation manager roles collected from employer career sites and refreshed every few minutes. Check each posting for the countries it hires from, and use the remote-eligibility filter to match roles to where you live.',
+  },
+  {
+    label: 'Canadian PM Jobs',
+    query: 'countries=CA',
+    title: 'Project Manager Jobs in Canada',
+    h1: 'PM & Implementation Jobs in Canada',
+    description: 'Browse project manager, program manager and implementation jobs in Canada — Toronto, Montreal, Vancouver, Calgary and remote-from-Canada roles. Sourced from employer career sites; search in English and French.',
+    intro: 'Canada’s delivery market spans Toronto’s financial district, Montreal’s bilingual technology sector, Vancouver, Calgary and a large remote workforce. The openings below are project, program and implementation roles located in Canada or open to Canadian residents, collected from employer career sites every few minutes. Search works in English and French — try a French title, like gestionnaire d’implantation, to see both sides of the market.',
+  },
+];
+
+const BOARD_TITLE = 'Project Manager & Implementation Jobs';
+const BOARD_DESCRIPTION = 'Search live project manager, program manager and implementation jobs across fintech, payments, HCM and SaaS — sourced directly from employer career sites, updated continuously, and apply on the original posting.';
+
+// Editorial intro for the board's home view (rendered below the results and
+// mirrored into the prerendered HTML by scripts/prerender-blog.js — keep the
+// two in sync). Plain paragraphs; the link lists under it are rendered from
+// CURATED_VIEWS and the blog links in the section markup.
+const BOARD_ABOUT = [
+  'Most job sites bury delivery roles under generic management listings, mixed with recruiter reposts and postings that closed weeks ago. This board exists for one slice of the market: project managers, program managers, implementation managers and consultants, delivery leads and the PMO and scrum roles around them — the people who turn signed contracts and new platforms into working systems.',
+  'Every listing here is collected directly from employers’ own career sites and refreshed every few minutes. Postings are deduplicated, expired roles drop off automatically, and nothing is copied from other job boards. Search works in English and French, and the filters narrow by specialization, industry, country and city, workplace type, seniority, technology and salary — or save jobs in your browser and come back to them.',
+  'When you find a role that fits, Apply takes you to the employer’s original posting — this board is a discovery layer, not an application portal, so your application always goes to the source. The board is maintained by Karim Chaouki, a Toronto-based implementation consultant, alongside a blog of practical guides to implementation delivery and delivery careers.',
 ];
 
 const boardSchema = {
@@ -43,10 +116,10 @@ const boardSchema = {
   '@graph': [
     {
       '@type': 'WebPage',
-      name: 'PM & Implementation Jobs',
+      name: 'Project Manager & Implementation Jobs',
       url: 'https://www.karimchaouki.com/pm-jobs',
       description:
-        'Search project management and implementation jobs across fintech, payments, HCM, SaaS and more — aggregated from employer career sites and updated continuously.',
+        'Search live project manager, program manager and implementation jobs across fintech, payments, HCM and SaaS — sourced directly from employer career sites, updated continuously, and apply on the original posting.',
       // NOTE: deliberately NO JobPosting markup. Under the search-and-route
       // model the board hosts no full descriptions, so JobPosting is not
       // eligible (see ARCHITECTURE.md §7). Do not add it here.
@@ -476,7 +549,8 @@ export default function PmJobs() {
     return CURATED_VIEWS.find((v) => normalise(v.query) === current) || null;
   }, [searchParams]);
   const canonicalPath = curatedMatch ? `/pm-jobs?${curatedMatch.query}` : '/pm-jobs';
-  const pageTitle = curatedMatch ? curatedMatch.label : 'PM & Implementation Jobs';
+  const pageTitle = curatedMatch ? curatedMatch.title : BOARD_TITLE;
+  const pageDescription = curatedMatch ? curatedMatch.description : BOARD_DESCRIPTION;
 
   const jobs = filters.saved_only ? (savedJobs || []) : jobsAccum;
   const total = filters.saved_only ? jobs.length : totalCount;
@@ -495,7 +569,7 @@ export default function PmJobs() {
     <>
       <SEO
         title={pageTitle}
-        description="Search project management and implementation jobs across fintech, payments, HCM, SaaS and more. One board, updated continuously, straight from employer career sites."
+        description={pageDescription}
         canonical={canonicalPath}
         schema={boardSchema}
       />
@@ -506,11 +580,15 @@ export default function PmJobs() {
           <div className="max-w-6xl mx-auto">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h1 className="font-serif text-3xl md:text-4xl">Project Management &amp; Implementation Jobs</h1>
+                <h1 className="font-serif text-3xl md:text-4xl">{curatedMatch ? curatedMatch.h1 : 'Project Management & Implementation Jobs'}</h1>
                 <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-slate-300">
-                  One board for project, program, implementation and delivery roles — across fintech,
-                  payments, HCM, SaaS and every other industry. Aggregated directly from employer
-                  career sites; apply always takes you to the original posting.
+                  {curatedMatch ? curatedMatch.intro : (
+                    <>
+                      One board for project, program, implementation and delivery roles — across fintech,
+                      payments, HCM, SaaS and every other industry. Aggregated directly from employer
+                      career sites; apply always takes you to the original posting.
+                    </>
+                  )}
                 </p>
               </div>
               <button
@@ -886,6 +964,54 @@ export default function PmJobs() {
           )}
         </div>
 
+        {/* Editorial intro — the board's home view only (no filters/search
+            applied). Real indexable text about what this board is, who it
+            serves and how the roles are sourced; mirrored into the
+            prerendered HTML by scripts/prerender-blog.js. */}
+        {isBoardConfigured && queryKey === '' && (
+          <section aria-labelledby="pmjobs-about-heading" className="border-t" style={{ borderColor: PM_JOBS_THEME.border }}>
+            <div className="max-w-6xl mx-auto px-6 py-10">
+              <h2 id="pmjobs-about-heading" className="font-serif text-2xl" style={{ color: PM_JOBS_THEME.heading }}>
+                About this job board
+              </h2>
+              <div className="mt-4 max-w-3xl space-y-4 text-[15px] leading-relaxed" style={{ color: PM_JOBS_THEME.body }}>
+                {BOARD_ABOUT.map((paragraph) => (
+                  <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+                ))}
+              </div>
+              <h3 className="mt-8 text-xs font-semibold uppercase tracking-wide" style={{ color: PM_JOBS_THEME.muted }}>
+                Popular searches
+              </h3>
+              <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                {CURATED_VIEWS.map((view) => (
+                  <li key={view.label}>
+                    <Link to={`/pm-jobs?${view.query}`} className="underline" style={{ color: PM_JOBS_THEME.accent }}>
+                      {view.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <h3 className="mt-8 text-xs font-semibold uppercase tracking-wide" style={{ color: PM_JOBS_THEME.muted }}>
+                Go deeper on the blog
+              </h3>
+              <ul className="mt-3 space-y-2 text-sm">
+                <li>
+                  <Link to="/blog/building-a-career-in-hcm-implementation-consulting" className="underline" style={{ color: PM_JOBS_THEME.accent }}>
+                    Building a Career in HCM Implementation Consulting
+                  </Link>
+                  {' '}— the routes into delivery work, and how careers in it actually grow.
+                </li>
+                <li>
+                  <Link to="/blog/complete-guide-hcm-implementation" className="underline" style={{ color: PM_JOBS_THEME.accent }}>
+                    The Complete Guide to HCM Implementation
+                  </Link>
+                  {' '}— what the work itself looks like, phase by phase.
+                </li>
+              </ul>
+            </div>
+          </section>
+        )}
+
         {/* Back to top of results */}
         {showBackTop && (
           <button
@@ -902,3 +1028,4 @@ export default function PmJobs() {
     </>
   );
 }
+

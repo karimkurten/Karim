@@ -54,9 +54,36 @@ const staticPages = [
   // results hydrate from the board API (jobs change every few minutes and
   // are never build-time content). Curated filtered views are URLs of this
   // same page (query strings), so they share this shell; their unique
-  // titles/meta are set client-side by the page's SEO component and they
-  // are listed in the sitemap via build-site-data.js STATIC_PAGES.
-  { path: '/pm-jobs', h1: 'Project Management & Implementation Jobs', title: 'PM & Implementation Jobs | Karim Chaouki', description: 'Search project management and implementation jobs across fintech, payments, HCM, SaaS and more. One board, updated continuously, straight from employer career sites.' },
+  // titles/meta/H1/intros are set client-side by the page's SEO component
+  // and hero (CURATED_VIEWS in src/pages/PmJobs.jsx) and they are listed
+  // in the sitemap via build-site-data.js STATIC_PAGES. The `intro` below
+  // mirrors the page's visible "About this job board" section (BOARD_ABOUT
+  // in PmJobs.jsx) — keep the two in sync — and `extra` links the curated
+  // views into the raw HTML so no-JS crawlers can discover them.
+  {
+    path: '/pm-jobs',
+    h1: 'Project Management & Implementation Jobs',
+    title: 'Project Manager & Implementation Jobs | Karim Chaouki',
+    description: 'Search live project manager, program manager and implementation jobs across fintech, payments, HCM and SaaS — sourced directly from employer career sites, updated continuously, and apply on the original posting.',
+    intro: [
+      'Most job sites bury delivery roles under generic management listings, mixed with recruiter reposts and postings that closed weeks ago. This board exists for one slice of the market: project managers, program managers, implementation managers and consultants, delivery leads and the PMO and scrum roles around them — the people who turn signed contracts and new platforms into working systems.',
+      'Every listing here is collected directly from employers’ own career sites and refreshed every few minutes. Postings are deduplicated, expired roles drop off automatically, and nothing is copied from other job boards. Search works in English and French, and the filters narrow by specialization, industry, country and city, workplace type, seniority, technology and salary — or save jobs in your browser and come back to them.',
+      'When you find a role that fits, Apply takes you to the employer’s original posting — this board is a discovery layer, not an application portal, so your application always goes to the source. The board is maintained by Karim Chaouki, a Toronto-based implementation consultant, alongside a blog of practical guides to implementation delivery and delivery careers.',
+    ].join('\n\n'),
+    extra: [
+      '        <h2>Popular job searches</h2>',
+      '        <ul>',
+      '          <li><a href="/pm-jobs?specializations=implementation-manager">Implementation Manager Jobs</a></li>',
+      '          <li><a href="/pm-jobs?specializations=implementation-consultant">Implementation Consultant Jobs</a></li>',
+      '          <li><a href="/pm-jobs?specializations=project-manager">Project Manager Jobs</a></li>',
+      '          <li><a href="/pm-jobs?specializations=program-manager">Program Manager Jobs</a></li>',
+      '          <li><a href="/pm-jobs?industries=fintech&amp;specializations=project-manager,program-manager,implementation-manager">Fintech Project Manager Jobs</a></li>',
+      '          <li><a href="/pm-jobs?industries=hcm-hr-tech&amp;specializations=implementation-manager,implementation-consultant,hcm-implementation-consultant">HCM Implementation Jobs</a></li>',
+      '          <li><a href="/pm-jobs?specializations=implementation-manager&amp;workplace_types=remote">Remote Implementation Manager Jobs</a></li>',
+      '          <li><a href="/pm-jobs?countries=CA">Project Manager Jobs in Canada</a></li>',
+      '        </ul>',
+    ].join('\n'),
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -136,11 +163,13 @@ const NAV_LIST = extractNavList(baseHtml);
 // M1: rebuild the <noscript> block per route with the page's real H1.
 // (The JS app replaces this entire block on hydration, so it is invisible
 // to sighted users; it is what no-JS crawlers and scrapers see.)
+// `intro` may contain several paragraphs separated by a blank line; each
+// becomes its own <p>.
 const buildNoscript = ({ h1, intro, extra }) => `
     <noscript>
       <div style="font-family:sans-serif;max-width:800px;margin:40px auto;padding:20px">
         <h1>${escapeHtml(h1)}</h1>
-        ${intro ? `<p>${escapeHtml(intro)}</p>` : ''}
+        ${intro ? intro.split(/\n\s*\n/).map((p) => `<p>${escapeHtml(p.trim())}</p>`).join('\n        ') : ''}
         ${extra || ''}
         <h2>Site navigation</h2>
         <ul>${NAV_LIST}</ul>
@@ -415,11 +444,14 @@ const buildStaticPageHtml = (page) => {
   html = stripOgImageDims(html);
 
   // M1 (+ H5 for /blog): real H1 and, for /blog, the full article index.
+  // A page may carry a longer `intro` (editorial text for the raw HTML,
+  // distinct from the meta description) and a raw-HTML `extra` block
+  // (e.g. /pm-jobs links its curated views so no-JS crawlers can find them).
   try {
     const noscript = buildNoscript({
       h1: page.h1,
-      intro: page.description,
-      extra: page.articleList ? buildArticleList(posts) : '',
+      intro: page.intro || page.description,
+      extra: page.extra || (page.articleList ? buildArticleList(posts) : ''),
     });
     html = replaceNoscript(html, noscript);
   } catch (err) {
@@ -461,6 +493,7 @@ for (const post of posts) {
 }
 
 console.log(`Prerendered ${generated} blog article(s).`);
+
 
 
 

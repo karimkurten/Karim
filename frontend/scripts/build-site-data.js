@@ -56,6 +56,11 @@ const STATIC_PAGES = [
   { loc: '/pm-jobs?specializations=program-manager', priority: '0.8', changefreq: 'daily' },
   { loc: '/pm-jobs?countries=CA', priority: '0.8', changefreq: 'daily' },
   { loc: '/pm-jobs?specializations=implementation-manager&workplace_types=remote', priority: '0.8', changefreq: 'daily' },
+  // Added 2026-12-18 (SEO program): the two remaining curated views from
+  // CURATED_VIEWS in src/pages/PmJobs.jsx, so every curated view the board
+  // itself links to is also in the sitemap.
+  { loc: '/pm-jobs?industries=fintech&specializations=project-manager,program-manager,implementation-manager', priority: '0.8', changefreq: 'daily' },
+  { loc: '/pm-jobs?industries=hcm-hr-tech&specializations=implementation-manager,implementation-consultant,hcm-implementation-consultant', priority: '0.8', changefreq: 'daily' },
 ];
 
 function escXml(value) {
@@ -245,4 +250,5 @@ function main() {
 main();
 
 // 2026-10-13: nudge commit to trigger a fresh Vercel build of the full SEO batch.
+
 
