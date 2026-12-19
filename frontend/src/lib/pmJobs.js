@@ -36,14 +36,23 @@ async function boardFetch(path, options = {}) {
     err.code = 'NOT_CONFIGURED';
     throw err;
   }
-  const res = await fetch(`${FUNCTIONS_BASE}${path}`, {
+  const doFetch = (extra) => fetch(`${FUNCTIONS_BASE}${path}`, {
     ...options,
+    ...extra,
     headers: {
       apikey: SUPABASE_ANON_KEY,
       Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
       ...(options.headers || {}),
     },
   });
+  let res = await doFetch();
+  if (res.status === 304) {
+    // A 304 that reaches JS carries no body (normally the browser's HTTP
+    // cache answers a revalidation itself and fetch resolves with the
+    // cached 200). Never treat it as data: re-issue the request once
+    // bypassing the cache so the board always gets a real response body.
+    res = await doFetch({ cache: 'reload' });
+  }
   if (res.status === 304) return { notModified: true };
   if (!res.ok) {
     let message = `Request failed (${res.status})`;
@@ -284,3 +293,4 @@ export const ADAPTER_LABELS = {
   smartrecruiters: 'SmartRecruiters', workable: 'Workable',
   recruitee: 'Recruitee', workday_cxs: 'Workday',
 };
+

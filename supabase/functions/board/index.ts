@@ -35,6 +35,18 @@ const ARRAY_PARAMS: Record<string, string> = {
   languages: "languages",
 };
 
+// Response-shape version for the search endpoint. The ETag below is
+// keyed to the board DATA version, which only moves when job data
+// changes — so a pure shape change (e.g. migration adding
+// description_snippet to the search_jobs output) previously produced
+// the IDENTICAL ETag, and browsers holding the old body were told
+// 304 Not Modified and kept rendering the stale shape. Bump this
+// constant whenever the /search response shape changes; every ETag
+// issued before the bump then misses and clients get a fresh 200.
+//   1 = pre-description_snippet shape
+//   2 = description_snippet included in search results
+const API_SHAPE_VERSION = 2;
+
 function fnvHash(s: string): string {
   let h = 0x811c9dc5;
   for (let i = 0; i < s.length; i++) {
@@ -121,7 +133,7 @@ Deno.serve(async (req: Request) => {
       const params = buildSearchParams(url);
       const { data, error } = await db.rpc("search_jobs", { p: params });
       if (error) return jsonResponse(req, { error: error.message }, 500);
-      const etag = `W/"v${data.version}-${data.total}-${data.page}-${fnvHash(url.search)}"`;
+      const etag = `W/"s${API_SHAPE_VERSION}-v${data.version}-${data.total}-${data.page}-${fnvHash(url.search)}"`;
       if (req.headers.get("if-none-match") === etag) {
         return new Response(null, {
           status: 304,
@@ -214,3 +226,4 @@ Deno.serve(async (req: Request) => {
     return jsonResponse(req, { error: message }, 500);
   }
 });
+
