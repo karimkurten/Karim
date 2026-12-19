@@ -2681,7 +2681,7 @@
       },
       {
         "type": "p",
-        "text": "This week, run the sorting exercise on your requirements list, name each country's rule owner, list your cross-border employee populations, and draft the data-border decisions before design workshops begin."
+        "text": "This week, run the sorting exercise on your requirements list, name each country's rule owner, list your cross-border employee populations, and draft the data-border decisions before design workshops begin. Cross-border delivery experience is also what employers are hiring for on both sides of the border — the board's [PM and implementation jobs in Canada](/pm-jobs?countries=CA) are a live snapshot of that demand."
       },
       {
         "type": "quiz",
@@ -4158,7 +4158,7 @@
       },
       {
         "type": "p",
-        "text": "Start with the census: write the jurisdiction map, pay calendars, and population inventory, each with an owner. Design pay codes on paper, balance a trial conversion, schedule the first parallel on real inputs, and set cutover backwards from a pay period boundary. The payroll cluster goes deeper on each discipline this guide sequences: [Payroll Data Validation: A Pre-Go-Live Framework](/blog/payroll-data-validation-framework) for proving converted data before go-live, [Payroll Compliance Across Jurisdictions](/blog/multi-jurisdiction-payroll-compliance) for running several rule sets inside one payroll, and [Payroll Bank File Integrations](/blog/payroll-bank-file-integrations) for the file that actually moves the money, and [Year-End Payroll Cutover](/blog/year-end-payroll-cutover) for making the change at the turn of the tax year."
+        "text": "Start with the census: write the jurisdiction map, pay calendars, and population inventory, each with an owner. Design pay codes on paper, balance a trial conversion, schedule the first parallel on real inputs, and set cutover backwards from a pay period boundary. The payroll cluster goes deeper on each discipline this guide sequences: [Payroll Data Validation: A Pre-Go-Live Framework](/blog/payroll-data-validation-framework) for proving converted data before go-live, [Payroll Compliance Across Jurisdictions](/blog/multi-jurisdiction-payroll-compliance) for running several rule sets inside one payroll, and [Payroll Bank File Integrations](/blog/payroll-bank-file-integrations) for the file that actually moves the money, and [Year-End Payroll Cutover](/blog/year-end-payroll-cutover) for making the change at the turn of the tax year. And if this is the work you want to be hired for, the [implementation consultant jobs](/pm-jobs?specializations=implementation-consultant) on this site's job board come straight from employer career sites."
       },
       {
         "type": "quiz",
@@ -20889,7 +20889,7 @@
       },
       {
         "type": "p",
-        "text": "What the four routes share. Nobody entered by collecting credentials in the abstract and waiting. Every route starts with a conversion — existing capital exchanged for a beachhead — followed by one full delivery cycle, followed by deliberate sequencing. If your plan does not name its conversion, it is a wish, not a route."
+        "text": "What the four routes share. Nobody entered by collecting credentials in the abstract and waiting. Every route starts with a conversion — existing capital exchanged for a beachhead — followed by one full delivery cycle, followed by deliberate sequencing. If your plan does not name its conversion, it is a wish, not a route. If you want to watch the market while you build, the [live HCM implementation jobs](/pm-jobs?industries=hcm-hr-tech&specializations=implementation-manager,implementation-consultant,hcm-implementation-consultant) on this site's job board are pulled straight from employer career sites."
       },
       {
         "type": "h2",
@@ -24876,7 +24876,7 @@
         "type": "ul",
         "items": [
           "The task-absorption trend continues, and the 2030 horizon is approaching. Gartner's 2019 framing — 80% of PM task-work absorbed by 2030, PMs shifting to manage AI as stakeholders — remains the structural prediction to plan against, with four years left on the clock. The absorption is visibly furthest along in reporting, summarization, and tracking — the mechanical work.",
-          "The labor market keeps demanding more project professionals, not fewer. PMI's Talent Gap (2021) projected 25 million new project professionals needed by 2030; the BLS 2025–35 outlook projects 7% growth for US project management specialists with ~76,500 openings per year. AI is arriving into a talent shortage — plan for augmentation under staffing pressure, not automation amid surplus.",
+          "The labor market keeps demanding more project professionals, not fewer. PMI's Talent Gap (2021) projected 25 million new project professionals needed by 2030; the BLS 2025–35 outlook projects 7% growth for US project management specialists with ~76,500 openings per year. AI is arriving into a talent shortage — plan for augmentation under staffing pressure, not automation amid surplus. You can see that demand directly in the [project and implementation roles](/pm-jobs) employers are posting right now on this site's job board.",
           "Skills churn accelerates. The WEF Future of Jobs Report 2025 (January 2025) projects 39% of workers' core skills changing by 2030, with 59 of 100 workers needing training — the training mandate in Part 7 is a structural trend, not a one-time program.",
           "Regulation phases in on a known schedule. The EU AI Act's high-risk obligations for employment and worker-management AI arrive December 2, 2027 (deferred by the 2026 omnibus); GPAI obligations have applied since August 2, 2025; US state laws continue to accumulate (Illinois HB 3773 effective January 1, 2026; California's FEHA ADS rules effective October 1, 2025). The direction is more oversight, more documentation, more human accountability — build governance that gets stronger over time, not governance that barely passes today.",
           "The measurement gap is the opportunity. With 41% of organizations unable to define or measure GenAI impacts (Deloitte, August 2024) and only 28% of I&O AI use cases fully meeting ROI expectations (Gartner, April 2026), the PMOs that master baseline-measure-report discipline will have a genuine competitive advantage — in credibility with executives, if nothing else.",
@@ -29957,7 +29957,8 @@
           "Run the backfill planning steps with the client's operational leadership before kickoff.",
           "Price the plan into the timeline with the timeline estimation guide, then lock it into the project plan.",
           "Define hypercare staffing and exit criteria alongside your go-live checklist — before the project starts, not the week it ends.",
-          "Staffing models like this one depend on people building the right skills on both sides of the plan — [How to Build a Career in HCM and Implementation Consulting](/blog/building-a-career-in-hcm-implementation-consulting) maps those roles and career paths."
+          "Staffing models like this one depend on people building the right skills on both sides of the plan — [How to Build a Career in HCM and Implementation Consulting](/blog/building-a-career-in-hcm-implementation-consulting) maps those roles and career paths.",
+          "Pressure-test the model against the real market: the [implementation manager openings](/pm-jobs?specializations=implementation-manager) on the job board show which of these role families employers are actually hiring for."
         ]
       },
       {
@@ -32156,7 +32157,8 @@
           "[HCM Implementation Methodology: How Consulting Teams Structure Delivery](/blog/hcm-implementation-methodology)",
           "[Building the Implementation Project Plan: From Scope to Scheduled Delivery](/blog/building-implementation-project-plan)",
           "[30-Point HCM Go-Live Checklist](/blog/hcm-go-live-checklist)",
-          "[What Is UAT in an HCM Implementation?](/blog/what-is-uat-hcm-implementation)"
+          "[What Is UAT in an HCM Implementation?](/blog/what-is-uat-hcm-implementation)",
+          "[PM & Implementation Job Board](/pm-jobs) — live project, program and implementation roles, collected from employer career sites"
         ]
       },
       {
@@ -32427,7 +32429,8 @@
           "Map dependencies honestly, find the critical path, and protect it.",
           "Load named resources against real calendars and anchor to the payroll cycle — see the go-live checklist for cutover detail.",
           "Baseline with steering approval, link risks to your risk register, and review the full journey.[[2]]",
-          "If you want to build a career on delivery work like this, read [How to Build a Career in HCM and Implementation Consulting](/blog/building-a-career-in-hcm-implementation-consulting) — the roles, skills, and certifications behind a durable implementation career."
+          "If you want to build a career on delivery work like this, read [How to Build a Career in HCM and Implementation Consulting](/blog/building-a-career-in-hcm-implementation-consulting) — the roles, skills, and certifications behind a durable implementation career.",
+          "Ready to own a plan like this end to end? [Current program manager openings](/pm-jobs?specializations=program-manager) are listed on the job board, straight from employer career sites."
         ]
       },
       {
@@ -32731,7 +32734,8 @@
           "Assign the model per workstream — which workstreams need gates, which need iteration, and who decides.",
           "Write the RACI in Initiate — project manager, solution architect, workstream leads — and enforce it from week one.",
           "Define entry and exit criteria as checkable statements — and protect the Validate gate above all others.",
-          "Set the governance cadence now — and link open risks to your risk register."
+          "Set the governance cadence now — and link open risks to your risk register.",
+          "Curious who is hiring delivery teams that work this way? The [PM & implementation job board](/pm-jobs) collects those roles from employer career sites, searchable in English and French."
         ]
       },
       {
@@ -36320,7 +36324,8 @@
           "Scope control is procedural: baseline in writing, change control for everything after, make trade-offs visible.",
           "Treat each jurisdiction as a first-class configuration variant in cross-border rollouts.",
           "Never cut testing to protect the date — the phases teams cut under pressure are the ones that protect payday.",
-          "Hypercare and transition determine whether the implementation sticks; plan them like cutover."
+          "Hypercare and transition determine whether the implementation sticks; plan them like cutover.",
+          "Delivery skill is a career, not just a project phase: the roles described in this guide are the ones employers are hiring for on the [PM & implementation job board](/pm-jobs)."
         ]
       },
       {
@@ -36801,7 +36806,7 @@
       },
       {
         "type": "p",
-        "text": "Becoming a successful project manager is a journey of continuous improvement. By clarifying objectives, communicating effectively, managing time and risks, fostering team collaboration, leveraging data, and staying adaptable, you can master the role. With 70% of organizations prioritizing project management skills in 2025 (PMI), your ability to lead with confidence will set you apart. Start small, learn from each project, and watch your success rate soar."
+        "text": "Becoming a successful project manager is a journey of continuous improvement. By clarifying objectives, communicating effectively, managing time and risks, fostering team collaboration, leveraging data, and staying adaptable, you can master the role. With 70% of organizations prioritizing project management skills in 2025 (PMI), your ability to lead with confidence will set you apart. Start small, learn from each project, and watch your success rate soar. And when you are ready to look for that next role, the [project manager jobs](/pm-jobs?specializations=project-manager) on this site's job board are collected directly from employer career sites."
       },
       {
         "type": "refs",
