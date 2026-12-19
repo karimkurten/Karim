@@ -3,6 +3,14 @@
   background-color: #F0F4F8;
   color: #1A202C;
   overflow-x: hidden;
+  /* `overflow-x: hidden` makes .App a scroll container (the other axis
+     computes to `auto`), which silently disables position: sticky for
+     EVERY descendant — e.g. the /pm-jobs results toolbar and filter
+     sidebar never stuck. `clip` prevents horizontal overflow the same
+     way visually without creating a scroll container, so sticky works.
+     Browsers without overflow:clip support ignore the line below and
+     keep the `hidden` fallback above. */
+  overflow-x: clip;
   /* Disable text selection */
   -webkit-user-select: none;
   -moz-user-select: none;
@@ -141,3 +149,4 @@ html {
   background-color: rgba(43, 108, 176, 0.2);
   color: #1A202C;
 }
+
