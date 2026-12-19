@@ -292,5 +292,6 @@ export const ADAPTER_LABELS = {
   greenhouse: 'Greenhouse', lever: 'Lever', ashby: 'Ashby',
   smartrecruiters: 'SmartRecruiters', workable: 'Workable',
   recruitee: 'Recruitee', workday_cxs: 'Workday',
+  remoteok: 'RemoteOK', jobicy: 'Jobicy', himalayas: 'Himalayas',
 };
 
