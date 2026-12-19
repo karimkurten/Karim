@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
-  AlertTriangle, Briefcase, Check, ChevronLeft, ChevronRight, Copy,
+  AlertTriangle, ArrowUp, Briefcase, Check, Copy,
   Moon, Search, SlidersHorizontal, Sun, X,
 } from 'lucide-react';
 import Header from '../components/Header';
@@ -58,7 +58,9 @@ const boardSchema = {
   ],
 };
 
-const PAGE_SIZE = 20;
+// The site header is fixed and 80px tall (h-20 in Header.jsx); sticky
+// elements and scroll targets on this page offset by exactly that.
+const HEADER_OFFSET = 80;
 
 function SkeletonCard() {
   return (
@@ -71,32 +73,104 @@ function SkeletonCard() {
   );
 }
 
+/** Append `incoming` to `existing`, dropping jobs already present (the
+ *  underlying result set can shift between page fetches as new jobs are
+ *  ingested; a card must never appear twice). */
+function mergeJobs(existing, incoming) {
+  const seen = new Set(existing.map((j) => j.public_id));
+  const out = [...existing];
+  for (const job of incoming || []) {
+    if (!seen.has(job.public_id)) {
+      seen.add(job.public_id);
+      out.push(job);
+    }
+  }
+  return out;
+}
+
 export default function PmJobs() {
   const [searchParams, setSearchParams] = useSearchParams();
   const filters = useMemo(() => filtersFromSearchParams(searchParams), [searchParams]);
   const filtersKey = useMemo(() => filtersToSearchParams(filters).toString(), [filters]);
+  // Everything except the page: when this changes the result set is a new
+  // search (reset + refetch from page 1); a page-only change means "load
+  // more of the same search" (append).
+  const queryKey = useMemo(
+    () => filtersToSearchParams({ ...filters, page: 1 }).toString(),
+    [filters],
+  );
 
   const [taxonomy, setTaxonomy] = useState(null);
-  const [data, setData] = useState(null);
+  const [jobsAccum, setJobsAccum] = useState([]);
+  const [totalCount, setTotalCount] = useState(0);
+  const [facets, setFacets] = useState(null);
   const [loading, setLoading] = useState(isBoardConfigured);
+  const [appending, setAppending] = useState(false);
   const [error, setError] = useState(null);
+  const [loadMoreError, setLoadMoreError] = useState(null);
   const [retryNonce, setRetryNonce] = useState(0);
+  const [loadMoreNonce, setLoadMoreNonce] = useState(0);
   const [savedIds, setSavedIds] = useState(() => getSavedJobIds());
   const [savedJobs, setSavedJobs] = useState(null);
   const [recentJobs, setRecentJobs] = useState([]);
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [baselineVersion, setBaselineVersion] = useState(null);
   const [updateAvailable, setUpdateAvailable] = useState(false);
   const [lastUpdated, setLastUpdated] = useState(null);
   const [copied, setCopied] = useState(false);
   const [dark, setDark] = useState(false);
   const [queryInput, setQueryInput] = useState(filters.q);
+  const [showBackTop, setShowBackTop] = useState(false);
   const searchInputRef = useRef(null);
-  const drawerRef = useRef(null);
+  const toolbarSearchRef = useRef(null);
+  const resultsTopRef = useRef(null);
+  const sentinelRef = useRef(null);
+
+  // Mirrors for use inside async fetches / observers without re-subscribing.
+  const filtersRef = useRef(filters);
+  filtersRef.current = filters;
+  const pagesLoadedRef = useRef(0);
+  const jobsAccumRef = useRef([]);
+  const runRef = useRef(0);
+  const appendInFlightRef = useRef(false);
+  const lastQueryKeyRef = useRef(null);
+  const lastRetryNonceRef = useRef(0);
+  const firstRunRef = useRef(true);
+  const uiRef = useRef({ loading: false, appending: false, loadMoreError: null, hasMore: false });
+  uiRef.current = {
+    loading,
+    appending,
+    loadMoreError,
+    hasMore: !filters.saved_only && totalCount > 0 && jobsAccum.length < totalCount,
+  };
+
+  const applyAccum = useCallback((list, pages) => {
+    jobsAccumRef.current = list;
+    pagesLoadedRef.current = pages;
+    setJobsAccum(list);
+  }, []);
 
   const updateFilters = useCallback((next, replace = false) => {
     setSearchParams(filtersToSearchParams(next), { replace });
   }, [setSearchParams]);
+
+  // Smooth-scroll so the sticky results toolbar sits exactly under the
+  // fixed site header — no jump to the page top, no hero in between.
+  const scrollToResults = useCallback(() => {
+    const el = resultsTopRef.current;
+    if (!el) return;
+    const y = el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  }, []);
+
+  const loadMore = useCallback(() => {
+    const f = filtersRef.current;
+    if (f.saved_only || !uiRef.current.hasMore) return;
+    if (uiRef.current.loading || uiRef.current.appending) return;
+    updateFilters({ ...f, page: pagesLoadedRef.current + 1 }, true);
+  }, [updateFilters]);
+  const loadMoreRef = useRef(loadMore);
+  loadMoreRef.current = loadMore;
 
   // ---- theme (board-scoped; the site's .dark tokens already exist) ----
   useEffect(() => {
@@ -126,33 +200,131 @@ export default function PmJobs() {
     return () => ctrl.abort();
   }, []);
 
-  // ---- main search ----
+  // ---- search: reset on any non-page filter change; append on page change ----
   useEffect(() => {
     if (!isBoardConfigured || filters.saved_only) return undefined;
     const ctrl = new AbortController();
-    setLoading(true);
-    searchJobs(filters, ctrl.signal)
-      .then((res) => {
-        if (res && res.notModified) return;
-        setData(res);
-        setError(null);
-        setLoading(false);
-        setBaselineVersion(res.version);
-        setUpdateAvailable(false);
-        postBoardEvent({
-          event_type: 'search',
-          query_text: filters.q || null,
-          filters: { ...filters, saved_only: undefined },
-        });
-      })
-      .catch((err) => {
-        if (err.name === 'AbortError') return;
-        setError(err);
-        setLoading(false);
-      });
-    return () => ctrl.abort();
+    // A retry/refresh (retryNonce bump) is a reset too, even when the
+    // query itself has not changed.
+    const isReset = lastQueryKeyRef.current !== queryKey
+      || lastRetryNonceRef.current !== retryNonce;
+
+    if (isReset) {
+      lastQueryKeyRef.current = queryKey;
+      lastRetryNonceRef.current = retryNonce;
+      const run = ++runRef.current;
+      setLoading(true);
+      setError(null);
+      setLoadMoreError(null);
+      applyAccum([], 0);
+      // A committed search/filter/sort change brings the results back
+      // into view (the very first load of the page does not scroll).
+      if (firstRunRef.current) {
+        firstRunRef.current = false;
+      } else {
+        scrollToResults();
+      }
+      (async () => {
+        let collected = [];
+        let lastRes = null;
+        let fetchedPage = 0;
+        try {
+          // A shared link can carry ?page=N: load pages 1..N so the
+          // visitor sees everything the link promised, appended.
+          const target = Math.max(1, filtersRef.current.page);
+          for (let p = 1; p <= target; p += 1) {
+            // eslint-disable-next-line no-await-in-loop
+            const res = await searchJobs({ ...filtersRef.current, page: p }, ctrl.signal);
+            if (runRef.current !== run) return;
+            if (res && res.notModified) break;
+            lastRes = res;
+            fetchedPage = p;
+            collected = mergeJobs(collected, res.jobs);
+            if (collected.length >= res.total) break;
+          }
+          if (runRef.current !== run || !lastRes) { setLoading(false); return; }
+          applyAccum(collected, fetchedPage);
+          setTotalCount(lastRes.total);
+          setFacets(lastRes.facets);
+          setBaselineVersion(lastRes.version);
+          setUpdateAvailable(false);
+          setLoading(false);
+          postBoardEvent({
+            event_type: 'search',
+            query_text: filtersRef.current.q || null,
+            filters: { ...filtersRef.current, saved_only: undefined },
+          });
+        } catch (err) {
+          if (err.name === 'AbortError' || runRef.current !== run) return;
+          if (lastRes) {
+            // A deep-link pre-load failed partway: keep the pages that
+            // arrived, rewind the URL to the depth actually loaded, and
+            // let the visitor continue with Load more.
+            applyAccum(collected, fetchedPage);
+            setTotalCount(lastRes.total);
+            setFacets(lastRes.facets);
+            updateFilters({ ...filtersRef.current, page: Math.max(1, fetchedPage) }, true);
+            setLoadMoreError(err);
+          } else {
+            setError(err);
+          }
+          setLoading(false);
+        }
+      })();
+      return () => ctrl.abort();
+    }
+
+    // Page-only change: append the missing pages to the current results.
+    if (filters.page > pagesLoadedRef.current && pagesLoadedRef.current >= 1 && !appendInFlightRef.current) {
+      appendInFlightRef.current = true;
+      setAppending(true);
+      setLoadMoreError(null);
+      (async () => {
+        try {
+          let collected = jobsAccumRef.current;
+          let fetchedPage = pagesLoadedRef.current;
+          for (let p = pagesLoadedRef.current + 1; p <= filtersRef.current.page; p += 1) {
+            // eslint-disable-next-line no-await-in-loop
+            const res = await searchJobs({ ...filtersRef.current, page: p }, ctrl.signal);
+            if (res && res.notModified) break;
+            fetchedPage = p;
+            collected = mergeJobs(collected, res.jobs);
+            setTotalCount(res.total);
+            setFacets(res.facets);
+            if (collected.length >= res.total) break;
+          }
+          applyAccum(collected, fetchedPage);
+        } catch (err) {
+          if (err.name !== 'AbortError') setLoadMoreError(err);
+        } finally {
+          appendInFlightRef.current = false;
+          setAppending(false);
+          // If the sentinel is still near the viewport (short list, tall
+          // screen), keep filling without waiting for a scroll.
+          window.requestAnimationFrame(() => {
+            const el = sentinelRef.current;
+            if (el && el.getBoundingClientRect().top < window.innerHeight + 800) {
+              loadMoreRef.current();
+            }
+          });
+        }
+      })();
+      return () => ctrl.abort();
+    }
+    return undefined;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filtersKey, retryNonce]);
+  }, [filtersKey, retryNonce, loadMoreNonce]);
+
+  // ---- infinite-scroll sentinel ----
+  useEffect(() => {
+    const el = sentinelRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const obs = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) loadMoreRef.current();
+    }, { rootMargin: '800px 0px' });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [loading, error]);
 
   // ---- saved view (summaries fetched per saved id) ----
   useEffect(() => {
@@ -202,22 +374,32 @@ export default function PmJobs() {
     return () => { cancelled = true; window.clearInterval(id); };
   }, []);
 
-  // ---- keyboard: "/" focuses search, Escape closes the drawer ----
+  // ---- back-to-top visibility ----
+  useEffect(() => {
+    const onScroll = () => setShowBackTop(window.scrollY > 900);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // ---- keyboard: "/" focuses search, Escape closes the mobile filters ----
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === 'Escape') setDrawerOpen(false);
+      if (e.key === 'Escape') setMobileFiltersOpen(false);
       if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) {
         e.preventDefault();
-        searchInputRef.current?.focus();
+        // Focus whichever search box is on screen: the sticky toolbar's
+        // once the visitor has scrolled past the hero.
+        if (window.scrollY > 300 && toolbarSearchRef.current) {
+          toolbarSearchRef.current.focus();
+        } else {
+          searchInputRef.current?.focus();
+        }
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
-
-  useEffect(() => {
-    if (drawerOpen) drawerRef.current?.querySelector('button, input, select')?.focus();
-  }, [drawerOpen]);
 
   // ---- debounced keyword input -> URL ----
   useEffect(() => { setQueryInput(filters.q); }, [filters.q]);
@@ -296,14 +478,14 @@ export default function PmJobs() {
   const canonicalPath = curatedMatch ? `/pm-jobs?${curatedMatch.query}` : '/pm-jobs';
   const pageTitle = curatedMatch ? curatedMatch.label : 'PM & Implementation Jobs';
 
-  const totalPages = data ? Math.max(1, Math.ceil(data.total / PAGE_SIZE)) : 1;
-  const jobs = filters.saved_only ? (savedJobs || []) : (data ? data.jobs : []);
-  const total = filters.saved_only ? jobs.length : (data ? data.total : 0);
+  const jobs = filters.saved_only ? (savedJobs || []) : jobsAccum;
+  const total = filters.saved_only ? jobs.length : totalCount;
+  const hasMore = !filters.saved_only && totalCount > 0 && jobsAccum.length < totalCount;
 
   const filterPanel = (
     <FilterPanel
       filters={filters}
-      facets={data ? data.facets : null}
+      facets={facets}
       taxonomy={taxonomy}
       onChange={(next) => updateFilters(next)}
     />
@@ -319,13 +501,13 @@ export default function PmJobs() {
       />
       <Header />
       <main id="main-content" className="bg-white dark:bg-slate-950 min-h-screen">
-        {/* Hero */}
-        <section style={{ backgroundColor: PM_JOBS_THEME.navy }} className="text-white px-6 py-14">
+        {/* Hero — compact: the board starts as high on the page as possible */}
+        <section style={{ backgroundColor: PM_JOBS_THEME.navy }} className="text-white px-6 pt-24 pb-7 md:pt-28 md:pb-9">
           <div className="max-w-6xl mx-auto">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h1 className="font-serif text-3xl md:text-4xl">Project Management &amp; Implementation Jobs</h1>
-                <p className="mt-3 max-w-2xl text-slate-300">
+                <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-slate-300">
                   One board for project, program, implementation and delivery roles — across fintech,
                   payments, HCM, SaaS and every other industry. Aggregated directly from employer
                   career sites; apply always takes you to the original posting.
@@ -342,7 +524,7 @@ export default function PmJobs() {
               </button>
             </div>
             <form
-              className="mt-6"
+              className="mt-4"
               role="search"
               onSubmit={(e) => { e.preventDefault(); updateFilters({ ...filters, q: queryInput, page: 1 }); }}
             >
@@ -362,7 +544,7 @@ export default function PmJobs() {
                 />
               </div>
             </form>
-            <nav aria-label="Popular job views" className="mt-5 flex flex-wrap gap-2">
+            <nav aria-label="Popular job views" className="mt-3.5 flex flex-wrap gap-2">
               {CURATED_VIEWS.map((view) => (
                 <Link
                   key={view.label}
@@ -374,14 +556,14 @@ export default function PmJobs() {
               ))}
             </nav>
             {lastUpdated && (
-              <p className="mt-4 text-xs text-slate-400">
+              <p className="mt-3 text-xs text-slate-400">
                 Board data last updated {new Date(lastUpdated).toLocaleString('en-CA', { hour: '2-digit', minute: '2-digit', month: 'short', day: 'numeric' })} — sources are polled every few minutes.
               </p>
             )}
           </div>
         </section>
 
-        <div className="max-w-6xl mx-auto px-6 py-8">
+        <div className="max-w-6xl mx-auto px-6 pt-5 pb-10">
           {!isBoardConfigured ? (
             <div className="rounded-xl border p-8 text-center" style={{ borderColor: PM_JOBS_THEME.border }} role="status">
               <Briefcase size={28} aria-hidden="true" className="mx-auto text-slate-400" />
@@ -392,74 +574,129 @@ export default function PmJobs() {
             </div>
           ) : (
             <div className="lg:grid lg:grid-cols-[260px_1fr] lg:gap-8">
-              {/* Desktop filters */}
+              {/* Desktop filters — sticky, with their own scroll when tall */}
               <aside className="hidden lg:block" aria-label="Job filters">
-                <div className="rounded-xl border p-5 sticky top-24" style={{ borderColor: PM_JOBS_THEME.border }}>
+                <div
+                  className="rounded-xl border p-5 sticky top-24 max-h-[calc(100vh-7.5rem)] overflow-y-auto overscroll-contain [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300 dark:[&::-webkit-scrollbar-thumb]:bg-slate-600"
+                  style={{ borderColor: PM_JOBS_THEME.border }}
+                >
                   {filterPanel}
                 </div>
               </aside>
 
               <section aria-label="Job results">
-                {/* Toolbar */}
-                <div className="flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setDrawerOpen(true)}
-                    className="lg:hidden inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium focus-visible:outline-2"
-                    style={{ borderColor: PM_JOBS_THEME.border, color: PM_JOBS_THEME.heading }}
-                    aria-haspopup="dialog"
-                  >
-                    <SlidersHorizontal size={16} aria-hidden="true" /> Filters
-                    {activePills.length > 0 && (
-                      <span className="rounded-full px-1.5 text-xs font-bold" style={{ backgroundColor: PM_JOBS_THEME.teal, color: PM_JOBS_THEME.navy }}>
-                        {activePills.length}
-                      </span>
-                    )}
-                  </button>
-                  <p className="text-sm" style={{ color: PM_JOBS_THEME.body }} aria-live="polite">
-                    {filters.saved_only
-                      ? `${total} saved job${total === 1 ? '' : 's'}`
-                      : loading ? 'Searching…' : `${total} job${total === 1 ? '' : 's'} found`}
-                  </p>
-                  <div className="ml-auto flex items-center gap-2">
+                {/* Sticky results toolbar */}
+                <div
+                  ref={resultsTopRef}
+                  className="sticky top-20 z-30 border-b bg-white/95 dark:bg-slate-950/95 backdrop-blur py-3"
+                  style={{ borderColor: PM_JOBS_THEME.border }}
+                >
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                     <button
                       type="button"
-                      onClick={() => updateFilters({ ...filters, saved_only: !filters.saved_only, page: 1 })}
-                      aria-pressed={filters.saved_only}
-                      className="rounded-lg border px-3 py-2 text-sm font-medium focus-visible:outline-2"
-                      style={filters.saved_only
-                        ? { backgroundColor: PM_JOBS_THEME.teal, color: PM_JOBS_THEME.navy, borderColor: PM_JOBS_THEME.teal }
-                        : { borderColor: PM_JOBS_THEME.border, color: PM_JOBS_THEME.heading }}
-                    >
-                      Saved jobs ({savedIds.length})
-                    </button>
-                    <label className="text-sm" style={{ color: PM_JOBS_THEME.body }}>
-                      <span className="sr-only">Sort results</span>
-                      <select
-                        value={filters.sort}
-                        onChange={(e) => updateFilters({ ...filters, sort: e.target.value, page: 1 })}
-                        className="rounded-lg border px-2 py-2 text-sm bg-white dark:bg-slate-900 focus-visible:outline-2"
-                        style={{ borderColor: PM_JOBS_THEME.border }}
-                      >
-                        <option value="">{filters.q ? 'Relevance' : 'Newest posted'}</option>
-                        <option value="newest_posted">Newest posted</option>
-                        <option value="newest_discovered">Newly added</option>
-                        <option value="relevance">Relevance</option>
-                        <option value="salary_desc">Salary (high → low)</option>
-                        <option value="salary_asc">Salary (low → high)</option>
-                        <option value="company">Company A–Z</option>
-                      </select>
-                    </label>
-                    <button
-                      type="button"
-                      onClick={copyLink}
-                      className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm focus-visible:outline-2"
+                      onClick={() => setMobileFiltersOpen((open) => !open)}
+                      className="lg:hidden inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium focus-visible:outline-2"
                       style={{ borderColor: PM_JOBS_THEME.border, color: PM_JOBS_THEME.heading }}
+                      aria-expanded={mobileFiltersOpen}
+                      aria-controls="pmjobs-mobile-filters"
                     >
-                      {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
-                      {copied ? 'Copied' : 'Copy link'}
+                      <SlidersHorizontal size={16} aria-hidden="true" /> Filters
+                      {activePills.length > 0 && (
+                        <span className="rounded-full px-1.5 text-xs font-bold" style={{ backgroundColor: PM_JOBS_THEME.teal, color: PM_JOBS_THEME.navy }}>
+                          {activePills.length}
+                        </span>
+                      )}
                     </button>
+                    <div className="relative order-first basis-full sm:order-none sm:basis-auto sm:flex-1 sm:max-w-xs">
+                      <Search size={15} aria-hidden="true" className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                      <input
+                        ref={toolbarSearchRef}
+                        type="search"
+                        value={queryInput}
+                        onChange={(e) => setQueryInput(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            updateFilters({ ...filters, q: queryInput, page: 1 });
+                          }
+                        }}
+                        placeholder="Search jobs…"
+                        aria-label="Search jobs"
+                        className="w-full rounded-lg border py-2 pl-8 pr-3 text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2"
+                        style={{ borderColor: PM_JOBS_THEME.border, ['--tw-ring-color']: PM_JOBS_THEME.teal }}
+                        autoComplete="off"
+                      />
+                    </div>
+                    <p className="text-sm" style={{ color: PM_JOBS_THEME.body }} aria-live="polite">
+                      {filters.saved_only
+                        ? `${total} saved job${total === 1 ? '' : 's'}`
+                        : loading ? 'Searching…' : `${total} job${total === 1 ? '' : 's'} found`}
+                    </p>
+                    <div className="ml-auto flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => updateFilters({ ...filters, saved_only: !filters.saved_only, page: 1 })}
+                        aria-pressed={filters.saved_only}
+                        className="rounded-lg border px-3 py-2 text-sm font-medium focus-visible:outline-2"
+                        style={filters.saved_only
+                          ? { backgroundColor: PM_JOBS_THEME.teal, color: PM_JOBS_THEME.navy, borderColor: PM_JOBS_THEME.teal }
+                          : { borderColor: PM_JOBS_THEME.border, color: PM_JOBS_THEME.heading }}
+                      >
+                        Saved jobs ({savedIds.length})
+                      </button>
+                      <label className="text-sm" style={{ color: PM_JOBS_THEME.body }}>
+                        <span className="sr-only">Sort results</span>
+                        <select
+                          value={filters.sort}
+                          onChange={(e) => updateFilters({ ...filters, sort: e.target.value, page: 1 })}
+                          className="rounded-lg border px-2 py-2 text-sm bg-white dark:bg-slate-900 focus-visible:outline-2"
+                          style={{ borderColor: PM_JOBS_THEME.border }}
+                        >
+                          <option value="">{filters.q ? 'Relevance' : 'Newest posted'}</option>
+                          <option value="newest_posted">Newest posted</option>
+                          <option value="newest_discovered">Newly added</option>
+                          <option value="relevance">Relevance</option>
+                          <option value="salary_desc">Salary (high → low)</option>
+                          <option value="salary_asc">Salary (low → high)</option>
+                          <option value="company">Company A–Z</option>
+                        </select>
+                      </label>
+                      <button
+                        type="button"
+                        onClick={copyLink}
+                        className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm focus-visible:outline-2"
+                        style={{ borderColor: PM_JOBS_THEME.border, color: PM_JOBS_THEME.heading }}
+                      >
+                        {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+                        {copied ? 'Copied' : 'Copy link'}
+                      </button>
+                    </div>
                   </div>
+                  {/* Active filter pills */}
+                  {activePills.length > 0 && (
+                    <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                      {activePills.map((pill, i) => (
+                        <button
+                          key={`${pill.label}-${i}`}
+                          type="button"
+                          onClick={pill.clear}
+                          className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold focus-visible:outline-2"
+                          style={{ backgroundColor: PM_JOBS_THEME.teal, color: PM_JOBS_THEME.navy }}
+                          aria-label={`Remove filter ${pill.label}`}
+                        >
+                          {pill.label} <X size={12} aria-hidden="true" />
+                        </button>
+                      ))}
+                      <button
+                        type="button"
+                        onClick={() => updateFilters({ q: filters.q, sort: filters.sort })}
+                        className="text-xs font-medium underline"
+                        style={{ color: PM_JOBS_THEME.accent }}
+                      >
+                        Clear all filters
+                      </button>
+                    </div>
+                  )}
                 </div>
                 {filters.sort.startsWith('salary') && !filters.salary_currency && (
                   <p className="mt-2 text-xs" style={{ color: PM_JOBS_THEME.muted }}>
@@ -467,28 +704,17 @@ export default function PmJobs() {
                   </p>
                 )}
 
-                {/* Active filter pills */}
-                {activePills.length > 0 && (
-                  <div className="mt-3 flex flex-wrap items-center gap-2">
-                    {activePills.map((pill, i) => (
-                      <button
-                        key={`${pill.label}-${i}`}
-                        type="button"
-                        onClick={pill.clear}
-                        className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold focus-visible:outline-2"
-                        style={{ backgroundColor: PM_JOBS_THEME.teal, color: PM_JOBS_THEME.navy }}
-                        aria-label={`Remove filter ${pill.label}`}
-                      >
-                        {pill.label} <X size={12} aria-hidden="true" />
-                      </button>
-                    ))}
+                {/* Mobile filters — collapsible panel under the toolbar */}
+                {mobileFiltersOpen && (
+                  <div id="pmjobs-mobile-filters" className="lg:hidden mt-4 rounded-xl border p-5" style={{ borderColor: PM_JOBS_THEME.border }}>
+                    {filterPanel}
                     <button
                       type="button"
-                      onClick={() => updateFilters({ q: filters.q, sort: filters.sort })}
-                      className="text-xs font-medium underline"
-                      style={{ color: PM_JOBS_THEME.accent }}
+                      onClick={() => { setMobileFiltersOpen(false); scrollToResults(); }}
+                      className="mt-6 w-full rounded-lg py-2.5 text-sm font-semibold text-white"
+                      style={{ backgroundColor: PM_JOBS_THEME.accent }}
                     >
-                      Clear all filters
+                      Show results
                     </button>
                   </div>
                 )}
@@ -527,7 +753,7 @@ export default function PmJobs() {
                 )}
 
                 {/* States + results */}
-                <div className="mt-5 space-y-4">
+                <div className="mt-4 space-y-3">
                   {error && error.code !== 'NOT_CONFIGURED' && (
                     <div className="rounded-xl border border-red-200 bg-red-50 dark:bg-red-950 p-5" role="alert">
                       <p className="flex items-center gap-2 font-medium text-red-800 dark:text-red-200">
@@ -602,64 +828,75 @@ export default function PmJobs() {
                   ))}
                 </div>
 
-                {/* Pagination */}
-                {!filters.saved_only && !loading && totalPages > 1 && (
-                  <nav className="mt-6 flex items-center justify-center gap-3" aria-label="Results pages">
-                    <button
-                      type="button"
-                      disabled={filters.page <= 1}
-                      onClick={() => updateFilters({ ...filters, page: filters.page - 1 })}
-                      className="inline-flex items-center gap-1 rounded-lg border px-3 py-2 text-sm disabled:opacity-40 focus-visible:outline-2"
-                      style={{ borderColor: PM_JOBS_THEME.border, color: PM_JOBS_THEME.heading }}
-                    >
-                      <ChevronLeft size={14} aria-hidden="true" /> Previous
-                    </button>
-                    <span className="text-sm" style={{ color: PM_JOBS_THEME.body }}>
-                      Page {filters.page} of {totalPages}
-                    </span>
-                    <button
-                      type="button"
-                      disabled={filters.page >= totalPages}
-                      onClick={() => updateFilters({ ...filters, page: filters.page + 1 })}
-                      className="inline-flex items-center gap-1 rounded-lg border px-3 py-2 text-sm disabled:opacity-40 focus-visible:outline-2"
-                      style={{ borderColor: PM_JOBS_THEME.border, color: PM_JOBS_THEME.heading }}
-                    >
-                      Next <ChevronRight size={14} aria-hidden="true" />
-                    </button>
-                  </nav>
+                {/* Continuous browsing: sentinel + Load more + end state */}
+                {!filters.saved_only && (
+                  <div className="mt-6">
+                    <div ref={sentinelRef} aria-hidden="true" className="h-px w-full" />
+                    {!loading && !error && totalCount > 0 && hasMore && (
+                      <div className="flex flex-col items-center gap-2">
+                        {loadMoreError ? (
+                          <>
+                            <p className="text-sm" style={{ color: PM_JOBS_THEME.body }}>
+                              More jobs could not be loaded.
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() => setLoadMoreNonce((n) => n + 1)}
+                              className="rounded-lg border px-5 py-2.5 text-sm font-semibold focus-visible:outline-2"
+                              style={{ borderColor: PM_JOBS_THEME.border, color: PM_JOBS_THEME.heading }}
+                            >
+                              Retry loading more
+                            </button>
+                          </>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={loadMore}
+                            disabled={appending}
+                            className="rounded-lg px-5 py-2.5 text-sm font-semibold text-white transition-opacity disabled:opacity-60 focus-visible:outline-2"
+                            style={{ backgroundColor: PM_JOBS_THEME.accent, ['--tw-outline-color']: PM_JOBS_THEME.teal }}
+                          >
+                            {appending ? 'Loading more jobs…' : 'Load more jobs'}
+                          </button>
+                        )}
+                        <p className="text-xs" style={{ color: PM_JOBS_THEME.muted }} aria-live="polite">
+                          Showing {jobsAccum.length} of {totalCount} jobs
+                        </p>
+                      </div>
+                    )}
+                    {!loading && !error && totalCount > 0 && !hasMore && jobsAccum.length > 0 && (
+                      <div className="text-center">
+                        <p className="text-sm" style={{ color: PM_JOBS_THEME.body }}>
+                          You&rsquo;ve seen all {totalCount} job{totalCount === 1 ? '' : 's'}.
+                        </p>
+                        <button
+                          type="button"
+                          onClick={scrollToResults}
+                          className="mt-1.5 text-sm font-medium underline"
+                          style={{ color: PM_JOBS_THEME.accent }}
+                        >
+                          Back to the top of the results
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 )}
               </section>
             </div>
           )}
         </div>
 
-        {/* Mobile filter drawer */}
-        {drawerOpen && (
-          <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Job filters">
-            <div className="absolute inset-0 bg-black/50" onClick={() => setDrawerOpen(false)} aria-hidden="true" />
-            <div ref={drawerRef} className="absolute inset-y-0 left-0 w-[85%] max-w-sm bg-white dark:bg-slate-900 shadow-xl overflow-y-auto p-5">
-              <div className="flex items-center justify-between">
-                <h2 className="font-serif text-lg" style={{ color: PM_JOBS_THEME.heading }}>Filters</h2>
-                <button
-                  type="button"
-                  onClick={() => setDrawerOpen(false)}
-                  aria-label="Close filters"
-                  className="rounded-md p-1.5 focus-visible:outline-2"
-                >
-                  <X size={20} aria-hidden="true" />
-                </button>
-              </div>
-              <div className="mt-4">{filterPanel}</div>
-              <button
-                type="button"
-                onClick={() => setDrawerOpen(false)}
-                className="mt-6 w-full rounded-lg py-2.5 text-sm font-semibold text-white"
-                style={{ backgroundColor: PM_JOBS_THEME.accent }}
-              >
-                Show results
-              </button>
-            </div>
-          </div>
+        {/* Back to top of results */}
+        {showBackTop && (
+          <button
+            type="button"
+            onClick={scrollToResults}
+            aria-label="Back to the top of the results"
+            className="fixed bottom-6 right-6 z-40 rounded-full p-3 text-white shadow-lg transition-shadow hover:shadow-xl focus-visible:outline-2"
+            style={{ backgroundColor: PM_JOBS_THEME.navy, ['--tw-outline-color']: PM_JOBS_THEME.teal }}
+          >
+            <ArrowUp size={18} aria-hidden="true" />
+          </button>
         )}
       </main>
     </>
