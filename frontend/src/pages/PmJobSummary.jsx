@@ -1,0 +1,182 @@
+import React, { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft, Bookmark, BookmarkCheck, Building2, ExternalLink, MapPin } from 'lucide-react';
+import Header from '../components/Header';
+import SEO from '../components/SEO';
+import {
+  ADAPTER_LABELS,
+  EMPLOYMENT_LABELS,
+  PM_JOBS_THEME,
+  SENIORITY_LABELS,
+  WORKPLACE_LABELS,
+  countryName,
+  fetchJobSummary,
+  fetchTaxonomy,
+  formatDate,
+  formatSalary,
+  getSavedJobIds,
+  isBoardConfigured,
+  postBoardEvent,
+  recordRecentJobId,
+  taxonomyLabel,
+  toggleSavedJobId,
+} from '../lib/pmJobs';
+
+/**
+ * Thin summary route (/pm-jobs/job/:publicId). Deliberately NOT a hosted
+ * description page: it shows the same summary fields as the card and its
+ * primary action routes to the employer's original posting. noindex +
+ * excluded from the sitemap (ARCHITECTURE.md §7).
+ */
+export default function PmJobSummary() {
+  const { publicId } = useParams();
+  const [job, setJob] = useState(null);
+  const [taxonomy, setTaxonomy] = useState(null);
+  const [state, setState] = useState('loading'); // loading | ok | missing | error
+  const [saved, setSaved] = useState(false);
+
+  useEffect(() => {
+    setSaved(getSavedJobIds().includes(publicId));
+    if (!isBoardConfigured) { setState('error'); return undefined; }
+    const ctrl = new AbortController();
+    fetchTaxonomy(ctrl.signal).then(setTaxonomy).catch(() => setTaxonomy(null));
+    fetchJobSummary(publicId, ctrl.signal)
+      .then((data) => {
+        setJob(data);
+        setState('ok');
+        recordRecentJobId(publicId);
+        postBoardEvent({ event_type: 'view_summary', job_public_id: publicId });
+      })
+      .catch((err) => {
+        if (err.name === 'AbortError') return;
+        setState(err.status === 404 ? 'missing' : 'error');
+      });
+    return () => ctrl.abort();
+  }, [publicId]);
+
+  const closed = job && job.status !== 'active';
+  const salary = job ? formatSalary(job) : null;
+  const locationBits = job
+    ? [job.location_city, job.location_region, job.location_country ? countryName(job.location_country) : null].filter(Boolean)
+    : [];
+
+  return (
+    <>
+      <SEO
+        title={job ? `${job.title} — ${job.company.name}` : 'Job Summary'}
+        description="Job summary from the PM & Implementation Jobs board. Apply on the employer's own site."
+        canonical={`/pm-jobs/job/${publicId}`}
+        noindex
+      />
+      <Header />
+      <main id="main-content" className="bg-white dark:bg-slate-950 min-h-screen px-6 py-10">
+        <div className="max-w-3xl mx-auto">
+          <Link to="/pm-jobs" className="inline-flex items-center gap-1.5 text-sm font-medium" style={{ color: PM_JOBS_THEME.accent }}>
+            <ArrowLeft size={14} aria-hidden="true" /> Back to the job board
+          </Link>
+
+          {state === 'loading' && <p className="mt-8 text-sm" style={{ color: PM_JOBS_THEME.body }}>Loading job summary…</p>}
+          {state === 'missing' && (
+            <div className="mt-8 rounded-xl border p-8 text-center" style={{ borderColor: PM_JOBS_THEME.border }} role="status">
+              <h1 className="font-serif text-xl" style={{ color: PM_JOBS_THEME.heading }}>This job could not be found</h1>
+              <p className="mt-2 text-sm" style={{ color: PM_JOBS_THEME.body }}>
+                It may have been removed. Browse the board for current openings.
+              </p>
+            </div>
+          )}
+          {state === 'error' && (
+            <div className="mt-8 rounded-xl border p-8 text-center" style={{ borderColor: PM_JOBS_THEME.border }} role="alert">
+              <h1 className="font-serif text-xl" style={{ color: PM_JOBS_THEME.heading }}>Job summary unavailable</h1>
+              <p className="mt-2 text-sm" style={{ color: PM_JOBS_THEME.body }}>Please try again in a moment.</p>
+            </div>
+          )}
+
+          {state === 'ok' && job && (
+            <article className="mt-6 rounded-xl border p-6" style={{ borderColor: PM_JOBS_THEME.border }}>
+              {closed && (
+                <p className="mb-4 rounded-lg bg-amber-50 dark:bg-amber-950 border border-amber-200 px-4 py-2 text-sm text-amber-800 dark:text-amber-200" role="status">
+                  This posting has closed — it is no longer listed by the employer.
+                </p>
+              )}
+              <div className="flex items-start justify-between gap-3">
+                <h1 className="font-serif text-2xl leading-snug" style={{ color: PM_JOBS_THEME.heading }}>{job.title}</h1>
+                {job.is_new && !closed && (
+                  <span className="rounded-full px-2 py-0.5 text-xs font-semibold shrink-0" style={{ backgroundColor: PM_JOBS_THEME.teal, color: PM_JOBS_THEME.navy }}>
+                    New
+                  </span>
+                )}
+              </div>
+              <p className="mt-2 flex items-center gap-1.5" style={{ color: PM_JOBS_THEME.body }}>
+                <Building2 size={15} aria-hidden="true" /> <span className="font-medium">{job.company.name}</span>
+                {job.department ? <span className="text-slate-400">· {job.department}</span> : null}
+              </p>
+              <p className="mt-2 flex items-center gap-1.5 text-sm" style={{ color: PM_JOBS_THEME.body }}>
+                <MapPin size={14} aria-hidden="true" />
+                {locationBits.length ? locationBits.join(', ') : (job.location_raw || 'Location not specified')}
+                {' · '}{WORKPLACE_LABELS[job.workplace_type] || job.workplace_type}
+              </p>
+              {job.workplace_type === 'remote' && job.remote_eligible_countries?.length > 0 && (
+                <p className="mt-2 text-sm" style={{ color: PM_JOBS_THEME.body }}>
+                  Remote work permitted from: {job.remote_eligible_countries.map(countryName).join(', ')} (as stated by the employer).
+                </p>
+              )}
+              <dl className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+                {salary && (<><dt className="font-semibold" style={{ color: PM_JOBS_THEME.heading }}>Salary (as published)</dt><dd style={{ color: PM_JOBS_THEME.body }}>{salary}</dd></>)}
+                {job.seniority && (<><dt className="font-semibold" style={{ color: PM_JOBS_THEME.heading }}>Seniority</dt><dd style={{ color: PM_JOBS_THEME.body }}>{SENIORITY_LABELS[job.seniority] || job.seniority}</dd></>)}
+                {job.employment_type && (<><dt className="font-semibold" style={{ color: PM_JOBS_THEME.heading }}>Employment type</dt><dd style={{ color: PM_JOBS_THEME.body }}>{EMPLOYMENT_LABELS[job.employment_type] || job.employment_type}</dd></>)}
+                <dt className="font-semibold" style={{ color: PM_JOBS_THEME.heading }}>Posted</dt>
+                <dd style={{ color: PM_JOBS_THEME.body }}>{formatDate(job.posted_at) || 'Not specified by the employer'}</dd>
+                <dt className="font-semibold" style={{ color: PM_JOBS_THEME.heading }}>Found by the board</dt>
+                <dd style={{ color: PM_JOBS_THEME.body }}>{formatDate(job.discovered_at)}</dd>
+                {job.source_adapter && (<><dt className="font-semibold" style={{ color: PM_JOBS_THEME.heading }}>Source</dt><dd style={{ color: PM_JOBS_THEME.body }}>{ADAPTER_LABELS[job.source_adapter] || job.source_adapter} (employer&apos;s career site)</dd></>)}
+              </dl>
+
+              {(job.specializations?.length > 0 || job.technologies?.length > 0 || job.skills?.length > 0) && (
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {[...(job.specializations || []), ...(job.technologies || []), ...(job.skills || [])].map((key) => (
+                    <span key={key} className="rounded-full border px-2 py-0.5 text-xs" style={{ borderColor: PM_JOBS_THEME.border, color: PM_JOBS_THEME.body }}>
+                      {taxonomyLabel(taxonomy, 'specialization', key) !== key.replace(/-/g, ' ')
+                        ? taxonomyLabel(taxonomy, 'specialization', key)
+                        : taxonomyLabel(taxonomy, 'technology', key)}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              <p className="mt-5 text-sm" style={{ color: PM_JOBS_THEME.body }}>
+                Full details and the application live on the employer&apos;s own site — this board never
+                hosts copies of job descriptions.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                {!closed && (
+                  <a
+                    href={job.apply_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => postBoardEvent({ event_type: 'apply_click', job_public_id: job.public_id })}
+                    className="inline-flex items-center gap-1.5 rounded-lg px-5 py-2.5 text-sm font-semibold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+                    style={{ backgroundColor: PM_JOBS_THEME.accent, ['--tw-outline-color']: PM_JOBS_THEME.teal }}
+                    onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = PM_JOBS_THEME.teal; e.currentTarget.style.color = PM_JOBS_THEME.navy; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = PM_JOBS_THEME.accent; e.currentTarget.style.color = '#fff'; }}
+                  >
+                    Apply on the employer&apos;s site <ExternalLink size={14} aria-hidden="true" />
+                  </a>
+                )}
+                <button
+                  type="button"
+                  aria-pressed={saved}
+                  onClick={() => { toggleSavedJobId(job.public_id); setSaved(!saved); postBoardEvent({ event_type: 'save_job', job_public_id: job.public_id }); }}
+                  className="inline-flex items-center gap-1.5 rounded-lg border px-4 py-2.5 text-sm font-medium focus-visible:outline-2"
+                  style={{ borderColor: PM_JOBS_THEME.border, color: PM_JOBS_THEME.heading }}
+                >
+                  {saved ? <BookmarkCheck size={15} aria-hidden="true" /> : <Bookmark size={15} aria-hidden="true" />}
+                  {saved ? 'Saved' : 'Save job'}
+                </button>
+              </div>
+            </article>
+          )}
+        </div>
+      </main>
+    </>
+  );
+}

@@ -1,0 +1,25 @@
+# Supabase project config for the PM & Implementation Job Board.
+# The project ref is set by the owner at creation time (SETUP.md); the
+# placeholder below is replaced by `supabase link`.
+project_id = "pm-jobs"
+
+[api]
+enabled = true
+schemas = ["public"]
+
+[db]
+# Migrations in ./migrations are applied with `supabase db push`
+# (or pasted into the SQL editor in filename order).
+
+[functions.board]
+# Public API. Callers present the anon key as a JWT (the site's browser
+# client does); authorisation itself is enforced by the SQL layer
+# (SECURITY DEFINER functions + RLS), and admin routes additionally
+# require the ADMIN_TOKEN secret header.
+verify_jwt = true
+
+[functions.ingest]
+# Ingestion is triggered by pg_cron (pg_net) and the admin poll-now
+# forwarder — neither carries a Supabase JWT. Access is gated by the
+# INGEST_SECRET shared secret checked inside the function.
+verify_jwt = false
