@@ -5,12 +5,14 @@ import { PM_JOBS_THEME } from '../../lib/pmJobs';
 // Promotional banner for the HCM implementation book (Payhip product),
 // rendered on the job board directly under the hero so every board view
 // (home + all curated views, which share the PmJobs page) shows it.
-// Audience: new graduates and entry-level HCM professionals — GRAD25
-// takes 25% off the $59.99 list price ($44.99 with the code).
+// Audience: new graduates and entry-level HCM professionals. The
+// discount is not shown publicly — the banner invites readers to
+// message Karim on LinkedIn to receive it.
 // The approved front cover (public/images/hcm-book-cover.webp) is shown as
 // a standing book in the banner's right corner.
 export const BOOK_PRODUCT_URL = 'https://payhip.com/b/vaQ1L';
 export const BOOK_COVER_SRC = '/images/hcm-book-cover.webp';
+export const LINKEDIN_PROFILE_URL = 'https://www.linkedin.com/in/karimchaouki';
 
 const trackEvent = (eventName, payload) => {
   try {
@@ -57,6 +59,14 @@ const BookPromoBanner = () => {
     });
   };
 
+  const handleLinkedInClick = () => {
+    trackEvent('book_banner_linkedin_click', {
+      event_category: 'outbound',
+      event_label: LINKEDIN_PROFILE_URL,
+      placement: 'pm-jobs-under-hero',
+    });
+  };
+
   return (
     <aside
       ref={bannerRef}
@@ -92,13 +102,18 @@ const BookPromoBanner = () => {
           </p>
 
           <p className="mt-2.5 text-sm text-slate-200">
-            New graduates and entry-level HCM professionals: get 25% off with code{' '}
-            <span
-              className="inline-block rounded-md border border-dashed px-1.5 py-0.5 font-bold tracking-[0.12em]"
-              style={{ color: PM_JOBS_THEME.teal, borderColor: PM_JOBS_THEME.teal }}
+            New graduate or entry-level in HCM? Message me on{' '}
+            <a
+              href={LINKEDIN_PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={handleLinkedInClick}
+              className="font-semibold underline underline-offset-2 focus:outline-none focus:ring-2 focus:ring-offset-2"
+              style={{ color: PM_JOBS_THEME.teal, ['--tw-ring-color']: PM_JOBS_THEME.teal }}
             >
-              GRAD25
-            </span>
+              LinkedIn
+            </a>{' '}
+            and I will send you a discount.
           </p>
         </div>
 
@@ -117,7 +132,6 @@ const BookPromoBanner = () => {
           >
             Get the book →
           </a>
-          <span className="text-xs text-slate-400">$44.99 with code GRAD25</span>
         </div>
 
         {/* Standing book — the approved front cover, angled in 3D with a
