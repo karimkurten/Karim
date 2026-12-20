@@ -7,7 +7,10 @@ import { PM_JOBS_THEME } from '../../lib/pmJobs';
 // (home + all curated views, which share the PmJobs page) shows it.
 // Audience: new graduates and entry-level HCM professionals — GRAD25
 // takes 25% off the $59.99 list price ($44.99 with the code).
+// The approved front cover (public/images/hcm-book-cover.webp) is shown as
+// a standing book in the banner's right corner.
 export const BOOK_PRODUCT_URL = 'https://payhip.com/b/vaQ1L';
+export const BOOK_COVER_SRC = '/images/hcm-book-cover.webp';
 
 const trackEvent = (eventName, payload) => {
   try {
@@ -115,6 +118,67 @@ const BookPromoBanner = () => {
             Get the book →
           </a>
           <span className="text-xs text-slate-400">$44.99 with code GRAD25</span>
+        </div>
+
+        {/* Standing book — the approved front cover, angled in 3D with a
+            spine shade, a light sheen and a floor shadow, in the banner's
+            right corner. Clicks through to the Payhip product page. */}
+        <div className="flex-shrink-0 self-end md:self-center">
+          <a
+            href={BOOK_PRODUCT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={handleClick}
+            aria-label="Get the book on Payhip"
+            className="block rounded-sm focus:outline-none focus:ring-2 focus:ring-offset-2"
+            style={{ ['--tw-ring-color']: PM_JOBS_THEME.teal }}
+          >
+            <div style={{ perspective: '700px' }}>
+              <div
+                className="relative"
+                style={{
+                  transform: 'rotateY(-16deg) rotateX(3deg)',
+                  transformStyle: 'preserve-3d',
+                  boxShadow: '16px 20px 28px rgba(0, 0, 0, 0.45)',
+                  borderRadius: '2px 6px 6px 2px',
+                }}
+              >
+                <img
+                  src={BOOK_COVER_SRC}
+                  alt="Cover of 'Human Capital Management Implementation' by Karim Chaouki"
+                  className="block h-36 md:h-44 w-auto"
+                  style={{ borderRadius: '2px 6px 6px 2px' }}
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-y-0 left-0 w-[9px] pointer-events-none"
+                  style={{
+                    background:
+                      'linear-gradient(90deg, rgba(0,0,0,0.38), rgba(255,255,255,0.10) 55%, rgba(0,0,0,0.10))',
+                    borderRadius: '2px 0 0 2px',
+                  }}
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 pointer-events-none"
+                  style={{
+                    background:
+                      'linear-gradient(100deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 42%)',
+                    borderRadius: '2px 6px 6px 2px',
+                  }}
+                />
+              </div>
+            </div>
+            <div
+              aria-hidden="true"
+              className="mx-3 mt-2.5 h-2.5 rounded-full"
+              style={{
+                background:
+                  'radial-gradient(ellipse at center, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 70%)',
+                filter: 'blur(2px)',
+              }}
+            />
+          </a>
         </div>
       </div>
     </aside>
