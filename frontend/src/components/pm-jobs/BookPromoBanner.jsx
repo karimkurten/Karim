@@ -10,9 +10,11 @@ import { PM_JOBS_THEME } from '../../lib/pmJobs';
 // message Karim on LinkedIn to receive it.
 // The approved front cover (public/images/hcm-book-cover.webp) is shown as
 // a standing book in the banner's right corner.
-// On very wide viewports (>= 1680px) this banner hides itself and the
-// fixed right-rail variant (BookRailPromo) is the presentation instead —
-// exactly one of the two is ever visible.
+// The promo has three presentations, exactly one visible at any width:
+// on phones (< 768px) this banner hides itself and the sticky bottom bar
+// (BookBottomBar) is the presentation instead; on very wide viewports
+// (>= 1520px) this banner hides itself and the fixed right-rail variant
+// (BookRailPromo) takes over. This banner serves the range in between.
 export const BOOK_PRODUCT_URL = 'https://payhip.com/b/vaQ1L';
 export const BOOK_COVER_SRC = '/images/hcm-book-cover.webp';
 export const LINKEDIN_PROFILE_URL = 'https://www.linkedin.com/in/karimchaouki';
@@ -74,7 +76,7 @@ const BookPromoBanner = () => {
     <aside
       ref={bannerRef}
       aria-label="Book recommendation for new HCM professionals"
-      className="mb-6 rounded-2xl p-5 md:p-6 shadow-sm text-white min-[1520px]:hidden"
+      className="hidden md:block mb-6 rounded-2xl p-5 md:px-6 md:py-5 shadow-sm text-white min-[1520px]:hidden"
       style={{
         background: `linear-gradient(120deg, ${PM_JOBS_THEME.navy} 0%, #16283f 100%)`,
       }}
