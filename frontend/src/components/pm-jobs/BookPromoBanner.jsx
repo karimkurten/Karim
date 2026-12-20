@@ -74,7 +74,7 @@ const BookPromoBanner = () => {
     <aside
       ref={bannerRef}
       aria-label="Book recommendation for new HCM professionals"
-      className="mb-6 rounded-2xl p-5 md:p-6 shadow-sm text-white min-[1680px]:hidden"
+      className="mb-6 rounded-2xl p-5 md:p-6 shadow-sm text-white min-[1520px]:hidden"
       style={{
         background: `linear-gradient(120deg, ${PM_JOBS_THEME.navy} 0%, #16283f 100%)`,
       }}
@@ -203,3 +203,4 @@ const BookPromoBanner = () => {
 };
 
 export default BookPromoBanner;
+
