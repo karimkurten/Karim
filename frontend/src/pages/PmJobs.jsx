@@ -10,6 +10,7 @@ import JobCard from '../components/pm-jobs/JobCard';
 import FilterPanel from '../components/pm-jobs/FilterPanel';
 import BookPromoBanner from '../components/pm-jobs/BookPromoBanner';
 import BookRailPromo from '../components/pm-jobs/BookRailPromo';
+import BookBottomBar from '../components/pm-jobs/BookBottomBar';
 import {
   ARRAY_FILTER_KEYS,
   PM_JOBS_THEME,
@@ -644,17 +645,22 @@ export default function PmJobs() {
         </section>
 
         <div className="max-w-6xl mx-auto px-6 pt-5 pb-10">
-          {/* Book promo — under the hero, above filters/results, on every
-              board view (curated views render through this same page).
-              At >= 1680px viewport width the banner hides itself and the
-              fixed right rail below is the presentation instead — exactly
-              one of the two is ever visible. */}
+          {/* Book promo — three presentations, exactly one visible at any
+              viewport width (each is CSS-gated; curated views render
+              through this same page, so all three apply there too):
+              under-hero banner at 768–1519px, fixed right rail at
+              >= 1520px, sticky bottom bar below 768px. */}
           <BookPromoBanner />
           {/* Book promo right rail — position:fixed, so it stays in view
-              while the results scroll; CSS-gated to >= 1680px, where the
+              while the results scroll; CSS-gated to >= 1520px, where the
               centred max-w-6xl column leaves a wide enough right margin
               that the rail can never overlap the content. */}
           <BookRailPromo />
+          {/* Book promo bottom bar — position:fixed at the bottom of the
+              viewport on phones (< 768px), dismissible for the session;
+              it reserves matching space at the end of the document while
+              visible so the page bottom is never trapped underneath it. */}
+          <BookBottomBar />
           {!isBoardConfigured ? (
             <div className="rounded-xl border p-8 text-center" style={{ borderColor: PM_JOBS_THEME.border }} role="status">
               <Briefcase size={28} aria-hidden="true" className="mx-auto text-slate-400" />
@@ -1025,13 +1031,15 @@ export default function PmJobs() {
           </section>
         )}
 
-        {/* Back to top of results */}
+        {/* Back to top of results — on phones it sits higher (bottom-24)
+            so it clears the book promo's sticky bottom bar; from the md
+            breakpoint up it keeps its usual bottom-6 offset. */}
         {showBackTop && (
           <button
             type="button"
             onClick={scrollToResults}
             aria-label="Back to the top of the results"
-            className="fixed bottom-6 right-6 z-40 rounded-full p-3 text-white shadow-lg transition-shadow hover:shadow-xl focus-visible:outline-2"
+            className="fixed bottom-24 right-6 md:bottom-6 z-40 rounded-full p-3 text-white shadow-lg transition-shadow hover:shadow-xl focus-visible:outline-2"
             style={{ backgroundColor: PM_JOBS_THEME.navy, ['--tw-outline-color']: PM_JOBS_THEME.teal }}
           >
             <ArrowUp size={18} aria-hidden="true" />
