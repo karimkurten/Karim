@@ -9,6 +9,7 @@ import SEO, { buildBreadcrumb } from '../components/SEO';
 import JobCard from '../components/pm-jobs/JobCard';
 import FilterPanel from '../components/pm-jobs/FilterPanel';
 import BookPromoBanner from '../components/pm-jobs/BookPromoBanner';
+import BookRailPromo from '../components/pm-jobs/BookRailPromo';
 import {
   ARRAY_FILTER_KEYS,
   PM_JOBS_THEME,
@@ -644,8 +645,16 @@ export default function PmJobs() {
 
         <div className="max-w-6xl mx-auto px-6 pt-5 pb-10">
           {/* Book promo — under the hero, above filters/results, on every
-              board view (curated views render through this same page) */}
+              board view (curated views render through this same page).
+              At >= 1680px viewport width the banner hides itself and the
+              fixed right rail below is the presentation instead — exactly
+              one of the two is ever visible. */}
           <BookPromoBanner />
+          {/* Book promo right rail — position:fixed, so it stays in view
+              while the results scroll; CSS-gated to >= 1680px, where the
+              centred max-w-6xl column leaves a wide enough right margin
+              that the rail can never overlap the content. */}
+          <BookRailPromo />
           {!isBoardConfigured ? (
             <div className="rounded-xl border p-8 text-center" style={{ borderColor: PM_JOBS_THEME.border }} role="status">
               <Briefcase size={28} aria-hidden="true" className="mx-auto text-slate-400" />
