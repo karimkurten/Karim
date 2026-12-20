@@ -12,13 +12,14 @@ import {
 // Placement math (no overlap with the board content, by construction):
 // the board content column is max-w-6xl = 1152px, centred, so at a
 // viewport of width W each side margin is (W - 1152) / 2. This rail is
-// w-56 = 224px wide, fixed 20px from the right edge — a 244px footprint
-// in the right margin. Requiring at least 20px clearance between the
-// rail and the content column: (W - 1152) / 2 >= 244 + 20, i.e.
-// W >= 1680px. The rail therefore renders only at min-width 1680px
-// (at exactly 1680px: margin 264px, footprint 244px, clearance 20px),
-// and the under-hero BookPromoBanner hides itself at the same width —
-// exactly one of the two presentations is ever visible.
+// w-40 = 160px wide, fixed 12px from the right edge — a 172px footprint
+// in the right margin. The switch threshold is set so the margin can
+// hold the footprint with clearance to spare: (W - 1152) / 2 >= 184,
+// i.e. W >= 1520px. The rail therefore renders only at min-width 1520px
+// (at 1536px — a 1920px screen at 125-percent scaling: margin 192px,
+// footprint 172px, clearance 20px), and the under-hero BookPromoBanner
+// hides itself at the same width — exactly one of the two
+// presentations is ever visible.
 //
 // The rail is position:fixed and vertically centred, so it stays in
 // view while the job results scroll. Centring (rather than anchoring
@@ -80,7 +81,7 @@ const BookRailPromo = () => {
     <aside
       ref={railRef}
       aria-label="Book recommendation for new HCM professionals"
-      className="hidden min-[1680px]:flex fixed right-5 top-1/2 -translate-y-1/2 z-30 w-56 flex-col items-center text-center rounded-2xl p-5 text-white shadow-xl"
+      className="hidden min-[1520px]:flex fixed right-3 top-1/2 -translate-y-1/2 z-30 w-40 flex-col items-center text-center rounded-2xl p-4 text-white shadow-xl"
       style={{
         background: `linear-gradient(160deg, ${PM_JOBS_THEME.navy} 0%, #16283f 100%)`,
       }}
@@ -110,7 +111,7 @@ const BookRailPromo = () => {
             <img
               src={BOOK_COVER_SRC}
               alt="Cover of 'Human Capital Management Implementation' by Karim Chaouki"
-              className="block h-40 w-auto"
+              className="block h-32 w-auto"
               style={{ borderRadius: '2px 6px 6px 2px' }}
             />
             <div
@@ -151,7 +152,7 @@ const BookRailPromo = () => {
         New to HCM?
       </span>
 
-      <h2 className="mt-1.5 font-serif text-base font-bold leading-snug">
+      <h2 className="mt-1.5 font-serif text-[15px] font-bold leading-snug">
         Starting your HCM career? Learn how implementations really work.
       </h2>
 
@@ -193,3 +194,4 @@ const BookRailPromo = () => {
 };
 
 export default BookRailPromo;
+
