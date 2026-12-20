@@ -8,6 +8,7 @@ import Header from '../components/Header';
 import SEO, { buildBreadcrumb } from '../components/SEO';
 import JobCard from '../components/pm-jobs/JobCard';
 import FilterPanel from '../components/pm-jobs/FilterPanel';
+import BookPromoBanner from '../components/pm-jobs/BookPromoBanner';
 import {
   ARRAY_FILTER_KEYS,
   PM_JOBS_THEME,
@@ -642,6 +643,9 @@ export default function PmJobs() {
         </section>
 
         <div className="max-w-6xl mx-auto px-6 pt-5 pb-10">
+          {/* Book promo — under the hero, above filters/results, on every
+              board view (curated views render through this same page) */}
+          <BookPromoBanner />
           {!isBoardConfigured ? (
             <div className="rounded-xl border p-8 text-center" style={{ borderColor: PM_JOBS_THEME.border }} role="status">
               <Briefcase size={28} aria-hidden="true" className="mx-auto text-slate-400" />
