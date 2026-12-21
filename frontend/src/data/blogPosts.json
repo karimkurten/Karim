@@ -114,7 +114,7 @@
       },
       {
         "type": "p",
-        "text": "Stakeholder management decays by default. People change roles, reorganisations redraw influence, a neutral stakeholder becomes opposed after one bad experience, and a new approver appears late with unplanned requirements. A register written at kickoff and never revisited gives false confidence in a map that no longer matches the territory. Build the refresh into the project's rhythm: review the map at every phase gate, after every significant scope or schedule change, and whenever a key person joins or leaves a group the project depends on."
+        "text": "Stakeholder management decays by default. People change roles, reorganisations redraw influence, a neutral stakeholder becomes opposed after one bad experience, and a new approver appears late with unplanned requirements. A register written at kickoff and never revisited gives false confidence in a map that no longer matches the territory. Build the refresh into the project's rhythm: review the map at every phase gate, after every significant scope or schedule change, and whenever a key person joins or leaves a group the project depends on. When the map is allowed to go stale, the project drifts toward the patterns described in [why HCM implementations fail](/blog/why-hcm-implementations-fail)."
       },
       {
         "type": "p",
@@ -378,7 +378,7 @@
       },
       {
         "type": "p",
-        "text": "A project manager cannot make the decisions, but can make their cost visible. Maintain a decision log with the question, the owner, the date needed, and the work blocked behind it. Report the oldest open decisions at every steering meeting, in days, alongside the milestones they threaten. When decision-makers see their own delay expressed as a forecast date, decisions tend to arrive faster — not because of pressure, but because the trade-off has finally been made explicit."
+        "text": "A project manager cannot make the decisions, but can make their cost visible. Maintain a decision log with the question, the owner, the date needed, and the work blocked behind it. Report the oldest open decisions at every steering meeting, in days, alongside the milestones they threaten. When decision-makers see their own delay expressed as a forecast date, decisions tend to arrive faster — not because of pressure, but because the trade-off has finally been made explicit. Making decision costs visible is one piece of the wider discipline set out in the [stakeholder management framework for complex projects](/blog/stakeholder-management-framework)."
       },
       {
         "type": "h2",
@@ -472,7 +472,7 @@
       },
       {
         "type": "p",
-        "text": "This week, test your own project against the five patterns. Where one matches, name it in the next steering report with one preventive action, an owner, and a date. That single honest conversation, held early, prevents more failures than any rescue held late."
+        "text": "This week, test your own project against the five patterns. Where one matches, name it in the next steering report with one preventive action, an owner, and a date. That single honest conversation, held early, prevents more failures than any rescue held late. When a pattern has already taken hold and the date is slipping, the companion discipline is [recovering a project that is falling behind](/blog/recover-project-falling-behind)."
       },
       {
         "type": "quiz",
@@ -662,7 +662,7 @@
       },
       {
         "type": "p",
-        "text": "A recovery plan that is not formally agreed will be quietly renegotiated in every status meeting. Take the chosen option through the project's governance, record the decision and its rationale, and reset the baseline: new milestones, named owners for every critical-path activity, and explicit float ownership so contingency is spent by decision rather than by drift. Governance practice in public delivery standards expects exactly this kind of clear, recorded accountability for plans and changes, so that later reviews can test what was agreed against what happened [[4]]. For an implementation approaching its final phase, align the recovery milestones with [the project manager's guide to go-live](/blog/project-managers-guide-to-go-live), so the recovered plan still protects cutover rather than consuming its preparation time."
+        "text": "A recovery plan that is not formally agreed will be quietly renegotiated in every status meeting. Take the chosen option through the project's governance, record the decision and its rationale, and reset the baseline: new milestones, named owners for every critical-path activity, and explicit float ownership so contingency is spent by decision rather than by drift. Governance practice in public delivery standards expects exactly this kind of clear, recorded accountability for plans and changes, so that later reviews can test what was agreed against what happened [[4]]. For an implementation approaching its final phase, align the recovery milestones with [the project manager's guide to go-live](/blog/project-managers-guide-to-go-live), so the recovered plan still protects cutover rather than consuming its preparation time. A re-baseline only holds when the people affected agree to it, and that agreement is built with the engagement discipline in the [stakeholder management framework for complex projects](/blog/stakeholder-management-framework)."
       },
       {
         "type": "p",
@@ -1012,7 +1012,7 @@
       },
       {
         "type": "p",
-        "text": "Run the six-pass scan in this article on one active workstream this week. Take every credible find into the register in cause-event-consequence form, give each one a named owner and an escalation trigger, and add the signal review as a standing item in your weekly delivery meeting."
+        "text": "Run the six-pass scan in this article on one active workstream this week. Take every credible find into the register in cause-event-consequence form, give each one a named owner and an escalation trigger, and add the signal review as a standing item in your weekly delivery meeting. If the scan shows a workstream is already slipping, switch from identification to action with the recovery method in [how to recover a project falling behind schedule](/blog/recover-project-falling-behind)."
       },
       {
         "type": "quiz",
@@ -1286,7 +1286,7 @@
       },
       {
         "type": "p",
-        "text": "Take your five highest-scored entries and check each one against this article: a full risk statement, a scoring note, one named owner, dated response actions, and an escalation trigger. Fix those five first, then sweep the rest of the register on the same standard at the next review."
+        "text": "Take your five highest-scored entries and check each one against this article: a full risk statement, a scoring note, one named owner, dated response actions, and an escalation trigger. Fix those five first, then sweep the rest of the register on the same standard at the next review. The patterns a good register is built to catch early are the same ones examined in [why HCM implementations fail](/blog/why-hcm-implementations-fail)."
       },
       {
         "type": "quiz",
@@ -16119,7 +16119,7 @@
       },
       {
         "type": "p",
-        "text": "Take the loudest open conflict on your programme and run it through the sequence this week: state it in writing, price the options, and identify the level that owns the decision. Refresh your decision log and agree with your sponsor which conflict types escalate automatically. Share your experience"
+        "text": "Take the loudest open conflict on your programme and run it through the sequence this week: state it in writing, price the options, and identify the level that owns the decision. Refresh your decision log and agree with your sponsor which conflict types escalate automatically. Share your experience For the full method these moves sit inside, see the [stakeholder management framework for complex projects](/blog/stakeholder-management-framework)."
       },
       {
         "type": "quiz",
@@ -35156,7 +35156,7 @@
       },
       {
         "type": "p",
-        "text": "An HCM implementation is not a software installation. It is an organizational change program with a software component. The technology is the visible part; the real work is process redesign, data remediation, stakeholder alignment, and the disciplined management of hundreds of interdependent decisions. Projects fail — visibly, painfully — not because the software doesn't work, but because the project around the software wasn't managed as the complex undertaking it is."
+        "text": "An HCM implementation is not a software installation. It is an organizational change program with a software component. The technology is the visible part; the real work is process redesign, data remediation, stakeholder alignment, and the disciplined management of hundreds of interdependent decisions. Projects fail — visibly, painfully — not because the software doesn't work, but because the project around the software wasn't managed as the complex undertaking it is. The recurring patterns behind those failures are examined in [why HCM implementations fail](/blog/why-hcm-implementations-fail)."
       },
       {
         "type": "p",
