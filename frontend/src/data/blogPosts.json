@@ -1,5 +1,295 @@
 [
   {
+    "slug": "client-not-ready-for-go-live",
+    "title": "How to Manage a Client Not Ready for Go-Live",
+    "excerpt": "How to manage a client who is not ready for go-live: assess readiness honestly, close the gaps that matter, and agree a credible new plan.",
+    "publishedAt": "2026-12-21",
+    "readingTime": "8 min read",
+    "cover": "/images/blog/client-not-ready-for-go-live-cover.webp",
+    "tags": [
+      "Go-Live",
+      "Project Management",
+      "Implementation",
+      "Stakeholder Management"
+    ],
+    "content": [
+      {
+        "type": "p",
+        "text": "A go-live date can be met on paper while the client organisation is not ready to live with the result. Testing may be incomplete, managers may not yet know the new process, data may still carry known errors, and the support team may have no clear route for the first wave of questions. Managing that situation well is not about winning an argument over a date. It is about making readiness visible, separating what must be fixed before launch from what can safely follow, and helping decision-makers choose a credible plan while there is still time to act."
+      },
+      {
+        "type": "p",
+        "text": "Readiness is a property of the whole organisation — people, processes, data, and support — not just of the configured system. A project exists to deliver an agreed outcome for identifiable stakeholders, and managing expectations and readiness is part of managing the project itself [[1]]. The discipline in [the go-live readiness assessment](/blog/go-live-readiness-assessment) gives that judgement structure; this article covers the conversation and the decisions that follow when the answer is not yet."
+      },
+      {
+        "type": "h2",
+        "text": "Name readiness in evidence, not in opinions"
+      },
+      {
+        "type": "p",
+        "text": "The first move is to replace general anxiety — or general optimism — with evidence. Break readiness into domains that can each be assessed on their own facts: solution and testing, data quality, training and role readiness, operational processes, support and hypercare, and decision-making capacity. For each domain, state what was expected, what has actually been demonstrated, and what remains unproven. A training session delivered is not the same as managers being able to approve, correct, and explain the new process. A test cycle completed is not the same as the critical scenarios passing without workarounds."
+      },
+      {
+        "type": "p",
+        "text": "Use a short readiness record an executive can read in minutes: which scenarios failed, which groups have not been trained, which data issues remain open, and what happens if each gap is carried into live use. The discipline in the [30-point HCM go-live checklist](/blog/hcm-go-live-checklist) helps ensure no domain is judged on confidence alone. Where evidence is missing, record it as missing — an untested assumption is a gap, not a pass."
+      },
+      {
+        "type": "h2",
+        "text": "Separate the client readiness gap from the delivery gap"
+      },
+      {
+        "type": "p",
+        "text": "Not every readiness problem belongs to the same owner, and blurring ownership makes the conversation defensive. Some gaps are delivery gaps: defects not yet fixed, configuration not yet finished, or environments not yet stable. Others are client readiness gaps: business decisions not yet taken, subject-matter experts unavailable for testing, local processes not yet updated, or backfill not arranged so staff can attend training. Many are shared: data cleansing, for example, needs both system access from the delivery team and business judgement from the client about what is correct."
+      },
+      {
+        "type": "p",
+        "text": "Naming ownership plainly protects the relationship. It lets the project manager acknowledge delivery gaps without qualification while asking the client, specifically and without blame, for the decisions and people only they can provide. Governance works when accountability is explicit, so each party knows what it owns, what it must decide, and by when [[2]]."
+      },
+      {
+        "type": "steps",
+        "label": "A five-move response when a client is not ready",
+        "intro": "Five moves, in order, from first evidence to an agreed and documented decision.",
+        "items": [
+          {
+            "title": "Assess readiness by domain, in evidence",
+            "text": "Score solution, data, training, process, support, and decision capacity separately, using demonstrated facts rather than confidence or attendance."
+          },
+          {
+            "title": "Separate delivery gaps from client gaps",
+            "text": "Name the owner of every gap plainly. Acknowledge delivery gaps without qualification and ask specifically for the decisions and people only the client can provide."
+          },
+          {
+            "title": "Show the consequence of going live anyway",
+            "text": "Describe, operationally and without drama, what each carried gap does on day one, in week one, and at the first period-end."
+          },
+          {
+            "title": "Offer real options with real costs",
+            "text": "Present delay, phased launch, reduced scope, and added support as genuine choices, each with its cost, risk, and what it does not solve."
+          },
+          {
+            "title": "Record the decision and reset the plan",
+            "text": "Whoever decides, document the decision, the accepted risks, the owners, and the new readiness criteria, then re-plan against them."
+          }
+        ]
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/client-not-ready-for-go-live-1.svg",
+        "alt": "Readiness diagram: five readiness domains — solution and testing, data, training, operational process, and support — each assessed on evidence before a go-live decision.",
+        "caption": "Five readiness domains assessed on evidence."
+      },
+      {
+        "type": "h2",
+        "text": "Show what going live anyway would actually mean"
+      },
+      {
+        "type": "p",
+        "text": "Decision-makers rarely choose a risky go-live because they misunderstand risk. They choose it because consequences were described too abstractly to weigh against a deadline or a publicised date. Make them concrete. If key data is still wrong, who is affected first and how is it corrected? If managers are untrained, which approvals stall? If support routes are unclear, where do the first queries actually go?"
+      },
+      {
+        "type": "p",
+        "text": "Keep the tone calm and factual. Exaggeration destroys credibility, and a project manager who cries wolf on a minor gap will not be believed on a major one. Enterprise risk practice treats this as honest assessment of what could affect the agreed outcome, presented so leaders can make an informed choice [[3]]. The aim is not to frighten anyone into a delay, but to ensure that if the organisation goes live, it does so knowing what it has accepted."
+      },
+      {
+        "type": "h2",
+        "text": "Offer real options, each with its honest cost"
+      },
+      {
+        "type": "p",
+        "text": "A readiness conversation fails when the only choices presented are go live on the date or accept an open-ended delay. Most situations have more options, and each deserves an honest price. A short delay may protect the outcome but cost vendor time, re-planning, and momentum. A phased launch may let a ready population go live while an unready group follows later, at the cost of running two processes in parallel. Reduced scope may remove the least-ready functions from day one, at the cost of manual workarounds until they arrive. Added support — more trainers, more floor-walkers, a longer hypercare period — may close a training gap without moving the date, at a visible financial cost."
+      },
+      {
+        "type": "p",
+        "text": "Present the options side by side, with what each one solves and what it does not. A phased launch does not fix bad data in the first wave. Extra support does not fix a process nobody has designed. The wider view in the [project manager's guide to go-live](/blog/project-managers-guide-to-go-live) frames these trade-offs as normal go-live management, and the recovery discipline in [how to recover a project falling behind schedule](/blog/recover-project-falling-behind) applies when a project has also slipped: re-plan from facts, not from a wished-for date."
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/client-not-ready-for-go-live-2.svg",
+        "alt": "Options diagram: four options when a client is not ready for go-live — short delay, phased launch, reduced scope, and added support — each with its cost and its limit.",
+        "caption": "Four options when a client is not ready for go-live."
+      },
+      {
+        "type": "h2",
+        "text": "Handle the conversation with the sponsor directly"
+      },
+      {
+        "type": "p",
+        "text": "Options only matter if the right person decides in time. Take the evidence to the sponsor early, while every option is still open — not in the final week, when delay is the only lever left. Use the discipline in the [stakeholder management framework](/blog/stakeholder-management-framework): bring hard news early with options attached, and confirm the agreement in writing."
+      },
+      {
+        "type": "p",
+        "text": "In the meeting, lead with the shared outcome — a launch the organisation can actually operate — rather than with blame. State the recommendation plainly. If the sponsor decides to go live despite the gaps, that is their right as the accountable decision-maker, provided the decision and its accepted risks are recorded: who decided, on what evidence, and with which mitigations [[2]]. What a project manager must not do is silently absorb an unrecorded risk."
+      },
+      {
+        "type": "h2",
+        "text": "If the decision is to delay, reset properly"
+      },
+      {
+        "type": "p",
+        "text": "A delay that only moves the date wastes its own cost. Use it to close the named gaps, with owners, dates, and evidence-based exit criteria for each one: the scenarios that must pass, the groups that must be trained and assessed, the data issues that must reach zero or an agreed tolerance, and the support rehearsal that must happen before the new date. Re-run the readiness assessment against those criteria rather than declaring readiness by calendar. Risk guidance is consistent on this point: management of risk is a continuing discipline, and the assessment must be refreshed as conditions change [[4]]."
+      },
+      {
+        "type": "p",
+        "text": "Protect morale while you reset. Acknowledge the work done toward the original date, explain the reason in terms of the outcome, and keep the new plan visible. A short, honest delay that produces a working launch builds more trust than an on-time launch the organisation spends months recovering from."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "accordion",
+        "label": "Readiness mistakes, as a diagnostic",
+        "items": [
+          {
+            "q": "Reporting readiness as a single green, amber, or red opinion",
+            "a": "A single colour hides which domain is failing. Assess solution, data, training, process, and support separately, in evidence, so the response can target the real gap."
+          },
+          {
+            "q": "Waiting until the final week to raise unreadiness",
+            "a": "Late warnings leave delay as the only option and feel like surprises. Raise evidence early, while phased launch, scope, and support options are still genuinely open."
+          },
+          {
+            "q": "Blurring who owns each gap",
+            "a": "Defensiveness follows when delivery gaps and client gaps are mixed together. Name owners plainly, acknowledge your own side first, and ask specifically for what only the client can provide."
+          },
+          {
+            "q": "Describing risk in abstract language",
+            "a": "Executives cannot weigh 'high risk' against a deadline. Describe the operational consequence — who is affected, what stalls, and how it would be corrected."
+          },
+          {
+            "q": "Presenting delay as the only alternative to going live",
+            "a": "Phased launch, reduced scope, and added support are real options with real costs. Presenting only two choices forces a false argument and hides the best answer."
+          },
+          {
+            "q": "Moving the date without resetting the criteria",
+            "a": "A delay that only moves the calendar repeats the same conversation later. Attach owners, dates, and evidence-based exit criteria to every gap the delay is meant to close."
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Key Takeaways"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Assess readiness by domain and in evidence — demonstrated facts, not confidence, attendance, or a single colour.",
+          "Separate delivery gaps from client readiness gaps, and name an owner for each without blame.",
+          "Make the consequence of going live anyway concrete and operational, so the decision is genuinely informed.",
+          "Offer real options — delay, phased launch, reduced scope, added support — each with its cost and its limit.",
+          "Record whoever decides, the risks accepted, and the new readiness criteria, then re-plan against them."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Frequently Asked Questions"
+      },
+      {
+        "type": "p",
+        "text": "Who decides whether to go live when the client is not ready? The accountable sponsor or steering forum decides, on evidence the project manager presents. The project manager's duty is to make readiness, consequences, and options clear in time — and to record the decision and the risks accepted."
+      },
+      {
+        "type": "p",
+        "text": "How do you tell a client they are not ready without damaging the relationship? Lead with shared outcomes and specific evidence, acknowledge your own side's gaps first, and bring options rather than a verdict. Specific, early, and factual is respectful; vague, late, and general feels like blame."
+      },
+      {
+        "type": "p",
+        "text": "Is a phased launch always safer than a delay? No. Phasing helps when readiness differs by group or function and the ready part can operate cleanly. It does not fix shared problems such as poor core data, and it adds the cost of running two processes in parallel."
+      },
+      {
+        "type": "p",
+        "text": "What should be documented if the sponsor goes live anyway? The decision, who made it, the evidence considered, the specific risks accepted, the mitigations agreed, and the support arrangements for the consequences expected. That record protects users, the client, and the delivery team."
+      },
+      {
+        "type": "h2",
+        "text": "Next Steps"
+      },
+      {
+        "type": "p",
+        "text": "This week, draft your readiness record by domain, mark each item proven, unproven, or missing, and take the three most consequential gaps to your sponsor with options attached. Held early, that conversation is good delivery. Held late, the same conversation is a crisis."
+      },
+      {
+        "type": "quiz",
+        "label": "Check your understanding",
+        "questions": [
+          {
+            "q": "Training sessions were delivered to every group, but managers have never practised approvals in the new system. How should training readiness be recorded?",
+            "options": [
+              {
+                "text": "Ready, because the sessions were delivered as planned",
+                "correct": false,
+                "why": "Delivery of sessions is an activity, not evidence of capability. Readiness means the work can actually be performed."
+              },
+              {
+                "text": "Not yet proven, with supervised practice and assessment as the closing action",
+                "correct": true,
+                "why": "Readiness is judged on demonstrated evidence. Practice with assessment is what turns attendance into capability."
+              },
+              {
+                "text": "Remove training from the readiness record and rely on hypercare",
+                "correct": false,
+                "why": "Hypercare supports a working launch; it is not a substitute for managers being able to do core tasks from day one."
+              }
+            ]
+          },
+          {
+            "q": "One region is fully ready and another has not finished data cleansing. Which option deserves serious consideration first?",
+            "options": [
+              {
+                "text": "Go live everywhere on the date, because a single launch was announced",
+                "correct": false,
+                "why": "An announcement is not readiness. Carrying known data errors into live use creates the day-one harm the assessment exists to prevent."
+              },
+              {
+                "text": "Cancel the whole launch indefinitely",
+                "correct": false,
+                "why": "An open-ended stop wastes the ready region's work and gives the unready region no target. Options should be specific and costed."
+              },
+              {
+                "text": "A phased launch for the ready region, with a dated, criteria-based plan for the second region",
+                "correct": true,
+                "why": "Readiness differs by group, which is exactly the case phasing is designed for — provided shared data and process issues do not undermine the first wave."
+              }
+            ]
+          },
+          {
+            "q": "The sponsor, presented with the evidence, decides to go live on the original date. What must the project manager do?",
+            "options": [
+              {
+                "text": "Refuse to proceed and escalate until the date moves",
+                "correct": false,
+                "why": "The sponsor is the accountable decision-maker. The project manager advises clearly; the sponsor decides."
+              },
+              {
+                "text": "Record the decision, the risks accepted, and the mitigations agreed, then plan support for the expected consequences",
+                "correct": true,
+                "why": "An informed, recorded decision with mitigations is legitimate governance. A silent, unrecorded hope is not."
+              },
+              {
+                "text": "Proceed without documenting anything, to avoid conflict",
+                "correct": false,
+                "why": "Without a record, accepted risks become disputed failures later, and nobody planned support for consequences that were foreseen."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "References and further reading"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is project management?](https://apm.org.uk/resources/what-is-project-management/) — Association for Project Management",
+          "[Project Delivery Functional Standard](https://www.gov.uk/government/publications/project-delivery-functional-standard) — GOV.UK",
+          "[Orange Book: Management of Risk — Principles and Concepts](https://www.gov.uk/government/publications/orange-book) — GOV.UK",
+          "[Enterprise Risk Management](https://www.coso.org/guidance-erm) — COSO"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "stakeholder-management-framework",
     "title": "Stakeholder Management Framework",
     "excerpt": "Stakeholder management in complex projects: a five-step framework to identify, analyse, engage, and keep stakeholders aligned through delivery.",
