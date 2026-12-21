@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+<defs><linearGradient id="h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e3a5f"/></linearGradient></defs>
+<rect width="1200" height="620" fill="#ffffff"/>
+<rect x="0" y="0" width="1200" height="84" fill="url(#h)"/>
+<text x="40" y="52" font-family="Georgia,serif" font-size="28" fill="#ffffff">Five Readiness Domains — Assessed on Evidence</text>
+<g font-family="Arial,sans-serif">
+<rect x="40" y="120" width="200" height="320" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="60" y="160" font-size="19" fill="#1A202C" font-weight="bold">1 · Solution</text>
+<text x="60" y="195" font-size="15" fill="#475569">Critical scenarios</text>
+<text x="60" y="223" font-size="15" fill="#475569">passed, defects</text>
+<text x="60" y="251" font-size="15" fill="#475569">triaged, work-</text>
+<text x="60" y="279" font-size="15" fill="#475569">arounds known</text>
+<text x="60" y="300" font-size="14" fill="#64748B">Demonstrated,</text>
+<text x="60" y="326" font-size="14" fill="#64748B">not assumed</text>
+<rect x="270" y="120" width="200" height="320" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="290" y="160" font-size="19" fill="#1A202C" font-weight="bold">2 · Data</text>
+<text x="290" y="195" font-size="15" fill="#475569">Critical data</text>
+<text x="290" y="223" font-size="15" fill="#475569">cleansed, reconciled,</text>
+<text x="290" y="251" font-size="15" fill="#475569">errors at agreed</text>
+<text x="290" y="279" font-size="15" fill="#475569">tolerance</text>
+<text x="290" y="300" font-size="14" fill="#64748B">Counts and samples,</text>
+<text x="290" y="326" font-size="14" fill="#64748B">not spot checks</text>
+<rect x="500" y="120" width="200" height="320" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="520" y="160" font-size="19" fill="#1A202C" font-weight="bold">3 · Training</text>
+<text x="520" y="195" font-size="15" fill="#475569">Managers and users</text>
+<text x="520" y="223" font-size="15" fill="#475569">practised core tasks,</text>
+<text x="520" y="251" font-size="15" fill="#475569">not just attended</text>
+<text x="520" y="279" font-size="15" fill="#475569">sessions</text>
+<text x="520" y="300" font-size="14" fill="#64748B">Practice plus</text>
+<text x="520" y="326" font-size="14" fill="#64748B">assessment</text>
+<rect x="730" y="120" width="200" height="320" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="750" y="160" font-size="19" fill="#1A202C" font-weight="bold">4 · Process</text>
+<text x="750" y="195" font-size="15" fill="#475569">New procedures</text>
+<text x="750" y="223" font-size="15" fill="#475569">written, owned,</text>
+<text x="750" y="251" font-size="15" fill="#475569">and ready to use</text>
+<text x="750" y="279" font-size="15" fill="#475569">on day one</text>
+<text x="750" y="300" font-size="14" fill="#64748B">Owners named</text>
+<text x="750" y="326" font-size="14" fill="#64748B">for each process</text>
+<rect x="960" y="120" width="200" height="320" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="980" y="160" font-size="19" fill="#1A202C" font-weight="bold">5 · Support</text>
+<text x="980" y="195" font-size="15" fill="#475569">Routes, staffing,</text>
+<text x="980" y="223" font-size="15" fill="#475569">and hypercare</text>
+<text x="980" y="251" font-size="15" fill="#475569">rehearsed before</text>
+<text x="980" y="279" font-size="15" fill="#475569">launch</text>
+<text x="980" y="300" font-size="14" fill="#64748B">First-week cover</text>
+<text x="980" y="326" font-size="14" fill="#64748B">proven, not planned</text>
+<text x="40" y="500" font-size="16" fill="#475569">Readiness is a property of the whole organisation — people, process, data and support.</text>
+<text x="40" y="530" font-size="16" fill="#64748B">Judge each domain separately; a single colour hides the gap that matters.</text>
+<text x="40" y="575" font-size="14" fill="#94A3B8">Evidence over confidence · Site palette: navy, slate and #2B6CB0 accents</text>
+</g></svg>
