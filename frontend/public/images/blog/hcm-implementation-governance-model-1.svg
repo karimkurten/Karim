@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+<defs><linearGradient id="h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e3a5f"/></linearGradient></defs>
+<rect width="1200" height="620" fill="#ffffff"/>
+<rect x="0" y="0" width="1200" height="84" fill="url(#h)"/>
+<text x="40" y="52" font-family="Georgia,serif" font-size="28" fill="#ffffff">Three Governance Layers — Each Owns Its Decisions</text>
+<g font-family="Arial,sans-serif">
+<rect x="40" y="120" width="1120" height="130" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="70" y="165" font-size="20" fill="#1A202C" font-weight="bold">1 · Steering Forum — outcome-level decisions</text>
+<text x="70" y="200" font-size="15" fill="#475569">Material scope changes, cost and date trade-offs between business areas, and the go-live decision.</text>
+<text x="70" y="228" font-size="14" fill="#64748B">Chaired by the accountable sponsor · Meets at gates and monthly</text>
+<rect x="40" y="275" width="1120" height="130" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="70" y="320" font-size="20" fill="#1A202C" font-weight="bold">2 · Project Leadership — delivery decisions</text>
+<text x="70" y="355" font-size="15" fill="#475569">Sequencing, resource priorities, defect severity calls, and scope interpretation within agreed tolerances.</text>
+<text x="70" y="383" font-size="14" fill="#64748B">Project manager and business lead · Weekly cadence</text>
+<rect x="40" y="430" width="1120" height="130" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/>
+<text x="70" y="475" font-size="20" fill="#1A202C" font-weight="bold">3 · Workstream Leads — design decisions</text>
+<text x="70" y="510" font-size="15" fill="#475569">Configuration and process design choices inside the boundaries set by the layers above.</text>
+<text x="70" y="538" font-size="14" fill="#64748B">Module and process owners · Daily and weekly working sessions</text>
+<text x="40" y="595" font-size="14" fill="#94A3B8">Tolerances decide the layer: a decision moves up only when its impact exceeds the layer below.</text>
+</g></svg>
