@@ -1,5 +1,283 @@
 [
   {
+    "slug": "hcm-implementation-governance-model",
+    "title": "Building an HCM Implementation Governance Model",
+    "excerpt": "Build an HCM implementation governance model with clear decision rights, forums, escalation paths, and evidence-based stage gates that hold.",
+    "publishedAt": "2026-12-22",
+    "readingTime": "8 min read",
+    "cover": "/images/blog/hcm-implementation-governance-model-cover.webp",
+    "tags": [
+      "Governance",
+      "Project Management",
+      "Implementation",
+      "HCM"
+    ],
+    "content": [
+      {
+        "type": "p",
+        "text": "Governance is the part of an implementation nobody notices when it works and everybody blames when it does not. Decisions wait weeks for a forum that meets monthly. A scope question is answered three different ways by three different people. A risk is raised, minuted, and raised again a month later, unchanged. None of that is a people problem. It is a design problem: the project was never given a clear answer to who decides what, in which forum, on what evidence, and by when."
+      },
+      {
+        "type": "p",
+        "text": "A governance model is that answer, written down before the pressure arrives. Governance, in project practice, is the framework of authority, accountability, and decision-making that directs how work is approved and controlled [[1]]. For an HCM implementation — where payroll, time, benefits, and employee data all change at once — that framework has to be explicit enough to survive a missed milestone, a disputed requirement, and a difficult go-live conversation."
+      },
+      {
+        "type": "h2",
+        "text": "Start with decisions, not with meetings"
+      },
+      {
+        "type": "p",
+        "text": "Most governance models fail because they are designed as a meeting calendar. A steering committee, a project board, a working group — the forums exist, but nobody has mapped the decisions each forum exists to make. Start the other way round. List the decisions the implementation will actually face: approving scope and changes to it, accepting the design, setting priorities when resources conflict, accepting test results, approving data for migration, and deciding readiness for go-live."
+      },
+      {
+        "type": "p",
+        "text": "For each decision, name one accountable decision-maker, the people who must be consulted, and the evidence the decision will rest on. A project exists to deliver an agreed outcome for identifiable stakeholders, and governance is what connects that outcome to the people authorised to protect it [[2]]. When a decision has two owners, it has none — the model should force a single name, even where consultation is wide."
+      },
+      {
+        "type": "steps",
+        "label": "Building the governance model in five moves",
+        "intro": "Five moves, in order, from decision inventory to a model that is reviewed rather than filed.",
+        "items": [
+          {
+            "title": "Inventory the real decisions",
+            "text": "List the decisions the implementation will face — scope, design, priorities, testing acceptance, data, and go-live — before designing any forum."
+          },
+          {
+            "title": "Assign one owner per decision",
+            "text": "Name a single accountable decision-maker for each decision, plus who must be consulted and who is simply informed."
+          },
+          {
+            "title": "Design forums around the decisions",
+            "text": "Create only the forums the decision inventory requires, each with a defined remit, cadence, inputs, and outputs."
+          },
+          {
+            "title": "Set escalation paths and time limits",
+            "text": "Define what escalates, to whom, and within how many days, so a blocked decision moves instead of ageing in a log."
+          },
+          {
+            "title": "Gate the phases on evidence",
+            "text": "Tie movement between phases to demonstrated evidence — signed design, passed testing, reconciled data — reviewed at each gate."
+          }
+        ]
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/hcm-implementation-governance-model-1.svg",
+        "alt": "Governance diagram: three governance layers — steering forum, project leadership, and workstream leads — each owning a distinct class of decision.",
+        "caption": "Three governance layers and the decisions each one owns."
+      },
+      {
+        "type": "h2",
+        "text": "Use three layers, each with its own remit"
+      },
+      {
+        "type": "p",
+        "text": "A workable model usually has three layers. At the top, a steering forum owns outcome-level decisions: scope changes with material cost or date impact, go-live readiness, and trade-offs between business areas. In the middle, project leadership owns delivery decisions: sequencing, resource priorities, defect severity calls, and day-to-day scope interpretation within agreed tolerances. At the base, workstream leads own design and configuration decisions inside the boundaries the layers above have set."
+      },
+      {
+        "type": "p",
+        "text": "The discipline is in the boundaries. A workstream should not quietly absorb a scope change that belongs at steering level, and a steering forum should not spend its hour re-litigating a configuration detail the project layer was authorised to settle. Government delivery standards make the same point at programme scale: clear accountability, defined roles, and assurance at the points where decisions carry the most consequence [[3]]. Tolerances make this practical — agree in advance how much cost, time, or scope movement each layer may approve before the decision must move up."
+      },
+      {
+        "type": "h2",
+        "text": "Make escalation a route, not a failure"
+      },
+      {
+        "type": "p",
+        "text": "In weak governance, escalation feels like an accusation, so problems travel up late or not at all. In a sound model, escalation is simply the designed route for a decision that exceeds a layer's tolerance, or for an issue that has stayed unresolved past an agreed time limit. State both triggers plainly: what kind of decision escalates, and how long an unresolved issue may sit before it escalates automatically."
+      },
+      {
+        "type": "p",
+        "text": "Time limits matter as much as thresholds. A decision that waits three weeks for the next steering meeting has effectively been made by the calendar — usually in favour of delay. Give the sponsor authority to decide urgent, outcome-level questions between meetings, with the decision recorded and ratified at the next forum. The record matters: who decided, on what evidence, and what was accepted. That audit trail is what later reviewers, and the team itself, will rely on when a decision is questioned. Enterprise risk practice treats that kind of documented, accountable decision-making as part of how an organisation governs risk, not as paperwork after the fact [[4]]."
+      },
+      {
+        "type": "h2",
+        "text": "Gate the phases on evidence"
+      },
+      {
+        "type": "p",
+        "text": "Governance earns its keep at phase gates: design sign-off, test entry and exit, data acceptance, and go-live readiness. Each gate should ask for demonstrated evidence, not progress reports. Has the design been signed by the process owners who will live with it? Have the critical scenarios passed, or only been executed? Has migrated data been reconciled, as described in the [implementation risk register template](/blog/implementation-risk-register-template) approach to tracking what could still go wrong?"
+      },
+      {
+        "type": "p",
+        "text": "The gate discipline in [the go-live readiness assessment](/blog/go-live-readiness-assessment) shows the pattern at its most consequential point, and [how to manage a client who is not ready for go-live](/blog/client-not-ready-for-go-live) covers what happens when the evidence says not yet. The wider delivery context sits in [the complete guide to HCM implementation](/blog/complete-guide-hcm-implementation), and the human side of making forums work is covered by the [stakeholder management framework](/blog/stakeholder-management-framework): the right people, engaged at the right level, before decisions become urgent."
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/hcm-implementation-governance-model-2.svg",
+        "alt": "Escalation diagram: an escalation path from workstream to project lead, steering forum, and sponsor, with time limits at each step.",
+        "caption": "Escalation path with time limits at each level."
+      },
+      {
+        "type": "h2",
+        "text": "Keep the model alive"
+      },
+      {
+        "type": "p",
+        "text": "A governance model written at kickoff and never revisited will drift from the project it governs. Membership changes, a phase ends, a new workstream starts, and the forums keep meeting out of habit. Review the model at each phase gate: are decisions being made at the right layer, are escalations moving within their time limits, and are any forums producing minutes but no decisions? Retire or merge forums that no longer own a decision, and add a forum only when a class of decisions has no home."
+      },
+      {
+        "type": "p",
+        "text": "Proportion is the final test. Governance should be heavy enough to control the decisions that can hurt the outcome, and light enough that the team spends its time delivering rather than reporting. If a control does not change a decision, it is decoration — remove it and keep the ones that bite."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "accordion",
+        "label": "Governance mistakes, as a diagnostic",
+        "items": [
+          {
+            "q": "Designing a meeting calendar instead of a decision model",
+            "a": "Forums without a decision remit produce updates, not decisions. Inventory the real decisions first, then create only the forums those decisions require."
+          },
+          {
+            "q": "Giving a decision two owners",
+            "a": "Shared accountability for a single decision usually means no accountability. Name one decision-maker, with wide consultation where it helps."
+          },
+          {
+            "q": "Letting escalation feel like failure",
+            "a": "When escalation carries blame, problems travel up late. Make it the designed route for decisions beyond a layer's tolerance, with automatic triggers and time limits."
+          },
+          {
+            "q": "Approving phase movement on progress reports",
+            "a": "A gate should judge demonstrated evidence — signed design, passed scenarios, reconciled data — not activity completed or confidence expressed."
+          },
+          {
+            "q": "Writing the model once and never reviewing it",
+            "a": "Phases, membership, and risks change. Review the model at each gate, retire forums that own no decision, and keep only controls that change decisions."
+          },
+          {
+            "q": "Steering forums re-deciding project-level questions",
+            "a": "When the top layer re-litigates details it delegated, every decision slows. Set tolerances, respect them, and reserve steering time for outcome-level trade-offs."
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Key Takeaways"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Design governance around decisions first: one accountable owner, defined evidence, and a deadline for each.",
+          "Use three layers — steering, project, and workstream — with explicit tolerances for what each may decide.",
+          "Make escalation a designed route with thresholds and time limits, never a sign of failure.",
+          "Gate each phase on demonstrated evidence, and record who decided, on what, and what was accepted.",
+          "Review the model at every gate; remove any control that does not change a decision."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Frequently Asked Questions"
+      },
+      {
+        "type": "p",
+        "text": "How many forums does an HCM implementation actually need? Usually three layers are enough: a steering forum for outcome-level decisions, project leadership for delivery decisions, and workstream leads for design decisions within set tolerances. Add a forum only when a class of decisions has no home."
+      },
+      {
+        "type": "p",
+        "text": "Who should chair the steering forum? The accountable sponsor or a senior leader with authority over the business areas affected. The chair must be able to commit resources and settle trade-offs between areas, not merely receive updates."
+      },
+      {
+        "type": "p",
+        "text": "What belongs in a decision log? The decision, who made it, the date, the evidence considered, any risks accepted, and who was informed. That record is the audit trail that protects the project when a decision is later questioned."
+      },
+      {
+        "type": "p",
+        "text": "What if the sponsor is unavailable when an urgent decision is needed? Agree in advance who may decide in the sponsor's absence, within what limits, and require the decision to be recorded and ratified at the next forum. A decision made by the calendar is still a decision — usually the worst one."
+      },
+      {
+        "type": "h2",
+        "text": "Next Steps"
+      },
+      {
+        "type": "p",
+        "text": "This week, take your current forum list and write beside each one the decisions it owns. Where a forum owns none, retire it. Where a major decision owns no forum, create its route — owner, evidence, and time limit — before the next steering meeting."
+      },
+      {
+        "type": "quiz",
+        "label": "Check your understanding",
+        "questions": [
+          {
+            "q": "A workstream lead approves a scope change that moves the go-live date. What went wrong?",
+            "options": [
+              {
+                "text": "Nothing — workstream leads should move fast",
+                "correct": false,
+                "why": "Speed does not transfer authority. A date-moving change exceeds workstream tolerance and belongs at steering level."
+              },
+              {
+                "text": "The change exceeded that layer's tolerance and should have escalated to the steering forum",
+                "correct": true,
+                "why": "Tolerances define what each layer may decide. Outcome-level impact — cost, date, or scope — is a steering decision."
+              },
+              {
+                "text": "The change should have been hidden until testing finished",
+                "correct": false,
+                "why": "Concealing a material change destroys the audit trail and guarantees a worse conversation later."
+              }
+            ]
+          },
+          {
+            "q": "An issue has sat unresolved for three weeks because nobody escalated it. What design fix prevents a repeat?",
+            "options": [
+              {
+                "text": "Add an automatic escalation trigger: unresolved past an agreed time limit, the issue moves up by rule",
+                "correct": true,
+                "why": "Time-based triggers remove the judgement call — and the blame — from escalation, so blocked items move by design."
+              },
+              {
+                "text": "Ask people to try harder to escalate",
+                "correct": false,
+                "why": "Exhortation does not change behaviour. A rule with a time limit does."
+              },
+              {
+                "text": "Hold the steering meeting weekly instead of monthly",
+                "correct": false,
+                "why": "More meetings do not fix a missing route. The issue still needs a defined path and trigger."
+              }
+            ]
+          },
+          {
+            "q": "At a phase gate, the team reports that testing is 90 percent complete. What should the gate ask for?",
+            "options": [
+              {
+                "text": "Approval to proceed, based on the completion figure",
+                "correct": false,
+                "why": "Activity percentages are progress reports, not evidence. The remaining scenarios may be exactly the critical ones."
+              },
+              {
+                "text": "Demonstrated evidence: which critical scenarios passed, which failed, and what remains unproven",
+                "correct": true,
+                "why": "Gates judge evidence. Passed critical scenarios, known failures, and unproven areas are what a readiness decision rests on."
+              },
+              {
+                "text": "A revised percentage from each workstream",
+                "correct": false,
+                "why": "More percentages add precision without adding truth. The gate needs facts about the scenarios that matter."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "References and further reading"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is governance?](https://apm.org.uk/resources/what-is-governance/) — Association for Project Management",
+          "[What is project management?](https://apm.org.uk/resources/what-is-project-management/) — Association for Project Management",
+          "[Project Delivery Functional Standard](https://www.gov.uk/government/publications/project-delivery-functional-standard) — GOV.UK",
+          "[Enterprise Risk Management](https://www.coso.org/guidance-erm) — COSO"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "client-not-ready-for-go-live",
     "title": "How to Manage a Client Not Ready for Go-Live",
     "excerpt": "How to manage a client who is not ready for go-live: assess readiness honestly, close the gaps that matter, and agree a credible new plan.",
