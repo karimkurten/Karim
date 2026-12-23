@@ -45,8 +45,13 @@ code {
         --chart-4: 43 74% 66%;
         --chart-5: 27 87% 67%;
         --radius: 0.5rem;
+        --pmj-heading: #1A202C;
+        --pmj-body: #475569;
+        --pmj-muted: #64748B;
+        --pmj-accent-text: #2B6CB0;
     }
     .dark {
+        color-scheme: dark;
         --background: 0 0% 3.9%;
         --foreground: 0 0% 98%;
         --card: 0 0% 3.9%;
@@ -71,6 +76,10 @@ code {
         --chart-3: 30 80% 55%;
         --chart-4: 280 65% 60%;
         --chart-5: 340 75% 55%;
+        --pmj-heading: #F1F5F9;
+        --pmj-body: #CBD5E1;
+        --pmj-muted: #94A3B8;
+        --pmj-accent-text: #60A5FA;
     }
 }
 
@@ -114,4 +123,5 @@ code {
         border-bottom-color: inherit;
     }
 }
+
 

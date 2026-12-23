@@ -111,7 +111,7 @@ export default function PmJobSalaries() {
         </section>
 
         <div className="max-w-6xl mx-auto px-6 py-10">
-          <Link to="/pm-jobs" className="inline-flex items-center gap-1.5 text-sm font-medium" style={{ color: PM_JOBS_THEME.accent }}>
+          <Link to="/pm-jobs" className="inline-flex items-center gap-1.5 text-sm font-medium" style={{ color: PM_JOBS_THEME.accentText }}>
             <ArrowLeft size={14} aria-hidden="true" /> Back to the job board
           </Link>
 
@@ -166,7 +166,7 @@ export default function PmJobSalaries() {
                               <Link
                                 to={`/pm-jobs?specializations=${spec}&countries=${seg.country}`}
                                 className="underline whitespace-nowrap"
-                                style={{ color: PM_JOBS_THEME.accent }}
+                                style={{ color: PM_JOBS_THEME.accentText }}
                               >
                                 View jobs
                               </Link>
@@ -199,7 +199,7 @@ export default function PmJobSalaries() {
             </div>
             <p className="mt-6 text-sm" style={{ color: PM_JOBS_THEME.body }}>
               Looking for the roles behind the numbers? Start from the{' '}
-              <Link to="/pm-jobs" className="underline" style={{ color: PM_JOBS_THEME.accent }}>
+              <Link to="/pm-jobs" className="underline" style={{ color: PM_JOBS_THEME.accentText }}>
                 job board
               </Link>{' '}
               — every band above links to the live postings for that role and country.
@@ -210,3 +210,4 @@ export default function PmJobSalaries() {
     </>
   );
 }
+
