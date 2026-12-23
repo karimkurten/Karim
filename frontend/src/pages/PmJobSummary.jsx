@@ -71,7 +71,7 @@ export default function PmJobSummary() {
       <Header />
       <main id="main-content" className="bg-white dark:bg-slate-950 min-h-screen px-6 py-10">
         <div className="max-w-3xl mx-auto">
-          <Link to="/pm-jobs" className="inline-flex items-center gap-1.5 text-sm font-medium" style={{ color: PM_JOBS_THEME.accent }}>
+          <Link to="/pm-jobs" className="inline-flex items-center gap-1.5 text-sm font-medium" style={{ color: PM_JOBS_THEME.accentText }}>
             <ArrowLeft size={14} aria-hidden="true" /> Back to the job board
           </Link>
 
@@ -180,3 +180,4 @@ export default function PmJobSummary() {
     </>
   );
 }
+
