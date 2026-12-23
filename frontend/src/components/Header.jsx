@@ -17,6 +17,17 @@ const Header = () => {
   }, []);
 
   const onHome = location.pathname === '/';
+  // Routes whose top band is dark by design (the navy /pm-jobs hero and
+  // the dark blog-article hero). While the header is transparent (not
+  // scrolled) its text sits on that dark band, so it must be light —
+  // the standard dark text is unreadable there (near-black on navy).
+  // Once scrolled, the header sits on white/90 and the standard dark
+  // text applies again.
+  const darkHero =
+    location.pathname === '/pm-jobs' ||
+    location.pathname === '/pm-jobs/salaries' ||
+    /^\/blog\/.+/.test(location.pathname);
+  const overDark = darkHero && !scrolled;
 
   const handleAnchorClick = (e, href) => {
     e.preventDefault();
@@ -31,9 +42,9 @@ const Header = () => {
   };
 
   const renderNavItem = (link, extraClass = '') => {
-    const baseClass = `px-4 py-2 text-sm text-[#64748B] hover:text-[#2B6CB0] transition-colors duration-300 relative group ${extraClass}`;
+    const baseClass = `px-4 py-2 text-sm ${overDark ? 'text-slate-200 hover:text-white' : 'text-[#64748B] hover:text-[#2B6CB0]'} transition-colors duration-300 relative group ${extraClass}`;
     const underline = (
-      <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 group-hover:w-2/3 h-[2px] bg-[#2B6CB0] transition-all duration-300" />
+      <span className={`absolute bottom-0 left-1/2 -translate-x-1/2 w-0 group-hover:w-2/3 h-[2px] ${overDark ? 'bg-blue-300' : 'bg-[#2B6CB0]'} transition-all duration-300`} />
     );
 
     if (link.route) {
@@ -116,7 +127,7 @@ const Header = () => {
               alt="Karim Chaouki Logo"
               className="w-10 h-10 rounded-lg object-contain"
             />
-            <span className="hidden sm:block text-[#1A202C] font-semibold tracking-wide group-hover:text-[#2B6CB0] transition-colors duration-300">
+            <span className={`hidden sm:block font-semibold tracking-wide transition-colors duration-300 ${overDark ? 'text-white group-hover:text-blue-300' : 'text-[#1A202C] group-hover:text-[#2B6CB0]'}`}>
               {personalInfo.name}
             </span>
           </Link>
@@ -136,7 +147,7 @@ const Header = () => {
 
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden p-2 text-[#64748B] hover:text-[#2B6CB0] transition-colors"
+            className={`lg:hidden p-2 transition-colors ${overDark ? 'text-slate-100 hover:text-white' : 'text-[#64748B] hover:text-[#2B6CB0]'}`}
             aria-label="Toggle menu"
           >
             {mobileOpen ? <X size={24} /> : <Menu size={24} />}
@@ -167,4 +178,5 @@ const Header = () => {
 };
 
 export default Header;
+
 
