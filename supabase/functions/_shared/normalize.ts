@@ -93,7 +93,7 @@ const COUNTRY_NAMES: Record<string, string> = {
   "nigeria": "NG", "kenya": "KE", "pakistan": "PK", "bangladesh": "BD",
   "sri lanka": "LK", "nepal": "NP", "estonia": "EE", "latvia": "LV",
   "lithuania": "LT", "slovakia": "SK", "slovenia": "SI", "croatia": "HR",
-  "serbia": "RS", "bulgaria": "BG", "iceland": "IS", "luxembourg": "LU",
+  "serbia": "RS", "bulgaria": "BG", "bulgarien": "BG", "iceland": "IS", "luxembourg": "LU",
   "costa rica": "CR", "peru": "PE", "uruguay": "UY", "ecuador": "EC",
 };
 
@@ -159,7 +159,13 @@ export function parseLocationText(raw: string | null | undefined): ParsedLocatio
   let text = raw.trim();
   if (/remote/i.test(text)) out.workplaceRemote = true;
   text = text.replace(/^remote\s*[-—–(/,]*\s*/i, "").replace(/\)$/, "");
-  const parts = text.split(/[,;]/).map((p) => p.trim()).filter(Boolean)
+  // Trailing remote labels — "Ontario - Remote", "US-Remote", "US Remote",
+  // "United States | Remote": the remote flag is already captured above;
+  // the label itself is not a city and must not be stored as one.
+  text = text.replace(/\s*[-—–|]\s*remote\s*$/i, "").replace(/\s+remote\s*$/i, "").trim();
+  const parts = text.split(/[,;]/)
+    .map((p) => p.trim().replace(/^[-—–\s]+|[-—–\s]+$/g, ""))
+    .filter(Boolean)
     .filter((p) => !/^remote$/i.test(p));
   if (parts.length === 0) return out;
 
@@ -196,19 +202,58 @@ export function parseLocationText(raw: string | null | undefined): ParsedLocatio
   if (!out.country && parts.length === 1) {
     // Single token: could be a bare country name or a bare city.
     if (COUNTRY_NAMES[lastNorm]) out.country = COUNTRY_NAMES[lastNorm];
+    else if (lastNorm === "us") out.country = "US";
   }
 
   // Remaining parts: [city, region?] or [city].
   if (parts.length >= 2) {
-    out.city = parts[0];
-    if (!out.region) {
-      const regionGuess = parts[parts.length - 1];
-      if (out.country) out.region = regionNameToCode(out.country, regionGuess) ?? regionGuess;
-      else out.region = regionGuess;
+    // Region-first lists ("Ontario; Quebec; Toronto"): when the first part
+    // is a province/state name and a later part is neither a region nor a
+    // country, the later part is the city and the first part the region.
+    const firstCa = regionNameToCode("CA", parts[0]);
+    const firstUs = firstCa ? null : regionNameToCode("US", parts[0]);
+    if ((firstCa || firstUs) && !out.region) {
+      const cityIdx = parts.findIndex((p, i) => i > 0
+        && !regionNameToCode("CA", p) && !regionNameToCode("US", p)
+        && !COUNTRY_NAMES[normaliseText(p)]);
+      if (cityIdx > 0) {
+        out.region = firstCa ?? firstUs;
+        out.country = out.country ?? (firstCa ? "CA" : "US");
+        out.city = parts[cityIdx];
+      }
+    }
+    if (!out.city) {
+      out.city = parts[0];
+      if (!out.region) {
+        const regionGuess = parts[parts.length - 1];
+        if (out.country) out.region = regionNameToCode(out.country, regionGuess) ?? regionGuess;
+        else out.region = regionGuess;
+      }
     }
   } else if (parts.length === 1) {
-    if (!out.country || normaliseText(parts[0]) !== lastNorm || parts.length < 1) {
-      out.city = out.country && COUNTRY_NAMES[normaliseText(parts[0])] ? null : parts[0];
+    const token = parts[0];
+    const tokenNorm = normaliseText(token);
+    let resolvedAsGeo = false;
+    // A lone province/state name is a region, not a city ("Ontario").
+    // Names that are also major cities stay cities.
+    const REGION_ONLY_SKIP = new Set(["new york", "georgia"]);
+    if (!out.region && !REGION_ONLY_SKIP.has(tokenNorm) && !CA_CITIES.has(tokenNorm)) {
+      const caCode = regionNameToCode("CA", token);
+      const usCode = caCode ? null : regionNameToCode("US", token);
+      if (caCode) { out.country = out.country ?? "CA"; out.region = caCode; resolvedAsGeo = true; }
+      else if (usCode) { out.country = out.country ?? "US"; out.region = usCode; resolvedAsGeo = true; }
+    }
+    // A lone "XX-XX" code pair ("US-DC") is country + region, not a city.
+    if (!resolvedAsGeo && !out.region && /^[A-Za-z]{2}-[A-Za-z]{2}$/.test(token)) {
+      const [cc, rc] = token.toUpperCase().split("-");
+      if ((cc === "US" || cc === "CA") && regionNameToCode(cc, rc)) {
+        out.country = out.country ?? cc;
+        out.region = regionNameToCode(cc, rc);
+        resolvedAsGeo = true;
+      }
+    }
+    if (!resolvedAsGeo && (!out.country || tokenNorm !== lastNorm || parts.length < 1)) {
+      out.city = out.country && COUNTRY_NAMES[tokenNorm] ? null : token;
     }
   }
   if (out.city && out.country && CA_CITIES.has(normaliseText(out.city)) && !out.region && out.country === "US") {
@@ -397,6 +442,18 @@ export function classifyPosting(
   if (!city) city = parsed.city;
   if (country && region) region = regionNameToCode(country, region) ?? region;
 
+  // Title-suffix city: some feeds carry no city at all (Ashby gives
+  // "Ontario - Remote" with an empty address locality) while the
+  // employer's own title names the city as a trailing segment
+  // ("Support Delivery Lead - Toronto"). Fill ONLY a missing city, only
+  // for Canada where a known-city list exists, and only on an exact
+  // trailing-segment match — a feed-supplied city always wins.
+  if (!city && country === "CA" && posting.title) {
+    const segments = posting.title.split(/[-—–,]/).map((s) => s.trim()).filter(Boolean);
+    const lastSeg = segments[segments.length - 1];
+    if (lastSeg && CA_CITIES.has(normaliseText(lastSeg))) city = lastSeg;
+  }
+
   let workplace = posting.workplace;
   if (workplace === "unknown" && parsed.workplaceRemote) workplace = "remote";
   if (workplace === "unknown" && /\bremote\b/.test(titleNorm)) workplace = "remote";
@@ -464,3 +521,4 @@ export function isHttpsUrl(value: string | null | undefined): boolean {
     return false;
   }
 }
+
