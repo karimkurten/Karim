@@ -887,7 +887,7 @@ export default function PmJobs() {
                         type="button"
                         onClick={() => updateFilters({ q: filters.q, sort: filters.sort })}
                         className="text-xs font-medium underline"
-                        style={{ color: PM_JOBS_THEME.accent }}
+                        style={{ color: PM_JOBS_THEME.accentText }}
                       >
                         Clear all filters
                       </button>
@@ -1015,7 +1015,7 @@ export default function PmJobs() {
                           type="button"
                           onClick={() => handleToggleSave(job)}
                           className="mt-3 text-sm font-medium underline"
-                          style={{ color: PM_JOBS_THEME.accent }}
+                          style={{ color: PM_JOBS_THEME.accentText }}
                         >
                           Remove from saved
                         </button>
@@ -1069,7 +1069,7 @@ export default function PmJobs() {
                           type="button"
                           onClick={scrollToResults}
                           className="mt-1.5 text-sm font-medium underline"
-                          style={{ color: PM_JOBS_THEME.accent }}
+                          style={{ color: PM_JOBS_THEME.accentText }}
                         >
                           Back to the top of the results
                         </button>
@@ -1103,7 +1103,7 @@ export default function PmJobs() {
               <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
                 {CURATED_VIEWS.map((view) => (
                   <li key={view.label}>
-                    <Link to={`/pm-jobs?${view.query}`} className="underline" style={{ color: PM_JOBS_THEME.accent }}>
+                    <Link to={`/pm-jobs?${view.query}`} className="underline" style={{ color: PM_JOBS_THEME.accentText }}>
                       {view.label}
                     </Link>
                   </li>
@@ -1114,7 +1114,7 @@ export default function PmJobs() {
               </h3>
               <p className="mt-3 max-w-3xl text-sm leading-relaxed" style={{ color: PM_JOBS_THEME.body }}>
                 Curious what these roles pay? The board’s{' '}
-                <Link to="/pm-jobs/salaries" className="underline" style={{ color: PM_JOBS_THEME.accent }}>
+                <Link to="/pm-jobs/salaries" className="underline" style={{ color: PM_JOBS_THEME.accentText }}>
                   salary guide
                 </Link>{' '}
                 shows the median pay bands from the postings on this board that disclose salary, broken down
@@ -1125,13 +1125,13 @@ export default function PmJobs() {
               </h3>
               <ul className="mt-3 space-y-2 text-sm">
                 <li>
-                  <Link to="/blog/building-a-career-in-hcm-implementation-consulting" className="underline" style={{ color: PM_JOBS_THEME.accent }}>
+                  <Link to="/blog/building-a-career-in-hcm-implementation-consulting" className="underline" style={{ color: PM_JOBS_THEME.accentText }}>
                     Building a Career in HCM Implementation Consulting
                   </Link>
                   {' '}— the routes into delivery work, and how careers in it actually grow.
                 </li>
                 <li>
-                  <Link to="/blog/complete-guide-hcm-implementation" className="underline" style={{ color: PM_JOBS_THEME.accent }}>
+                  <Link to="/blog/complete-guide-hcm-implementation" className="underline" style={{ color: PM_JOBS_THEME.accentText }}>
                     The Complete Guide to HCM Implementation
                   </Link>
                   {' '}— what the work itself looks like, phase by phase.
@@ -1159,6 +1159,7 @@ export default function PmJobs() {
     </>
   );
 }
+
 
 
 
