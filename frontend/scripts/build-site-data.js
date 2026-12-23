@@ -61,6 +61,22 @@ const STATIC_PAGES = [
   // itself links to is also in the sitemap.
   { loc: '/pm-jobs?industries=fintech&specializations=project-manager,program-manager,implementation-manager', priority: '0.8', changefreq: 'daily' },
   { loc: '/pm-jobs?industries=hcm-hr-tech&specializations=implementation-manager,implementation-consultant,hcm-implementation-consultant', priority: '0.8', changefreq: 'daily' },
+  // Added 2026-12-22 (SEO expansion): twelve further curated views from
+  // CURATED_VIEWS in src/pages/PmJobs.jsx, each grounded in live inventory,
+  // plus the salary guide page (a real route, /pm-jobs/salaries).
+  { loc: '/pm-jobs/salaries', priority: '0.8', changefreq: 'daily' },
+  { loc: '/pm-jobs?specializations=delivery-manager', priority: '0.8', changefreq: 'daily' },
+  { loc: '/pm-jobs?specializations=scrum-master', priority: '0.8', changefreq: 'daily' },
+  { loc: '/pm-jobs?specializations=implementation-manager,implementation-consultant,implementation-specialist', priority: '0.8', changefreq: 'daily' },
+  { loc: '/pm-jobs?countries=US&specializations=project-manager', priority: '0.8', changefreq: 'daily' },
+  { loc: '/pm-jobs?countries=US&specializations=program-manager', priority: '0.8', changefreq: 'daily' },
+  { loc: '/pm-jobs?countries=US&specializations=implementation-manager', priority: '0.8', changefreq: 'daily' },
+  { loc: '/pm-jobs?countries=CA&specializations=program-manager', priority: '0.8', changefreq: 'daily' },
+  { loc: '/pm-jobs?countries=CA&specializations=implementation-manager,implementation-consultant,implementation-specialist,hcm-implementation-consultant', priority: '0.8', changefreq: 'daily' },
+  { loc: '/pm-jobs?countries=CA&cities=Toronto', priority: '0.8', changefreq: 'daily' },
+  { loc: '/pm-jobs?countries=GB', priority: '0.8', changefreq: 'daily' },
+  { loc: '/pm-jobs?specializations=project-manager,program-manager&workplace_types=remote', priority: '0.8', changefreq: 'daily' },
+  { loc: '/pm-jobs?specializations=delivery-manager&workplace_types=remote', priority: '0.8', changefreq: 'daily' },
 ];
 
 function escXml(value) {
@@ -250,5 +266,6 @@ function main() {
 main();
 
 // 2026-10-13: nudge commit to trigger a fresh Vercel build of the full SEO batch.
+
 
 
