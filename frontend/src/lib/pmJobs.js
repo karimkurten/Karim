@@ -14,13 +14,18 @@ export const PM_JOBS_THEME = {
   navy: '#0D182E',
   teal: '#2DD4BF',
   tealDark: '#0F766E', // teal shade dark enough for text on light surfaces
-  heading: '#1A202C',
-  body: '#475569',
+  // Text tokens are CSS variables (defined in index.css under :root and
+  // .dark) so board text follows the board's light/dark theme toggle.
+  // The :root values are exactly the original hex colours, so the light
+  // theme renders identically; .dark swaps in light, legible shades.
+  heading: 'var(--pmj-heading)',
+  body: 'var(--pmj-body)',
   accent: '#2B6CB0',
+  accentText: 'var(--pmj-accent-text)',
   accentHover: '#2563EB',
   panel: '#F0F4F8',
   border: '#E2E8F0',
-  muted: '#64748B',
+  muted: 'var(--pmj-muted)',
 };
 
 const SUPABASE_URL = (process.env.REACT_APP_SUPABASE_URL || '').replace(/\/$/, '');
@@ -298,5 +303,6 @@ export const ADAPTER_LABELS = {
   recruitee: 'Recruitee', workday_cxs: 'Workday',
   remoteok: 'RemoteOK', jobicy: 'Jobicy', himalayas: 'Himalayas',
 };
+
 
 
