@@ -81,6 +81,43 @@ const staticPages = [
       '          <li><a href="/pm-jobs?industries=hcm-hr-tech&amp;specializations=implementation-manager,implementation-consultant,hcm-implementation-consultant">HCM Implementation Jobs</a></li>',
       '          <li><a href="/pm-jobs?specializations=implementation-manager&amp;workplace_types=remote">Remote Implementation Manager Jobs</a></li>',
       '          <li><a href="/pm-jobs?countries=CA">Project Manager Jobs in Canada</a></li>',
+      '          <li><a href="/pm-jobs?specializations=delivery-manager">Delivery Manager Jobs</a></li>',
+      '          <li><a href="/pm-jobs?specializations=scrum-master">Scrum Master Jobs</a></li>',
+      '          <li><a href="/pm-jobs?specializations=implementation-manager,implementation-consultant,implementation-specialist">Implementation Jobs</a></li>',
+      '          <li><a href="/pm-jobs?countries=US&amp;specializations=project-manager">Project Manager Jobs in the United States</a></li>',
+      '          <li><a href="/pm-jobs?countries=US&amp;specializations=program-manager">Program Manager Jobs in the United States</a></li>',
+      '          <li><a href="/pm-jobs?countries=US&amp;specializations=implementation-manager">Implementation Manager Jobs in the United States</a></li>',
+      '          <li><a href="/pm-jobs?countries=CA&amp;specializations=program-manager">Program Manager Jobs in Canada</a></li>',
+      '          <li><a href="/pm-jobs?countries=CA&amp;specializations=implementation-manager,implementation-consultant,implementation-specialist,hcm-implementation-consultant">Implementation Jobs in Canada</a></li>',
+      '          <li><a href="/pm-jobs?countries=CA&amp;cities=Toronto">Project Manager Jobs in Toronto</a></li>',
+      '          <li><a href="/pm-jobs?countries=GB">Project Manager Jobs in the United Kingdom</a></li>',
+      '          <li><a href="/pm-jobs?specializations=project-manager,program-manager&amp;workplace_types=remote">Remote Project Manager Jobs</a></li>',
+      '          <li><a href="/pm-jobs?specializations=delivery-manager&amp;workplace_types=remote">Remote Delivery Manager Jobs</a></li>',
+      '          <li><a href="/pm-jobs/salaries">Project &amp; Implementation Salaries</a></li>',
+      '        </ul>',
+    ].join('\n'),
+  },
+  // Salary guide: prerendered shell with the methodology text in the raw
+  // HTML; the figures themselves are live aggregates rendered client-side
+  // from the board API (never build-time numbers). The `intro` mirrors
+  // SALARY_METHODOLOGY in src/pages/PmJobSalaries.jsx — keep in sync.
+  {
+    path: '/pm-jobs/salaries',
+    h1: 'Project & Implementation Salaries',
+    title: 'Project Manager & Implementation Salaries | Karim Chaouki',
+    description: 'Median salary bands for project manager, program manager, implementation and delivery roles — calculated live from the postings on this board that disclose pay, by role and country.',
+    intro: [
+      'Every figure on this page is calculated from the live postings on this board whose employers chose to publish pay. Nothing is surveyed, estimated or imported from other salary sites: when a posting states a salary range, it counts; when it does not, it is left out — which is why every figure shows its sample size.',
+      'Figures are grouped by role, country, currency and pay period exactly as employers state them. Currencies are never mixed in a single figure, and hourly or monthly rates are never converted into annual ones. A role and country combination appears only where at least five current postings disclose pay, so small samples never pose as market rates.',
+      'The medians are the middle of the ranges employers publish — the median of stated minimums and the median of stated maximums — not offers, not negotiated outcomes, and not total compensation. Use them to sanity-check a posting or a negotiation, then read the employer’s own listing for the role you actually want.',
+    ].join('\n\n'),
+    extra: [
+      '        <h2>Explore the board</h2>',
+      '        <ul>',
+      '          <li><a href="/pm-jobs">PM &amp; Implementation Job Board</a></li>',
+      '          <li><a href="/pm-jobs?specializations=program-manager">Program Manager Jobs</a></li>',
+      '          <li><a href="/pm-jobs?specializations=project-manager">Project Manager Jobs</a></li>',
+      '          <li><a href="/pm-jobs?countries=CA">Project Manager Jobs in Canada</a></li>',
       '        </ul>',
     ].join('\n'),
   },
@@ -493,6 +530,7 @@ for (const post of posts) {
 }
 
 console.log(`Prerendered ${generated} blog article(s).`);
+
 
 
 

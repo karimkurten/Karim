@@ -27,6 +27,7 @@ const BlogIndex = lazy(() => import('./pages/BlogIndex'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
 const PmJobs = lazy(() => import('./pages/PmJobs'));
 const PmJobSummary = lazy(() => import('./pages/PmJobSummary'));
+const PmJobSalaries = lazy(() => import('./pages/PmJobSalaries'));
 const PmJobsAdmin = lazy(() => import('./pages/PmJobsAdmin'));
 const ResumeRequest = lazy(() => import('./pages/ResumeRequest'));
 const NotFound = lazy(() => import('./pages/NotFound'));
@@ -68,7 +69,7 @@ const SiteCta = () => {
   if (pathname === '/' || /^\/blog\/.+/.test(pathname)) {
     return null;
   }
-  if (pathname === '/pm-jobs') {
+  if (pathname === '/pm-jobs' || pathname === '/pm-jobs/salaries') {
     return (
       <div className="px-6">
         <div className="max-w-6xl mx-auto">
@@ -133,6 +134,7 @@ function App() {
           <Route path="/blog" element={<BlogIndex />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/pm-jobs" element={<PmJobs />} />
+          <Route path="/pm-jobs/salaries" element={<PmJobSalaries />} />
           <Route path="/pm-jobs/job/:publicId" element={<PmJobSummary />} />
           <Route path="/pm-jobs/admin" element={<PmJobsAdmin />} />
           <Route path="/resume" element={<ResumeRequest />} />
@@ -155,6 +157,7 @@ function App() {
 }
 
 export default App;
+
 
 
 

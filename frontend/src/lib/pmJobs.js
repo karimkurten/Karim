@@ -167,6 +167,10 @@ export function fetchTaxonomy(signal) {
   return boardFetch('/taxonomy', { signal });
 }
 
+export function fetchSalaryStats(signal) {
+  return boardFetch('/salaries', { signal });
+}
+
 export function postBoardEvent(event) {
   if (!isBoardConfigured) return Promise.resolve(null);
   return boardFetch('/event', {
@@ -294,4 +298,5 @@ export const ADAPTER_LABELS = {
   recruitee: 'Recruitee', workday_cxs: 'Workday',
   remoteok: 'RemoteOK', jobicy: 'Jobicy', himalayas: 'Himalayas',
 };
+
 

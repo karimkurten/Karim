@@ -99,6 +99,105 @@ const CURATED_VIEWS = [
     description: 'Browse project manager, program manager and implementation jobs in Canada — Toronto, Montreal, Vancouver, Calgary and remote-from-Canada roles. Sourced from employer career sites; search in English and French.',
     intro: 'Canada’s delivery market spans Toronto’s financial district, Montreal’s bilingual technology sector, Vancouver, Calgary and a large remote workforce. The openings below are project, program and implementation roles located in Canada or open to Canadian residents, collected from employer career sites every few minutes. Search works in English and French — try a French title, like gestionnaire d’implantation, to see both sides of the market.',
   },
+  // SEO expansion (2026-12-22): role- and geography-led views, each added
+  // only where the live board carries real inventory for it (counts
+  // measured 2026-12-22; see SEO-EXPANSION-REPORT-2026-12-22.md).
+  {
+    label: 'Delivery Manager Jobs',
+    query: 'specializations=delivery-manager',
+    title: 'Delivery Manager Jobs',
+    h1: 'Delivery Manager Jobs',
+    description: 'Browse live delivery manager jobs — client delivery, service delivery and delivery leadership roles sourced directly from employer career sites, updated continuously.',
+    intro: 'Delivery managers keep client commitments on track after the sale: they sequence the work, manage dependencies across teams, and report progress in language executives trust. The openings below are collected directly from employer career sites and refreshed every few minutes, spanning software, fintech, consulting and professional services. Filter by country, city, workplace type and seniority. Search works in English and French, so bilingual delivery roles surface either way.',
+  },
+  {
+    label: 'Scrum Master Jobs',
+    query: 'specializations=scrum-master',
+    title: 'Scrum Master Jobs',
+    h1: 'Scrum Master Jobs',
+    description: 'Browse live scrum master jobs — agile delivery roles sourced directly from employer career sites, updated continuously, and apply on the original posting.',
+    intro: 'Scrum masters make agile teams effective: facilitating the events, removing impediments, coaching the team and protecting focus so increments ship every sprint. These openings are collected directly from employer career sites and refreshed every few minutes — most are remote, and they span software, fintech, consulting and product companies. Filter by country, seniority and workplace type, and check each posting for the countries it hires from before you apply.',
+  },
+  {
+    label: 'Implementation Jobs',
+    query: 'specializations=implementation-manager,implementation-consultant,implementation-specialist',
+    title: 'Implementation Jobs',
+    h1: 'Implementation Jobs',
+    description: 'Browse live implementation jobs — implementation manager, consultant and specialist roles from software vendors, consulting firms and in-house teams. Sourced from employer career sites.',
+    intro: 'Implementation work is where software becomes real: discovery, configuration, data migration, integration, testing, training and go-live, owned end to end. This view brings together implementation manager, consultant and specialist openings from vendors, consulting firms and in-house teams, collected directly from employer career sites and refreshed every few minutes. Filter by industry, technology, location and seniority — whether you run the programme or configure the platform, start here.',
+  },
+  {
+    label: 'US Project Manager Jobs',
+    query: 'countries=US&specializations=project-manager',
+    title: 'Project Manager Jobs in the United States',
+    h1: 'Project Manager Jobs in the United States',
+    description: 'Browse live project manager jobs in the United States — sourced directly from employer career sites, updated continuously, and apply on the original posting.',
+    intro: 'The United States is the largest market on this board for project managers: platform rollouts, regulatory programmes and product launches across fintech, healthcare, SaaS and consulting. The openings below are collected directly from employer career sites and refreshed every few minutes. Remote and hybrid roles are labelled as the employer states them. Filter by city, workplace type and seniority, and use the salary filter where employers publish pay — then apply on the employer’s original posting.',
+  },
+  {
+    label: 'US Program Manager Jobs',
+    query: 'countries=US&specializations=program-manager',
+    title: 'Program Manager Jobs in the United States',
+    h1: 'Program Manager Jobs in the United States',
+    description: 'Browse live program manager jobs in the United States — transformation and portfolio leadership roles sourced directly from employer career sites, updated continuously.',
+    intro: 'Program managers in the United States run the portfolios behind platform migrations, regulatory change and company-wide transformation. These openings are collected directly from employer career sites and refreshed every few minutes, spanning technology, financial services, healthcare and consulting. Many publish salary bands — use the salary filter to compare them — and filter by city, workplace type and seniority to narrow the list to the scale of programme you want to own.',
+  },
+  {
+    label: 'US Implementation Manager Jobs',
+    query: 'countries=US&specializations=implementation-manager',
+    title: 'Implementation Manager Jobs in the United States',
+    h1: 'Implementation Manager Jobs in the United States',
+    description: 'Browse live implementation manager jobs in the United States — client go-live leadership roles sourced directly from employer career sites, updated continuously.',
+    intro: 'Implementation managers in the United States lead client go-lives for software vendors and services firms: discovery, configuration, migration, testing and launch. These openings are collected directly from employer career sites and refreshed every few minutes, across fintech, HCM, healthcare and SaaS. Filter by city, workplace type and seniority — and check the salary guide on this board for the pay bands employers are publishing for implementation roles.',
+  },
+  {
+    label: 'Canadian Program Manager Jobs',
+    query: 'countries=CA&specializations=program-manager',
+    title: 'Program Manager Jobs in Canada',
+    h1: 'Program Manager Jobs in Canada',
+    description: 'Browse live program manager jobs in Canada — Toronto, Montreal and remote-from-Canada portfolio leadership roles. Sourced from employer career sites; search in English and French.',
+    intro: 'Program managers in Canada coordinate multi-project portfolios for banks, technology firms, public-sector suppliers and growing SaaS companies. The openings below are collected directly from employer career sites and refreshed every few minutes, including Toronto, Montreal and remote-from-Canada roles. Search works in English and French — bilingual programme leadership is a real requirement in much of this market — and the salary filter compares the roles that publish pay.',
+  },
+  {
+    label: 'Implementation Jobs in Canada',
+    query: 'countries=CA&specializations=implementation-manager,implementation-consultant,implementation-specialist,hcm-implementation-consultant',
+    title: 'Implementation Jobs in Canada',
+    h1: 'Implementation Jobs in Canada',
+    description: 'Browse live implementation manager, consultant and specialist jobs in Canada — sourced directly from employer career sites; search in English and French.',
+    intro: 'Canadian employers hire implementation managers, consultants and specialists to put payroll, HCM and business platforms into production — often bilingually. These openings are collected directly from employer career sites and refreshed every few minutes, spanning Toronto, Montreal, Vancouver and remote-from-Canada roles. Search in English or French (try gestionnaire d’implantation), and filter by city, technology and seniority to find the delivery model that fits your experience. Every listing routes to the employer’s own posting.',
+  },
+  {
+    label: 'Toronto PM Jobs',
+    query: 'countries=CA&cities=Toronto',
+    title: 'Project Manager Jobs in Toronto',
+    h1: 'Project Manager Jobs in Toronto',
+    description: 'Browse live project manager, program manager, implementation and delivery jobs in Toronto — sourced directly from employer career sites, updated continuously.',
+    intro: 'Toronto is Canada’s delivery hub — financial services, technology and consulting employers run their largest programmes from here. The openings below are project, program, implementation and delivery roles located in Toronto, collected directly from employer career sites and refreshed every few minutes. The list is deliberately focused: this board tracks delivery roles only, not every management posting in the city. Filter by specialization, seniority and workplace type to narrow it further.',
+  },
+  {
+    label: 'UK PM Jobs',
+    query: 'countries=GB',
+    title: 'Project Manager Jobs in the United Kingdom',
+    h1: 'PM & Implementation Jobs in the United Kingdom',
+    description: 'Browse live project manager, program manager and implementation jobs in the United Kingdom — London and beyond. Sourced directly from employer career sites, updated continuously.',
+    intro: 'The United Kingdom’s delivery market runs through London’s financial and technology sectors, with growing hubs in Manchester, Edinburgh and beyond. The openings below are project, program, implementation and delivery roles located in the UK, collected directly from employer career sites and refreshed every few minutes. Filter by city, workplace type and seniority — and note that most UK postings on this board do not publish salary, so check each listing at the source.',
+  },
+  {
+    label: 'Remote Project Manager Jobs',
+    query: 'specializations=project-manager,program-manager&workplace_types=remote',
+    title: 'Remote Project Manager Jobs',
+    h1: 'Remote Project & Program Manager Jobs',
+    description: 'Browse remote project manager and program manager jobs — sourced directly from employer career sites, updated continuously; check each posting for eligible countries.',
+    intro: 'Remote project and program managers run delivery across time zones: stand-ups, steering committees and go-lives all happen on video now. The openings below are remote project manager and program manager roles collected directly from employer career sites and refreshed every few minutes. Remote does not always mean work-from-anywhere — use the remote-eligibility filter to match roles to the country you live in, and check each posting before applying.',
+  },
+  {
+    label: 'Remote Delivery Manager Jobs',
+    query: 'specializations=delivery-manager&workplace_types=remote',
+    title: 'Remote Delivery Manager Jobs',
+    h1: 'Remote Delivery Manager Jobs',
+    description: 'Browse remote delivery manager jobs — client and service delivery roles sourced directly from employer career sites, updated continuously.',
+    intro: 'Delivery managers keep client work shipping after the contract is signed — and much of that coordination now happens remotely. These remote delivery manager openings are collected directly from employer career sites and refreshed every few minutes, spanning software services, consulting and product companies. Use the remote-eligibility filter to find roles open to your country, and filter by seniority and industry to match the kind of delivery you run.',
+  },
 ];
 
 const BOARD_TITLE = 'Project Manager & Implementation Jobs';
@@ -1011,6 +1110,17 @@ export default function PmJobs() {
                 ))}
               </ul>
               <h3 className="mt-8 text-xs font-semibold uppercase tracking-wide" style={{ color: PM_JOBS_THEME.muted }}>
+                Salary data
+              </h3>
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed" style={{ color: PM_JOBS_THEME.body }}>
+                Curious what these roles pay? The board’s{' '}
+                <Link to="/pm-jobs/salaries" className="underline" style={{ color: PM_JOBS_THEME.accent }}>
+                  salary guide
+                </Link>{' '}
+                shows the median pay bands from the postings on this board that disclose salary, broken down
+                by role and country — calculated live from the listings themselves, never from a survey.
+              </p>
+              <h3 className="mt-8 text-xs font-semibold uppercase tracking-wide" style={{ color: PM_JOBS_THEME.muted }}>
                 Go deeper on the blog
               </h3>
               <ul className="mt-3 space-y-2 text-sm">
@@ -1049,4 +1159,5 @@ export default function PmJobs() {
     </>
   );
 }
+
 
