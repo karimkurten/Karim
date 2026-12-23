@@ -16,7 +16,7 @@ import { PM_JOBS_THEME } from '../../lib/pmJobs';
 // (>= 1520px) this banner hides itself and the fixed right-rail variant
 // (BookRailPromo) takes over. This banner serves the range in between.
 export const BOOK_PRODUCT_URL = 'https://payhip.com/b/vaQ1L';
-export const BOOK_COVER_SRC = '/images/hcm-book-cover.webp';
+export const BOOK_COVER_SRC = '/images/hcm-book-cover-zeely.webp';
 export const LINKEDIN_PROFILE_URL = 'https://www.linkedin.com/in/karimchaouki';
 
 export const trackEvent = (eventName, payload) => {
