@@ -4,6 +4,7 @@
 //   GET  /version           freshness probe for the client's 60 s poll
 //   GET  /job/:publicId     thin summary data (active or closed)
 //   GET  /taxonomy          EN/FR labels for filter UI
+//   GET  /salaries          live salary aggregates for /pm-jobs/salaries
 //   POST /event             analytics events (validated, no PII)
 //   GET  /admin/health      owner-only (x-admin-token = ADMIN_TOKEN)
 //   POST /admin/poll        owner-only: forward a poll-now to ingest
@@ -167,6 +168,12 @@ Deno.serve(async (req: Request) => {
       return jsonResponse(req, data, 200, { "Cache-Control": "public, max-age=300" });
     }
 
+    if (req.method === "GET" && rest[0] === "salaries") {
+      const { data, error } = await db.rpc("get_salary_stats");
+      if (error) return jsonResponse(req, { error: error.message }, 500);
+      return jsonResponse(req, data, 200, { "Cache-Control": "public, max-age=300" });
+    }
+
     if (req.method === "POST" && rest[0] === "event") {
       const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
       if (eventRateLimited(ip)) return jsonResponse(req, { error: "rate limited" }, 429);
@@ -226,4 +233,5 @@ Deno.serve(async (req: Request) => {
     return jsonResponse(req, { error: message }, 500);
   }
 });
+
 
