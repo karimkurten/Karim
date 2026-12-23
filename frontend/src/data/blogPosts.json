@@ -1,5 +1,279 @@
 [
   {
+    "slug": "project-governance-enterprise-implementations",
+    "title": "Project Governance for Enterprise Implementations",
+    "excerpt": "Design project governance for enterprise implementations: decision rights, assurance, stage gates, and escalation that keep delivery honest.",
+    "publishedAt": "2026-12-23",
+    "readingTime": "8 min read",
+    "cover": "/images/blog/project-governance-enterprise-implementations-cover.webp",
+    "tags": [
+      "Governance",
+      "Project Management",
+      "Implementation",
+      "Enterprise"
+    ],
+    "content": [
+      {
+        "type": "p",
+        "text": "Enterprise implementations fail in a particular way. The delivery team often knows the project is in trouble weeks before the governance system does. A milestone slips quietly, a dependency is described as \"being managed\", and the status report stays reassuring until the gap between the report and reality is too wide to close politely. That is not a delivery failure first. It is a governance failure: the structure that was supposed to surface hard truths early instead filtered them out."
+      },
+      {
+        "type": "p",
+        "text": "Project governance is the framework of authority, responsibility, and accountability that directs how a project is set up, approved, and controlled [[1]]. On a small project, that framework can be light — a sponsor, a manager, and a short list of decisions. On an enterprise implementation, where several business areas, vendors, and workstreams share one go-live date, governance has to do heavier work: it must allocate decision rights clearly, test the delivery story independently, and force the hardest decisions to the surface while there is still time to act on them. The discipline behind [building an HCM implementation governance model](/blog/hcm-implementation-governance-model) applies here at enterprise scale, with one addition: the wider the implementation, the more governance must protect the flow of honest information, not just the flow of approvals."
+      },
+      {
+        "type": "h2",
+        "text": "Separate deciding, delivering, and assuring"
+      },
+      {
+        "type": "p",
+        "text": "The first design move is to separate three functions that weak governance blurs together. Deciding belongs to the accountable sponsor and the board: they own the outcome, the funding, and the trade-offs between scope, cost, date, and quality. Delivering belongs to the project leadership and workstreams: they own the plan, the build, the testing, and the day-to-day calls inside agreed tolerances. Assuring belongs to people who are not rewarded for a green report: reviewers who test whether the evidence supports the claims being made about progress, readiness, and risk."
+      },
+      {
+        "type": "p",
+        "text": "When the same people deliver, report, and assure their own work, every incentive points toward optimism. Assurance does not need to be a large function. It needs to be genuinely independent — reviewers with access to the underlying evidence, a route to the board that does not pass through the delivery team, and the standing to say that a gate is not ready. Government delivery practice makes the same structural point: defined accountability, clear roles, and assurance at the points where decisions carry the greatest consequence [[2]]. The wider treatment in [the complete guide to compliance and governance for enterprise implementations](/blog/complete-guide-compliance-governance-enterprise-implementations) shows how that assurance role connects to the organisation's broader control environment."
+      },
+      {
+        "type": "steps",
+        "label": "Designing enterprise governance in five moves",
+        "intro": "Five moves, in order, from separating the three functions to keeping the model proportionate.",
+        "items": [
+          {
+            "title": "Separate deciding, delivering, and assuring",
+            "text": "Give the board the outcome decisions, the project team the delivery decisions, and independent reviewers the job of testing the evidence behind every claim."
+          },
+          {
+            "title": "Write decision rights before the plan hardens",
+            "text": "For each major decision, name one accountable owner, the evidence required, and the tolerance within which lower layers may act without escalating."
+          },
+          {
+            "title": "Build the information flow deliberately",
+            "text": "Define what each layer reports, in what form, and how exceptions surface — so bad news travels at the same speed as good news."
+          },
+          {
+            "title": "Gate the phases on independent evidence",
+            "text": "Tie phase movement to demonstrated evidence reviewed by assurance, not to progress percentages reported by the team being assessed."
+          },
+          {
+            "title": "Review and prune the model at every gate",
+            "text": "Retire forums that own no decision, merge duplicate reporting, and keep only the controls that change a decision or surface a truth earlier."
+          }
+        ]
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/project-governance-enterprise-implementations-1.svg",
+        "alt": "Governance diagram: three governance functions — deciding by the sponsor and board, delivering by project leadership and workstreams, and assuring by independent reviewers.",
+        "caption": "Three governance functions and what each one owns."
+      },
+      {
+        "type": "h2",
+        "text": "Decision rights are the real constitution"
+      },
+      {
+        "type": "p",
+        "text": "A governance model is only ever as good as its decision rights. List the decisions an enterprise implementation will actually face: approving the business case and any material change to it, accepting the solution design, resolving conflicts between business areas, accepting migrated data, judging test exit, and deciding go-live readiness. For each one, record a single accountable owner, who must be consulted, what evidence the decision rests on, and the tolerance inside which the layer below may decide alone."
+      },
+      {
+        "type": "p",
+        "text": "Tolerances are what make this workable at scale. Without them, everything escalates and the board becomes a bottleneck; with them, routine decisions stay close to the work and only outcome-level trade-offs consume board time. A project exists to deliver an agreed outcome for identifiable stakeholders, and governance is the mechanism that connects that outcome to the people authorised to protect it [[3]]. The [stakeholder management framework](/blog/stakeholder-management-framework) helps here: decision rights fail when a stakeholder who can block a decision was never given a defined place in making it. Map the stakeholders first, then assign the rights — never the other way round."
+      },
+      {
+        "type": "h2",
+        "text": "Protect the information flow"
+      },
+      {
+        "type": "p",
+        "text": "Governance runs on information, and information in large projects degrades as it climbs. Each layer summarises the layer below, and each summary quietly removes the caveats. By the time a risk reaches the board, a specific, dated, owned problem can have become a reassuring sentence about challenges being managed. Designing against that decay is a governance task, not a communications preference."
+      },
+      {
+        "type": "p",
+        "text": "Three practices help. First, report exceptions, not activity: the board paper should lead with what has changed, what is off plan, and what decision is needed, with routine progress in an appendix. Second, keep a small set of measures stable across the life of the project, so trends are visible and definitions cannot drift to suit the month. Third, give assurance direct access to source evidence — test results, reconciliation reports, defect ageing — rather than summaries prepared for the meeting. Enterprise risk practice treats documented, evidence-based decision-making as part of how an organisation governs risk, not as administration after the fact [[4]]. The risk side of that evidence is developed in [the complete guide to risk management for enterprise implementations](/blog/risk-management-for-enterprise-implementations), and the delivery disciplines it feeds are set out in [the complete guide to project management for enterprise implementations](/blog/project-management-for-enterprise-implementations)."
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/project-governance-enterprise-implementations-2.svg",
+        "alt": "Information flow diagram: how project information degrades as summaries climb from workstream to board, and the three practices that protect it.",
+        "caption": "Protecting the information flow from workstream to board."
+      },
+      {
+        "type": "h2",
+        "text": "Gate on evidence, assure the gates"
+      },
+      {
+        "type": "p",
+        "text": "Stage gates are where governance either bites or becomes theatre. A gate that reviews a presentation will pass almost anything; a gate that reviews evidence will sometimes say no, and that possibility is exactly what makes the earlier work honest. Each gate — design acceptance, test entry and exit, data acceptance, go-live readiness — should name its evidence in advance: signed design from the process owners, passed critical scenarios rather than executed ones, reconciled data with named exceptions, and an honest list of what remains unproven."
+      },
+      {
+        "type": "p",
+        "text": "Assurance should test a sample of that evidence independently before the gate meets, so the board hears both the delivery view and a checked view. Where the two disagree, the disagreement itself is the most useful item on the agenda. A gate decision also needs a record: who decided, on what evidence, which risks were accepted, and what conditions attach. That record is what allows a later review to distinguish a reasonable decision that turned out badly from a decision that was never reasonable at all."
+      },
+      {
+        "type": "h2",
+        "text": "Keep governance proportionate"
+      },
+      {
+        "type": "p",
+        "text": "The final discipline is restraint. Every forum, report, and approval added to the model costs delivery time, and governance that consumes the project it governs will be quietly bypassed. Review the model at each gate with three questions. Which forums produced decisions in the last phase, and which produced only updates? Which reports were actually read and acted on? Which approvals changed an outcome, and which merely delayed one? Retire or merge whatever fails those tests. Good governance on an enterprise implementation is not the most governance — it is the smallest structure that still makes the hard decisions, on real evidence, in time to matter."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "accordion",
+        "label": "Enterprise governance mistakes, as a diagnostic",
+        "items": [
+          {
+            "q": "Letting the delivery team assure its own work",
+            "a": "Self-assurance rewards optimism. Give reviewers independence, direct access to source evidence, and a route to the board that does not pass through the team being reviewed."
+          },
+          {
+            "q": "Escalating everything to the board",
+            "a": "Without tolerances, the board becomes a bottleneck and routine decisions wait weeks. Define what each layer may decide alone, and reserve the board for outcome-level trade-offs."
+          },
+          {
+            "q": "Reporting activity instead of exceptions",
+            "a": "Papers full of completed tasks hide the decisions that matter. Lead with what changed, what is off plan, and what decision is needed; put routine progress in an appendix."
+          },
+          {
+            "q": "Allowing summaries to strip out the caveats",
+            "a": "Each layer of summary removes detail, and the caveats go first. Keep measures stable, and let assurance read source evidence rather than meeting summaries."
+          },
+          {
+            "q": "Running gates as presentations",
+            "a": "A gate that reviews slides passes almost anything. Name the evidence in advance, have assurance test a sample independently, and record which risks were accepted."
+          },
+          {
+            "q": "Adding forums and never retiring any",
+            "a": "Governance grows by accretion and is bypassed when it costs more than it protects. Review at each gate and remove any forum, report, or approval that changes nothing."
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Key Takeaways"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Separate deciding, delivering, and assuring — and make assurance genuinely independent of the delivery team.",
+          "Write decision rights early: one accountable owner, defined evidence, and clear tolerances for each major decision.",
+          "Design the information flow so exceptions and bad news travel upward at the same speed as good news.",
+          "Gate phases on independently checked evidence, and record who decided, on what, and which risks were accepted.",
+          "Keep the model proportionate: the smallest structure that still surfaces hard decisions in time to act."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Frequently Asked Questions"
+      },
+      {
+        "type": "p",
+        "text": "How is enterprise project governance different from ordinary project governance? The principles are the same, but the scale changes the risks. More business areas, vendors, and workstreams mean decision rights must be explicit, tolerances must be set so the board is not a bottleneck, and assurance must be independent because self-reporting degrades across more layers."
+      },
+      {
+        "type": "p",
+        "text": "Who should own assurance on an enterprise implementation? Reviewers who are not rewarded for a positive report — an internal assurance function, a quality role outside the delivery line, or external reviewers for the largest gates. What matters is independence, access to source evidence, and a direct route to the board."
+      },
+      {
+        "type": "p",
+        "text": "What should a board paper contain? What has changed since the last meeting, what is off plan and why, the decisions the board is being asked to take, and the evidence behind each recommendation. Routine progress belongs in an appendix, not in the main paper."
+      },
+      {
+        "type": "p",
+        "text": "What happens when assurance and the delivery team disagree at a gate? The disagreement goes to the board unresolved, with both views and their evidence stated plainly. Settling it privately before the meeting defeats the purpose of independent assurance — the board exists to judge exactly those calls."
+      },
+      {
+        "type": "h2",
+        "text": "Next Steps"
+      },
+      {
+        "type": "p",
+        "text": "Take your current governance chart and mark each forum with the decisions it owns, the evidence it reviews, and the last decision it actually changed. Any forum you cannot complete is a candidate for retirement — and any major decision with no forum is your first design task."
+      },
+      {
+        "type": "quiz",
+        "label": "Check your understanding",
+        "questions": [
+          {
+            "q": "A status report stays green for weeks while the delivery team privately expects a delay. What is the governance failure?",
+            "options": [
+              {
+                "text": "The team needs a better reporting template",
+                "correct": false,
+                "why": "Templates do not fix incentives. The structure let the delivery view reach the board unchecked."
+              },
+              {
+                "text": "Assurance was not independent, so no one tested the report against source evidence",
+                "correct": true,
+                "why": "Independent assurance with access to underlying evidence is the mechanism designed to catch exactly this gap between report and reality."
+              },
+              {
+                "text": "The board should meet more often",
+                "correct": false,
+                "why": "More meetings reviewing the same unchecked summaries produce the same result, faster."
+              }
+            ]
+          },
+          {
+            "q": "Every design decision, however small, is waiting for the monthly board. What design fix applies?",
+            "options": [
+              {
+                "text": "Set tolerances so each layer can decide routine matters alone, escalating only outcome-level trade-offs",
+                "correct": true,
+                "why": "Tolerances keep routine decisions close to the work and reserve board time for scope, cost, date, and quality trade-offs."
+              },
+              {
+                "text": "Ask the board to decide faster",
+                "correct": false,
+                "why": "Speeding up the wrong forum does not fix a missing allocation of decision rights."
+              },
+              {
+                "text": "Let workstream leads decide everything without recording it",
+                "correct": false,
+                "why": "Delegation without tolerances or records removes accountability instead of distributing it."
+              }
+            ]
+          },
+          {
+            "q": "At a gate, the delivery team presents polished slides showing strong progress. What should happen next?",
+            "options": [
+              {
+                "text": "Approve the gate on the strength of the presentation",
+                "correct": false,
+                "why": "Presentations are claims, not evidence. Gates exist to judge demonstrated results."
+              },
+              {
+                "text": "Review the pre-agreed evidence, including an independent assurance check of a sample",
+                "correct": true,
+                "why": "Named evidence, independently sampled, is what separates a real gate from theatre — and disagreements between the two views belong on the agenda."
+              },
+              {
+                "text": "Ask each workstream for its own progress percentage",
+                "correct": false,
+                "why": "More self-reported percentages add precision without adding truth."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "References and further reading"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is governance?](https://apm.org.uk/resources/what-is-governance/) — Association for Project Management",
+          "[Project Delivery Functional Standard](https://www.gov.uk/government/publications/project-delivery-functional-standard) — GOV.UK",
+          "[What is project management?](https://apm.org.uk/resources/what-is-project-management/) — Association for Project Management",
+          "[Enterprise Risk Management](https://www.coso.org/guidance-erm) — COSO"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "hcm-implementation-governance-model",
     "title": "Building an HCM Implementation Governance Model",
     "excerpt": "Build an HCM implementation governance model with clear decision rights, forums, escalation paths, and evidence-based stage gates that hold.",
