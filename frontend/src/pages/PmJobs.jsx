@@ -737,7 +737,7 @@ export default function PmJobs() {
             </nav>
             {lastUpdated && (
               <p className="mt-3 text-xs text-slate-400">
-                Board data last updated {new Date(lastUpdated).toLocaleString('en-CA', { hour: '2-digit', minute: '2-digit', month: 'short', day: 'numeric' })} — sources are polled every few minutes.
+                Board data last updated {new Date(lastUpdated).toLocaleString('en-CA', { timeZone: 'America/Toronto', hour: '2-digit', minute: '2-digit', month: 'short', day: 'numeric', timeZoneName: 'short' })} (Toronto time) — sources are polled every few minutes.
               </p>
             )}
           </div>
@@ -1159,5 +1159,6 @@ export default function PmJobs() {
     </>
   );
 }
+
 
 
