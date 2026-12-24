@@ -23,10 +23,14 @@ import {
 } from '../lib/pmJobs';
 
 /**
- * Thin summary route (/pm-jobs/job/:publicId). Deliberately NOT a hosted
- * description page: it shows the same summary fields as the card and its
- * primary action routes to the employer's original posting. noindex +
- * excluded from the sitemap (ARCHITECTURE.md §7).
+ * Job detail route (/pm-jobs/job/:publicId). Shows the summary fields
+ * plus the FULL job description exactly as the employer's permitted
+ * feed carries it (owner decision 2026-12-24, superseding the
+ * 2026-12-16 summary-only note for this view). The description is
+ * stored as sanitised plain text and rendered as text — never as
+ * markup. The single Apply button routes to the employer's original
+ * posting; the board never takes applications. noindex + excluded
+ * from the sitemap; no JobPosting markup (owner has not asked for it).
  */
 export default function PmJobSummary() {
   const { publicId } = useParams();
@@ -143,9 +147,32 @@ export default function PmJobSummary() {
                 </div>
               )}
 
-              <p className="mt-5 text-sm" style={{ color: PM_JOBS_THEME.body }}>
-                Full details and the application live on the employer&apos;s own site — this board never
-                hosts copies of job descriptions.
+              {typeof job.description_text === 'string' && job.description_text.trim() ? (
+                <section aria-label="Job description" className="mt-6">
+                  <h2 className="font-serif text-lg" style={{ color: PM_JOBS_THEME.heading }}>Job description</h2>
+                  <p className="mt-1 text-xs" style={{ color: PM_JOBS_THEME.muted }}>
+                    Full description as published by {job.company.name}
+                    {job.source_adapter ? ` via ${ADAPTER_LABELS[job.source_adapter] || job.source_adapter}` : ''}.
+                  </p>
+                  <div className="mt-3 text-sm leading-relaxed" style={{ color: PM_JOBS_THEME.body }}>
+                    {job.description_text.split('\n').map((line) => line.trim()).filter(Boolean).map((line, i) => (
+                      <p key={i} className="mt-3 first:mt-0">{line}</p>
+                    ))}
+                  </div>
+                </section>
+              ) : (
+                <p className="mt-5 text-sm" style={{ color: PM_JOBS_THEME.body }}>
+                  {job.description_snippet
+                    ? <>{job.description_snippet} </>
+                    : null}
+                  The full description for this posting is on the employer&apos;s own site — the Apply
+                  button below takes you straight to it.
+                </p>
+              )}
+
+              <p className="mt-6 text-sm" style={{ color: PM_JOBS_THEME.body }}>
+                Ready to apply? The button below takes you to this posting on the employer&apos;s own
+                site — applications always go to the source.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 {!closed && (
