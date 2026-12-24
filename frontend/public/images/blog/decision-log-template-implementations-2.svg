@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-label="The decision lifecycle: proposed, decided, communicated, then revisited or superseded, with reversed decisions preserved">
+  <defs>
+    <linearGradient id="hdr2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1e3a5f"/>
+    </linearGradient>
+    <linearGradient id="stage" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F0F4F8"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <filter id="soft2" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2B6CB0"/>
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="640" fill="#ffffff"/>
+  <rect x="24" y="24" width="912" height="592" rx="16" fill="#ffffff" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Header -->
+  <rect x="24" y="24" width="912" height="92" rx="16" fill="url(#hdr2)"/>
+  <rect x="24" y="84" width="912" height="32" fill="url(#hdr2)"/>
+  <text x="56" y="66" font-family="Georgia, serif" font-size="30" fill="#ffffff">The Decision Lifecycle</text>
+  <text x="56" y="96" font-family="Arial, sans-serif" font-size="15" fill="#94A3B8">Every decision moves through four stages — and history is preserved when one is reversed</text>
+
+  <!-- Stage boxes -->
+  <g font-family="Arial, sans-serif">
+    <g filter="url(#soft2)"><rect x="48" y="150" width="192" height="150" rx="10" fill="url(#stage)" stroke="#E2E8F0" stroke-width="2"/></g>
+    <rect x="48" y="150" width="192" height="44" rx="10" fill="#2B6CB0"/>
+    <rect x="48" y="172" width="192" height="22" fill="#2B6CB0"/>
+    <text x="144" y="179" text-anchor="middle" font-size="17" font-weight="bold" fill="#ffffff">1 · Proposed</text>
+    <text x="64" y="222" font-size="13" fill="#475569">Question framed</text>
+    <text x="64" y="244" font-size="13" fill="#475569">Options gathered</text>
+    <text x="64" y="266" font-size="13" fill="#475569">Record opened</text>
+    <text x="64" y="288" font-size="12" fill="#64748B">Owner: proposer</text>
+
+    <g filter="url(#soft2)"><rect x="276" y="150" width="192" height="150" rx="10" fill="url(#stage)" stroke="#E2E8F0" stroke-width="2"/></g>
+    <rect x="276" y="150" width="192" height="44" rx="10" fill="#2B6CB0"/>
+    <rect x="276" y="172" width="192" height="22" fill="#2B6CB0"/>
+    <text x="372" y="179" text-anchor="middle" font-size="17" font-weight="bold" fill="#ffffff">2 · Decided</text>
+    <text x="292" y="222" font-size="13" fill="#475569">Authorised owner chooses</text>
+    <text x="292" y="244" font-size="13" fill="#475569">Rationale captured</text>
+    <text x="292" y="266" font-size="13" fill="#475569">Impact recorded</text>
+    <text x="292" y="288" font-size="12" fill="#64748B">Owner: decider</text>
+
+    <g filter="url(#soft2)"><rect x="504" y="150" width="192" height="150" rx="10" fill="url(#stage)" stroke="#E2E8F0" stroke-width="2"/></g>
+    <rect x="504" y="150" width="192" height="44" rx="10" fill="#2B6CB0"/>
+    <rect x="504" y="172" width="192" height="22" fill="#2B6CB0"/>
+    <text x="600" y="179" text-anchor="middle" font-size="17" font-weight="bold" fill="#ffffff">3 · Communicated</text>
+    <text x="520" y="222" font-size="13" fill="#475569">Affected teams told</text>
+    <text x="520" y="244" font-size="13" fill="#475569">Audiences named in record</text>
+    <text x="520" y="266" font-size="13" fill="#475569">Old assumptions retired</text>
+    <text x="520" y="288" font-size="12" fill="#64748B">Owner: log owner</text>
+
+    <g filter="url(#soft2)"><rect x="732" y="150" width="192" height="150" rx="10" fill="url(#stage)" stroke="#E2E8F0" stroke-width="2"/></g>
+    <rect x="732" y="150" width="192" height="44" rx="10" fill="#1e3a5f"/>
+    <rect x="732" y="172" width="192" height="22" fill="#1e3a5f"/>
+    <text x="828" y="179" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">4 · Revisited / Superseded</text>
+    <text x="748" y="222" font-size="13" fill="#475569">Retested on revisit date</text>
+    <text x="748" y="244" font-size="13" fill="#475569">Confirmed, or replaced</text>
+    <text x="748" y="266" font-size="13" fill="#475569">New evidence weighed</text>
+    <text x="748" y="288" font-size="12" fill="#64748B">Owner: governance forum</text>
+  </g>
+
+  <!-- Flow arrows -->
+  <line x1="242" y1="225" x2="272" y2="225" stroke="#2B6CB0" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="470" y1="225" x2="500" y2="225" stroke="#2B6CB0" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="698" y1="225" x2="728" y2="225" stroke="#2B6CB0" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Confirm loop -->
+  <path d="M 828 302 L 828 336 L 620 336" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowMuted)"/>
+  <text x="724" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#64748B">If confirmed: decision stands, next revisit date set</text>
+
+  <!-- Reversal branch -->
+  <text x="56" y="386" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1A202C">When a decision is reversed</text>
+  <text x="56" y="408" font-family="Arial, sans-serif" font-size="13" fill="#475569">Reversal is not failure — refusing to reverse a decision the evidence no longer supports is.</text>
+
+  <path d="M 828 302 L 828 452" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowMuted)"/>
+  <text x="840" y="392" font-family="Arial, sans-serif" font-size="12" fill="#64748B">Reversed</text>
+
+  <g font-family="Arial, sans-serif">
+    <g filter="url(#soft2)"><rect x="56" y="432" width="400" height="104" rx="10" fill="#F0F4F8" stroke="#E2E8F0" stroke-width="2"/></g>
+    <text x="76" y="462" font-size="15" font-weight="bold" fill="#1A202C">Original record — preserved</text>
+    <text x="76" y="486" font-size="13" fill="#475569">Marked SUPERSEDED, never edited or deleted</text>
+    <text x="76" y="508" font-size="13" fill="#475569">Judged on what was known at the time</text>
+    <text x="76" y="528" font-size="12" fill="#64748B">Status change only — content untouched</text>
+
+    <line x1="460" y1="484" x2="496" y2="484" stroke="#2B6CB0" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="478" y="470" text-anchor="middle" font-size="11" fill="#64748B">linked to</text>
+
+    <g filter="url(#soft2)"><rect x="504" y="432" width="400" height="104" rx="10" fill="#ffffff" stroke="#2B6CB0" stroke-width="2"/></g>
+    <text x="524" y="462" font-size="15" font-weight="bold" fill="#1A202C">New decision record — created</text>
+    <text x="524" y="486" font-size="13" fill="#475569">What changed, what was learned, why the</text>
+    <text x="524" y="508" font-size="13" fill="#475569">earlier reasoning no longer holds</text>
+    <text x="524" y="528" font-size="12" fill="#64748B">Own date, decider, rationale, and impact</text>
+  </g>
+
+  <!-- Footer bar -->
+  <rect x="56" y="560" width="848" height="36" rx="8" fill="url(#hdr2)"/>
+  <text x="480" y="583" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#ffffff">The linked pair tells the full story: a reasonable decision, honestly revisited. History is never deleted.</text>
+</svg>

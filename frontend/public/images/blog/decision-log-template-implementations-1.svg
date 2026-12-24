@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720" role="img" aria-label="Anatomy of a decision record: the nine fields of a complete decision log entry">
+  <defs>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1e3a5f"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F0F4F8"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="720" fill="#ffffff"/>
+  <rect x="24" y="24" width="912" height="672" rx="16" fill="url(#card)" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Header -->
+  <rect x="24" y="24" width="912" height="92" rx="16" fill="url(#hdr)"/>
+  <rect x="24" y="84" width="912" height="32" fill="url(#hdr)"/>
+  <text x="56" y="66" font-family="Georgia, serif" font-size="30" fill="#ffffff">Anatomy of a Decision Record</text>
+  <text x="56" y="96" font-family="Arial, sans-serif" font-size="15" fill="#94A3B8">Decision Log Entry D-042 — nine fields that let any reader reconstruct the choice later</text>
+  <text x="904" y="66" text-anchor="end" font-family="Arial, sans-serif" font-size="14" fill="#ffffff">Status: Decided</text>
+  <text x="904" y="96" text-anchor="end" font-family="Arial, sans-serif" font-size="13" fill="#94A3B8">One record per decision</text>
+
+  <!-- Field rows -->
+  <g font-family="Arial, sans-serif">
+    <!-- Row 1 -->
+    <g filter="url(#soft)"><rect x="56" y="140" width="848" height="52" rx="8" fill="#ffffff" stroke="#E2E8F0"/></g>
+    <circle cx="86" cy="166" r="15" fill="#2B6CB0"/><text x="86" y="171" text-anchor="middle" font-size="14" fill="#ffffff">1</text>
+    <text x="116" y="162" font-size="16" font-weight="bold" fill="#1A202C">Decision</text>
+    <text x="116" y="182" font-size="13" fill="#475569">The outcome chosen, stated as one clear sentence — not the topic discussed</text>
+    <text x="888" y="171" text-anchor="end" font-size="12" fill="#64748B">Required</text>
+
+    <!-- Row 2 -->
+    <g filter="url(#soft)"><rect x="56" y="204" width="848" height="52" rx="8" fill="#ffffff" stroke="#E2E8F0"/></g>
+    <circle cx="86" cy="230" r="15" fill="#2B6CB0"/><text x="86" y="235" text-anchor="middle" font-size="14" fill="#ffffff">2</text>
+    <text x="116" y="226" font-size="16" font-weight="bold" fill="#1A202C">Date</text>
+    <text x="116" y="246" font-size="13" fill="#475569">The date the decision took effect — the point from which work should follow it</text>
+    <text x="888" y="235" text-anchor="end" font-size="12" fill="#64748B">Required</text>
+
+    <!-- Row 3 -->
+    <g filter="url(#soft)"><rect x="56" y="268" width="848" height="52" rx="8" fill="#ffffff" stroke="#E2E8F0"/></g>
+    <circle cx="86" cy="294" r="15" fill="#2B6CB0"/><text x="86" y="299" text-anchor="middle" font-size="14" fill="#ffffff">3</text>
+    <text x="116" y="290" font-size="16" font-weight="bold" fill="#1A202C">Decider / Owner</text>
+    <text x="116" y="310" font-size="13" fill="#475569">The named person or forum with the authority to make this decision</text>
+    <text x="888" y="299" text-anchor="end" font-size="12" fill="#64748B">Required</text>
+
+    <!-- Row 4 -->
+    <g filter="url(#soft)"><rect x="56" y="332" width="848" height="52" rx="8" fill="#ffffff" stroke="#E2E8F0"/></g>
+    <circle cx="86" cy="358" r="15" fill="#2B6CB0"/><text x="86" y="363" text-anchor="middle" font-size="14" fill="#ffffff">4</text>
+    <text x="116" y="354" font-size="16" font-weight="bold" fill="#1A202C">Context and Options Considered</text>
+    <text x="116" y="374" font-size="13" fill="#475569">The problem being solved and the genuine alternatives, including doing nothing</text>
+    <text x="888" y="363" text-anchor="end" font-size="12" fill="#64748B">Required</text>
+
+    <!-- Row 5 -->
+    <g filter="url(#soft)"><rect x="56" y="396" width="848" height="52" rx="8" fill="#2B6CB0" stroke="#2563EB"/></g>
+    <circle cx="86" cy="422" r="15" fill="#ffffff"/><text x="86" y="427" text-anchor="middle" font-size="14" fill="#2B6CB0">5</text>
+    <text x="116" y="418" font-size="16" font-weight="bold" fill="#ffffff">Rationale</text>
+    <text x="116" y="438" font-size="13" fill="#ffffff">Why this option won — the field readers need most, and teams skip most often</text>
+    <text x="888" y="427" text-anchor="end" font-size="12" fill="#ffffff">Highest value</text>
+
+    <!-- Row 6 -->
+    <g filter="url(#soft)"><rect x="56" y="460" width="848" height="52" rx="8" fill="#ffffff" stroke="#E2E8F0"/></g>
+    <circle cx="86" cy="486" r="15" fill="#2B6CB0"/><text x="86" y="491" text-anchor="middle" font-size="14" fill="#ffffff">6</text>
+    <text x="116" y="482" font-size="16" font-weight="bold" fill="#1A202C">Impact / Scope Affected</text>
+    <text x="116" y="502" font-size="13" fill="#475569">Scope, cost, dates, workstreams, and requirements the decision touches</text>
+    <text x="888" y="491" text-anchor="end" font-size="12" fill="#64748B">Required</text>
+
+    <!-- Row 7 -->
+    <g filter="url(#soft)"><rect x="56" y="524" width="412" height="52" rx="8" fill="#ffffff" stroke="#E2E8F0"/></g>
+    <circle cx="86" cy="550" r="15" fill="#2B6CB0"/><text x="86" y="555" text-anchor="middle" font-size="14" fill="#ffffff">7</text>
+    <text x="116" y="546" font-size="16" font-weight="bold" fill="#1A202C">Reversibility</text>
+    <text x="116" y="566" font-size="13" fill="#475569">Cheap, costly, or not reversible</text>
+
+    <!-- Row 8 -->
+    <g filter="url(#soft)"><rect x="492" y="524" width="412" height="52" rx="8" fill="#ffffff" stroke="#E2E8F0"/></g>
+    <circle cx="522" cy="550" r="15" fill="#2B6CB0"/><text x="522" y="555" text-anchor="middle" font-size="14" fill="#ffffff">8</text>
+    <text x="552" y="546" font-size="16" font-weight="bold" fill="#1A202C">Review / Revisit Date</text>
+    <text x="552" y="566" font-size="13" fill="#475569">When uncertain decisions are retested</text>
+
+    <!-- Row 9 -->
+    <g filter="url(#soft)"><rect x="56" y="588" width="848" height="52" rx="8" fill="#ffffff" stroke="#E2E8F0"/></g>
+    <circle cx="86" cy="614" r="15" fill="#2B6CB0"/><text x="86" y="619" text-anchor="middle" font-size="14" fill="#ffffff">9</text>
+    <text x="116" y="610" font-size="16" font-weight="bold" fill="#1A202C">Linked Artefacts</text>
+    <text x="116" y="630" font-size="13" fill="#475569">Design document, business case, risk entry, or change request where the detail lives</text>
+    <text x="888" y="619" text-anchor="end" font-size="12" fill="#64748B">Cross-reference</text>
+  </g>
+
+  <text x="480" y="668" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#64748B">Complete enough that a reader who was not in the room can reconstruct the choice a year later.</text>
+</svg>
