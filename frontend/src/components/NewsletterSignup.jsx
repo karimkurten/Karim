@@ -34,7 +34,6 @@ const inputClass =
 const NEWSLETTER_SIGNUP_VISIBLE = false;
 
 export default function NewsletterSignup() {
-  if (!NEWSLETTER_SIGNUP_VISIBLE) return null;
 
   const [serverState, setServerState] = useState({ status: 'idle', message: '' });
   const {
@@ -90,6 +89,8 @@ export default function NewsletterSignup() {
       });
     }
   };
+
+  if (!NEWSLETTER_SIGNUP_VISIBLE) return null;
 
   return (
     <section
