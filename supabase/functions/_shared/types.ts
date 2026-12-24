@@ -22,6 +22,13 @@ export interface SourcePosting {
   applyUrl: string;
   /** Plain text (pipeline truncates to the snippet limit). */
   snippetText: string;
+  /** Full plain-text description as carried by the feed (the pipeline
+   *  caps it at DESCRIPTION_LIMIT in normalize.ts). Adapters fill it
+   *  from the same feed field as snippetText wherever the feed carries
+   *  the complete description; a feed that only carries a short text
+   *  repeats that text here. Rendered ONLY on the detail view
+   *  (owner decision 2026-12-24). */
+  descriptionText: string;
   department: string | null;
   locationRaw: string | null;
   city: string | null;
@@ -41,11 +48,11 @@ export interface SourcePosting {
   seniorityHint: Seniority | null;
   /** Permitted remote-work countries — ONLY when the source states them. */
   remoteEligibleCountries: string[];
-  /** Aggregator sources only (RemoteOK / Jobicy / Himalayas): the real
-   *  employer behind the posting. Ingest resolves — or creates — that
-   *  company row and files the job under it. Single-employer ATS
-   *  adapters leave these unset and their jobs stay under the source's
-   *  own company. */
+  /** Aggregator sources (RemoteOK / Jobicy / Himalayas) carry a real
+   *  employer per posting; single-employer ATS adapters leave these null
+   *  and the job files under the source's own company. (Present in the
+   *  deployed v6 types; restored here from the deployed adapters' usage —
+   *  types.ts itself is erased from deployed source maps.) */
   companyName?: string | null;
   companyWebsite?: string | null;
 }
