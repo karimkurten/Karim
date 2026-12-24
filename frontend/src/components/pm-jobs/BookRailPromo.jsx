@@ -157,7 +157,7 @@ const BookRailPromo = () => {
       </h2>
 
       <p className="mt-2 text-xs leading-relaxed text-slate-300">
-        124 chapters · 11 case studies · 22-appendix toolkit · 1,114 pages · PDF + EPUB
+        124 chapters · 11 case studies · 22-appendix toolkit · 1,104 pages · PDF + EPUB
       </p>
 
       <p className="mt-3 text-[13px] leading-relaxed text-slate-200">
