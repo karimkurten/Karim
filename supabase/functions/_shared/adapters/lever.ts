@@ -46,6 +46,8 @@ export async function fetchLever(
       title: String(job.text ?? "").trim(),
       applyUrl: String(job.applyUrl ?? job.hostedUrl ?? ""),
       snippetText: String(job.descriptionPlain ?? ""),
+      // Lever's descriptionPlain is the complete plain-text description.
+      descriptionText: String(job.descriptionPlain ?? ""),
       department: (cats.department ?? cats.team) ? String(cats.department ?? cats.team) : null,
       locationRaw: cats.location ? String(cats.location) : null,
       city: null,
@@ -65,3 +67,4 @@ export async function fetchLever(
   });
   return { httpStatus: outcome.status, notModified: false, etag: outcome.etag, postings, seenIds: null };
 }
+
