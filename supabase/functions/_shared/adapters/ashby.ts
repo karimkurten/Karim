@@ -55,6 +55,8 @@ export async function fetchAshby(
       title: String(job.title ?? "").trim(),
       applyUrl: String(job.applyUrl ?? job.jobUrl ?? ""),
       snippetText: String(job.descriptionPlain ?? ""),
+      // Ashby's descriptionPlain is the complete plain-text description.
+      descriptionText: String(job.descriptionPlain ?? ""),
       department: job?.department ? String(job.department) : (job?.team ? String(job.team) : null),
       locationRaw: job?.location ? String(job.location) : null,
       city: addr.addressLocality ? String(addr.addressLocality) : null,
@@ -72,3 +74,4 @@ export async function fetchAshby(
   });
   return { httpStatus: outcome.status, notModified: false, etag: outcome.etag, postings, seenIds: null };
 }
+
