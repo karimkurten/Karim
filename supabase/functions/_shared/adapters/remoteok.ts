@@ -44,6 +44,8 @@ export async function fetchRemoteOk(
       title: String(job.position).trim(),
       applyUrl: String(job.url ?? ""), // the RemoteOK posting page (terms: link back)
       snippetText: stripHtml(String(job.description ?? "")),
+      // RemoteOK's `description` is the complete description HTML.
+      descriptionText: stripHtml(String(job.description ?? "")),
       department: null,
       locationRaw: job.location ? String(job.location) : null,
       city: null,
@@ -64,3 +66,4 @@ export async function fetchRemoteOk(
   }
   return { httpStatus: outcome.status, notModified: false, etag: outcome.etag, postings, seenIds: null };
 }
+
