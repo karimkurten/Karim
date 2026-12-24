@@ -49,6 +49,8 @@ code {
         --pmj-body: #475569;
         --pmj-muted: #64748B;
         --pmj-accent-text: #2B6CB0;
+        --pmj-card-bg: #FFFFFF;
+        --pmj-card-border: #E2E8F0;
     }
     .dark {
         color-scheme: dark;
@@ -80,6 +82,8 @@ code {
         --pmj-body: #CBD5E1;
         --pmj-muted: #94A3B8;
         --pmj-accent-text: #60A5FA;
+        --pmj-card-bg: #1E293B;
+        --pmj-card-border: #334155;
     }
 }
 
