@@ -684,6 +684,11 @@ export default function BlogPost() {
             </div>
           </section>
 
+          {/* Book-rail bottom bound: BookRailPromo's blog variant hides
+              before this sentinel can scroll into the rail's footprint,
+              so the rail never overlaps the sections below. */}
+          <div id="book-rail-end" aria-hidden="true" />
+
           {/* Lead magnet download — only renders on articles with a gated asset */}
           <LeadMagnetDownload slug={post.slug} />
 
