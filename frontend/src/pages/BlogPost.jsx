@@ -8,6 +8,7 @@ import { Calendar, Clock, ArrowLeft, ArrowRight, ExternalLink, Tag, Share2, Link
 import PayhipPromoBanner from '../components/PayhipPromoBanner';
 import NewsletterSignup from '../components/NewsletterSignup';
 import LeadMagnetDownload from '../components/LeadMagnetDownload';
+import BookRailPromo from '../components/pm-jobs/BookRailPromo';
 
 const SITE_URL = 'https://www.karimchaouki.com';
 
@@ -581,6 +582,7 @@ export default function BlogPost() {
         noindex={!!post.noindex}
       />
       <Header />
+      <BookRailPromo variant="blog" />
 
       <main id="main-content">
         <article>
