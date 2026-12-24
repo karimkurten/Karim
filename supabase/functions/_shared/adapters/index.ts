@@ -31,3 +31,4 @@ export const ADAPTERS: Record<string, AdapterFn> = {
   jobicy: fetchJobicy,
   himalayas: fetchHimalayas,
 };
+

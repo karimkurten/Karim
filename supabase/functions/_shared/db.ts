@@ -19,3 +19,4 @@ export function serviceClient(): SupabaseClient {
   });
   return cached;
 }
+

@@ -35,3 +35,4 @@ export async function fetchJson(
   }
   return { status: res.status, etag: newEtag, json: await res.json() };
 }
+

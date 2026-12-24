@@ -83,6 +83,11 @@ export async function fetchHimalayas(
           title: String(job?.title ?? "").trim(),
           applyUrl: String(job?.applicationLink ?? ""),
           snippetText: String(job?.excerpt ?? "") || stripHtml(String(job?.description ?? "")),
+          // The search payload also carries the FULL description HTML
+          // (measured 2026-12-24: excerpts run ~100 chars, descriptions
+          // ~4k) — the detail view uses it; the snippet keeps the
+          // excerpt so card/search behaviour is unchanged.
+          descriptionText: stripHtml(String(job?.description ?? "")) || String(job?.excerpt ?? ""),
           department: null,
           locationRaw: restrictions.length > 0 ? restrictions.join(", ") : null,
           city: null,
@@ -118,3 +123,4 @@ export async function fetchHimalayas(
     seenIds: null,
   };
 }
+
