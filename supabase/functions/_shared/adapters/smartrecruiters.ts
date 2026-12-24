@@ -102,6 +102,7 @@ export async function fetchSmartRecruiters(
       title: String(item?.name ?? "").trim(),
       applyUrl: "", // detail only — filled below for in-scope postings
       snippetText: "",
+      descriptionText: "", // detail only — filled below for in-scope postings
       department: item?.department?.label ? String(item.department.label) : null,
       locationRaw: loc.fullLocation ? String(loc.fullLocation) : null,
       city: loc.city ? String(loc.city) : null,
@@ -141,6 +142,10 @@ export async function fetchSmartRecruiters(
       );
       const additional = stripHtml(sections.additionalInformation?.text ?? "");
       partial.snippetText = descText || additional;
+      // The detail view shows the complete job ad: description +
+      // qualifications + additional information, in the employer's
+      // own section order.
+      partial.descriptionText = [descText, additional].filter(Boolean).join("\n");
       partial.applyUrl = String(d.applyUrl ?? d.postingUrl ?? "");
       // Salary exists only as prose in additionalInformation — parse it
       // there, never from the description body.
@@ -151,3 +156,4 @@ export async function fetchSmartRecruiters(
 
   return { httpStatus: 200, notModified: false, etag: firstEtag, postings, seenIds };
 }
+
