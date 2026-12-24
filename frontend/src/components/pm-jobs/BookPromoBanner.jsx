@@ -76,37 +76,38 @@ const BookPromoBanner = () => {
     <aside
       ref={bannerRef}
       aria-label="Book recommendation for new HCM professionals"
-      className="hidden md:block mb-6 rounded-2xl p-5 md:px-6 md:py-5 shadow-sm text-white min-[1520px]:hidden"
+      className="hidden md:block mb-6 rounded-2xl p-5 md:px-6 md:py-5 shadow-sm min-[1520px]:hidden"
       style={{
-        background: `linear-gradient(120deg, ${PM_JOBS_THEME.navy} 0%, #16283f 100%)`,
+        backgroundColor: 'var(--pmj-card-bg)',
+        border: `1px solid ${PM_JOBS_THEME.border}`,
       }}
     >
       <div className="flex flex-col md:flex-row gap-4 md:gap-6 items-start md:items-center">
         <div
-          className="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center bg-white/10"
+          className="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center bg-[#2B6CB0]/10"
           aria-hidden="true"
         >
-          <BookOpen size={24} style={{ color: PM_JOBS_THEME.teal }} />
+          <BookOpen size={24} style={{ color: PM_JOBS_THEME.accent }} />
         </div>
 
         <div className="flex-1 min-w-0">
           <span
             className="inline-block text-xs font-semibold uppercase tracking-[0.15em] mb-1.5"
-            style={{ color: PM_JOBS_THEME.teal }}
+            style={{ color: PM_JOBS_THEME.accent }}
           >
             New to HCM?
           </span>
 
-          <h2 className="font-serif text-lg md:text-xl font-bold leading-snug">
+          <h2 className="font-serif text-lg md:text-xl font-bold leading-snug" style={{ color: PM_JOBS_THEME.heading }}>
             Starting your HCM career? Learn how implementations really work.
           </h2>
 
-          <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
+          <p className="mt-1.5 text-sm leading-relaxed" style={{ color: PM_JOBS_THEME.body }}>
             The complete guide to HCM implementation — 124 chapters, 11 case studies, and a
             22-appendix toolkit of templates, registers, and checklists. 1,104 pages, in PDF + EPUB.
           </p>
 
-          <p className="mt-2.5 text-sm text-slate-200">
+          <p className="mt-2.5 text-sm" style={{ color: PM_JOBS_THEME.body }}>
             New graduate or entry-level in HCM? Message me on{' '}
             <a
               href={LINKEDIN_PROFILE_URL}
@@ -114,7 +115,7 @@ const BookPromoBanner = () => {
               rel="noopener noreferrer"
               onClick={handleLinkedInClick}
               className="font-semibold underline underline-offset-2 focus:outline-none focus:ring-2 focus:ring-offset-2"
-              style={{ color: PM_JOBS_THEME.teal, ['--tw-ring-color']: PM_JOBS_THEME.teal }}
+              style={{ color: PM_JOBS_THEME.accent, ['--tw-ring-color']: PM_JOBS_THEME.accent }}
             >
               LinkedIn
             </a>{' '}
@@ -130,9 +131,9 @@ const BookPromoBanner = () => {
             onClick={handleClick}
             className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold text-sm transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 whitespace-nowrap"
             style={{
-              backgroundColor: PM_JOBS_THEME.teal,
-              color: PM_JOBS_THEME.navy,
-              ['--tw-ring-color']: PM_JOBS_THEME.teal,
+              backgroundColor: PM_JOBS_THEME.accent,
+              color: '#FFFFFF',
+              ['--tw-ring-color']: PM_JOBS_THEME.accent,
             }}
           >
             Get the book →
@@ -150,7 +151,7 @@ const BookPromoBanner = () => {
             onClick={handleClick}
             aria-label="Get the book on Payhip"
             className="block rounded-sm focus:outline-none focus:ring-2 focus:ring-offset-2"
-            style={{ ['--tw-ring-color']: PM_JOBS_THEME.teal }}
+            style={{ ['--tw-ring-color']: PM_JOBS_THEME.accent }}
           >
             <div style={{ perspective: '700px' }}>
               <div
@@ -158,7 +159,7 @@ const BookPromoBanner = () => {
                 style={{
                   transform: 'rotateY(-16deg) rotateX(3deg)',
                   transformStyle: 'preserve-3d',
-                  boxShadow: '16px 20px 28px rgba(0, 0, 0, 0.45)',
+                  boxShadow: '16px 20px 28px rgba(0, 0, 0, 0.25)',
                   borderRadius: '2px 6px 6px 2px',
                 }}
               >

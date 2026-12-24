@@ -39,7 +39,7 @@ export default function JobCard({ job, taxonomy, isSaved, onToggleSave, onApplyC
 
   return (
     <article
-      className="rounded-xl border bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-sm hover:shadow-md hover:-translate-y-px transition duration-200"
+      className="rounded-xl border bg-white p-4 sm:p-5 shadow-sm hover:shadow-md hover:-translate-y-px transition duration-200"
       style={{ borderColor: PM_JOBS_THEME.border }}
       aria-label={`${job.title} at ${job.company.name}`}
     >
@@ -50,7 +50,7 @@ export default function JobCard({ job, taxonomy, isSaved, onToggleSave, onApplyC
               to={`/pm-jobs/job/${job.public_id}`}
               onClick={onView}
               className="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
-              style={{ ['--tw-outline-color']: PM_JOBS_THEME.teal }}
+              style={{ ['--tw-outline-color']: PM_JOBS_THEME.accent }}
             >
               {job.title}
             </Link>
@@ -65,7 +65,7 @@ export default function JobCard({ job, taxonomy, isSaved, onToggleSave, onApplyC
           {job.is_new && (
             <span
               className="rounded-full px-2 py-0.5 text-xs font-semibold"
-              style={{ backgroundColor: PM_JOBS_THEME.teal, color: PM_JOBS_THEME.navy }}
+              style={{ backgroundColor: PM_JOBS_THEME.accent, color: '#FFFFFF' }}
             >
               New
             </span>
@@ -89,7 +89,7 @@ export default function JobCard({ job, taxonomy, isSaved, onToggleSave, onApplyC
           <MapPin size={14} aria-hidden="true" />
           {locationBits.length ? locationBits.join(', ') : (job.location_raw || 'Location not specified')}
         </span>
-        <span className="rounded bg-[#F0F4F8] dark:bg-slate-800 px-2 py-0.5 text-xs font-medium">
+        <span className="rounded bg-[#F0F4F8] px-2 py-0.5 text-xs font-medium">
           {WORKPLACE_LABELS[job.workplace_type] || job.workplace_type}
         </span>
         {job.employment_type && <span className="text-xs">{EMPLOYMENT_LABELS[job.employment_type] || job.employment_type}</span>}
@@ -146,9 +146,9 @@ export default function JobCard({ job, taxonomy, isSaved, onToggleSave, onApplyC
           rel="noopener noreferrer"
           onClick={onApplyClick}
           className="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
-          style={{ backgroundColor: PM_JOBS_THEME.accent, ['--tw-outline-color']: PM_JOBS_THEME.teal }}
-          onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = PM_JOBS_THEME.teal; e.currentTarget.style.color = PM_JOBS_THEME.navy; }}
-          onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = PM_JOBS_THEME.accent; e.currentTarget.style.color = '#fff'; }}
+          style={{ backgroundColor: PM_JOBS_THEME.accent, ['--tw-outline-color']: PM_JOBS_THEME.accent }}
+          onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = PM_JOBS_THEME.accentHover; }}
+          onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = PM_JOBS_THEME.accent; }}
         >
           Apply
           <ExternalLink size={14} aria-hidden="true" />

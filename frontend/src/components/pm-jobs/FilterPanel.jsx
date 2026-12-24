@@ -76,7 +76,7 @@ function CheckboxGroup({ legend, options, selected, onToggle, renderLabel, searc
               onChange={(e) => setQuery(e.target.value)}
               placeholder={searchPlaceholder || `Search ${legend.toLowerCase()}…`}
               aria-label={searchPlaceholder || `Search ${legend}`}
-              className="mt-2 w-full rounded-lg border px-3 py-1.5 text-sm bg-white dark:bg-slate-900 focus-visible:outline-2"
+              className="mt-2 w-full rounded-lg border px-3 py-1.5 text-sm bg-white focus-visible:outline-2"
               style={{ borderColor: PM_JOBS_THEME.border, color: PM_JOBS_THEME.body }}
             />
           )}
@@ -178,7 +178,7 @@ export default function FilterPanel({ filters, facets, taxonomy, onChange }) {
           <select
             value={filters.remote_country}
             onChange={(e) => set({ remote_country: e.target.value })}
-            className="mt-1 w-full rounded-lg border px-3 py-2 text-sm bg-white dark:bg-slate-900 focus-visible:outline-2"
+            className="mt-1 w-full rounded-lg border px-3 py-2 text-sm bg-white focus-visible:outline-2"
             style={{ borderColor: PM_JOBS_THEME.border }}
           >
             <option value="">Any country</option>
@@ -199,7 +199,7 @@ export default function FilterPanel({ filters, facets, taxonomy, onChange }) {
           <select
             value={filters.salary_currency}
             onChange={(e) => set({ salary_currency: e.target.value })}
-            className="mt-1 w-full rounded-lg border px-3 py-2 text-sm bg-white dark:bg-slate-900 focus-visible:outline-2"
+            className="mt-1 w-full rounded-lg border px-3 py-2 text-sm bg-white focus-visible:outline-2"
             style={{ borderColor: PM_JOBS_THEME.border }}
           >
             <option value="">Any currency</option>
@@ -213,7 +213,7 @@ export default function FilterPanel({ filters, facets, taxonomy, onChange }) {
               type="number" min="0" inputMode="numeric"
               value={filters.salary_min}
               onChange={(e) => set({ salary_min: e.target.value })}
-              className="mt-1 w-full rounded-lg border px-3 py-2 text-sm bg-white dark:bg-slate-900 focus-visible:outline-2"
+              className="mt-1 w-full rounded-lg border px-3 py-2 text-sm bg-white focus-visible:outline-2"
               style={{ borderColor: PM_JOBS_THEME.border }}
               placeholder="0"
             />
@@ -224,7 +224,7 @@ export default function FilterPanel({ filters, facets, taxonomy, onChange }) {
               type="number" min="0" inputMode="numeric"
               value={filters.salary_max}
               onChange={(e) => set({ salary_max: e.target.value })}
-              className="mt-1 w-full rounded-lg border px-3 py-2 text-sm bg-white dark:bg-slate-900 focus-visible:outline-2"
+              className="mt-1 w-full rounded-lg border px-3 py-2 text-sm bg-white focus-visible:outline-2"
               style={{ borderColor: PM_JOBS_THEME.border }}
               placeholder="Any"
             />
@@ -270,7 +270,7 @@ export default function FilterPanel({ filters, facets, taxonomy, onChange }) {
           <select
             value={filters.posted_days}
             onChange={(e) => set({ posted_days: e.target.value })}
-            className="w-full rounded-lg border px-3 py-2 text-sm bg-white dark:bg-slate-900 focus-visible:outline-2"
+            className="w-full rounded-lg border px-3 py-2 text-sm bg-white focus-visible:outline-2"
             style={{ borderColor: PM_JOBS_THEME.border }}
           >
             <option value="">Any time</option>

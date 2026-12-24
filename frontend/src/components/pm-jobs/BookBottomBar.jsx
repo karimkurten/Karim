@@ -146,9 +146,10 @@ const BookBottomBar = () => {
     <aside
       ref={barRef}
       aria-label="Book recommendation for new HCM professionals"
-      className="md:hidden fixed inset-x-0 bottom-0 z-30 text-white shadow-[0_-4px_20px_rgba(0,0,0,0.25)]"
+      className="md:hidden fixed inset-x-0 bottom-0 z-30 shadow-[0_-4px_20px_rgba(0,0,0,0.12)]"
       style={{
-        background: `linear-gradient(120deg, ${PM_JOBS_THEME.navy} 0%, #16283f 100%)`,
+        backgroundColor: '#FFFFFF',
+        borderTop: '1px solid #E2E8F0',
         paddingBottom: 'env(safe-area-inset-bottom)',
       }}
     >
@@ -161,7 +162,7 @@ const BookBottomBar = () => {
           onClick={handleClick}
           aria-label="Get the book on Payhip"
           className="flex-shrink-0 rounded-sm focus:outline-none focus:ring-2"
-          style={{ ['--tw-ring-color']: PM_JOBS_THEME.teal }}
+          style={{ ['--tw-ring-color']: PM_JOBS_THEME.accent }}
         >
           <img
             src={BOOK_COVER_SRC}
@@ -171,8 +172,8 @@ const BookBottomBar = () => {
         </a>
 
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-semibold leading-tight">Starting your HCM career?</p>
-          <p className="mt-0.5 text-[11px] leading-tight text-slate-300">
+          <p className="text-sm font-semibold leading-tight" style={{ color: PM_JOBS_THEME.heading }}>Starting your HCM career?</p>
+          <p className="mt-0.5 text-[11px] leading-tight" style={{ color: PM_JOBS_THEME.body }}>
             Message me on{' '}
             <a
               href={LINKEDIN_PROFILE_URL}
@@ -180,7 +181,7 @@ const BookBottomBar = () => {
               rel="noopener noreferrer"
               onClick={handleLinkedInClick}
               className="font-semibold underline underline-offset-2 focus:outline-none focus:ring-2"
-              style={{ color: PM_JOBS_THEME.teal, ['--tw-ring-color']: PM_JOBS_THEME.teal }}
+              style={{ color: PM_JOBS_THEME.accent, ['--tw-ring-color']: PM_JOBS_THEME.accent }}
             >
               LinkedIn
             </a>{' '}
@@ -195,9 +196,9 @@ const BookBottomBar = () => {
           onClick={handleClick}
           className="flex-shrink-0 inline-flex items-center justify-center px-3.5 py-2 rounded-lg font-semibold text-sm whitespace-nowrap focus:outline-none focus:ring-2"
           style={{
-            backgroundColor: PM_JOBS_THEME.teal,
-            color: PM_JOBS_THEME.navy,
-            ['--tw-ring-color']: PM_JOBS_THEME.teal,
+            backgroundColor: PM_JOBS_THEME.accent,
+            color: '#FFFFFF',
+            ['--tw-ring-color']: PM_JOBS_THEME.accent,
           }}
         >
           Get the book
@@ -207,8 +208,8 @@ const BookBottomBar = () => {
           type="button"
           onClick={handleDismiss}
           aria-label="Dismiss book promotion"
-          className="flex-shrink-0 -mr-1 rounded-full p-1.5 text-slate-300 hover:text-white focus:outline-none focus:ring-2"
-          style={{ ['--tw-ring-color']: PM_JOBS_THEME.teal }}
+          className="flex-shrink-0 -mr-1 rounded-full p-1.5 text-[#64748B] hover:text-[#1A202C] focus:outline-none focus:ring-2"
+          style={{ ['--tw-ring-color']: PM_JOBS_THEME.accent }}
         >
           <X size={16} aria-hidden="true" />
         </button>

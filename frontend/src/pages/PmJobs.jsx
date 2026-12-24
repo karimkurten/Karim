@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   AlertTriangle, ArrowUp, Briefcase, Check, Copy,
-  Moon, Search, SlidersHorizontal, Sun, X,
+  Search, SlidersHorizontal, X,
 } from 'lucide-react';
 import Header from '../components/Header';
 import SEO, { buildBreadcrumb } from '../components/SEO';
@@ -240,10 +240,10 @@ const HEADER_OFFSET = 80;
 function SkeletonCard() {
   return (
     <div className="rounded-xl border p-5 motion-safe:animate-pulse" style={{ borderColor: PM_JOBS_THEME.border }} aria-hidden="true">
-      <div className="h-5 w-2/3 rounded bg-slate-200 dark:bg-slate-700" />
-      <div className="mt-2 h-4 w-1/3 rounded bg-slate-200 dark:bg-slate-700" />
-      <div className="mt-4 h-4 w-1/2 rounded bg-slate-200 dark:bg-slate-700" />
-      <div className="mt-2 h-4 w-1/4 rounded bg-slate-200 dark:bg-slate-700" />
+      <div className="h-5 w-2/3 rounded bg-slate-200" />
+      <div className="mt-2 h-4 w-1/3 rounded bg-slate-200" />
+      <div className="mt-4 h-4 w-1/2 rounded bg-slate-200" />
+      <div className="mt-2 h-4 w-1/4 rounded bg-slate-200" />
     </div>
   );
 }
@@ -293,7 +293,6 @@ export default function PmJobs() {
   const [updateAvailable, setUpdateAvailable] = useState(false);
   const [lastUpdated, setLastUpdated] = useState(null);
   const [copied, setCopied] = useState(false);
-  const [dark, setDark] = useState(false);
   const [queryInput, setQueryInput] = useState(filters.q);
   const [showBackTop, setShowBackTop] = useState(false);
   const searchInputRef = useRef(null);
@@ -347,25 +346,15 @@ export default function PmJobs() {
   const loadMoreRef = useRef(loadMore);
   loadMoreRef.current = loadMore;
 
-  // ---- theme (board-scoped; the site's .dark tokens already exist) ----
+  // ---- theme: unified site look (2026-12-24) ----
+  // The board always presents the site's single light look; the former
+  // board-scoped dark-mode toggle was removed at Karim's request so the
+  // whole website looks the same. Clear any stored dark preference and
+  // make sure a .dark class from an older visit is never left behind.
   useEffect(() => {
-    const hadDark = document.documentElement.classList.contains('dark');
-    const stored = window.localStorage.getItem('pmjobs.theme');
-    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initial = stored ? stored === 'dark' : prefersDark;
-    setDark(initial);
-    document.documentElement.classList.toggle('dark', initial);
-    return () => {
-      document.documentElement.classList.toggle('dark', hadDark);
-    };
+    document.documentElement.classList.remove('dark');
+    try { window.localStorage.removeItem('pmjobs.theme'); } catch (e) { /* ignore */ }
   }, []);
-
-  const toggleTheme = () => {
-    const next = !dark;
-    setDark(next);
-    document.documentElement.classList.toggle('dark', next);
-    try { window.localStorage.setItem('pmjobs.theme', next ? 'dark' : 'light'); } catch (e) { /* ignore */ }
-  };
 
   // ---- taxonomy (once) ----
   useEffect(() => {
@@ -676,14 +665,34 @@ export default function PmJobs() {
         schema={boardSchema}
       />
       <Header />
-      <main id="main-content" className="bg-white dark:bg-slate-950 min-h-screen">
+      <main id="main-content" className="bg-white min-h-screen">
         {/* Hero — compact: the board starts as high on the page as possible */}
-        <section style={{ backgroundColor: PM_JOBS_THEME.navy }} className="text-white px-6 pt-24 pb-7 md:pt-28 md:pb-9">
-          <div className="max-w-6xl mx-auto">
+        <section className="relative overflow-hidden px-6 pt-24 pb-7 md:pt-28 md:pb-9">
+        <div className="absolute inset-0 bg-[#F0F4F8]">
+          <div
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+            style={{
+              backgroundImage: 'url(https://images.pexels.com/photos/373965/pexels-photo-373965.jpeg?auto=compress&cs=tinysrgb&w=1920)',
+              opacity: 0.06,
+              filter: 'grayscale(100%) brightness(1.2)',
+            }}
+          />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(43,108,176,0.06)_0%,_transparent_60%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_rgba(43,108,176,0.04)_0%,_transparent_60%)]" />
+          <div
+            className="absolute inset-0 opacity-[0.03]"
+            style={{
+              backgroundImage:
+                'linear-gradient(rgba(43,108,176,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(43,108,176,0.3) 1px, transparent 1px)',
+              backgroundSize: '60px 60px',
+            }}
+          />
+        </div>
+          <div className="relative z-10 max-w-6xl mx-auto">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h1 className="font-serif text-3xl md:text-4xl">{curatedMatch ? curatedMatch.h1 : 'Project Management & Implementation Jobs'}</h1>
-                <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-slate-300">
+                <h1 className="font-serif text-3xl md:text-4xl" style={{ color: PM_JOBS_THEME.heading }}>{curatedMatch ? curatedMatch.h1 : 'Project Management & Implementation Jobs'}</h1>
+                <p className="mt-2 max-w-2xl text-[15px] leading-relaxed" style={{ color: PM_JOBS_THEME.body }}>
                   {curatedMatch ? curatedMatch.intro : (
                     <>
                       One board for project, program, implementation and delivery roles — across fintech,
@@ -693,15 +702,6 @@ export default function PmJobs() {
                   )}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={toggleTheme}
-                aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
-                className="rounded-lg border border-slate-600 p-2 text-slate-200 hover:text-white focus-visible:outline-2 shrink-0"
-                style={{ ['--tw-outline-color']: PM_JOBS_THEME.teal }}
-              >
-                {dark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
-              </button>
             </div>
             <form
               className="mt-4"
@@ -718,8 +718,8 @@ export default function PmJobs() {
                   value={queryInput}
                   onChange={(e) => setQueryInput(e.target.value)}
                   placeholder="Try “implementation manager” or “gestionnaire d'implantation”…  ( / )"
-                  className="w-full rounded-xl border-0 py-3 pl-10 pr-4 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2"
-                  style={{ ['--tw-ring-color']: PM_JOBS_THEME.teal }}
+                  className="w-full rounded-xl border border-[#E2E8F0] shadow-sm py-3 pl-10 pr-4 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2"
+                  style={{ ['--tw-ring-color']: PM_JOBS_THEME.accent }}
                   autoComplete="off"
                 />
               </div>
@@ -729,14 +729,14 @@ export default function PmJobs() {
                 <Link
                   key={view.label}
                   to={`/pm-jobs?${view.query}`}
-                  className="rounded-full border border-slate-600 px-3 py-1 text-xs text-slate-200 hover:border-[#2DD4BF] hover:text-white transition-colors"
+                  className="rounded-full border border-[#2B6CB0]/30 bg-white px-3 py-1 text-xs font-medium text-[#2B6CB0] hover:bg-[#2B6CB0]/5 transition-colors"
                 >
                   {view.label}
                 </Link>
               ))}
             </nav>
             {lastUpdated && (
-              <p className="mt-3 text-xs text-slate-400">
+              <p className="mt-3 text-xs text-[#64748B]">
                 Board data last updated {new Date(lastUpdated).toLocaleString('en-CA', { timeZone: 'America/Toronto', hour: '2-digit', minute: '2-digit', month: 'short', day: 'numeric', timeZoneName: 'short' })} (Toronto time) — sources are polled every few minutes.
               </p>
             )}
@@ -773,7 +773,7 @@ export default function PmJobs() {
               {/* Desktop filters — sticky, with their own scroll when tall */}
               <aside className="hidden lg:block" aria-label="Job filters">
                 <div
-                  className="rounded-xl border p-5 sticky top-24 max-h-[calc(100vh-7.5rem)] overflow-y-auto overscroll-contain [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300 dark:[&::-webkit-scrollbar-thumb]:bg-slate-600"
+                  className="rounded-xl border p-5 sticky top-24 max-h-[calc(100vh-7.5rem)] overflow-y-auto overscroll-contain [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300"
                   style={{ borderColor: PM_JOBS_THEME.border }}
                 >
                   {filterPanel}
@@ -784,7 +784,7 @@ export default function PmJobs() {
                 {/* Sticky results toolbar */}
                 <div
                   ref={resultsTopRef}
-                  className="sticky top-20 z-30 border-b bg-white/95 dark:bg-slate-950/95 backdrop-blur py-3"
+                  className="sticky top-20 z-30 border-b bg-white/95 backdrop-blur py-3"
                   style={{ borderColor: PM_JOBS_THEME.border }}
                 >
                   <div className="flex flex-wrap items-center gap-2 sm:gap-3">
@@ -798,7 +798,7 @@ export default function PmJobs() {
                     >
                       <SlidersHorizontal size={16} aria-hidden="true" /> Filters
                       {activePills.length > 0 && (
-                        <span className="rounded-full px-1.5 text-xs font-bold" style={{ backgroundColor: PM_JOBS_THEME.teal, color: PM_JOBS_THEME.navy }}>
+                        <span className="rounded-full px-1.5 text-xs font-bold" style={{ backgroundColor: PM_JOBS_THEME.accent, color: '#FFFFFF' }}>
                           {activePills.length}
                         </span>
                       )}
@@ -818,8 +818,8 @@ export default function PmJobs() {
                         }}
                         placeholder="Search jobs…"
                         aria-label="Search jobs"
-                        className="w-full rounded-lg border py-2 pl-8 pr-3 text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2"
-                        style={{ borderColor: PM_JOBS_THEME.border, ['--tw-ring-color']: PM_JOBS_THEME.teal }}
+                        className="w-full rounded-lg border py-2 pl-8 pr-3 text-sm bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2"
+                        style={{ borderColor: PM_JOBS_THEME.border, ['--tw-ring-color']: PM_JOBS_THEME.accent }}
                         autoComplete="off"
                       />
                     </div>
@@ -835,7 +835,7 @@ export default function PmJobs() {
                         aria-pressed={filters.saved_only}
                         className="rounded-lg border px-3 py-2 text-sm font-medium focus-visible:outline-2"
                         style={filters.saved_only
-                          ? { backgroundColor: PM_JOBS_THEME.teal, color: PM_JOBS_THEME.navy, borderColor: PM_JOBS_THEME.teal }
+                          ? { backgroundColor: PM_JOBS_THEME.accent, color: '#FFFFFF', borderColor: PM_JOBS_THEME.accent }
                           : { borderColor: PM_JOBS_THEME.border, color: PM_JOBS_THEME.heading }}
                       >
                         Saved jobs ({savedIds.length})
@@ -845,7 +845,7 @@ export default function PmJobs() {
                         <select
                           value={filters.sort}
                           onChange={(e) => updateFilters({ ...filters, sort: e.target.value, page: 1 })}
-                          className="rounded-lg border px-2 py-2 text-sm bg-white dark:bg-slate-900 focus-visible:outline-2"
+                          className="rounded-lg border px-2 py-2 text-sm bg-white focus-visible:outline-2"
                           style={{ borderColor: PM_JOBS_THEME.border }}
                         >
                           <option value="">{filters.q ? 'Relevance' : 'Newest posted'}</option>
@@ -877,7 +877,7 @@ export default function PmJobs() {
                           type="button"
                           onClick={pill.clear}
                           className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold focus-visible:outline-2"
-                          style={{ backgroundColor: PM_JOBS_THEME.teal, color: PM_JOBS_THEME.navy }}
+                          style={{ backgroundColor: PM_JOBS_THEME.accent, color: '#FFFFFF' }}
                           aria-label={`Remove filter ${pill.label}`}
                         >
                           {pill.label} <X size={12} aria-hidden="true" />
@@ -922,7 +922,7 @@ export default function PmJobs() {
                       type="button"
                       onClick={() => setRetryNonce((n) => n + 1)}
                       className="rounded-full px-4 py-1.5 text-sm font-semibold shadow focus-visible:outline-2"
-                      style={{ backgroundColor: PM_JOBS_THEME.teal, color: PM_JOBS_THEME.navy }}
+                      style={{ backgroundColor: PM_JOBS_THEME.accent, color: '#FFFFFF' }}
                     >
                       New jobs have been added — refresh results
                     </button>
@@ -951,11 +951,11 @@ export default function PmJobs() {
                 {/* States + results */}
                 <div className="mt-4 space-y-3">
                   {error && error.code !== 'NOT_CONFIGURED' && (
-                    <div className="rounded-xl border border-red-200 bg-red-50 dark:bg-red-950 p-5" role="alert">
-                      <p className="flex items-center gap-2 font-medium text-red-800 dark:text-red-200">
+                    <div className="rounded-xl border border-red-200 bg-red-50 p-5" role="alert">
+                      <p className="flex items-center gap-2 font-medium text-red-800">
                         <AlertTriangle size={16} aria-hidden="true" /> Job search is temporarily unavailable.
                       </p>
-                      <p className="mt-1 text-sm text-red-700 dark:text-red-300">
+                      <p className="mt-1 text-sm text-red-700">
                         The board keeps its last good data — please try again in a moment.
                       </p>
                       <button
@@ -1050,7 +1050,7 @@ export default function PmJobs() {
                             onClick={loadMore}
                             disabled={appending}
                             className="rounded-lg px-5 py-2.5 text-sm font-semibold text-white transition-opacity disabled:opacity-60 focus-visible:outline-2"
-                            style={{ backgroundColor: PM_JOBS_THEME.accent, ['--tw-outline-color']: PM_JOBS_THEME.teal }}
+                            style={{ backgroundColor: PM_JOBS_THEME.accent, ['--tw-outline-color']: PM_JOBS_THEME.accent }}
                           >
                             {appending ? 'Loading more jobs…' : 'Load more jobs'}
                           </button>
@@ -1150,7 +1150,7 @@ export default function PmJobs() {
             onClick={scrollToResults}
             aria-label="Back to the top of the results"
             className="fixed bottom-24 right-6 md:bottom-6 z-40 rounded-full p-3 text-white shadow-lg transition-shadow hover:shadow-xl focus-visible:outline-2"
-            style={{ backgroundColor: PM_JOBS_THEME.navy, ['--tw-outline-color']: PM_JOBS_THEME.teal }}
+            style={{ backgroundColor: PM_JOBS_THEME.accent, ['--tw-outline-color']: PM_JOBS_THEME.accent }}
           >
             <ArrowUp size={18} aria-hidden="true" />
           </button>

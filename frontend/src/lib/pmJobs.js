@@ -7,17 +7,12 @@
 // of failing — the rest of the site is unaffected.
 
 export const PM_JOBS_THEME = {
-  // Palette option A (owner decision pending A/B): site tokens, board hero
-  // in deep navy, teal as ACCENT ONLY (New badge, active filter pills,
-  // focus rings, Apply hover). All palette values live here so switching
-  // to option B is a one-file change.
-  navy: '#0D182E',
-  teal: '#2DD4BF',
-  tealDark: '#0F766E', // teal shade dark enough for text on light surfaces
-  // Text tokens are CSS variables (defined in index.css under :root and
-  // .dark) so board text follows the board's light/dark theme toggle.
-  // The :root values are exactly the original hex colours, so the light
-  // theme renders identically; .dark swaps in light, legible shades.
+  // Unified site palette (2026-12-24, Karim's order): the board uses the
+  // same look as the homepage — light #F0F4F8 panels, white cards, site
+  // blue #2B6CB0 accent. The board's former navy hero / teal accent and
+  // its dark-mode theme were retired so every tab of the site looks the
+  // same. Text tokens are CSS variables (defined in index.css under
+  // :root) holding the site's light-theme text colours.
   heading: 'var(--pmj-heading)',
   body: 'var(--pmj-body)',
   accent: '#2B6CB0',

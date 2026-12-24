@@ -73,7 +73,7 @@ export default function PmJobSummary() {
         noindex
       />
       <Header />
-      <main id="main-content" className="bg-white dark:bg-slate-950 min-h-screen px-6 pt-24 pb-10 md:pt-28">
+      <main id="main-content" className="bg-white min-h-screen px-6 pt-24 pb-10 md:pt-28">
         <div className="max-w-3xl mx-auto">
           <Link to="/pm-jobs" className="inline-flex items-center gap-1.5 text-sm font-medium" style={{ color: PM_JOBS_THEME.accentText }}>
             <ArrowLeft size={14} aria-hidden="true" /> Back to the job board
@@ -98,14 +98,14 @@ export default function PmJobSummary() {
           {state === 'ok' && job && (
             <article className="mt-6 rounded-xl border p-6" style={{ borderColor: PM_JOBS_THEME.border }}>
               {closed && (
-                <p className="mb-4 rounded-lg bg-amber-50 dark:bg-amber-950 border border-amber-200 px-4 py-2 text-sm text-amber-800 dark:text-amber-200" role="status">
+                <p className="mb-4 rounded-lg bg-amber-50 border border-amber-200 px-4 py-2 text-sm text-amber-800" role="status">
                   This posting has closed — it is no longer listed by the employer.
                 </p>
               )}
               <div className="flex items-start justify-between gap-3">
                 <h1 className="font-serif text-2xl leading-snug" style={{ color: PM_JOBS_THEME.heading }}>{job.title}</h1>
                 {job.is_new && !closed && (
-                  <span className="rounded-full px-2 py-0.5 text-xs font-semibold shrink-0" style={{ backgroundColor: PM_JOBS_THEME.teal, color: PM_JOBS_THEME.navy }}>
+                  <span className="rounded-full px-2 py-0.5 text-xs font-semibold shrink-0" style={{ backgroundColor: PM_JOBS_THEME.accent, color: '#FFFFFF' }}>
                     New
                   </span>
                 )}
@@ -182,9 +182,9 @@ export default function PmJobSummary() {
                     rel="noopener noreferrer"
                     onClick={() => postBoardEvent({ event_type: 'apply_click', job_public_id: job.public_id })}
                     className="inline-flex items-center gap-1.5 rounded-lg px-5 py-2.5 text-sm font-semibold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
-                    style={{ backgroundColor: PM_JOBS_THEME.accent, ['--tw-outline-color']: PM_JOBS_THEME.teal }}
-                    onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = PM_JOBS_THEME.teal; e.currentTarget.style.color = PM_JOBS_THEME.navy; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = PM_JOBS_THEME.accent; e.currentTarget.style.color = '#fff'; }}
+                    style={{ backgroundColor: PM_JOBS_THEME.accent, ['--tw-outline-color']: PM_JOBS_THEME.accent }}
+                    onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = PM_JOBS_THEME.accentHover; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = PM_JOBS_THEME.accent; }}
                   >
                     Apply on the employer&apos;s site <ExternalLink size={14} aria-hidden="true" />
                   </a>

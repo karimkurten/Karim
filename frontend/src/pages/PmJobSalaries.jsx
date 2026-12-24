@@ -99,11 +99,31 @@ export default function PmJobSalaries() {
         schema={salarySchema}
       />
       <Header />
-      <main id="main-content" className="bg-white dark:bg-slate-950 min-h-screen">
-        <section style={{ backgroundColor: PM_JOBS_THEME.navy }} className="text-white px-6 pt-24 pb-7 md:pt-28 md:pb-9">
-          <div className="max-w-6xl mx-auto">
-            <h1 className="font-serif text-3xl md:text-4xl">Project &amp; Implementation Salaries</h1>
-            <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-slate-300">
+      <main id="main-content" className="bg-white min-h-screen">
+        <section className="relative overflow-hidden px-6 pt-24 pb-7 md:pt-28 md:pb-9">
+        <div className="absolute inset-0 bg-[#F0F4F8]">
+          <div
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+            style={{
+              backgroundImage: 'url(https://images.pexels.com/photos/373965/pexels-photo-373965.jpeg?auto=compress&cs=tinysrgb&w=1920)',
+              opacity: 0.06,
+              filter: 'grayscale(100%) brightness(1.2)',
+            }}
+          />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(43,108,176,0.06)_0%,_transparent_60%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_rgba(43,108,176,0.04)_0%,_transparent_60%)]" />
+          <div
+            className="absolute inset-0 opacity-[0.03]"
+            style={{
+              backgroundImage:
+                'linear-gradient(rgba(43,108,176,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(43,108,176,0.3) 1px, transparent 1px)',
+              backgroundSize: '60px 60px',
+            }}
+          />
+        </div>
+          <div className="relative z-10 max-w-6xl mx-auto">
+            <h1 className="font-serif text-3xl md:text-4xl" style={{ color: PM_JOBS_THEME.heading }}>Project &amp; Implementation Salaries</h1>
+            <p className="mt-2 max-w-2xl text-[15px] leading-relaxed" style={{ color: PM_JOBS_THEME.body }}>
               What the postings on this board actually offer — median pay bands by role and country,
               calculated live from the listings that disclose salary.
             </p>

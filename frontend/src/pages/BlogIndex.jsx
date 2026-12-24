@@ -235,19 +235,39 @@ export default function BlogIndex() {
       <Header />
 
       <main id="main-content">
-        <section className="bg-gradient-to-br from-slate-900 to-blue-900 text-white py-20 px-6">
-          <div className="max-w-5xl mx-auto">
+        <section className="relative overflow-hidden py-20 px-6">
+        <div className="absolute inset-0 bg-[#F0F4F8]">
+          <div
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+            style={{
+              backgroundImage: 'url(https://images.pexels.com/photos/373965/pexels-photo-373965.jpeg?auto=compress&cs=tinysrgb&w=1920)',
+              opacity: 0.06,
+              filter: 'grayscale(100%) brightness(1.2)',
+            }}
+          />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(43,108,176,0.06)_0%,_transparent_60%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_rgba(43,108,176,0.04)_0%,_transparent_60%)]" />
+          <div
+            className="absolute inset-0 opacity-[0.03]"
+            style={{
+              backgroundImage:
+                'linear-gradient(rgba(43,108,176,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(43,108,176,0.3) 1px, transparent 1px)',
+              backgroundSize: '60px 60px',
+            }}
+          />
+        </div>
+          <div className="relative z-10 max-w-5xl mx-auto">
             <nav aria-label="Breadcrumb" className="mb-6">
-              <ol className="flex items-center gap-2 text-sm text-blue-300">
-                <li><Link to="/" className="hover:text-white transition-colors">Home</Link></li>
-                <li aria-hidden="true" className="text-blue-500">›</li>
-                <li className="text-white font-medium">Blog</li>
+              <ol className="flex items-center gap-2 text-sm text-[#2B6CB0]">
+                <li><Link to="/" className="hover:text-[#2563EB] transition-colors">Home</Link></li>
+                <li aria-hidden="true" className="text-[#94A3B8]">›</li>
+                <li className="text-[#1A202C] font-medium">Blog</li>
               </ol>
             </nav>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 leading-tight">
+            <h1 className="text-4xl md:text-5xl font-serif font-bold text-[#1A202C] mb-4 leading-tight">
               Insights &amp; Articles
             </h1>
-            <p className="text-xl text-blue-200 max-w-2xl leading-relaxed">
+            <p className="text-xl text-[#475569] max-w-2xl leading-relaxed">
               Field notes on AML compliance, enterprise HCM implementations,
               cross-border US/Canada payroll, and running HCM projects that
               actually hit go-live dates.

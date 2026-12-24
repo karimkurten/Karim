@@ -498,12 +498,12 @@ const ArticleSkeleton = () => (
   <>
     <Header />
     <main aria-busy="true" aria-label="Loading article">
-      <div className="bg-gradient-to-br from-slate-900 to-blue-900 py-20 px-6">
+      <div className="bg-[#F0F4F8] py-20 px-6">
         <div className="max-w-3xl mx-auto">
-          <div className="h-4 w-44 rounded bg-white/10 animate-pulse mb-6" />
-          <div className="h-10 w-3/4 rounded bg-white/10 animate-pulse mb-4" />
-          <div className="h-10 w-1/2 rounded bg-white/10 animate-pulse mb-6" />
-          <div className="h-4 w-64 rounded bg-white/10 animate-pulse" />
+          <div className="h-4 w-44 rounded bg-[#CBD5E1] animate-pulse mb-6" />
+          <div className="h-10 w-3/4 rounded bg-[#CBD5E1] animate-pulse mb-4" />
+          <div className="h-10 w-1/2 rounded bg-[#CBD5E1] animate-pulse mb-6" />
+          <div className="h-4 w-64 rounded bg-[#CBD5E1] animate-pulse" />
         </div>
       </div>
       <div className="py-16 px-6">
@@ -645,15 +645,35 @@ export default function BlogPost() {
       <main id="main-content">
         <article>
           {/* Hero */}
-          <header className="bg-gradient-to-br from-slate-900 to-blue-900 text-white py-20 px-6">
-            <div className="max-w-3xl mx-auto">
+          <header className="relative overflow-hidden py-20 px-6">
+            <div className="absolute inset-0 bg-[#F0F4F8]">
+              <div
+                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+                style={{
+                  backgroundImage: 'url(https://images.pexels.com/photos/373965/pexels-photo-373965.jpeg?auto=compress&cs=tinysrgb&w=1920)',
+                  opacity: 0.06,
+                  filter: 'grayscale(100%) brightness(1.2)',
+                }}
+              />
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(43,108,176,0.06)_0%,_transparent_60%)]" />
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_rgba(43,108,176,0.04)_0%,_transparent_60%)]" />
+              <div
+                className="absolute inset-0 opacity-[0.03]"
+                style={{
+                  backgroundImage:
+                        'linear-gradient(rgba(43,108,176,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(43,108,176,0.3) 1px, transparent 1px)',
+                  backgroundSize: '60px 60px',
+                }}
+              />
+            </div>
+            <div className="relative z-10 max-w-3xl mx-auto">
               <nav aria-label="Breadcrumb" className="mb-6">
-                <ol className="flex items-center gap-2 text-sm text-blue-300 flex-wrap">
-                  <li><Link to="/" className="hover:text-white transition-colors">Home</Link></li>
-                  <li aria-hidden="true" className="text-blue-500">›</li>
-                  <li><Link to="/blog" className="hover:text-white transition-colors">Blog</Link></li>
-                  <li aria-hidden="true" className="text-blue-500">›</li>
-                  <li className="text-white font-medium truncate max-w-xs">{post.title}</li>
+                <ol className="flex items-center gap-2 text-sm text-[#2B6CB0] flex-wrap">
+                  <li><Link to="/" className="hover:text-[#2563EB] transition-colors">Home</Link></li>
+                  <li aria-hidden="true" className="text-[#94A3B8]">›</li>
+                  <li><Link to="/blog" className="hover:text-[#2563EB] transition-colors">Blog</Link></li>
+                  <li aria-hidden="true" className="text-[#94A3B8]">›</li>
+                  <li className="text-[#1A202C] font-medium truncate max-w-xs">{post.title}</li>
                 </ol>
               </nav>
 
@@ -661,7 +681,7 @@ export default function BlogPost() {
                 {(post.tags || []).map((t) => (
                   <span
                     key={t}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 text-blue-200 text-xs font-medium border border-white/20"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#2B6CB0]/10 text-[#2B6CB0] text-xs font-medium border border-[#2B6CB0]/20"
                   >
                     <Tag size={10} />
                     {t}
@@ -669,11 +689,11 @@ export default function BlogPost() {
                 ))}
               </div>
 
-              <h1 className="text-3xl md:text-5xl font-bold leading-tight mb-6">
+              <h1 className="text-3xl md:text-5xl font-serif font-bold text-[#1A202C] leading-tight mb-6">
                 {post.title}
               </h1>
 
-              <div className="flex items-center gap-5 text-sm text-blue-200">
+              <div className="flex items-center gap-5 text-sm text-[#64748B]">
                 <span className="inline-flex items-center gap-1.5">
                   <Calendar size={14} />
                   {formatDate(post.publishedAt)}
