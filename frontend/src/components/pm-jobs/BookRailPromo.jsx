@@ -29,6 +29,16 @@ import {
 // position:fixed in the right margin, 12px from the right edge, its top
 // at 120px — 40px clear of the fixed h-20 (80px) site header — and
 // z-30, below the header's z-50. Width is 248px (a 260px footprint).
+// On blog articles the card is additionally bounded top and bottom
+// (Karim, 2026-12-24, from two screenshots: "the rail should stop
+// here from top" and "stop here from the bottom so it wont overlap on
+// any content"). It stays hidden while the reader is at the article's
+// title block, fades in once they have scrolled 260px into the
+// article, and fades back out before it can float over the
+// end-of-article sections: BlogPost.jsx drops a #book-rail-end
+// sentinel right after the article body, and the card hides while
+// that sentinel is within the card's footprint plus 24px. The board
+// variant is unaffected and shows as soon as its width gate passes.
 // The visibility gates follow each page's margin math:
 // - blog articles (centred max-w-3xl = 768px column): at 1520px the
 //   side margins are 376px, so the card shows from min-width 1520px;
@@ -42,7 +52,10 @@ import {
 //
 // Analytics: like the banner, the card fires book_banner_view through
 // an IntersectionObserver (once per mount). A display:none element
-// never intersects, so only the visible presentation can fire it.
+// never intersects, so only the visible presentation can fire it; the
+// same holds while the blog card is scroll-hidden (visibility:hidden
+// does not intersect), so the view event fires only when the card has
+// actually appeared on screen.
 // Book clicks fire book_banner_click with the book's product URL as
 // the label plus a book_id; the footer link fires
 // book_banner_linkedin_click.
@@ -73,10 +86,49 @@ const BOOKS = [
   },
 ];
 
+// Blog bottom bound: true once BlogPost's end-of-article sentinel
+// (#book-rail-end, rendered right after the article body) has
+// scrolled up into the space the fixed card would occupy — the
+// card's top offset (120px) plus its rendered height — with a 24px
+// buffer, so the card clears out before it can overlap the
+// newsletter / related-articles / footer sections. No sentinel on
+// the page (or not found) means no bottom bound.
+const sentinelReached = (cardHeight) => {
+  if (typeof document === 'undefined') return false;
+  const sentinel = document.getElementById('book-rail-end');
+  if (!sentinel) return false;
+  return sentinel.getBoundingClientRect().top <= 120 + (cardHeight || 0) + 24;
+};
+
 const BookRailPromo = ({ variant = 'board' }) => {
   const isBlog = variant === 'blog';
   const placement = isBlog ? 'blog-right-rail' : 'pm-jobs-right-rail';
   const railRef = React.useRef(null);
+  // Blog variant only: whether the reader is currently inside the
+  // article body (past the title block, before the end sections).
+  // Initialised from the live scroll position so a mid-article
+  // refresh shows the card immediately; the effect's first check
+  // then applies the bottom bound.
+  const [inArticle, setInArticle] = React.useState(
+    () => typeof window !== 'undefined' && isBlog && window.scrollY >= 260
+  );
+
+  React.useEffect(() => {
+    if (!isBlog) return undefined;
+
+    const check = () => {
+      const cardHeight = railRef.current ? railRef.current.offsetHeight : 0;
+      setInArticle(window.scrollY >= 260 && !sentinelReached(cardHeight));
+    };
+
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    return () => {
+      window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
+    };
+  }, [isBlog]);
 
   React.useEffect(() => {
     const node = railRef.current;
@@ -133,6 +185,19 @@ const BookRailPromo = ({ variant = 'board' }) => {
         backgroundColor: 'var(--pmj-card-bg)',
         borderColor: 'var(--pmj-card-border)',
         boxShadow: '0 2px 10px rgba(15, 23, 42, 0.08)',
+        // Blog variant: fade gently in/out at the top and bottom
+        // bounds; while hidden it takes no clicks and is not visible.
+        // (The board variant gets none of this and is always shown.)
+        ...(isBlog
+          ? {
+              opacity: inArticle ? 1 : 0,
+              visibility: inArticle ? 'visible' : 'hidden',
+              pointerEvents: inArticle ? 'auto' : 'none',
+              transition: inArticle
+                ? 'opacity 200ms ease'
+                : 'opacity 200ms ease, visibility 0s linear 200ms',
+            }
+          : {}),
       }}
     >
       <div className="px-4 pt-4 pb-3">
