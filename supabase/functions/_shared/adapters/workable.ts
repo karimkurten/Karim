@@ -21,6 +21,8 @@ export async function fetchWorkable(
   const jobs = Array.isArray(outcome.json?.jobs) ? outcome.json.jobs : [];
   // deno-lint-ignore no-explicit-any
   const postings: SourcePosting[] = jobs.map((job: any): SourcePosting => {
+    // With details=true, `description` is the full description HTML.
+    const fullText = stripHtml(String(job?.description ?? ""));
     const locs = Array.isArray(job?.locations) ? job.locations : [];
     const loc0 = locs[0] ?? {};
     const city = job?.city ?? loc0?.city ?? null;
@@ -38,7 +40,8 @@ export async function fetchWorkable(
       sourceJobId: String(job?.shortcode ?? job?.code ?? job?.id ?? ""),
       title: String(job?.title ?? "").trim(),
       applyUrl: String(job?.url ?? ""),
-      snippetText: stripHtml(String(job?.description ?? "")),
+      snippetText: fullText,
+      descriptionText: fullText,
       department: job?.department ? String(job.department) : null,
       locationRaw,
       city: city ? String(city) : null,
@@ -59,3 +62,4 @@ export async function fetchWorkable(
   });
   return { httpStatus: outcome.status, notModified: false, etag: outcome.etag, postings, seenIds: null };
 }
+
