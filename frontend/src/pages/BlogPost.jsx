@@ -9,6 +9,7 @@ import PayhipPromoBanner from '../components/PayhipPromoBanner';
 import NewsletterSignup from '../components/NewsletterSignup';
 import LeadMagnetDownload from '../components/LeadMagnetDownload';
 import BookRailPromo from '../components/pm-jobs/BookRailPromo';
+import { trackEvent, BOOK_PRODUCT_URL } from '../components/pm-jobs/BookPromoBanner';
 
 const SITE_URL = 'https://www.karimchaouki.com';
 
@@ -434,6 +435,52 @@ const ContentBlock = ({ block }) => {
   return null;
 };
 
+// End-of-article book CTA (Karim, 2026-12-24; wording "D" of the four
+// options he was shown): one plain paragraph after the last content
+// block of every post, its three book titles linking to the Payhip
+// product pages. It renders before the #book-rail-end sentinel, so
+// the blog book rail's bottom bound treats it as part of the article.
+// Clicks fire the same book_banner_click event as the rail and the
+// banners, with the rail's book_ids and placement "article_end".
+// No prices and no discount codes appear in the paragraph.
+const ARTICLE_END_BOOKS = [
+  { id: 'hcm-implementation', title: 'Human Capital Management Implementation', url: BOOK_PRODUCT_URL },
+  { id: 'pm-mastery', title: 'Project Management Mastery', url: 'https://payhip.com/b/BcKXT' },
+  { id: 'pmo-playbook', title: 'The PMO & Transformation Playbook', url: 'https://payhip.com/b/uopkK' },
+];
+
+const ArticleEndBookCta = () => {
+  const handleClick = (book) => {
+    trackEvent('book_banner_click', {
+      event_category: 'outbound',
+      event_label: book.url,
+      placement: 'article_end',
+      book_id: book.id,
+    });
+  };
+
+  return (
+    <p className="mt-10 text-[#475569] leading-relaxed">
+      Enjoyed this article? My books go deeper:{' '}
+      {ARTICLE_END_BOOKS.map((book, idx) => (
+        <React.Fragment key={book.id}>
+          {idx > 0 && (idx === ARTICLE_END_BOOKS.length - 1 ? ', and ' : ', ')}
+          <a
+            href={book.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => handleClick(book)}
+            className="text-[#2B6CB0] hover:text-[#2563EB] underline"
+          >
+            {book.title}
+          </a>
+        </React.Fragment>
+      ))}
+      .
+    </p>
+  );
+};
+
 // Loading skeleton shown while the article JSON is being fetched.
 // Mirrors the article page structure in site colors; no article content.
 const ArticleSkeleton = () => (
@@ -650,6 +697,8 @@ export default function BlogPost() {
                   </React.Fragment>
                 ))}
               </div>
+
+              <ArticleEndBookCta />
 
               <PayhipPromoBanner post={post} placement="end" />
 
