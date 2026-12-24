@@ -25,8 +25,17 @@ const inputClass =
 /**
  * Newsletter signup section rendered once at the end of every blog article.
  * Posts to the secure server-side Beehiiv integration (/api/beehiiv-subscribe).
+ *
+ * HIDDEN 2026-12-24 at Karim's request (no one is signing up for the
+ * newsletter). The component, its form, and the Beehiiv backend wiring are
+ * intentionally left fully intact — it simply renders nothing while the
+ * switch below is off. Restore by changing NEWSLETTER_SIGNUP_VISIBLE to true.
  */
+const NEWSLETTER_SIGNUP_VISIBLE = false;
+
 export default function NewsletterSignup() {
+  if (!NEWSLETTER_SIGNUP_VISIBLE) return null;
+
   const [serverState, setServerState] = useState({ status: 'idle', message: '' });
   const {
     register,
