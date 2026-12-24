@@ -102,7 +102,7 @@ const BookPromoBanner = () => {
           </h2>
 
           <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
-            The complete guide to HCM implementation — 125 chapters, 11 case studies, and a
+            The complete guide to HCM implementation — 124 chapters, 11 case studies, and a
             22-appendix toolkit of templates, registers, and checklists. 1,114 pages, in PDF + EPUB.
           </p>
 
