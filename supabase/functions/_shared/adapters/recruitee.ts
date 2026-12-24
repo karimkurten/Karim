@@ -47,13 +47,16 @@ export async function fetchRecruitee(
     if (offer?.remote === true) workplace = "remote";
     else if (offer?.hybrid === true) workplace = "hybrid";
     else if (offer?.on_site === true) workplace = "onsite";
+    // description + requirements together are the complete posting text.
+    const fullText = stripHtml(
+      [offer?.description, offer?.requirements].filter(Boolean).join("\n"),
+    );
     return {
       sourceJobId: String(offer?.id ?? ""),
       title: String(offer?.title ?? "").trim(),
       applyUrl: String(offer?.careers_url ?? ""),
-      snippetText: stripHtml(
-        [offer?.description, offer?.requirements].filter(Boolean).join("\n"),
-      ),
+      snippetText: fullText,
+      descriptionText: fullText,
       department: offer?.department ? String(offer.department) : null,
       locationRaw: offer?.location ? String(offer.location) : null,
       city: offer?.city ? String(offer.city) : null,
@@ -73,3 +76,4 @@ export async function fetchRecruitee(
   });
   return { httpStatus: outcome.status, notModified: false, etag: outcome.etag, postings, seenIds: null };
 }
+
