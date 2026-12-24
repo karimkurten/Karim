@@ -1,5 +1,283 @@
 [
   {
+    "slug": "decision-log-template-implementations",
+    "title": "Decision Log Template for Implementations",
+    "excerpt": "Use a decision log template for implementations: the fields, lifecycle, ownership, and review habits that keep every decision traceable.",
+    "publishedAt": "2026-12-24",
+    "readingTime": "8 min read",
+    "cover": "/images/blog/decision-log-template-implementations-cover.webp",
+    "tags": [
+      "Governance",
+      "Project Management",
+      "Implementation",
+      "Templates"
+    ],
+    "content": [
+      {
+        "type": "p",
+        "text": "Every implementation makes hundreds of decisions. The problem is rarely the decision itself. It is what happens three months later, when someone asks why the design works this way, or who accepted a particular risk — and nobody can produce the record. The reasoning lived in a meeting, the agreement lived in someone's memory, and both have moved on."
+      },
+      {
+        "type": "p",
+        "text": "A decision log is the project's answer. It is a structured record of the significant decisions an implementation takes: what was decided, by whom, on what basis, and what the decision affects. Kept well, it becomes part of how the project is governed rather than paperwork after the fact, because governance is about how authority is exercised and evidenced [[1]]. This guide sets out the fields a good record needs, the lifecycle every decision should follow, and the habits that keep the log alive."
+      },
+      {
+        "type": "h2",
+        "text": "What a decision log is — and what it is not"
+      },
+      {
+        "type": "p",
+        "text": "A decision log records choices. Implementations routinely blur it with two neighbouring tools. An issue log records problems — something is blocked, broken, or late, and someone must act. A risk register records uncertain future events and the responses planned for them, which is why the discipline in an [implementation risk register template](/blog/implementation-risk-register-template) is about exposure and mitigation, not choices already taken. A decision log starts where those tools end: a question has been examined, options weighed, and an authorised person has chosen."
+      },
+      {
+        "type": "p",
+        "text": "The distinction matters because each tool answers a different question later. The issue log answers \"what went wrong and how was it fixed?\" The risk register answers \"what did we foresee?\" The decision log answers \"why does the project look like this?\" When a decision is buried inside an issue entry, the reasoning is almost impossible to retrieve once the issue closes. Keep the three tools separate, and cross-reference them freely."
+      },
+      {
+        "type": "steps",
+        "label": "Setting up a decision log in five moves",
+        "intro": "Five moves, in order, from defining what qualifies to making review a standing habit.",
+        "items": [
+          {
+            "title": "Define what earns a record",
+            "text": "Agree the threshold: any decision that changes scope, cost, date, design, data, or accepted risk gets a record; routine choices inside agreed tolerances do not."
+          },
+          {
+            "title": "Adopt the template before you need it",
+            "text": "Fix the fields at project start, while there is nothing to argue about, so the first real decision is recorded the same way as the fiftieth."
+          },
+          {
+            "title": "Name one owner for the log",
+            "text": "Give a single role responsibility for completeness, numbering, and chasing missing records — shared ownership of a log means no ownership."
+          },
+          {
+            "title": "Wire the log into governance forums",
+            "text": "Make new, overdue, and revisited decisions a standing item wherever decisions are taken, so the log is reviewed where it is used."
+          },
+          {
+            "title": "Never delete history",
+            "text": "Reversed and superseded decisions stay in the log, marked as such and linked to their replacements, so the reasoning trail remains complete."
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "The fields of a good decision record"
+      },
+      {
+        "type": "p",
+        "text": "A decision record does not need to be long. It needs to be complete enough for a reader who was not in the room to reconstruct the choice a year later. Nine fields achieve that. First, the decision itself, stated as a clear sentence — not the topic discussed, but the outcome chosen. Second, the date it took effect. Third, the decider: the named person or forum with the authority to make it, because a decision without an authorised owner is only a recommendation. Government delivery practice makes the same point: defined accountability and clear roles are what make decisions stick [[2]]."
+      },
+      {
+        "type": "p",
+        "text": "Fourth, the context and options considered: the problem being solved and the genuine alternatives, including doing nothing where that was a real option. Fifth, the rationale — why this option won, in two or three honest sentences. This is the field teams skip and readers need most. Sixth, the impact: which scope, workstreams, costs, dates, or requirements the decision touches. Seventh, reversibility — whether the decision can be revisited cheaply, only at a cost, or not at all — because that judgement should shape how much scrutiny it gets. Eighth, a review or revisit date for decisions made under uncertainty. Ninth, linked artefacts: the design document, business case, risk entry, or change request where the detail lives. A project is run for identifiable stakeholders [[3]], and the log is how they can later see their interests were weighed, not just mentioned."
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/decision-log-template-implementations-1.svg",
+        "alt": "Decision record diagram: the nine fields of a decision log entry — decision, date, decider, context and options, rationale, impact, reversibility, revisit date, and linked artefacts.",
+        "caption": "Anatomy of a decision record: the nine fields."
+      },
+      {
+        "type": "h2",
+        "text": "The decision lifecycle"
+      },
+      {
+        "type": "p",
+        "text": "Decisions have a lifecycle, and the log should track it rather than treating every entry as finished when written. A decision begins as proposed: a question is framed, options are gathered, and the record is opened. It then becomes decided, when the authorised owner chooses and the rationale is captured. Next it must be communicated: a decision nobody hears about changes nothing, so the record notes who was told. Finally, some decisions are revisited — reviewed on their revisit date, tested against new information, and either confirmed or superseded by a new decision."
+      },
+      {
+        "type": "p",
+        "text": "Treating communication as a formal stage catches a common failure: teams record decisions carefully, announce them nowhere, and workstreams keep building to the old assumption. The [stakeholder management framework](/blog/stakeholder-management-framework) helps here — the audiences for a decision are the stakeholders it affects, and the record should name them rather than assume the meeting attendees were the whole audience."
+      },
+      {
+        "type": "img",
+        "src": "/images/blog/decision-log-template-implementations-2.svg",
+        "alt": "Decision lifecycle diagram: proposed, decided, communicated, then revisited or superseded, with reversed decisions preserved and linked to their replacement record.",
+        "caption": "The decision lifecycle, including reversal without deleting history."
+      },
+      {
+        "type": "h2",
+        "text": "Who owns the log, and where it gets reviewed"
+      },
+      {
+        "type": "p",
+        "text": "Ownership sits with the project or programme manager, or with a PMO analyst where one exists. The owner's job is not to make the decisions — it is to make sure decisions get recorded, numbered, and followed up, including chasing the rationale before the meeting's memory fades, and flagging records whose revisit dates have passed."
+      },
+      {
+        "type": "p",
+        "text": "The log earns its keep in governance forums. A standing review — new decisions since last time, decisions due for revisit, decisions whose impact has changed — takes minutes when the log is current and exposes drift when it is not. This is one of the practical mechanisms behind [project governance for enterprise implementations](/blog/project-governance-enterprise-implementations): forums cannot govern decisions they cannot see. The wider structure in [building an HCM implementation governance model](/blog/hcm-implementation-governance-model) shows where that review sits, and [project management for enterprise implementations](/blog/project-management-for-enterprise-implementations) places the log among the other core delivery artefacts. Enterprise risk practice treats documented decisions about risk as part of governance itself [[4]], which is why accepted-risk decisions should never live outside the log."
+      },
+      {
+        "type": "h2",
+        "text": "When a decision changes"
+      },
+      {
+        "type": "p",
+        "text": "Decisions get reversed. New information arrives, an assumption fails, or a regulator clarifies a requirement. Reversal is not failure — refusing to reverse a decision the evidence no longer supports is the failure."
+      },
+      {
+        "type": "p",
+        "text": "Never edit the original record into the new decision, and never delete it. Mark the original as superseded, link it to the new record, and write the new record with its own context: what changed, what was learned, and why the earlier reasoning no longer holds. The pair of records tells a story a reviewer can respect — a reasonable decision, honestly revisited — while a silently edited log tells a different one, and experienced reviewers can tell the difference. Preserving the chain protects people: the original decider is judged on what was known at the time, the only fair standard, and the only one that keeps people willing to decide."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "accordion",
+        "label": "Decision log failure patterns, as a diagnostic",
+        "items": [
+          {
+            "q": "Decisions live only in meeting minutes",
+            "a": "Minutes bury the decision inside discussion, attribute it to the room rather than an owner, and become unsearchable within weeks. Record the decision in the log at the meeting, and let the minutes link to it."
+          },
+          {
+            "q": "Recording the outcome without the rationale",
+            "a": "A log that says what was chosen but not why forces every future reader to re-argue the question. Two honest sentences on why the option won are the highest-value field in the record."
+          },
+          {
+            "q": "No named decider",
+            "a": "Entries credited to 'the project' or 'the workshop' cannot be revisited, defended, or learned from. Every record names the person or forum with the authority to decide."
+          },
+          {
+            "q": "Logging everything, including trivia",
+            "a": "A log swollen with routine choices nobody will ever question stops being read. Set a threshold tied to scope, cost, date, design, data, and accepted risk — and hold it."
+          },
+          {
+            "q": "Deleting or overwriting reversed decisions",
+            "a": "Editing history destroys the audit trail and judges the original decider unfairly. Supersede the record, link the replacement, and keep both."
+          },
+          {
+            "q": "Maintaining a log nobody reviews",
+            "a": "A log that never appears in a governance forum decays within a month. Make new, overdue, and revisited decisions a standing agenda item wherever decisions are taken."
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Key Takeaways"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "A decision log records choices — separate from the issue log's problems and the risk register's uncertainties.",
+          "Nine fields make a record reconstructable: decision, date, decider, context and options, rationale, impact, reversibility, revisit date, and linked artefacts.",
+          "Track the lifecycle: proposed, decided, communicated, then revisited or superseded.",
+          "One named owner keeps the log complete, and governance forums keep it alive by reviewing it.",
+          "Never delete history: supersede reversed decisions and link the replacement, so the reasoning trail survives."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Frequently Asked Questions"
+      },
+      {
+        "type": "p",
+        "text": "What should go in a decision log, and what should stay out? Record any decision that changes scope, cost, date, design, data handling, or accepted risk, or that a future reader would need explained. Leave out routine choices made inside agreed tolerances — logging trivia is what makes teams stop reading the log."
+      },
+      {
+        "type": "p",
+        "text": "Who should own the decision log? Usually the project or programme manager, or a PMO analyst on larger programmes. The owner does not make the decisions; they ensure each one is recorded, numbered, communicated, and revisited on schedule."
+      },
+      {
+        "type": "p",
+        "text": "How is a decision log different from meeting minutes? Minutes record a discussion; a decision log records an outcome with an owner, a rationale, and an impact. Minutes are organised by date and quickly become unsearchable, while the log is a register built to be retrieved decision by decision."
+      },
+      {
+        "type": "p",
+        "text": "What do we do when a decision turns out to be wrong? Do not edit or delete the original record. Mark it superseded, create a new record explaining what changed and why, and link the two. The preserved chain shows honest governance and judges the original decision fairly."
+      },
+      {
+        "type": "h2",
+        "text": "Next Steps"
+      },
+      {
+        "type": "p",
+        "text": "Find the last three significant decisions in your current project documentation. For each one, try to complete the nine fields from the record alone. Wherever you cannot — a missing rationale, an unnamed decider, an unknown revisit date — you have found where your decision log needs to start."
+      },
+      {
+        "type": "quiz",
+        "label": "Check your understanding",
+        "questions": [
+          {
+            "q": "A workstream lead asks where to record that the go-live date moved after a sponsor decision. Where does it belong?",
+            "options": [
+              {
+                "text": "In the issue log, because the date caused problems",
+                "correct": false,
+                "why": "The issue log records problems to resolve. A chosen change of date is a decision, with an owner and a rationale."
+              },
+              {
+                "text": "In the decision log, with the decider, rationale, and impact recorded",
+                "correct": true,
+                "why": "The log exists to answer why the project looks as it does — who chose, on what basis, and what the choice affects."
+              },
+              {
+                "text": "Only in the meeting minutes, where it was agreed",
+                "correct": false,
+                "why": "Minutes bury decisions inside discussion and become unsearchable; the log is the retrievable register."
+              }
+            ]
+          },
+          {
+            "q": "New evidence shows an earlier design decision should be reversed. What is the correct handling?",
+            "options": [
+              {
+                "text": "Edit the original record so it shows the new decision",
+                "correct": false,
+                "why": "Editing destroys the audit trail and judges the original decider on information they did not have."
+              },
+              {
+                "text": "Delete the original record to avoid confusion",
+                "correct": false,
+                "why": "Deletion removes the reasoning history entirely; confusion is avoided by clear status, not removal."
+              },
+              {
+                "text": "Mark the original superseded, write a new record explaining what changed, and link the two",
+                "correct": true,
+                "why": "The linked pair preserves the full story: a reasonable decision, honestly revisited when the evidence changed."
+              }
+            ]
+          },
+          {
+            "q": "A decision log is complete and accurate, but delivery teams keep building to old assumptions. Which lifecycle stage failed?",
+            "options": [
+              {
+                "text": "Proposed — the options were never gathered",
+                "correct": false,
+                "why": "The decision was taken and recorded; the failure came after the decision, not before it."
+              },
+              {
+                "text": "Communicated — the decision was never carried to the people it affects",
+                "correct": true,
+                "why": "A decision nobody hears about changes nothing. The record should name who was told and where affected teams will see it."
+              },
+              {
+                "text": "Revisited — the review date was missed",
+                "correct": false,
+                "why": "A missed revisit is a real risk, but teams building to old assumptions points to communication, not review."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "References and further reading"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "[What is governance?](https://apm.org.uk/resources/what-is-governance/) — Association for Project Management",
+          "[Project Delivery Functional Standard](https://www.gov.uk/government/publications/project-delivery-functional-standard) — GOV.UK",
+          "[What is project management?](https://apm.org.uk/resources/what-is-project-management/) — Association for Project Management",
+          "[Enterprise Risk Management](https://www.coso.org/guidance-erm) — COSO"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "project-governance-enterprise-implementations",
     "title": "Project Governance for Enterprise Implementations",
     "excerpt": "Design project governance for enterprise implementations: decision rights, assurance, stage gates, and escalation that keep delivery honest.",
