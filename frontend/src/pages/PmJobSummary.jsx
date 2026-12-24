@@ -69,7 +69,7 @@ export default function PmJobSummary() {
         noindex
       />
       <Header />
-      <main id="main-content" className="bg-white dark:bg-slate-950 min-h-screen px-6 py-10">
+      <main id="main-content" className="bg-white dark:bg-slate-950 min-h-screen px-6 pt-24 pb-10 md:pt-28">
         <div className="max-w-3xl mx-auto">
           <Link to="/pm-jobs" className="inline-flex items-center gap-1.5 text-sm font-medium" style={{ color: PM_JOBS_THEME.accentText }}>
             <ArrowLeft size={14} aria-hidden="true" /> Back to the job board
