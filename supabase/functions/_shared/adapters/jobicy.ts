@@ -28,6 +28,8 @@ export async function fetchJobicy(
       title: String(job?.jobTitle ?? "").trim(),
       applyUrl: String(job?.url ?? ""),
       snippetText: stripHtml(String(job?.jobDescription ?? "")) || String(job?.jobExcerpt ?? ""),
+      // jobDescription is Jobicy's complete description HTML.
+      descriptionText: stripHtml(String(job?.jobDescription ?? "")) || String(job?.jobExcerpt ?? ""),
       department: null,
       locationRaw: job?.jobGeo ? String(job.jobGeo) : null,
       city: null,
@@ -49,3 +51,4 @@ export async function fetchJobicy(
   });
   return { httpStatus: outcome.status, notModified: false, etag: outcome.etag, postings, seenIds: null };
 }
+
