@@ -64,6 +64,28 @@ export function toSnippet(text: string): string {
   return clean.length <= SNIPPET_LIMIT ? clean : clean.slice(0, SNIPPET_LIMIT);
 }
 
+// Full-description storage cap (owner decision 2026-12-24: the detail
+// view shows the complete description the feed carries). Measured across
+// every adapter's live feeds on 2026-12-24, plain-text descriptions run
+// ~4-6k chars on average with a p95 of ~8.5k and an observed max of
+// ~14k; 30,000 chars therefore truncates nothing real today and only
+// bounds pathological outliers. The cut lands on a line boundary where
+// one is near.
+export const DESCRIPTION_LIMIT = 30000;
+export function toDescription(text: string | null | undefined): string {
+  const clean = (text ?? "")
+    .replace(/\r\n?/g, "\n")
+    .split("\n")
+    .map((line) => line.replace(/[ \t]+/g, " ").trim())
+    .join("\n")
+    .replace(/\n{2,}/g, "\n")
+    .trim();
+  if (clean.length <= DESCRIPTION_LIMIT) return clean;
+  const cut = clean.slice(0, DESCRIPTION_LIMIT);
+  const lastBreak = cut.lastIndexOf("\n");
+  return (lastBreak > DESCRIPTION_LIMIT * 0.8 ? cut.slice(0, lastBreak) : cut).trim();
+}
+
 // ---------------------------------------------------------------------------
 // Geography. Country names (EN/FR) -> ISO 3166-1 alpha-2; US states and
 // Canadian provinces by code or name. Parsing the employer's published
@@ -349,13 +371,24 @@ export function mapEmployment(raw: string | null | undefined): EmploymentType | 
 // Classification (taxonomy-driven; patterns are normalised substrings)
 // ---------------------------------------------------------------------------
 
+// Memoised per term object: the taxonomy is loaded once per ingest run
+// and the same term objects are matched against every posting, so the
+// normalised forms are computed once per run, not once per posting.
+// (With the 2026-12-23 taxonomy expansion, recomputing forms per posting
+// pushed the largest feeds over the Edge Function CPU limit.)
+const formsCache = new WeakMap<TaxonomyTerm, string[]>();
+
 function formsOf(term: TaxonomyTerm): string[] {
+  const cached = formsCache.get(term);
+  if (cached) return cached;
   const forms = new Set<string>();
   for (const raw of [term.label_en, term.label_fr ?? "", ...term.aliases, ...term.patterns]) {
     const n = normaliseText(raw);
     if (n) forms.add(n);
   }
-  return [...forms];
+  const out = [...forms];
+  formsCache.set(term, out);
+  return out;
 }
 
 function matchKeys(
@@ -464,6 +497,7 @@ export function classifyPosting(
   return {
     ...posting,
     snippetText: toSnippet(posting.snippetText),
+    descriptionText: toDescription(posting.descriptionText || posting.snippetText),
     locationCountry: country,
     locationRegion: region,
     locationCity: city,
@@ -502,6 +536,12 @@ export async function contentHashFor(classified: ClassifiedPosting): Promise<str
     classified.title,
     classified.applyUrl,
     classified.snippetText.slice(0, 300),
+    // Full description (2026-12-24): a feed-side description edit now
+    // refreshes the stored row, and adding this input changed every
+    // hash once — that one-time wave IS the description backfill, as
+    // each source's next ordinary poll rewrites its rows with the
+    // full text attached.
+    classified.descriptionText,
     classified.locationRaw ?? "",
     String(classified.salary?.min ?? ""),
     String(classified.salary?.max ?? ""),
