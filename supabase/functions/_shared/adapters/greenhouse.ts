@@ -44,11 +44,14 @@ export async function fetchGreenhouse(
   // deno-lint-ignore no-explicit-any
   const postings: SourcePosting[] = jobs.map((job: any): SourcePosting => {
     const departments = Array.isArray(job?.departments) ? job.departments : [];
+    // `content` (with content=true) is the FULL description HTML.
+    const fullText = stripHtml(unescapeHtml(String(job.content ?? "")));
     return {
       sourceJobId: String(job.id),
       title: String(job.title ?? "").trim(),
       applyUrl: String(job.absolute_url ?? ""),
-      snippetText: stripHtml(unescapeHtml(String(job.content ?? ""))),
+      snippetText: fullText,
+      descriptionText: fullText,
       department: departments.length > 0 ? String(departments[0].name ?? "") || null : null,
       locationRaw: job?.location?.name ? String(job.location.name) : null,
       city: null,
@@ -66,3 +69,4 @@ export async function fetchGreenhouse(
   });
   return { httpStatus: outcome.status, notModified: false, etag: outcome.etag, postings, seenIds: null };
 }
+
