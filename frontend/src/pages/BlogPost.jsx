@@ -303,8 +303,19 @@ const parseCtaText = (text) => {
   return { copy, label, url: href };
 };
 
+/**
+ * HIDDEN 2026-12-24 at Karim's request ("Remove this from every post" —
+ * clarified "Or hide it"). The "Work With Karim" CTA card below is
+ * intentionally left fully intact — it simply renders nothing while the
+ * switch is off. Restore by changing WORK_WITH_KARIM_VISIBLE to true.
+ */
+const WORK_WITH_KARIM_VISIBLE = false;
+
 const CtaCard = ({ text }) => {
   const { copy, label, url } = parseCtaText(text);
+  if (!WORK_WITH_KARIM_VISIBLE) {
+    return null;
+  }
   const labelIndex = copy.indexOf(label);
   const before = labelIndex >= 0 ? copy.slice(0, labelIndex) : copy;
   const after = labelIndex >= 0 ? copy.slice(labelIndex + label.length) : '';
