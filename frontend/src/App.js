@@ -50,18 +50,38 @@ const Portfolio = () => (
 );
 
 // Site-wide call to action ("Work With Karim" band). Blog articles render
-// their own in-article CTA
-// card and the homepage closes with the full Contact section, so the band
-// is shown on every other page. One exception: the job board closes with
-// the HiredOS store promo instead — its visitors are job seekers, so the
-// store's job-search tools are the relevant offer there (owner direction,
-// 2026-12-18). The synthetic "post" below lets PayhipPromoBanner's own
-// topic detection select the same Job-Search Strategy variant that blog
-// articles on job-search topics carry.
+// their own in-article CTA card and the homepage closes with the full
+// Contact section, so the band is shown on every other page. One exception:
+// the job board closes with the HiredOS store promo instead — its visitors
+// are job seekers, so the store's job-search tools are the relevant offer
+// there (owner direction, 2026-12-18). Job detail pages get the same store
+// promo with application-moment copy of their own: a job seeker who has
+// just read a posting must never be shown the consulting band (owner
+// direction, 2026-12-24 — each area shows the ad that fits its audience).
+// The synthetic "post" below lets PayhipPromoBanner's own topic detection
+// select the same Job-Search Strategy variant that blog articles on
+// job-search topics carry.
 const PM_JOBS_PROMO_POST = {
   slug: 'pm-jobs',
   title: 'PM & Implementation Jobs',
   tags: ['job search'],
+};
+
+const PM_JOB_DETAIL_PROMO_POST = {
+  slug: 'pm-jobs-job-detail',
+  title: 'PM & Implementation Job Detail',
+  tags: ['job search'],
+};
+
+// Job-detail copy: the reader has just read a posting and is deciding
+// whether to apply, so it speaks to that moment — HiredOS tools that help
+// them tailor the application, stand out, and get hired.
+const PM_JOB_DETAIL_PROMO_CONFIG = {
+  eyebrow: 'Job-Search Tools',
+  headline: 'Applying for This Role? Give Yourself the Edge',
+  description:
+    'HiredOS resume templates, interview scripts, and a complete application command centre help you tailor your application, stand out from other candidates, and get hired. Practical tools with one-time prices — no subscriptions, yours forever.',
+  cta: 'Get the Job-Search Tools →',
 };
 
 const SiteCta = () => {
@@ -74,6 +94,19 @@ const SiteCta = () => {
       <div className="px-6">
         <div className="max-w-6xl mx-auto">
           <PayhipPromoBanner post={PM_JOBS_PROMO_POST} placement="end" />
+        </div>
+      </div>
+    );
+  }
+  if (/^\/pm-jobs\/job\/.+/.test(pathname)) {
+    return (
+      <div className="px-6">
+        <div className="max-w-6xl mx-auto">
+          <PayhipPromoBanner
+            post={PM_JOB_DETAIL_PROMO_POST}
+            placement="job-detail"
+            config={PM_JOB_DETAIL_PROMO_CONFIG}
+          />
         </div>
       </div>
     );

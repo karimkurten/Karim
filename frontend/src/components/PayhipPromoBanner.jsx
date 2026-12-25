@@ -161,7 +161,9 @@ const PayhipPromoBanner = ({
     return () => observer.disconnect();
   }, [post?.slug, post?.title, placement]);
 
-  const isEnd = placement === 'end';
+  // 'job-detail' (job board posting pages) carries its own placement label
+  // for analytics but uses the same end-of-page styling as 'end'.
+  const isEnd = placement === 'end' || placement === 'job-detail';
 
   return (
     <aside
