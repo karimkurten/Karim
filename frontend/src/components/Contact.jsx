@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { personalInfo } from '../data/mockData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { Mail, Linkedin, Globe } from 'lucide-react';
@@ -110,57 +109,6 @@ const Contact = () => {
           </div>
         </div>
       </section>
-
-      <footer className="bg-[#F0F4F8] border-t border-[#E2E8F0] py-10">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-3">
-              <img
-                src="/logo.png"
-                alt="Karim Chaouki Logo"
-                className="w-8 h-8 rounded-lg object-contain"
-              />
-              <span className="text-[#64748B] text-sm">
-                &copy; {new Date().getFullYear()} Karim Chaouki. All Rights
-                Reserved.
-              </span>
-            </div>
-            <div className="flex items-center gap-4 text-sm">
-              <Link
-                to="/privacy-policy"
-                className="text-[#94A3B8] hover:text-[#2B6CB0] transition-colors duration-300"
-              >
-                Privacy Policy
-              </Link>
-              <span className="text-[#E2E8F0]">|</span>
-              <Link
-                to="/terms-and-conditions"
-                className="text-[#94A3B8] hover:text-[#2B6CB0] transition-colors duration-300"
-              >
-                Terms & Conditions
-              </Link>
-            </div>
-            <div className="flex items-center gap-6">
-              <a
-                href={`mailto:${personalInfo.email}`}
-                className="text-[#94A3B8] hover:text-[#2B6CB0] transition-colors duration-300"
-                aria-label="Email"
-              >
-                <Mail size={18} />
-              </a>
-              <a
-                href={personalInfo.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#94A3B8] hover:text-[#2B6CB0] transition-colors duration-300"
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={18} />
-              </a>
-            </div>
-          </div>
-        </div>
-      </footer>
     </>
   );
 };

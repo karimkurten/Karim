@@ -13,6 +13,7 @@ import Testimonials from './components/Testimonials';
 import FAQ from './components/FAQ';
 import Contact from './components/Contact';
 import CookieConsent from './components/CookieConsent';
+import Footer from './components/Footer';
 import PayhipPromoBanner from './components/PayhipPromoBanner';
 const PrivacyPolicy = lazy(() => import('./components/PrivacyPolicy'));
 const TermsConditions = lazy(() => import('./components/TermsConditions'));
@@ -183,6 +184,7 @@ function App() {
         </Routes>
         </Suspense>
         <SiteCta />
+        <Footer />
         <CookieConsent />
       </BrowserRouter>
     </div>
