@@ -80,18 +80,18 @@ const SiteCta = () => {
   }
   return (
     <section className="px-6 py-12">
-      <div className="max-w-6xl mx-auto rounded-2xl bg-gradient-to-br from-slate-900 to-blue-900 px-8 py-10 text-white shadow-xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-300 mb-3">
+      <div className="max-w-6xl mx-auto rounded-2xl bg-[#F0F4F8] border border-[#E2E8F0] px-8 py-10 shadow-sm">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2B6CB0] mb-3">
           Work With Karim
         </p>
-        <p className="text-lg leading-relaxed text-slate-100">
+        <p className="text-lg leading-relaxed text-[#475569]">
           Planning an implementation — or steadying one that is already in flight?{' '}
-          <strong className="font-semibold text-white">Contact Karim</strong> to discuss your
+          <strong className="font-serif font-semibold text-[#1A202C]">Contact Karim</strong> to discuss your
           project, your risks, or your timeline.
         </p>
         <a
           href="/#contact"
-          className="mt-6 inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 font-semibold text-slate-900 transition-colors hover:bg-blue-100"
+          className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#2B6CB0] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#2563EB]"
         >
           Contact Karim
           <ArrowRight size={18} aria-hidden="true" />
