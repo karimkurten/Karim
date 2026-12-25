@@ -17,19 +17,15 @@ const Header = () => {
   }, []);
 
   const onHome = location.pathname === '/';
-  // Routes whose top band is still dark by design (the About and
-  // Services heroes keep the old slate-900 to blue-900 gradient). While
-  // the header is transparent (not scrolled) its text sits on that dark
-  // band, so it must be light — the standard dark text is unreadable
-  // there (near-black on navy). Once scrolled, the header sits on
-  // white/90 and the standard dark text applies again. The blog and
-  // /pm-jobs heroes were switched to the light homepage building look
-  // on 2026-12-24, so those routes now take the standard dark text,
-  // exactly like the homepage.
-  const darkHero =
-    location.pathname === '/about' ||
-    location.pathname === '/services' ||
-    location.pathname.startsWith('/services/');
+  // Every route's hero now uses the light homepage building look: the
+  // blog and /pm-jobs heroes were switched on 2026-12-24, and the About
+  // and Services heroes (the last slate-900 to blue-900 gradients)
+  // followed the same day. No route needs light header text over a dark
+  // band any more, so darkHero is a permanent no-op — the flag and the
+  // overDark styling stay wired, harmless, in case a dark hero ever
+  // returns. The header therefore uses the standard dark text on every
+  // route, exactly like the homepage, scrolled or not.
+  const darkHero = false;
   const overDark = darkHero && !scrolled;
 
   const handleAnchorClick = (e, href) => {

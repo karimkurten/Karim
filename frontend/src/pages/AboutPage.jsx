@@ -50,38 +50,58 @@ export default function AboutPage() {
 
       <main id="main-content">
         {/* Hero */}
-        <section className="bg-gradient-to-br from-slate-900 to-blue-900 text-white py-20 px-6">
-          <div className="max-w-5xl mx-auto">
+        <section className="relative overflow-hidden py-20 px-6">
+          <div className="absolute inset-0 bg-[#F0F4F8]">
+            <div
+              className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+              style={{
+                backgroundImage: 'url(https://images.pexels.com/photos/373965/pexels-photo-373965.jpeg?auto=compress&cs=tinysrgb&w=1920)',
+                opacity: 0.06,
+                filter: 'grayscale(100%) brightness(1.2)',
+              }}
+            />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(43,108,176,0.06)_0%,_transparent_60%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_rgba(43,108,176,0.04)_0%,_transparent_60%)]" />
+            <div
+              className="absolute inset-0 opacity-[0.03]"
+              style={{
+                backgroundImage:
+                  'linear-gradient(rgba(43,108,176,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(43,108,176,0.3) 1px, transparent 1px)',
+                backgroundSize: '60px 60px',
+              }}
+            />
+          </div>
+          <div className="relative z-10 max-w-5xl mx-auto">
             <nav aria-label="Breadcrumb" className="mb-6">
-              <ol className="flex items-center gap-2 text-sm text-blue-300">
-                <li><Link to="/" className="hover:text-white transition-colors">Home</Link></li>
-                <li aria-hidden="true" className="text-blue-500">›</li>
-                <li className="text-white font-medium">About</li>
+              <ol className="flex items-center gap-2 text-sm text-[#2B6CB0]">
+                <li><Link to="/" className="hover:text-[#2563EB] transition-colors">Home</Link></li>
+                <li aria-hidden="true" className="text-[#94A3B8]">›</li>
+                <li className="text-[#1A202C] font-medium">About</li>
               </ol>
             </nav>
             <div className="grid md:grid-cols-3 gap-10 items-center">
               <div className="md:col-span-2">
-                <h1 className="text-4xl md:text-5xl font-bold mb-4">
+                <h1 className="text-4xl md:text-5xl font-serif font-bold text-[#1A202C] mb-4">
                   About Karim Chaouki
                 </h1>
-                <p className="text-xl text-blue-200 leading-relaxed mb-6">
+                <p className="text-xl text-[#475569] leading-relaxed mb-6">
                   Bilingual Implementation Manager at Fiserv, leading complex, high-priority client
                   implementations and conversions. Specialized in AML compliance, HCM and payroll
                   systems for Canadian financial institutions. 22+ years delivering complex
                   projects that other teams couldn't finish.
                 </p>
                 <div className="flex flex-wrap gap-3">
-                  <span className="bg-white/10 border border-white/20 text-sm font-medium px-3 py-1.5 rounded-full">PMP Certified</span>
-                  <span className="bg-white/10 border border-white/20 text-sm font-medium px-3 py-1.5 rounded-full">Bilingual EN/FR/AR</span>
-                  <span className="bg-white/10 border border-white/20 text-sm font-medium px-3 py-1.5 rounded-full">Toronto, Ontario</span>
-                  <span className="bg-white/10 border border-white/20 text-sm font-medium px-3 py-1.5 rounded-full">Available Across Canada</span>
+                  <span className="bg-[#2B6CB0]/10 border border-[#2B6CB0]/20 text-[#1A202C] text-sm font-medium px-3 py-1.5 rounded-full">PMP Certified</span>
+                  <span className="bg-[#2B6CB0]/10 border border-[#2B6CB0]/20 text-[#1A202C] text-sm font-medium px-3 py-1.5 rounded-full">Bilingual EN/FR/AR</span>
+                  <span className="bg-[#2B6CB0]/10 border border-[#2B6CB0]/20 text-[#1A202C] text-sm font-medium px-3 py-1.5 rounded-full">Toronto, Ontario</span>
+                  <span className="bg-[#2B6CB0]/10 border border-[#2B6CB0]/20 text-[#1A202C] text-sm font-medium px-3 py-1.5 rounded-full">Available Across Canada</span>
                 </div>
               </div>
               <div className="flex justify-center md:justify-end">
                 <img
                   src="/images/karim-chaouki.jpg"
                   alt="Karim Chaouki — Bilingual Implementation Manager at Fiserv, Toronto Canada"
-                  className="w-48 h-48 md:w-56 md:h-56 rounded-2xl object-cover border-4 border-white/20 shadow-2xl"
+                  className="w-48 h-48 md:w-56 md:h-56 rounded-2xl object-cover border-4 border-white shadow-2xl"
                   width="224"
                   height="224"
                   loading="eager"
@@ -150,7 +170,7 @@ export default function AboutPage() {
               <div className="flex flex-wrap gap-3 mb-8">
                 <Link
                   to="/resume"
-                  className="bg-blue-700 text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-blue-800 transition-colors text-sm"
+                  className="bg-[#2B6CB0] text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-[#2563EB] transition-colors text-sm"
                 >
                   Download Full Resume (PDF) →
                 </Link>
@@ -253,14 +273,14 @@ export default function AboutPage() {
         </section>
 
         {/* CTA */}
-        <section className="bg-blue-700 py-16 px-6 text-center text-white">
+        <section className="bg-[#F0F4F8] border-t border-[#E2E8F0] py-16 px-6 text-center">
           <div className="max-w-2xl mx-auto">
-            <h2 className="text-3xl font-bold mb-3">Ready to Work Together?</h2>
-            <p className="text-blue-200 text-lg mb-8">
+            <h2 className="text-3xl font-serif font-bold text-[#1A202C] mb-3">Ready to Work Together?</h2>
+            <p className="text-[#475569] text-lg mb-8">
               Whether you have an upcoming implementation, a compliance gap, or a project in trouble —
               let's talk. Initial consultations are always complimentary.
             </p>
-            <Link to="/#contact" className="inline-block bg-white text-blue-700 font-bold px-8 py-4 rounded-xl hover:bg-blue-50 transition-colors text-lg">
+            <Link to="/#contact" className="inline-block bg-[#2B6CB0] text-white font-bold px-8 py-4 rounded-xl hover:bg-[#2563EB] transition-colors text-lg">
               Book a Free Discovery Call →
             </Link>
           </div>

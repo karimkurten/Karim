@@ -89,31 +89,51 @@ export default function ServiceBilingual() {
 
       <main id="main-content">
         {/* Hero */}
-        <section className="bg-gradient-to-br from-slate-900 to-blue-900 text-white py-20 px-6">
-          <div className="max-w-5xl mx-auto">
+        <section className="relative overflow-hidden py-20 px-6">
+          <div className="absolute inset-0 bg-[#F0F4F8]">
+            <div
+              className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+              style={{
+                backgroundImage: 'url(https://images.pexels.com/photos/373965/pexels-photo-373965.jpeg?auto=compress&cs=tinysrgb&w=1920)',
+                opacity: 0.06,
+                filter: 'grayscale(100%) brightness(1.2)',
+              }}
+            />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(43,108,176,0.06)_0%,_transparent_60%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_rgba(43,108,176,0.04)_0%,_transparent_60%)]" />
+            <div
+              className="absolute inset-0 opacity-[0.03]"
+              style={{
+                backgroundImage:
+                  'linear-gradient(rgba(43,108,176,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(43,108,176,0.3) 1px, transparent 1px)',
+                backgroundSize: '60px 60px',
+              }}
+            />
+          </div>
+          <div className="relative z-10 max-w-5xl mx-auto">
             <nav aria-label="Breadcrumb" className="mb-6">
-              <ol className="flex items-center gap-2 text-sm text-blue-300">
-                <li><Link to="/" className="hover:text-white transition-colors">Home</Link></li>
-                <li aria-hidden="true" className="text-blue-500">›</li>
-                <li className="text-white font-medium">Bilingual Implementation Manager</li>
+              <ol className="flex items-center gap-2 text-sm text-[#2B6CB0]">
+                <li><Link to="/" className="hover:text-[#2563EB] transition-colors">Home</Link></li>
+                <li aria-hidden="true" className="text-[#94A3B8]">›</li>
+                <li className="text-[#1A202C] font-medium">Bilingual Implementation Manager</li>
               </ol>
             </nav>
             <div className="flex gap-3 mb-6">
-              <span className="bg-white/10 border border-white/20 text-white text-sm font-semibold px-4 py-1.5 rounded-full">🇨🇦 English</span>
-              <span className="bg-white/10 border border-white/20 text-white text-sm font-semibold px-4 py-1.5 rounded-full">🇫🇷 Français</span>
+              <span className="bg-[#2B6CB0]/10 border border-[#2B6CB0]/20 text-[#1A202C] text-sm font-semibold px-4 py-1.5 rounded-full">🇨🇦 English</span>
+              <span className="bg-[#2B6CB0]/10 border border-[#2B6CB0]/20 text-[#1A202C] text-sm font-semibold px-4 py-1.5 rounded-full">🇫🇷 Français</span>
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 leading-tight">
+            <h1 className="text-4xl md:text-5xl font-serif font-bold text-[#1A202C] mb-4 leading-tight">
               Bilingual Implementation Manager — English &amp; French
             </h1>
-            <p className="text-xl text-blue-200 max-w-2xl leading-relaxed mb-4">
+            <p className="text-xl text-[#475569] max-w-2xl leading-relaxed mb-4">
               AML compliance, ADP Workforce Now HCM, and payroll implementations delivered in both official
               Canadian languages. Serving Quebec organizations, federal entities, and national companies
               with cross-provincial teams.
             </p>
-            <p className="text-lg text-blue-300 italic mb-8">
+            <p className="text-lg text-[#64748B] italic mb-8">
               Chef de projet d'implémentation bilingue — disponible partout au Canada.
             </p>
-            <Link to="/#contact" className="bg-white text-blue-700 font-semibold px-6 py-3 rounded-lg hover:bg-blue-50 transition-colors inline-block">
+            <Link to="/#contact" className="bg-[#2B6CB0] text-white font-semibold px-6 py-3 rounded-lg hover:bg-[#2563EB] transition-colors inline-block">
               Discutons / Let's Talk →
             </Link>
           </div>
@@ -178,7 +198,7 @@ export default function ServiceBilingual() {
                     </li>
                   ))}
                 </ul>
-                <Link to="/#contact" className="block text-center bg-blue-700 text-white font-semibold px-4 py-3 rounded-lg hover:bg-blue-800 transition-colors">
+                <Link to="/#contact" className="block text-center bg-[#2B6CB0] text-white font-semibold px-4 py-3 rounded-lg hover:bg-[#2563EB] transition-colors">
                   Start a Conversation →
                 </Link>
               </div>
@@ -240,15 +260,15 @@ export default function ServiceBilingual() {
         </section>
 
         {/* CTA */}
-        <section className="bg-blue-700 py-16 px-6 text-center text-white">
+        <section className="bg-[#F0F4F8] border-t border-[#E2E8F0] py-16 px-6 text-center">
           <div className="max-w-2xl mx-auto">
-            <h2 className="text-3xl font-bold mb-2">Need a Bilingual Implementation Manager?</h2>
-            <p className="text-blue-300 italic mb-2">Besoin d'un chef de projet bilingue?</p>
-            <p className="text-blue-200 text-lg mb-8">
+            <h2 className="text-3xl font-serif font-bold text-[#1A202C] mb-2">Need a Bilingual Implementation Manager?</h2>
+            <p className="text-[#64748B] italic mb-2">Besoin d'un chef de projet bilingue?</p>
+            <p className="text-[#475569] text-lg mb-8">
               Let's discuss your project in whichever language you prefer.
               Initial consultations are complimentary.
             </p>
-            <Link to="/#contact" className="inline-block bg-white text-blue-700 font-bold px-8 py-4 rounded-xl hover:bg-blue-50 transition-colors text-lg">
+            <Link to="/#contact" className="inline-block bg-[#2B6CB0] text-white font-bold px-8 py-4 rounded-xl hover:bg-[#2563EB] transition-colors text-lg">
               Discutons / Let's Talk →
             </Link>
           </div>
