@@ -311,6 +311,17 @@ const parseCtaText = (text) => {
  */
 const WORK_WITH_KARIM_VISIBLE = false;
 
+/**
+ * REMOVED FROM ARTICLES 2026-12-25 at Karim's decision ("Remove the
+ * rail from articles, keep it on the job board"): the end-of-article
+ * book card (ArticleEndBookCta, shipped earlier the same day) makes
+ * the right-side book rail a duplicate pitch on article pages. The
+ * BookRailPromo component itself is untouched and still renders on
+ * the job board (PmJobs.jsx). Restore the article rail by changing
+ * BOOK_RAIL_ON_ARTICLES to true.
+ */
+const BOOK_RAIL_ON_ARTICLES = false;
+
 const CtaCard = ({ text }) => {
   const { copy, label, url } = parseCtaText(text);
   if (!WORK_WITH_KARIM_VISIBLE) {
@@ -748,7 +759,7 @@ export default function BlogPost() {
         noindex={!!post.noindex}
       />
       <Header />
-      <BookRailPromo variant="blog" />
+      {BOOK_RAIL_ON_ARTICLES && <BookRailPromo variant="blog" />}
 
       <main id="main-content">
         <article>
