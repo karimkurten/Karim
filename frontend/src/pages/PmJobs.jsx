@@ -765,8 +765,9 @@ export default function PmJobs() {
               footer (Karim, 2026-12-25). CSS-gated to >= 1520px, where
               the centred max-w-6xl column leaves a wide enough right
               margin that the rail can never overlap the content. It
-              also appears only after the reader has been on the board
-              for 2 minutes. */}
+              also appears only after the reader has been on the
+              platform for 2 minutes (one clock shared with the job
+              detail pages). */}
           <BookRailPromo />
           {/* Book promo bottom bar — position:fixed at the bottom of the
               viewport on phones (< 768px), dismissible for the session;
