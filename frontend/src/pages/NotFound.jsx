@@ -2,12 +2,18 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Home, BookOpen, SearchX } from 'lucide-react';
 import Header from '../components/Header';
+import Footer from '../components/Footer';
 import SEO from '../components/SEO';
 
 // 404 page. Renders with noindex (true 404 HTTP status isn't possible under the
 // SPA catch-all rewrite, so noindex is what keeps bad URLs out of the index).
 // This route intentionally has no prerender entry (see OPT_OUT_ROUTES in
 // frontend/scripts/prerender-blog.js).
+// The page renders the global Footer itself below the card: the catch-all
+// route was observed live without the App-level footer (browser check,
+// 2026-12-25), so the 404 page carries its own and App.js's GlobalFooter
+// stands aside for unmatched paths (see App.js). No promo band here — a
+// lost reader needs orientation, not a pitch (page-promo audit, 2026-12-25).
 export default function NotFound() {
   return (
     <>
@@ -70,6 +76,7 @@ export default function NotFound() {
           </div>
         </section>
       </main>
+      <Footer />
     </>
   );
 }
