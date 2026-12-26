@@ -268,9 +268,10 @@ export default function BlogIndex() {
               Insights &amp; Articles
             </h1>
             <p className="text-xl text-[#475569] max-w-2xl leading-relaxed">
-              Field notes on AML compliance, enterprise HCM implementations,
-              cross-border US/Canada payroll, and running HCM projects that
-              actually hit go-live dates.
+              Field notes on project management, implementations of every kind — HCM,
+              payroll, and enterprise systems — PMO and transformation, HR technology,
+              AI in delivery, and building a career in this work. All of it aimed at
+              one thing: projects that actually hit their go-live dates.
             </p>
           </div>
         </section>
