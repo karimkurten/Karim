@@ -15,7 +15,7 @@ const blogListSchema = {
       name: 'Karim Chaouki — Blog',
       url: `${SITE_URL}/blog`,
       description:
-        'Insights on AML compliance, enterprise HCM implementations, cross-border payroll, and HCM project management from a senior implementation consultant.',
+        'Field notes on project management, implementations of every kind — HCM, payroll, and enterprise systems — PMO and transformation, HR technology, AI in delivery, and careers in delivery, by a professional bilingual implementation manager.',
       author: { '@type': 'Person', name: 'Karim Chaouki', url: SITE_URL },
       inLanguage: 'en-CA',
       blogPost: posts.map((p) => ({
@@ -228,7 +228,7 @@ export default function BlogIndex() {
     <>
       <SEO
         title="HCM Implementation Blog: Guides & Templates"
-        description="Practical guides for HCM and enterprise implementations — testing, data migration, risk, go-live, and careers — from a practising implementation consultant."
+        description="Practical guides on project management, implementations (HCM, payroll, enterprise systems), PMO & transformation, HR tech, AI in delivery, and careers."
         canonical="/blog"
         schema={blogListSchema}
       />
