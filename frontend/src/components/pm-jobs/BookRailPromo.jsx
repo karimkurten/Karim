@@ -25,10 +25,32 @@ import {
 // and a dark slate surface with light text in the board's dark mode;
 // blog pages render the light design.
 //
-// Placement (never overlaps content, never covers the top): the card is
-// position:fixed in the right margin, 12px from the right edge, its top
-// at 120px — 40px clear of the fixed h-20 (80px) site header — and
-// z-30, below the header's z-50. Width is 248px (a 260px footprint).
+// Placement (never overlaps content, never covers the top):
+// - Blog variant: position:fixed in the right margin, 12px from the
+//   right edge, its top at 120px — 40px clear of the fixed h-20
+//   (80px) site header — and z-30, below the header's z-50. Width
+//   is 248px (a 260px footprint).
+// - Board variant: BOUNDED by the board content area (Karim,
+//   2026-12-25, from two screenshots: the rail should "stop here on
+//   the top" and "stop here on the bottom"). It is no longer fixed.
+//   PmJobs wraps the board content in a position:relative container;
+//   the rail renders an absolutely positioned, full-height column
+//   in the right margin (right:12px) and the card is
+//   position:sticky at top:120px inside that column. The card
+//   therefore starts at the top of the board content beside the
+//   results, travels while the results scroll, and stops at the
+//   end of the results area — it never floats over the hero and
+//   never follows the reader into the footer zone.
+// - Board reveal delay (Karim, 2026-12-25): "this rail card should
+//   appear only after 2 min when the reader visits this platform."
+//   The board card stays hidden until 120 seconds after it mounts,
+//   then fades in. The timer lives in this component, which stays
+//   mounted across filter / search / pagination changes, so those
+//   never restart it; a full page reload starts a fresh visit (and
+//   a fresh 2 minutes). No storage is used — per visit only. If
+//   the reader is already past the end of the results when the
+//   timer fires, the sticky bounds win: the card waits at the
+//   results end instead of appearing over the footer.
 // On blog articles the card is additionally bounded top and bottom
 // (Karim, 2026-12-24, from two screenshots: "the rail should stop
 // here from top" and "stop here from the bottom so it wont overlap on
@@ -37,8 +59,7 @@ import {
 // article, and fades back out before it can float over the
 // end-of-article sections: BlogPost.jsx drops a #book-rail-end
 // sentinel right after the article body, and the card hides while
-// that sentinel is within the card's footprint plus 24px. The board
-// variant is unaffected and shows as soon as its width gate passes.
+// that sentinel is within the card's footprint plus 24px.
 // The visibility gates follow each page's margin math:
 // - blog articles (centred max-w-3xl = 768px column): at 1520px the
 //   side margins are 376px, so the card shows from min-width 1520px;
@@ -65,7 +86,8 @@ import {
 // never intersects, so only the visible presentation can fire it; the
 // same holds while the blog card is scroll-hidden (visibility:hidden
 // does not intersect), so the view event fires only when the card has
-// actually appeared on screen.
+// actually appeared on screen. The same holds for the board card
+// before its 2-minute reveal.
 // Book clicks fire book_banner_click with the book's product URL as
 // the label plus a book_id; the footer link fires
 // book_banner_linkedin_click.
@@ -131,6 +153,17 @@ const BookRailPromo = ({ variant = 'board' }) => {
   const [inArticle, setInArticle] = React.useState(
     () => typeof window !== 'undefined' && isBlog && window.scrollY >= 260
   );
+  // Board variant only: the 2-minute reveal (Karim, 2026-12-25 —
+  // see the placement notes at the top of this file). The blog
+  // variant has no delay, so it starts revealed and its scroll
+  // bounds govern it instead.
+  const [revealed, setRevealed] = React.useState(isBlog);
+
+  React.useEffect(() => {
+    if (isBlog) return undefined;
+    const timer = window.setTimeout(() => setRevealed(true), 120000);
+    return () => window.clearTimeout(timer);
+  }, [isBlog]);
 
   React.useEffect(() => {
     if (!isBlog) return undefined;
@@ -200,33 +233,34 @@ const BookRailPromo = ({ variant = 'board' }) => {
     });
   };
 
-  return (
+  // Whether the card is currently shown: the blog card inside its
+  // scroll bounds, the board card once its 2-minute reveal arrives.
+  const shown = isBlog ? inArticle : revealed;
+
+  const card = (
     <aside
       ref={railRef}
       aria-label="Books by Karim Chaouki"
-      className={`hidden min-[1520px]:flex fixed right-3 z-30 ${
-        isBlog ? 'w-[248px]' : 'w-[172px] min-[1700px]:w-[248px]'
+      className={`hidden min-[1520px]:flex ${
+        isBlog ? 'fixed right-3 z-30 w-[248px]' : 'w-full'
       } flex-col rounded-[14px] border`}
       style={{
-        top: '120px',
+        ...(isBlog ? { top: '120px' } : {}),
         maxHeight: 'calc(100vh - 140px)',
         overflowY: 'auto',
         backgroundColor: 'var(--pmj-card-bg)',
         borderColor: 'var(--pmj-card-border)',
         boxShadow: '0 2px 10px rgba(15, 23, 42, 0.08)',
-        // Blog variant: fade gently in/out at the top and bottom
-        // bounds; while hidden it takes no clicks and is not visible.
-        // (The board variant gets none of this and is always shown.)
-        ...(isBlog
-          ? {
-              opacity: inArticle ? 1 : 0,
-              visibility: inArticle ? 'visible' : 'hidden',
-              pointerEvents: inArticle ? 'auto' : 'none',
-              transition: inArticle
-                ? 'opacity 200ms ease'
-                : 'opacity 200ms ease, visibility 0s linear 200ms',
-            }
-          : {}),
+        // Fade gently in/out: the blog card at its top and bottom
+        // scroll bounds, the board card when its 2-minute reveal
+        // arrives. While hidden the card takes no clicks and is
+        // not visible.
+        opacity: shown ? 1 : 0,
+        visibility: shown ? 'visible' : 'hidden',
+        pointerEvents: shown ? 'auto' : 'none',
+        transition: shown
+          ? 'opacity 200ms ease'
+          : 'opacity 200ms ease, visibility 0s linear 200ms',
       }}
     >
       <div className="px-4 pt-4 pb-3">
@@ -352,6 +386,28 @@ const BookRailPromo = ({ variant = 'board' }) => {
         and I will send you a discount.
       </p>
     </aside>
+  );
+
+  if (isBlog) return card;
+
+  // Board variant: the bounded sticky column (see the placement
+  // notes at the top of this file). PmJobs wraps the board content
+  // in a position:relative container; this column is absolutely
+  // positioned against that container, spans the full height of the
+  // board content area in the right margin, and the card sticks at
+  // top:120px inside it — starting at the top of the results area,
+  // travelling while the results scroll, and stopping at the end
+  // of the results instead of floating over the footer. The column
+  // itself lets clicks pass through; only the card takes them.
+  return (
+    <div className="pointer-events-none absolute inset-y-0 right-3 hidden w-[172px] min-[1520px]:block min-[1700px]:w-[248px]">
+      <div
+        className="sticky z-30 pointer-events-auto"
+        style={{ top: '120px' }}
+      >
+        {card}
+      </div>
+    </div>
   );
 };
 
