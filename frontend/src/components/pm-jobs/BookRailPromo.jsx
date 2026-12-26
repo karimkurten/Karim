@@ -42,11 +42,21 @@ import {
 // The visibility gates follow each page's margin math:
 // - blog articles (centred max-w-3xl = 768px column): at 1520px the
 //   side margins are 376px, so the card shows from min-width 1520px;
-// - job board (centred max-w-6xl = 1152px column): the margins only
-//   reach 274px at 1700px, so the board card shows from min-width
-//   1700px. Between 1520–1699px the board shows no rail rather than
-//   letting the wider card overlap the results column (the under-hero
-//   banner covers 768–1519px and the bottom bar covers phones).
+// - job board (centred max-w-6xl = 1152px column): the card also
+//   shows from min-width 1520px, in two bands. From 1700px the full
+//   248px card fits the 274px margin. In the 1520–1699px band the
+//   margin is only 184–274px, so the board card switches to a compact
+//   172px text-only variant (cover thumbnails hidden) that fits the
+//   184px margin at 1520px without overlapping the results column.
+//   (Gate history: the board originally showed from 1520px; on
+//   2026-12-24 the gate was raised to 1700px, which in practice meant
+//   the rail never appeared — a 1920px screen at 125% OS scaling is
+//   only 1536 CSS px wide — and the 1520–1699px band showed no book
+//   promo at all, the under-hero banner ending at 1519px. Restored
+//   2026-12-25 per Karim's "keep it on the job board": gate back to
+//   1520px with the compact band added so the no-overlap rule holds.)
+//   The under-hero banner covers 768–1519px and the bottom bar
+//   covers phones, so exactly one presentation shows at any width.
 // Below the gates the card is display:none on both pages. A max-height
 // with its own scroll is a safety valve for very short viewports only.
 //
@@ -194,9 +204,9 @@ const BookRailPromo = ({ variant = 'board' }) => {
     <aside
       ref={railRef}
       aria-label="Books by Karim Chaouki"
-      className={`hidden ${
-        isBlog ? 'min-[1520px]:flex' : 'min-[1700px]:flex'
-      } fixed right-3 z-30 w-[248px] flex-col rounded-[14px] border`}
+      className={`hidden min-[1520px]:flex fixed right-3 z-30 ${
+        isBlog ? 'w-[248px]' : 'w-[172px] min-[1700px]:w-[248px]'
+      } flex-col rounded-[14px] border`}
       style={{
         top: '120px',
         maxHeight: 'calc(100vh - 140px)',
@@ -258,7 +268,9 @@ const BookRailPromo = ({ variant = 'board' }) => {
               rel="noopener noreferrer"
               onClick={() => handleClick(book)}
               aria-label={`${book.title} \u2014 view the book`}
-              className="shrink-0 rounded-[4px] focus:outline-none focus:ring-2"
+              className={`shrink-0 rounded-[4px] focus:outline-none focus:ring-2 ${
+                isBlog ? '' : 'hidden min-[1700px]:block'
+              }`}
               style={{ ['--tw-ring-color']: PM_JOBS_THEME.accentText }}
             >
               <img
