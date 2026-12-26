@@ -743,17 +743,30 @@ export default function PmJobs() {
           </div>
         </section>
 
+        {/* Relative wrapper bounding the book rail's sticky column:
+            the rail (BookRailPromo, board variant) is absolutely
+            positioned against this container, so it spans exactly the
+            board content area — from the top of the results area to
+            the end of the results — and stops there instead of
+            floating over the footer (Karim, 2026-12-25). */}
+        <div className="relative">
         <div className="max-w-6xl mx-auto px-6 pt-5 pb-10">
           {/* Book promo — three presentations, exactly one visible at any
               viewport width (each is CSS-gated; curated views render
               through this same page, so all three apply there too):
-              under-hero banner at 768–1519px, fixed right rail at
+              under-hero banner at 768–1519px, sticky right rail at
               >= 1520px, sticky bottom bar below 768px. */}
           <BookPromoBanner />
-          {/* Book promo right rail — position:fixed, so it stays in view
-              while the results scroll; CSS-gated to >= 1520px, where the
-              centred max-w-6xl column leaves a wide enough right margin
-              that the rail can never overlap the content. */}
+          {/* Book promo right rail — sticky inside a full-height
+              right-margin column bounded by the relative wrapper
+              around this content area: it starts at the top of the
+              results area, travels while the results scroll and stops
+              at the end of the results rather than floating over the
+              footer (Karim, 2026-12-25). CSS-gated to >= 1520px, where
+              the centred max-w-6xl column leaves a wide enough right
+              margin that the rail can never overlap the content. It
+              also appears only after the reader has been on the board
+              for 2 minutes. */}
           <BookRailPromo />
           {/* Book promo bottom bar — position:fixed at the bottom of the
               viewport on phones (< 768px), dismissible for the session;
@@ -1080,6 +1093,7 @@ export default function PmJobs() {
               </section>
             </div>
           )}
+        </div>
         </div>
 
         {/* Editorial intro — the board's home view only (no filters/search
