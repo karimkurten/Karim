@@ -136,7 +136,8 @@ const SiteCta = () => {
   // Only the pages listed in WORK_WITH_KARIM_PAGES get the band. Anything
   // else reaching this point is the 404 catch-all route — a lost reader
   // needs orientation, not a pitch (page-promo audit, 2026-12-25). The
-  // global Footer still renders on every page, legal and 404 included.
+  // Footer still closes every page: this global one on routed pages, or
+  // the one NotFound renders itself on the 404 route (see GlobalFooter).
   if (!WORK_WITH_KARIM_PAGES.includes(pathname)) {
     return null;
   }
@@ -161,6 +162,39 @@ const SiteCta = () => {
       </div>
     </section>
   );
+};
+
+// The global Footer, mounted once below the routed content so it closes
+// every page (owner direction, 2026-12-24). The one exception is the 404
+// catch-all route: it was observed live rendering without this footer
+// (browser check, 2026-12-25), so NotFound.jsx renders the same Footer
+// component itself below its card, and this wrapper stands aside for any
+// pathname that matches no route in the <Routes> table below — the two
+// never stack, and every page ends with exactly one footer.
+const KNOWN_ROUTE_PATTERNS = [
+  /^\/$/,
+  /^\/about$/,
+  /^\/blog$/,
+  /^\/blog\/[^/]+$/,
+  /^\/pm-jobs$/,
+  /^\/pm-jobs\/salaries$/,
+  /^\/pm-jobs\/job\/[^/]+$/,
+  /^\/pm-jobs\/admin$/,
+  /^\/resume$/,
+  /^\/services$/,
+  /^\/services\/[^/]+$/,
+  /^\/privacy-policy$/,
+  /^\/terms-and-conditions$/,
+];
+
+const GlobalFooter = () => {
+  const { pathname } = useLocation();
+  const normalized =
+    pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  if (!KNOWN_ROUTE_PATTERNS.some((pattern) => pattern.test(normalized))) {
+    return null;
+  }
+  return <Footer />;
 };
 
 // Scroll to the top on every route change so a page never opens mid-scroll
@@ -212,7 +246,7 @@ function App() {
         </Routes>
         </Suspense>
         <SiteCta />
-        <Footer />
+        <GlobalFooter />
         <CookieConsent />
       </BrowserRouter>
     </div>
