@@ -5,6 +5,8 @@ import { Mail, Linkedin } from 'lucide-react';
 
 // Site-wide footer — mounted once in App.js below the routed content (and
 // below SiteCta) so it closes every page (owner direction, 2026-12-24).
+// Exception: the 404 catch-all route, where NotFound.jsx renders this same
+// component itself and App.js's GlobalFooter stands aside (2026-12-25).
 // This markup previously lived inside Contact.jsx, so it only appeared on
 // the homepage; a second, narrower variant inside LegalLayout.jsx served
 // the two legal pages. Both are replaced by this single component.
