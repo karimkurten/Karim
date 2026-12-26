@@ -90,16 +90,14 @@ const PM_JOB_DETAIL_PROMO_CONFIG = {
 // not listed here (and not handled by the branches above) fell through to
 // the 404 catch-all route, which renders no promo band. /pm-jobs/admin is
 // listed to preserve its long-standing behaviour.
+// 2026-12-25: /about, /services and the five individual service pages
+// were removed from this list on Karim's decision ("keep one tailored
+// CTA per page") — each of those pages already closes with its own
+// tailored CTA section, so the generic band no longer stacks underneath
+// it (page-promo audit, 2026-12-25).
 const WORK_WITH_KARIM_PAGES = [
-  '/about',
   '/blog',
   '/resume',
-  '/services',
-  '/services/hcm-implementation-consultant-canada',
-  '/services/aml-consultant-canada',
-  '/services/adp-workforce-now-implementation',
-  '/services/project-manager-payroll-systems',
-  '/services/bilingual-implementation-manager',
   '/pm-jobs/admin',
 ];
 
