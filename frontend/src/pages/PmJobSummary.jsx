@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Bookmark, BookmarkCheck, Building2, ExternalLink, MapPin } from 'lucide-react';
 import Header from '../components/Header';
 import SEO from '../components/SEO';
+import BookRailPromo from '../components/pm-jobs/BookRailPromo';
 import {
   ADAPTER_LABELS,
   EMPLOYMENT_LABELS,
@@ -31,6 +32,10 @@ import {
  * markup. The single Apply button routes to the employer's original
  * posting; the board never takes applications. noindex + excluded
  * from the sitemap; no JobPosting markup (owner has not asked for it).
+ * On wide viewports (>= 1520px) the book rail (BookRailPromo, job
+ * variant) accompanies the description card, bounded to the article
+ * below and revealed once the reader has been on the platform for
+ * 2 minutes (Karim, 2026-12-25).
  */
 export default function PmJobSummary() {
   const { publicId } = useParams();
@@ -94,8 +99,20 @@ export default function PmJobSummary() {
               <p className="mt-2 text-sm" style={{ color: PM_JOBS_THEME.body }}>Please try again in a moment.</p>
             </div>
           )}
+        </div>
 
-          {state === 'ok' && job && (
+        {state === 'ok' && job && (
+          /* Relative wrapper bounding the book rail's sticky column
+             to the job description card (see BookRailPromo): the rail
+             starts at the top of the JD, travels while the reader
+             scrolls through it and stops at its end, above the promo
+             band App.js renders below this page. The rail is
+             CSS-gated to viewports >= 1520px, where this page's
+             centred max-w-3xl (768px) column leaves 376px side
+             margins — more than the rail's 260px full-card
+             footprint — so it can never overlap the JD. */
+          <div className="relative">
+            <div className="max-w-3xl mx-auto">
             <article className="mt-6 rounded-xl border p-6" style={{ borderColor: PM_JOBS_THEME.border }}>
               {closed && (
                 <p className="mb-4 rounded-lg bg-amber-50 border border-amber-200 px-4 py-2 text-sm text-amber-800" role="status">
@@ -201,8 +218,10 @@ export default function PmJobSummary() {
                 </button>
               </div>
             </article>
-          )}
-        </div>
+            </div>
+            <BookRailPromo variant="job" />
+          </div>
+        )}
       </main>
     </>
   );
