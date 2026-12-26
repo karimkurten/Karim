@@ -59,6 +59,13 @@ import {
 // Book clicks fire book_banner_click with the book's product URL as
 // the label plus a book_id; the footer link fires
 // book_banner_linkedin_click.
+//
+// Amazon links (added 2026-12-25, Karim): the two books also sold
+// on Amazon carry a small "Also on Amazon" text link under "View
+// the book", pointing at the book's Amazon product page; those
+// clicks fire book_banner_click with the Amazon URL as the label
+// and store "amazon". The HCM book is not sold on Amazon and has
+// no such link. No prices and no discount text in the rail.
 const BOOKS = [
   {
     id: 'hcm-implementation',
@@ -73,6 +80,7 @@ const BOOKS = [
     coverSrc: '/images/pm-mastery-book-cover.webp',
     coverAlt: "Cover of 'Project Management Mastery' by Karim Chaouki",
     productUrl: 'https://payhip.com/b/BcKXT',
+    amazonUrl: 'https://www.amazon.com/dp/B0HVMRJYM6',
     title: 'Project Management Mastery',
     stats: '24 chapters · 451 pages',
   },
@@ -81,6 +89,7 @@ const BOOKS = [
     coverSrc: '/images/pmo-playbook-cover.webp',
     coverAlt: "Cover of 'The PMO & Transformation Playbook' by Karim Chaouki",
     productUrl: 'https://payhip.com/b/uopkK',
+    amazonUrl: 'https://www.amazon.com/dp/B0HXPQHH9V',
     title: 'The PMO & Transformation Playbook',
     stats: '34 chapters · 609 pages',
   },
@@ -163,6 +172,16 @@ const BookRailPromo = ({ variant = 'board' }) => {
     });
   };
 
+  const handleAmazonClick = (book) => {
+    trackEvent('book_banner_click', {
+      event_category: 'outbound',
+      event_label: book.amazonUrl,
+      placement,
+      book_id: book.id,
+      store: 'amazon',
+    });
+  };
+
   const handleLinkedInClick = () => {
     trackEvent('book_banner_linkedin_click', {
       event_category: 'outbound',
@@ -229,42 +248,71 @@ const BookRailPromo = ({ variant = 'board' }) => {
 
       <nav aria-label="Karim Chaouki's books" className="flex flex-col gap-1 px-2">
         {BOOKS.map((book) => (
-          <a
+          <div
             key={book.id}
-            href={book.productUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => handleClick(book)}
-            className="group flex items-center gap-2.5 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2"
-            style={{ ['--tw-ring-color']: PM_JOBS_THEME.accentText }}
+            className="flex items-center gap-2.5 rounded-lg px-2 py-1.5"
           >
-            <img
-              src={book.coverSrc}
-              alt={book.coverAlt}
-              className="block h-[57px] w-[38px] shrink-0 rounded-[4px] border object-cover"
-              style={{ borderColor: 'var(--pmj-card-border)' }}
-            />
+            <a
+              href={book.productUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => handleClick(book)}
+              aria-label={`${book.title} \u2014 view the book`}
+              className="shrink-0 rounded-[4px] focus:outline-none focus:ring-2"
+              style={{ ['--tw-ring-color']: PM_JOBS_THEME.accentText }}
+            >
+              <img
+                src={book.coverSrc}
+                alt={book.coverAlt}
+                className="block h-[57px] w-[38px] rounded-[4px] border object-cover"
+                style={{ borderColor: 'var(--pmj-card-border)' }}
+              />
+            </a>
             <span className="min-w-0">
-              <span
-                className="block text-[13px] font-semibold leading-snug"
-                style={{ color: PM_JOBS_THEME.heading }}
+              <a
+                href={book.productUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => handleClick(book)}
+                className="group block rounded focus:outline-none focus:ring-2"
+                style={{ ['--tw-ring-color']: PM_JOBS_THEME.accentText }}
               >
-                {book.title}
-              </span>
-              <span
-                className="block text-[11px]"
-                style={{ color: PM_JOBS_THEME.muted }}
-              >
-                {book.stats}
-              </span>
-              <span
-                className="block text-xs font-semibold group-hover:underline"
-                style={{ color: PM_JOBS_THEME.accentText }}
-              >
-                View the book
-              </span>
+                <span
+                  className="block text-[13px] font-semibold leading-snug"
+                  style={{ color: PM_JOBS_THEME.heading }}
+                >
+                  {book.title}
+                </span>
+                <span
+                  className="block text-[11px]"
+                  style={{ color: PM_JOBS_THEME.muted }}
+                >
+                  {book.stats}
+                </span>
+                <span
+                  className="block text-xs font-semibold group-hover:underline"
+                  style={{ color: PM_JOBS_THEME.accentText }}
+                >
+                  View the book
+                </span>
+              </a>
+              {book.amazonUrl && (
+                <a
+                  href={book.amazonUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => handleAmazonClick(book)}
+                  className="block rounded text-xs hover:underline focus:outline-none focus:ring-2"
+                  style={{
+                    color: PM_JOBS_THEME.muted,
+                    ['--tw-ring-color']: PM_JOBS_THEME.accentText,
+                  }}
+                >
+                  Also on Amazon
+                </a>
+              )}
             </span>
-          </a>
+          </div>
         ))}
       </nav>
 

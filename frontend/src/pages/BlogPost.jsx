@@ -341,7 +341,7 @@ const CtaCard = ({ text }) => {
 };
 
 const DEFAULT_CTA_TEXT =
-  'Planning an implementation \u2014 or steadying one that is already in flight? [Contact Karim](https://www.karimchaouki.com/#contact) to discuss your project, your risks, or your timeline.';
+  'Planning an implementation — or steadying one that is already in flight? [Contact Karim](https://www.karimchaouki.com/#contact) to discuss your project, your risks, or your timeline.';
 
 const mergeCtaBlocks = (blocks) => {
   const out = [];
@@ -446,49 +446,157 @@ const ContentBlock = ({ block }) => {
   return null;
 };
 
-// End-of-article book CTA (Karim, 2026-12-24; wording "D" of the four
-// options he was shown): one plain paragraph after the last content
-// block of every post, its three book titles linking to the Payhip
-// product pages. It renders before the #book-rail-end sentinel, so
-// the blog book rail's bottom bound treats it as part of the article.
-// Clicks fire the same book_banner_click event as the rail and the
-// banners, with the rail's book_ids and placement "article_end".
-// No prices and no discount codes appear in the paragraph.
+// End-of-article book card (Karim; the designed card below was
+// approved by him 2026-12-25, replacing the plain one-line CTA
+// shipped earlier that day): a light card after the last content
+// block of every post listing his three practitioner guides, each
+// with a "My Store" button to its Payhip product page and — for the
+// two books also sold on Amazon — an "Amazon" button to the book's
+// Amazon product page (Kindle ASIN page, which carries every
+// format). The HCM book is not sold on Amazon and gets no Amazon
+// button. The graduate strip offers 25% off in his store only,
+// handed out personally over LinkedIn; the code itself never
+// appears on the site. No prices appear in the card. It renders
+// before the #book-rail-end sentinel, so the blog book rail's
+// bottom bound treats it as part of the article. Clicks fire the
+// same book_banner_click event as the rail and the banners, with
+// placement "article_end", the rail's book_ids, a store field
+// (payhip / amazon) and the destination URL as the event label.
 const ARTICLE_END_BOOKS = [
-  { id: 'hcm-implementation', title: 'Human Capital Management Implementation', url: BOOK_PRODUCT_URL },
-  { id: 'pm-mastery', title: 'Project Management Mastery', url: 'https://payhip.com/b/BcKXT' },
-  { id: 'pmo-playbook', title: 'The PMO & Transformation Playbook', url: 'https://payhip.com/b/uopkK' },
+  {
+    id: 'hcm-implementation',
+    title: 'Human Capital Management Implementation',
+    cover: '/images/hcm-book-cover-zeely.webp',
+    stats: '124 chapters · 1,104 pages · 22-appendix toolkit',
+    storeUrl: BOOK_PRODUCT_URL,
+    amazonUrl: null,
+  },
+  {
+    id: 'pm-mastery',
+    title: 'Project Management Mastery',
+    cover: '/images/pm-mastery-book-cover.webp',
+    tag: 'BOOK 1',
+    stats: '24 chapters · 451 pages · 17 templates',
+    storeUrl: 'https://payhip.com/b/BcKXT',
+    amazonUrl: 'https://www.amazon.com/dp/B0HVMRJYM6',
+  },
+  {
+    id: 'pmo-playbook',
+    title: 'The PMO & Transformation Playbook',
+    cover: '/images/pmo-playbook-cover.webp',
+    tag: 'BOOK 2',
+    stats: '34 chapters · 609 pages · 25 templates',
+    storeUrl: 'https://payhip.com/b/uopkK',
+    amazonUrl: 'https://www.amazon.com/dp/B0HXPQHH9V',
+  },
 ];
 
 const ArticleEndBookCta = () => {
-  const handleClick = (book) => {
+  const handleClick = (book, store, url) => {
     trackEvent('book_banner_click', {
       event_category: 'outbound',
-      event_label: book.url,
+      event_label: url,
       placement: 'article_end',
       book_id: book.id,
+      store,
     });
   };
 
   return (
-    <p className="mt-10 text-[#475569] leading-relaxed">
-      Enjoyed this article? My books go deeper:{' '}
-      {ARTICLE_END_BOOKS.map((book, idx) => (
-        <React.Fragment key={book.id}>
-          {idx > 0 && (idx === ARTICLE_END_BOOKS.length - 1 ? ', and ' : ', ')}
+    <aside
+      className="mt-12 rounded-[14px] border border-[#E2E8F0] bg-white p-6 shadow-[0_8px_24px_rgba(26,32,44,0.08)]"
+      aria-label="Books by Karim Chaouki"
+    >
+      <h2 className="text-xl font-serif font-bold leading-snug text-[#1A202C]">
+        Enjoyed this article? My books go deeper.
+      </h2>
+      <p className="mt-1.5 text-sm font-semibold text-[#2B6CB0]">
+        By a professional bilingual implementation manager — MBA · PMP · PMI-RMP · CSM · FIS
+      </p>
+      <p className="mt-2 leading-relaxed text-[#475569]">
+        The complete practitioner guides — full frameworks, templates, and
+        checklists. Get them direct from my own store, or on Amazon in Kindle
+        and paperback.
+      </p>
+
+      <div className="mt-2">
+        {ARTICLE_END_BOOKS.map((book, idx) => (
+          <div
+            key={book.id}
+            className={`flex flex-wrap items-center gap-3 py-3 ${
+              idx < ARTICLE_END_BOOKS.length - 1
+                ? 'border-b border-[#EDF2F7]'
+                : ''
+            }`}
+          >
+            <img
+              src={book.cover}
+              alt={`Cover of '${book.title}' by Karim Chaouki`}
+              loading="lazy"
+              className="block h-[66px] w-[44px] shrink-0 rounded border border-[#E2E8F0] object-cover"
+            />
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-semibold leading-snug text-[#1A202C]">
+                {book.title}
+                {book.tag && (
+                  <span className="ml-2 inline-block rounded-full bg-[#EBF4FB] px-2 py-0.5 align-middle text-[10px] font-bold tracking-wide text-[#2B6CB0]">
+                    {book.tag}
+                  </span>
+                )}
+              </p>
+              <p className="mt-0.5 text-xs text-[#64748B]">{book.stats}</p>
+            </div>
+            <div className="flex shrink-0 items-center gap-2">
+              <a
+                href={book.storeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => handleClick(book, 'payhip', book.storeUrl)}
+                className="whitespace-nowrap rounded-lg bg-[#2B6CB0] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2B6CB0] focus:ring-offset-2"
+              >
+                My Store →
+              </a>
+              {book.amazonUrl && (
+                <a
+                  href={book.amazonUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => handleClick(book, 'amazon', book.amazonUrl)}
+                  className="whitespace-nowrap rounded-lg border-[1.5px] border-[#E47911] bg-white px-3 py-2 text-xs font-semibold text-[#1A202C] transition-colors hover:bg-[#FDF3E7] focus:outline-none focus:ring-2 focus:ring-[#E47911] focus:ring-offset-2"
+                >
+                  Amazon →
+                </a>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <p className="mt-3 text-xs text-[#64748B]">
+        In my store: one-time price, no subscription — the books are yours
+        forever.
+      </p>
+
+      <div className="mt-4 rounded-[10px] border border-[#BEE3F8] bg-[#EBF4FB] px-4 py-3">
+        <p className="text-sm leading-relaxed text-[#1A202C]">
+          <strong className="font-semibold">
+            New graduate or in your first role?
+          </strong>{' '}
+          Take <strong className="font-semibold">25% off</strong> any of my
+          books — message me{' '}
           <a
-            href={book.url}
+            href="https://www.linkedin.com/in/karimchaouki"
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => handleClick(book)}
-            className="text-[#2B6CB0] hover:text-[#2563EB] underline"
+            className="font-semibold text-[#2B6CB0] hover:underline"
           >
-            {book.title}
-          </a>
-        </React.Fragment>
-      ))}
-      .
-    </p>
+            on LinkedIn
+          </a>{' '}
+          and I’ll send you the code. This offer lives only in my store,
+          never on Amazon.
+        </p>
+      </div>
+    </aside>
   );
 };
 
