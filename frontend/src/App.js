@@ -52,7 +52,8 @@ const Portfolio = () => (
 
 // Site-wide call to action ("Work With Karim" band). Blog articles render
 // their own in-article CTA card and the homepage closes with the full
-// Contact section, so the band is shown on every other page. One exception:
+// Contact section, so neither shows the band. Legal pages and the 404 page
+// show no promo band either (page-promo audit, 2026-12-25). One exception:
 // the job board closes with the HiredOS store promo instead — its visitors
 // are job seekers, so the store's job-search tools are the relevant offer
 // there (owner direction, 2026-12-18). Job detail pages get the same store
@@ -85,9 +86,31 @@ const PM_JOB_DETAIL_PROMO_CONFIG = {
   cta: 'Get the Job-Search Tools →',
 };
 
+// Pages that close with the generic "Work With Karim" band. Any pathname
+// not listed here (and not handled by the branches above) fell through to
+// the 404 catch-all route, which renders no promo band. /pm-jobs/admin is
+// listed to preserve its long-standing behaviour.
+const WORK_WITH_KARIM_PAGES = [
+  '/about',
+  '/blog',
+  '/resume',
+  '/services',
+  '/services/hcm-implementation-consultant-canada',
+  '/services/aml-consultant-canada',
+  '/services/adp-workforce-now-implementation',
+  '/services/project-manager-payroll-systems',
+  '/services/bilingual-implementation-manager',
+  '/pm-jobs/admin',
+];
+
 const SiteCta = () => {
   const { pathname } = useLocation();
   if (pathname === '/' || /^\/blog\/.+/.test(pathname)) {
+    return null;
+  }
+  // Legal pages are neutral reference documents — no sales band under a
+  // privacy policy or terms page (page-promo audit, 2026-12-25).
+  if (pathname === '/privacy-policy' || pathname === '/terms-and-conditions') {
     return null;
   }
   if (pathname === '/pm-jobs' || pathname === '/pm-jobs/salaries') {
@@ -111,6 +134,13 @@ const SiteCta = () => {
         </div>
       </div>
     );
+  }
+  // Only the pages listed in WORK_WITH_KARIM_PAGES get the band. Anything
+  // else reaching this point is the 404 catch-all route — a lost reader
+  // needs orientation, not a pitch (page-promo audit, 2026-12-25). The
+  // global Footer still renders on every page, legal and 404 included.
+  if (!WORK_WITH_KARIM_PAGES.includes(pathname)) {
+    return null;
   }
   return (
     <section className="px-6 py-12">
@@ -192,7 +222,6 @@ function App() {
 }
 
 export default App;
-
 
 
 
