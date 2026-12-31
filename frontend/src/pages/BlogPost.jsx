@@ -461,11 +461,13 @@ const ContentBlock = ({ block }) => {
 // approved by him 2026-12-25, replacing the plain one-line CTA
 // shipped earlier that day): a light card after the last content
 // block of every post listing his three practitioner guides, each
-// with a "My Store" button to its Payhip product page and — for the
-// two books also sold on Amazon — an "Amazon" button to the book's
-// Amazon product page (Kindle ASIN page, which carries every
-// format). The HCM book is not sold on Amazon and gets no Amazon
-// button. The graduate strip offers 25% off in his store only,
+// with a "My Store" button to its Payhip product page. Each book's
+// title links to the book's own page in the store (/store/<slug>)
+// so the book pages earn internal links from every article (SEO
+// programme, 2026-12-31); the buttons still go straight to Payhip.
+// (Amazon buttons were removed site-wide on Karim's 2026-12-30
+// order; the dead amazonUrl fields went with them.) The graduate
+// strip offers 25% off in his store only,
 // handed out personally over LinkedIn; the code itself never
 // appears on the site. No prices appear in the card. It renders
 // before the #book-rail-end sentinel, so the blog book rail's
@@ -480,7 +482,7 @@ const ARTICLE_END_BOOKS = [
     cover: '/images/hcm-book-cover-zeely.webp',
     stats: '124 chapters · 1,104 pages · 22-appendix toolkit',
     storeUrl: BOOK_PRODUCT_URL,
-    amazonUrl: null,
+    pagePath: '/store/human-capital-management-implementation',
   },
   {
     id: 'pm-mastery',
@@ -489,7 +491,7 @@ const ARTICLE_END_BOOKS = [
     tag: 'BOOK 1',
     stats: '24 chapters · 451 pages · 17 templates',
     storeUrl: 'https://payhip.com/b/BcKXT',
-    amazonUrl: 'https://www.amazon.com/dp/B0HVMRJYM6',
+    pagePath: '/store/project-management-mastery',
   },
   {
     id: 'pmo-playbook',
@@ -498,7 +500,7 @@ const ARTICLE_END_BOOKS = [
     tag: 'BOOK 2',
     stats: '34 chapters · 609 pages · 25 templates',
     storeUrl: 'https://payhip.com/b/uopkK',
-    amazonUrl: 'https://www.amazon.com/dp/B0HXPQHH9V',
+    pagePath: '/store/the-pmo-and-transformation-playbook',
   },
 ];
 
@@ -547,7 +549,12 @@ const ArticleEndBookCta = () => {
             />
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold leading-snug text-[#1A202C]">
-                {book.title}
+                <Link
+                  to={book.pagePath}
+                  className="hover:text-[#2B6CB0] transition-colors"
+                >
+                  {book.title}
+                </Link>
                 {book.tag && (
                   <span className="ml-2 inline-block rounded-full bg-[#EBF4FB] px-2 py-0.5 align-middle text-[10px] font-bold tracking-wide text-[#2B6CB0]">
                     {book.tag}
