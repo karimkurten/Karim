@@ -332,12 +332,8 @@ export const testimonials = [
 export const navLinks = [
   { label: "About", href: "#about" },
   { label: "Blog", href: "/blog", route: true },
+  { label: "Store", href: "/store", route: true },
   { label: "PM & Implementation Jobs", href: "/pm-jobs", route: true },
-  { label: "Expertise", href: "#expertise" },
-  { label: "Experience", href: "#experience" },
-  { label: "Certifications", href: "#certifications" },
-  { label: "Impact", href: "#impact" },
-  { label: "Testimonials", href: "#testimonials" },
   { label: "Contact", href: "#contact" },
 ];
 

@@ -26,6 +26,7 @@ const ServiceCanada = lazy(() => import('./pages/ServiceCanada'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const BlogIndex = lazy(() => import('./pages/BlogIndex'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
+const StorePage = lazy(() => import('./pages/StorePage'));
 const PmJobs = lazy(() => import('./pages/PmJobs'));
 const PmJobSummary = lazy(() => import('./pages/PmJobSummary'));
 const PmJobSalaries = lazy(() => import('./pages/PmJobSalaries'));
@@ -176,6 +177,7 @@ const KNOWN_ROUTE_PATTERNS = [
   /^\/about$/,
   /^\/blog$/,
   /^\/blog\/[^/]+$/,
+  /^\/store$/,
   /^\/pm-jobs$/,
   /^\/pm-jobs\/salaries$/,
   /^\/pm-jobs\/job\/[^/]+$/,
@@ -229,6 +231,7 @@ function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/blog" element={<BlogIndex />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="/store" element={<StorePage />} />
           <Route path="/pm-jobs" element={<PmJobs />} />
           <Route path="/pm-jobs/salaries" element={<PmJobSalaries />} />
           <Route path="/pm-jobs/job/:publicId" element={<PmJobSummary />} />

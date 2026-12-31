@@ -1,0 +1,351 @@
+import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import Header from '../components/Header';
+import SEO, { personSchema, buildBreadcrumb } from '../components/SEO';
+import { trackEvent } from '../components/pm-jobs/BookPromoBanner';
+import catalog from '../data/storeCatalog.json';
+
+// The Store — every eBook by Karim Chaouki in one catalog. Cards link out
+// to the book's own Payhip product page (checkout and delivery are handled
+// by Payhip); nothing is sold or fulfilled on this site. Catalog data lives
+// in src/data/storeCatalog.json and is checked by
+// scripts/validate-store-catalog.js — one record per book, no prices or
+// titles are written by hand in this component.
+
+const SITE_URL = 'https://www.karimchaouki.com';
+
+const COLLECTIONS = [
+  'Career & Personal Development',
+  'Corporate Drama Novels',
+  'Project & Implementation Management',
+  'Practitioner Books',
+];
+
+const newThisWeek = catalog.filter((b) => b.publicationDate === '2026-12-30');
+
+const byCollection = (name) => catalog.filter((b) => b.collection === name);
+
+const itemListSchema = {
+  '@type': 'ItemList',
+  name: 'eBooks by Karim Chaouki',
+  numberOfItems: catalog.length,
+  itemListElement: catalog.map((book, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Book',
+      name: book.subtitle ? `${book.title}: ${book.subtitle}` : book.title,
+      author: { '@type': 'Person', name: book.author },
+      image: `${SITE_URL}${book.cover}`,
+      url: book.payhipUrl,
+      description: book.description,
+      inLanguage: 'en',
+      bookFormat: 'https://schema.org/EBook',
+      offers: {
+        '@type': 'Offer',
+        url: book.payhipUrl,
+        price: book.price.toFixed(2),
+        priceCurrency: book.currency,
+      },
+    },
+  })),
+};
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    personSchema,
+    buildBreadcrumb([
+      { name: 'Home', path: '/' },
+      { name: 'Store', path: '/store' },
+    ]),
+    itemListSchema,
+  ],
+};
+
+const clamp3 = {
+  display: '-webkit-box',
+  WebkitLineClamp: 3,
+  WebkitBoxOrient: 'vertical',
+  overflow: 'hidden',
+};
+
+const BookCard = ({ book, position, eager = false }) => (
+  <a
+    href={book.payhipUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    onClick={() =>
+      trackEvent('store_click', { book_slug: book.slug, position })
+    }
+    className="group flex flex-col h-full bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-[#2B6CB0]/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2B6CB0] focus-visible:ring-offset-2"
+    aria-label={`${book.title} — view on Payhip (opens in a new tab)`}
+  >
+    <div className="bg-[#F0F4F8] p-4 flex justify-center">
+      <img
+        src={book.cover}
+        alt={`Cover of ${book.title}`}
+        width={600}
+        height={894}
+        loading={eager ? 'eager' : 'lazy'}
+        className="w-full max-w-[180px] aspect-[600/894] object-cover rounded-md shadow-md"
+      />
+    </div>
+    <div className="flex flex-col flex-1 p-5">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#2B6CB0] mb-1">
+        {book.collection}
+      </p>
+      <h3 className="font-serif font-bold text-[#1A202C] text-lg leading-snug mb-1 group-hover:text-[#2B6CB0] transition-colors">
+        {book.title}
+      </h3>
+      {book.subtitle && (
+        <p className="text-sm text-[#64748B] leading-snug mb-2">{book.subtitle}</p>
+      )}
+      <p className="text-xs text-[#94A3B8] mb-3">by {book.author}</p>
+      <p className="text-sm text-[#475569] leading-relaxed mb-4" style={clamp3}>
+        {book.description}
+      </p>
+      <div className="mt-auto flex items-center justify-between gap-2">
+        <span className="font-serif font-bold text-[#1A202C] text-lg">
+          ${book.price.toFixed(2)}{' '}
+          <span className="text-xs font-sans font-medium text-[#94A3B8]">
+            {book.currency} · {book.format}
+          </span>
+        </span>
+        <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#2B6CB0] group-hover:text-[#2563EB] transition-colors">
+          View on Payhip
+          <span aria-hidden="true">→</span>
+        </span>
+      </div>
+    </div>
+  </a>
+);
+
+const BookRow = ({ id, title, books, onSeeAll }) => (
+  <section aria-labelledby={`${id}-heading`} className="mb-14">
+    <div className="flex items-end justify-between gap-4 mb-5">
+      <h2
+        id={`${id}-heading`}
+        className="text-2xl md:text-3xl font-serif font-bold text-[#1A202C]"
+      >
+        {title}
+      </h2>
+      {onSeeAll && (
+        <button
+          type="button"
+          onClick={onSeeAll}
+          className="shrink-0 text-sm font-semibold text-[#2B6CB0] hover:text-[#2563EB] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2B6CB0] rounded"
+        >
+          See all →
+        </button>
+      )}
+    </div>
+    <div className="flex gap-5 overflow-x-auto pb-4 -mx-6 px-6 snap-x">
+      {books.map((book, i) => (
+        <div key={book.slug} className="w-[240px] sm:w-[260px] shrink-0 snap-start">
+          <BookCard book={book} position={i + 1} eager={i < 2} />
+        </div>
+      ))}
+    </div>
+  </section>
+);
+
+export default function StorePage() {
+  const [query, setQuery] = useState('');
+  const [collection, setCollection] = useState('all');
+  const [sort, setSort] = useState('newest');
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    let list = catalog.filter((book) => {
+      if (collection !== 'all' && book.collection !== collection) return false;
+      if (!q) return true;
+      const haystack = [book.title, book.subtitle || '', book.author, book.category, book.description]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+    list = [...list];
+    if (sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+    if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+    if (sort === 'newest') {
+      list.sort((a, b) => (a.publicationDate < b.publicationDate ? 1 : a.publicationDate > b.publicationDate ? -1 : 0));
+    }
+    return list;
+  }, [query, collection, sort]);
+
+  const seeAll = (name) => {
+    setCollection(name);
+    setQuery('');
+    const el = document.getElementById('catalog-grid');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <>
+      <SEO
+        title="The Store — eBooks on Project Management, Implementation & Careers | Karim Chaouki"
+        description="The Store — eBooks by Karim Chaouki on project management, implementation, careers and workplace fiction. Checkout and delivery by Payhip."
+        canonical="/store"
+        schema={schema}
+      />
+      <Header />
+
+      <main id="main-content">
+        {/* Hero */}
+        <section className="relative overflow-hidden py-20 px-6">
+          <div className="absolute inset-0 bg-[#F0F4F8]">
+            <div
+              className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+              style={{
+                backgroundImage:
+                  'url(https://images.pexels.com/photos/373965/pexels-photo-373965.jpeg?auto=compress&cs=tinysrgb&w=1920)',
+                opacity: 0.06,
+                filter: 'grayscale(100%) brightness(1.2)',
+              }}
+            />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(43,108,176,0.06)_0%,_transparent_60%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_rgba(43,108,176,0.04)_0%,_transparent_60%)]" />
+          </div>
+          <div className="relative z-10 max-w-5xl mx-auto">
+            <nav aria-label="Breadcrumb" className="mb-6">
+              <ol className="flex items-center gap-2 text-sm text-[#2B6CB0]">
+                <li>
+                  <Link to="/" className="hover:text-[#2563EB] transition-colors">
+                    Home
+                  </Link>
+                </li>
+                <li aria-hidden="true" className="text-[#94A3B8]">
+                  ›
+                </li>
+                <li className="text-[#1A202C] font-medium">Store</li>
+              </ol>
+            </nav>
+            <h1 className="text-4xl md:text-5xl font-serif font-bold text-[#1A202C] mb-4">
+              The Store
+            </h1>
+            <p className="text-xl text-[#475569] leading-relaxed mb-6 max-w-3xl">
+              eBooks by Karim Chaouki for the people who deliver change for a
+              living — project and implementation managers, PMO leaders, and
+              professionals building a career in delivery — plus a shelf of
+              corporate drama novels set in the same world.
+            </p>
+            <p className="text-base text-[#475569] leading-relaxed max-w-3xl">
+              Every book is a one-time purchase with no subscription. Clicking
+              a book opens its product page on Payhip in a new tab — checkout,
+              payment and delivery are handled by Payhip.
+            </p>
+          </div>
+        </section>
+
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-14">
+          <BookRow
+            id="new-this-week"
+            title="New this week"
+            books={newThisWeek}
+            onSeeAll={() => seeAll('all')}
+          />
+          {COLLECTIONS.map((name) => (
+            <BookRow
+              key={name}
+              id={`row-${name.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`}
+              title={name}
+              books={byCollection(name)}
+              onSeeAll={() => seeAll(name)}
+            />
+          ))}
+
+          {/* Full catalog with search / filter / sort */}
+          <section id="catalog-grid" aria-labelledby="catalog-heading" className="scroll-mt-28">
+            <h2
+              id="catalog-heading"
+              className="text-2xl md:text-3xl font-serif font-bold text-[#1A202C] mb-6"
+            >
+              All books
+            </h2>
+            <div className="flex flex-col md:flex-row gap-4 mb-8">
+              <div className="flex-1">
+                <label htmlFor="store-search" className="block text-sm font-medium text-[#1A202C] mb-1">
+                  Search books
+                </label>
+                <input
+                  id="store-search"
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search by title, topic or keyword…"
+                  className="w-full rounded-lg border border-[#E2E8F0] bg-white px-4 py-2.5 text-sm text-[#1A202C] placeholder:text-[#94A3B8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2B6CB0]"
+                />
+              </div>
+              <div>
+                <label htmlFor="store-collection" className="block text-sm font-medium text-[#1A202C] mb-1">
+                  Collection
+                </label>
+                <select
+                  id="store-collection"
+                  value={collection}
+                  onChange={(e) => setCollection(e.target.value)}
+                  className="w-full md:w-auto rounded-lg border border-[#E2E8F0] bg-white px-4 py-2.5 text-sm text-[#1A202C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2B6CB0]"
+                >
+                  <option value="all">All collections</option>
+                  {COLLECTIONS.map((name) => (
+                    <option key={name} value={name}>
+                      {name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="store-sort" className="block text-sm font-medium text-[#1A202C] mb-1">
+                  Sort by
+                </label>
+                <select
+                  id="store-sort"
+                  value={sort}
+                  onChange={(e) => setSort(e.target.value)}
+                  className="w-full md:w-auto rounded-lg border border-[#E2E8F0] bg-white px-4 py-2.5 text-sm text-[#1A202C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2B6CB0]"
+                >
+                  <option value="newest">Newest</option>
+                  <option value="price-asc">Price: low to high</option>
+                  <option value="price-desc">Price: high to low</option>
+                </select>
+              </div>
+            </div>
+
+            {filtered.length === 0 ? (
+              <div className="rounded-2xl border border-[#E2E8F0] bg-[#F0F4F8] px-8 py-12 text-center">
+                <p className="text-lg text-[#1A202C] font-serif font-bold mb-2">
+                  No books match your search
+                </p>
+                <p className="text-[#475569] mb-6">
+                  Try a different keyword, or browse the full catalog instead.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery('');
+                    setCollection('all');
+                  }}
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#2B6CB0] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#2563EB] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2B6CB0] focus-visible:ring-offset-2"
+                >
+                  Clear search and filters
+                </button>
+              </div>
+            ) : (
+              <>
+                <p className="text-sm text-[#64748B] mb-5" role="status">
+                  Showing {filtered.length} of {catalog.length} books
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                  {filtered.map((book, i) => (
+                    <BookCard key={book.slug} book={book} position={i + 1} />
+                  ))}
+                </div>
+              </>
+            )}
+          </section>
+        </div>
+      </main>
+    </>
+  );
+}

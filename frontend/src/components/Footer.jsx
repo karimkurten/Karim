@@ -27,6 +27,13 @@ const Footer = () => (
         </div>
         <div className="flex items-center gap-4 text-sm">
           <Link
+            to="/store"
+            className="text-[#94A3B8] hover:text-[#2B6CB0] transition-colors duration-300"
+          >
+            Store
+          </Link>
+          <span className="text-[#E2E8F0]">|</span>
+          <Link
             to="/privacy-policy"
             className="text-[#94A3B8] hover:text-[#2B6CB0] transition-colors duration-300"
           >
