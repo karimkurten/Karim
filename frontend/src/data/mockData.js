@@ -329,11 +329,10 @@ export const testimonials = [
   },
 ];
 
-// Public contact email for the /contact page. PLACEHOLDER: Karim will
-// provide a new pm.me address — swap CONTACT_EMAIL_PLACEHOLDER for the real
-// address here (this is the only place it is defined) and the /contact page
+// Public contact email for the /contact page (Karim's decision,
+// Dec 31, 2026). This is the only place it is defined; the /contact page
 // picks it up automatically.
-export const CONTACT_EMAIL = "CONTACT_EMAIL_PLACEHOLDER";
+export const CONTACT_EMAIL = "karim.chaouki@gmail.com";
 
 export const navLinks = [
   { label: "About", href: "#about" },
