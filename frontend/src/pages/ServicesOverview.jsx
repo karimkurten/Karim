@@ -161,8 +161,8 @@ export default function ServicesOverview() {
             </p>
             <p className="text-slate-600 leading-relaxed max-w-3xl mt-4">
               Hiring specifically for a Canadian implementation? See{' '}
-              <Link to="/services/hcm-implementation-consultant-canada" className="text-blue-700 font-semibold hover:text-blue-900">
-                HCM implementation consulting in Canada
+              <Link to="/services/implementation-manager-canada" className="text-blue-700 font-semibold hover:text-blue-900">
+                Implementation management in Canada
               </Link>
               .
             </p>

@@ -210,7 +210,7 @@ const BOARD_DESCRIPTION = 'Search live project manager, program manager and impl
 const BOARD_ABOUT = [
   'Most job sites bury delivery roles under generic management listings, mixed with recruiter reposts and postings that closed weeks ago. This board exists for one slice of the market: project managers, program managers, implementation managers and consultants, delivery leads and the PMO and scrum roles around them — the people who turn signed contracts and new platforms into working systems.',
   'Every listing here is collected directly from employers’ own career sites and refreshed every few minutes. Postings are deduplicated, expired roles drop off automatically, and nothing is copied from other job boards. Search works in English and French, and the filters narrow by specialization, industry, country and city, workplace type, seniority, technology and salary — or save jobs in your browser and come back to them.',
-  'When you find a role that fits, Apply takes you to the employer’s original posting — this board is a discovery layer, not an application portal, so your application always goes to the source. The board is maintained by Karim Chaouki, a Toronto-based implementation consultant, alongside a blog of practical guides to implementation delivery and delivery careers.',
+  'When you find a role that fits, Apply takes you to the employer’s original posting — this board is a discovery layer, not an application portal, so your application always goes to the source. The board is maintained by Karim Chaouki, a Toronto-based implementation manager, alongside a blog of practical guides to implementation delivery and delivery careers.',
 ];
 
 const boardSchema = {

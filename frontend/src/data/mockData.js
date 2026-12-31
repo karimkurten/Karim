@@ -329,12 +329,18 @@ export const testimonials = [
   },
 ];
 
+// Public contact email for the /contact page. PLACEHOLDER: Karim will
+// provide a new pm.me address — swap CONTACT_EMAIL_PLACEHOLDER for the real
+// address here (this is the only place it is defined) and the /contact page
+// picks it up automatically.
+export const CONTACT_EMAIL = "CONTACT_EMAIL_PLACEHOLDER";
+
 export const navLinks = [
   { label: "About", href: "#about" },
   { label: "Blog", href: "/blog", route: true },
   { label: "Store", href: "/store", route: true },
   { label: "PM & Implementation Jobs", href: "/pm-jobs", route: true },
-  { label: "Contact", href: "#contact" },
+  { label: "Contact", href: "/contact", route: true },
 ];
 
 

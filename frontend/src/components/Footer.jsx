@@ -34,6 +34,13 @@ const Footer = () => (
           </Link>
           <span className="text-[#E2E8F0]">|</span>
           <Link
+            to="/contact"
+            className="text-[#94A3B8] hover:text-[#2B6CB0] transition-colors duration-300"
+          >
+            Contact
+          </Link>
+          <span className="text-[#E2E8F0]">|</span>
+          <Link
             to="/privacy-policy"
             className="text-[#94A3B8] hover:text-[#2B6CB0] transition-colors duration-300"
           >

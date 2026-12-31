@@ -33,6 +33,7 @@ const PmJobSummary = lazy(() => import('./pages/PmJobSummary'));
 const PmJobSalaries = lazy(() => import('./pages/PmJobSalaries'));
 const PmJobsAdmin = lazy(() => import('./pages/PmJobsAdmin'));
 const ResumeRequest = lazy(() => import('./pages/ResumeRequest'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 const Portfolio = () => (
@@ -155,7 +156,7 @@ const SiteCta = () => {
           project, your risks, or your timeline.
         </p>
         <a
-          href="/#contact"
+          href="/contact"
           className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#2B6CB0] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#2563EB]"
         >
           Contact Karim
@@ -185,6 +186,7 @@ const KNOWN_ROUTE_PATTERNS = [
   /^\/pm-jobs\/job\/[^/]+$/,
   /^\/pm-jobs\/admin$/,
   /^\/resume$/,
+  /^\/contact$/,
   /^\/services$/,
   /^\/services\/[^/]+$/,
   /^\/privacy-policy$/,
@@ -240,8 +242,9 @@ function App() {
           <Route path="/pm-jobs/job/:publicId" element={<PmJobSummary />} />
           <Route path="/pm-jobs/admin" element={<PmJobsAdmin />} />
           <Route path="/resume" element={<ResumeRequest />} />
+          <Route path="/contact" element={<ContactPage />} />
           <Route path="/services" element={<ServicesOverview />} />
-          <Route path="/services/hcm-implementation-consultant-canada" element={<ServiceCanada />} />
+          <Route path="/services/implementation-manager-canada" element={<ServiceCanada />} />
           <Route path="/services/aml-consultant-canada" element={<ServiceAML />} />
           <Route path="/services/adp-workforce-now-implementation" element={<ServiceADPWorkforceNow />} />
           <Route path="/services/project-manager-payroll-systems" element={<ServicePayroll />} />

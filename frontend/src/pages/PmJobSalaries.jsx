@@ -94,7 +94,7 @@ export default function PmJobSalaries() {
     <>
       <SEO
         title="Project Manager & Implementation Salaries"
-        description="Median salary bands for project manager, program manager, implementation and delivery roles — calculated live from the postings on this board that disclose pay, by role and country."
+        description="Median salary bands for project, program and implementation roles — calculated live from board postings that disclose pay, by role and country."
         canonical="/pm-jobs/salaries"
         schema={salarySchema}
       />

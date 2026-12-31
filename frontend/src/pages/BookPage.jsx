@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Header from '../components/Header';
-import SEO, { personSchema, buildBreadcrumb } from '../components/SEO';
+import SEO, { personSchema, buildBreadcrumb, buildFAQSchema } from '../components/SEO';
 import { trackEvent } from '../components/pm-jobs/BookPromoBanner';
 import { BookCard } from './StorePage';
 import NotFound from './NotFound';
@@ -18,6 +18,52 @@ import catalog from '../data/storeCatalog.json';
 // by scripts/validate-store-catalog.js). No text is written by hand here.
 
 const SITE_URL = 'https://www.karimchaouki.com';
+
+// Approved short author bio (KDP author-bio draft, approved 2026-12-23;
+// no employer names). Mirrored in scripts/prerender-blog.js — keep in sync.
+const AUTHOR_BIO =
+  'Karim Chaouki is a Toronto-based implementation manager with more than twenty years in financial services and enterprise delivery. Bilingual in English and French, he leads client onboarding, system implementations, and go-live programmes. He holds an MBA in Finance and the PMP, PMI-RMP, CSM, and FIS credentials, and writes practical guides for project and delivery professionals.';
+
+// Offers for the Book schema: the store's own Payhip offer first (price
+// from the catalog record), then Amazon offers for the editions actually
+// live on Amazon (catalog `amazon` field, ASINs verified against Karim's
+// KDP bookshelf 2026-12-31). An Amazon price is emitted only where it was
+// verified — where the bookshelf and the store records disagreed, the
+// price is omitted rather than guessed. Mirrors buildBookSchema in
+// scripts/prerender-blog.js. No review/rating fields: there are no
+// evidenced reviews.
+const buildOffers = (book) => {
+  const offers = [
+    {
+      '@type': 'Offer',
+      url: book.payhipUrl,
+      price: book.price.toFixed(2),
+      priceCurrency: book.currency,
+      availability: 'https://schema.org/InStock',
+    },
+  ];
+  if (book.amazon && typeof book.amazon === 'object') {
+    const editions = [
+      ['kindleAsin', 'kindlePrice'],
+      ['paperbackAsin', 'paperbackPrice'],
+    ];
+    editions.forEach(([asinKey, priceKey]) => {
+      const asin = book.amazon[asinKey];
+      if (!asin) return;
+      const offer = {
+        '@type': 'Offer',
+        url: `https://www.amazon.com/dp/${asin}`,
+        priceCurrency: 'USD',
+        availability: 'https://schema.org/InStock',
+      };
+      if (typeof book.amazon[priceKey] === 'number') {
+        offer.price = book.amazon[priceKey].toFixed(2);
+      }
+      offers.push(offer);
+    });
+  }
+  return offers;
+};
 
 // Meta description: the record's own description text, cut at a word
 // boundary near 155 characters. Words are only ever removed, never added.
@@ -64,25 +110,25 @@ export default function BookPage() {
     inLanguage: 'en',
     bookFormat: 'https://schema.org/EBook',
     numberOfPages: book.pages,
-    offers: {
-      '@type': 'Offer',
-      url: book.payhipUrl,
-      price: book.price.toFixed(2),
-      priceCurrency: book.currency,
-    },
+    offers: buildOffers(book),
   };
+
+  const graph = [
+    personSchema,
+    buildBreadcrumb([
+      { name: 'Home', path: '/' },
+      { name: 'Store', path: '/store' },
+      { name: book.title, path: `/store/${book.slug}` },
+    ]),
+    bookSchema,
+  ];
+  if (Array.isArray(book.faq) && book.faq.length >= 2) {
+    graph.push(buildFAQSchema(book.faq));
+  }
 
   const schema = {
     '@context': 'https://schema.org',
-    '@graph': [
-      personSchema,
-      buildBreadcrumb([
-        { name: 'Home', path: '/' },
-        { name: 'Store', path: '/store' },
-        { name: book.title, path: `/store/${book.slug}` },
-      ]),
-      bookSchema,
-    ],
+    '@graph': graph,
   };
 
   return (
@@ -201,6 +247,63 @@ export default function BookPage() {
               <p className="text-sm text-[#64748B] mt-3">
                 Checkout, payment and delivery are handled by Payhip.
               </p>
+
+              {Array.isArray(book.takeaways) && book.takeaways.length > 0 && (
+                <section aria-labelledby="book-takeaways" className="mt-10">
+                  <h2
+                    id="book-takeaways"
+                    className="text-xl font-serif font-bold text-[#1A202C] mb-4"
+                  >
+                    What you will learn
+                  </h2>
+                  <ul className="list-disc pl-5 space-y-2 text-base text-[#475569] leading-relaxed">
+                    {book.takeaways.map((t) => (
+                      <li key={t.slice(0, 32)}>{t}</li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
+              {Array.isArray(book.faq) && book.faq.length > 0 && (
+                <section aria-labelledby="book-faq" className="mt-10">
+                  <h2
+                    id="book-faq"
+                    className="text-xl font-serif font-bold text-[#1A202C] mb-2"
+                  >
+                    Frequently asked questions
+                  </h2>
+                  <div>
+                    {book.faq.map((faq) => (
+                      <details
+                        key={faq.q}
+                        className="group border-b border-[#E2E8F0]"
+                      >
+                        <summary className="flex justify-between items-center py-4 cursor-pointer font-semibold text-[#1A202C] list-none">
+                          {faq.q}
+                          <span className="ml-4 text-[#2B6CB0] group-open:rotate-45 transition-transform text-xl leading-none">
+                            +
+                          </span>
+                        </summary>
+                        <p className="pb-4 text-[#475569] leading-relaxed">
+                          {faq.a}
+                        </p>
+                      </details>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              <section aria-labelledby="book-author" className="mt-10">
+                <h2
+                  id="book-author"
+                  className="text-xl font-serif font-bold text-[#1A202C] mb-3"
+                >
+                  About the author
+                </h2>
+                <p className="text-base text-[#475569] leading-relaxed">
+                  {AUTHOR_BIO}
+                </p>
+              </section>
             </div>
           </div>
 

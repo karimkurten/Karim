@@ -21,7 +21,15 @@ export const LINKEDIN_PROFILE_URL = 'https://www.linkedin.com/in/karimchaouki';
 
 export const trackEvent = (eventName, payload) => {
   try {
-    if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+    if (typeof window === 'undefined') return;
+    // GTM-native first (2026-12-31): push onto the dataLayer so the GTM
+    // container (GTM-53KFR738) can fire GA4 events off these names
+    // regardless of whether the container itself defines window.gtag.
+    // Before this, events only fired via window.gtag and were silent
+    // no-ops whenever the container had not defined it.
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: eventName, ...(payload || {}) });
+    if (typeof window.gtag === 'function') {
       window.gtag('event', eventName, payload);
     }
   } catch {
