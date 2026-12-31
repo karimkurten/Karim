@@ -9,6 +9,10 @@
 //   - a record with a missing or malformed Payhip URL (must be
 //     https://payhip.com/b/<id>)
 //   - duplicate slugs
+//   - a slug that is not URL-safe (lowercase letters, digits, single
+//     hyphens — it becomes the book's /store/<slug> path)
+//   - a record with a missing/empty description_full (the book page's
+//     copy — the book's own Payhip product description, verbatim)
 //   - duplicate Payhip URLs
 //   - a record with a missing, non-integer or non-positive pages count
 //     (page counts are machine-counted from the PDF actually sold)
@@ -23,6 +27,7 @@ const catalogPath = process.argv[2]
   : path.resolve(__dirname, '..', 'src', 'data', 'storeCatalog.json');
 
 const PAYHIP_URL_RE = /^https:\/\/payhip\.com\/b\/[A-Za-z0-9]+$/;
+const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 let catalog;
 try {
@@ -68,8 +73,13 @@ catalog.forEach((book, i) => {
   if (!book.currency || typeof book.currency !== 'string' || !book.currency.trim()) {
     errors.push(`${where}: missing currency`);
   }
+  if (!book.description_full || typeof book.description_full !== 'string' || !book.description_full.trim()) {
+    errors.push(`${where}: missing or empty description_full`);
+  }
   if (!book.slug || typeof book.slug !== 'string' || !book.slug.trim()) {
     errors.push(`${where}: missing slug`);
+  } else if (!SLUG_RE.test(book.slug)) {
+    errors.push(`${where}: slug "${book.slug}" is not URL-safe`);
   } else if (seenSlugs.has(book.slug)) {
     errors.push(`${where}: duplicate slug "${book.slug}" (also record #${seenSlugs.get(book.slug) + 1})`);
   } else {

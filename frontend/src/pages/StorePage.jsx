@@ -5,10 +5,12 @@ import SEO, { personSchema, buildBreadcrumb } from '../components/SEO';
 import { trackEvent } from '../components/pm-jobs/BookPromoBanner';
 import catalog from '../data/storeCatalog.json';
 
-// The Store — every eBook by Karim Chaouki in one catalog. Cards link out
-// to the book's own Payhip product page (checkout and delivery are handled
-// by Payhip); nothing is sold or fulfilled on this site. Catalog data lives
-// in src/data/storeCatalog.json and is checked by
+// The Store — every eBook by Karim Chaouki in one catalog. Clicking a
+// card opens the book's own page in this store (/store/<slug>), where the
+// full description lives; each card also carries its own Buy Now button
+// straight to the book's Payhip product page (checkout and delivery are
+// handled by Payhip). Nothing is sold or fulfilled on this site. Catalog
+// data lives in src/data/storeCatalog.json and is checked by
 // scripts/validate-store-catalog.js — one record per book, no prices or
 // titles are written by hand in this component.
 
@@ -71,65 +73,78 @@ const clamp3 = {
   overflow: 'hidden',
 };
 
-const BookCard = ({ book, position, eager = false }) => (
-  <a
-    href={book.payhipUrl}
-    target="_blank"
-    rel="noopener noreferrer"
-    onClick={() =>
-      trackEvent('store_click', { book_slug: book.slug, position })
-    }
-    className="store-book-card group flex flex-col h-full bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-[#2B6CB0]/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2B6CB0] focus-visible:ring-offset-2"
-    aria-label={`Buy ${book.title} on Payhip (opens in a new tab)`}
-  >
-    <div className="kc3d-zone">
-      <div className="kc3d-book">
-        <div className="kc3d-inside" aria-hidden="true">
-          <div className="kc3d-in-title">{book.title}</div>
-          {book.subtitle && <div className="kc3d-in-sub">{book.subtitle}</div>}
-          <div className="kc3d-in-author">{book.author}</div>
-        </div>
-        <div className="kc3d-coverwrap">
-          <div className="kc3d-face kc3d-front">
-            <img
-              src={book.cover}
-              alt={`Cover of ${book.title}`}
-              width={600}
-              height={894}
-              loading={eager ? 'eager' : 'lazy'}
-            />
+// Choice B (owner decision, Dec 30, 2026): the card is NOT one big link.
+// The cover + body is a React Router Link to the book's own page in this
+// store (/store/<slug>, firing `store_click`); the Buy Now button is a
+// separate anchor straight to the book's Payhip product page (firing
+// `buy_click`). BookPage.jsx reuses this card for its "More from this
+// collection" row, with the same behaviour.
+export const BookCard = ({ book, position, eager = false }) => (
+  <div className="store-book-card group flex flex-col h-full bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-[#2B6CB0]/40">
+    <Link
+      to={`/store/${book.slug}`}
+      onClick={() =>
+        trackEvent('store_click', { book_slug: book.slug, position })
+      }
+      className="flex flex-col flex-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2B6CB0]"
+      aria-label={`Read more about ${book.title}`}
+    >
+      <div className="kc3d-zone">
+        <div className="kc3d-book">
+          <div className="kc3d-inside" aria-hidden="true">
+            <div className="kc3d-in-title">{book.title}</div>
+            {book.subtitle && <div className="kc3d-in-sub">{book.subtitle}</div>}
+            <div className="kc3d-in-author">{book.author}</div>
           </div>
-          <div className="kc3d-face kc3d-back" aria-hidden="true" />
+          <div className="kc3d-coverwrap">
+            <div className="kc3d-face kc3d-front">
+              <img
+                src={book.cover}
+                alt={`Cover of ${book.title}`}
+                width={600}
+                height={894}
+                loading={eager ? 'eager' : 'lazy'}
+              />
+            </div>
+            <div className="kc3d-face kc3d-back" aria-hidden="true" />
+          </div>
         </div>
       </div>
-    </div>
-    <div className="flex flex-col flex-1 p-5">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#2B6CB0] mb-1">
-        {book.collection}
-      </p>
-      <h3 className="font-serif font-bold text-[#1A202C] text-lg leading-snug mb-1 group-hover:text-[#2B6CB0] transition-colors">
-        {book.title}
-      </h3>
-      {book.subtitle && (
-        <p className="text-sm text-[#64748B] leading-snug mb-2">{book.subtitle}</p>
-      )}
-      <p className="text-xs text-[#94A3B8] mb-3">by {book.author}</p>
-      <p className="text-sm text-[#475569] leading-relaxed mb-4" style={clamp3}>
-        {book.description}
-      </p>
-      <div className="mt-auto">
-        <div className="kc3d-price-row">
-          <span className="kc3d-price">${book.price.toFixed(2)}</span>
-          <span className="kc3d-meta">
-            {book.currency} · {book.format} · {book.pages} pages
-          </span>
-        </div>
-        <span className="kc3d-buy">
-          Buy Now <span aria-hidden="true">→</span>
+      <div className="flex flex-col flex-1 p-5 pb-0">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#2B6CB0] mb-1">
+          {book.collection}
+        </p>
+        <h3 className="font-serif font-bold text-[#1A202C] text-lg leading-snug mb-1 group-hover:text-[#2B6CB0] transition-colors">
+          {book.title}
+        </h3>
+        {book.subtitle && (
+          <p className="text-sm text-[#64748B] leading-snug mb-2">{book.subtitle}</p>
+        )}
+        <p className="text-xs text-[#94A3B8] mb-3">by {book.author}</p>
+        <p className="text-sm text-[#475569] leading-relaxed mb-4" style={clamp3}>
+          {book.description}
+        </p>
+      </div>
+    </Link>
+    <div className="px-5 pb-5 mt-auto">
+      <div className="kc3d-price-row">
+        <span className="kc3d-price">${book.price.toFixed(2)}</span>
+        <span className="kc3d-meta">
+          {book.currency} · {book.format} · {book.pages} pages
         </span>
       </div>
+      <a
+        href={book.payhipUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => trackEvent('buy_click', { book_slug: book.slug })}
+        className="kc3d-buy focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2B6CB0] focus-visible:ring-offset-2"
+        aria-label={`Buy ${book.title} on Payhip (opens in a new tab)`}
+      >
+        Buy Now <span aria-hidden="true">→</span>
+      </a>
     </div>
-  </a>
+  </div>
 );
 
 const BookRow = ({ id, title, books, onSeeAll }) => (
@@ -243,8 +258,10 @@ export default function StorePage() {
             </p>
             <p className="text-base text-[#475569] leading-relaxed max-w-3xl">
               Every book is a one-time purchase with no subscription. Clicking
-              a book opens its product page on Payhip in a new tab — checkout,
-              payment and delivery are handled by Payhip.
+              a book opens its page here in the store, with the full
+              description; the Buy Now button on each book opens its product
+              page on Payhip in a new tab — checkout, payment and delivery are
+              handled by Payhip.
             </p>
           </div>
         </section>
