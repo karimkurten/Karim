@@ -23,8 +23,9 @@
 // section), it is validated too: every bundle needs a URL-safe slug and
 // a Payhip URL that are unique across books AND bundles, a non-empty
 // title and contents line, a positive price, a compareAt (the separate
-// total) strictly above the price, a currency and a positive integer
-// bookCount.
+// total) strictly above the price, a currency, a positive integer
+// bookCount, and a coverImage under /images/store/ whose file exists in
+// frontend/public/images/store/.
 
 const fs = require('fs');
 const path = require('path');
@@ -127,6 +128,19 @@ if (fs.existsSync(bundlesPath)) {
       }
       if (!bundle.contents || typeof bundle.contents !== 'string' || !bundle.contents.trim()) {
         errors.push(`${where}: missing contents line`);
+      }
+      if (!bundle.coverImage || typeof bundle.coverImage !== 'string' || !bundle.coverImage.trim()) {
+        errors.push(`${where}: missing coverImage`);
+      } else if (!bundle.coverImage.startsWith('/images/store/')) {
+        errors.push(`${where}: coverImage must live under /images/store/ (${bundle.coverImage})`);
+      } else {
+        const coverFile = path.join(
+          path.resolve(path.dirname(catalogPath), '..', '..', 'public'),
+          bundle.coverImage.replace(/^\//, '')
+        );
+        if (!fs.existsSync(coverFile)) {
+          errors.push(`${where}: coverImage file not found in frontend/public (${bundle.coverImage})`);
+        }
       }
       if (!bundle.payhipUrl || typeof bundle.payhipUrl !== 'string' || !PAYHIP_URL_RE.test(bundle.payhipUrl)) {
         errors.push(`${where}: missing or malformed Payhip URL (${bundle.payhipUrl || 'none'})`);

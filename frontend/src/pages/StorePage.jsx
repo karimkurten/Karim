@@ -194,26 +194,13 @@ const BundleCard = ({ bundle }) => {
   const savings = bundle.compareAt - bundle.price;
   return (
     <div className="flex flex-col sm:flex-row h-full bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-[#2B6CB0]/40">
-      <div
-        className="sm:w-[190px] shrink-0 flex flex-col items-center justify-center text-center px-5 py-8"
-        style={{
-          background:
-            'linear-gradient(155deg, #1A202C 0%, #22314E 55%, #2B6CB0 135%)',
-        }}
-        aria-hidden="true"
-      >
-        <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#BEE3F8] mb-3">
-          Bundle
-        </p>
-        <p className="font-serif font-bold text-white text-xl leading-snug">
-          {bundle.title}
-        </p>
-        <p className="mt-4 text-[11px] uppercase tracking-[0.18em] text-[#BEE3F8]">
-          {bundle.bookCount} eBooks
-        </p>
-        <p className="mt-auto pt-5 font-serif text-xs text-white/85">
-          Karim Chaouki
-        </p>
+      <div className="sm:w-[190px] shrink-0">
+        <img
+          src={bundle.coverImage}
+          alt={bundle.title}
+          className="block w-full h-full object-cover"
+          loading="lazy"
+        />
       </div>
       <div className="flex flex-col flex-1 p-5">
         <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#2B6CB0] mb-1">
