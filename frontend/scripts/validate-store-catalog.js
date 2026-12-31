@@ -10,6 +10,8 @@
 //     https://payhip.com/b/<id>)
 //   - duplicate slugs
 //   - duplicate Payhip URLs
+//   - a record with a missing, non-integer or non-positive pages count
+//     (page counts are machine-counted from the PDF actually sold)
 // Also sanity-checks author, price and currency so a half-filled record
 // cannot reach the store page.
 
@@ -59,6 +61,9 @@ catalog.forEach((book, i) => {
   }
   if (typeof book.price !== 'number' || !(book.price > 0)) {
     errors.push(`${where}: missing or invalid price (${book.price})`);
+  }
+  if (!Number.isInteger(book.pages) || !(book.pages > 0)) {
+    errors.push(`${where}: missing or invalid pages (${book.pages})`);
   }
   if (!book.currency || typeof book.currency !== 'string' || !book.currency.trim()) {
     errors.push(`${where}: missing currency`);

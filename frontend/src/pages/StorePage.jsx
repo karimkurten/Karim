@@ -41,6 +41,7 @@ const itemListSchema = {
       description: book.description,
       inLanguage: 'en',
       bookFormat: 'https://schema.org/EBook',
+      numberOfPages: book.pages,
       offers: {
         '@type': 'Offer',
         url: book.payhipUrl,
@@ -109,7 +110,7 @@ const BookCard = ({ book, position, eager = false }) => (
         <span className="font-serif font-bold text-[#1A202C] text-lg">
           ${book.price.toFixed(2)}{' '}
           <span className="text-xs font-sans font-medium text-[#94A3B8]">
-            {book.currency} · {book.format}
+            {book.currency} · {book.format} · {book.pages} pages
           </span>
         </span>
         <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#2B6CB0] group-hover:text-[#2563EB] transition-colors">
