@@ -98,7 +98,13 @@ const detectTopic = (post) => {
 
 const trackEvent = (eventName, payload) => {
   try {
-    if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+    if (typeof window === 'undefined') return;
+    // GTM-native first (2026-12-31): see trackEvent in
+    // components/pm-jobs/BookPromoBanner.jsx — push onto the dataLayer so
+    // the GTM container can fire GA4 events regardless of window.gtag.
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: eventName, ...(payload || {}) });
+    if (typeof window.gtag === 'function') {
       window.gtag('event', eventName, payload);
     }
   } catch {
