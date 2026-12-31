@@ -443,6 +443,10 @@
         ]
       },
       {
+        "type": "p",
+        "text": "Governance is also central to [The PMO & Transformation Playbook](/store/the-pmo-and-transformation-playbook), which covers PMO design, governance, assurance, and value measurement."
+      },
+      {
         "type": "h2",
         "text": "Frequently Asked Questions"
       },
@@ -1565,6 +1569,10 @@
           "Testing and adoption are delivery, not overhead; compressing them moves failure into production.",
           "The patterns repeat, which is good news: each one has a preventive move a project manager can make in the first weeks."
         ]
+      },
+      {
+        "type": "p",
+        "text": "The causes above are addressed across the delivery lifecycle in [Human Capital Management Implementation](/store/human-capital-management-implementation), from readiness and governance through testing, go-live, and hypercare."
       },
       {
         "type": "h2",
@@ -9331,6 +9339,10 @@
           "Drive provisioning from the Core HR record, and design explicitly for late changes to start date, position, or manager.",
           "Measure completion and experience together, phase populations deliberately, and test rehires, transfers, and cross-border hires before go-live."
         ]
+      },
+      {
+        "type": "p",
+        "text": "The broader implementation context for onboarding is covered in [Human Capital Management Implementation](/store/human-capital-management-implementation), which addresses the delivery lifecycle from design and configuration through go-live and adoption."
       },
       {
         "type": "h2",
@@ -19562,6 +19574,10 @@
         ]
       },
       {
+        "type": "p",
+        "text": "Platform selection is only the first delivery decision. [Human Capital Management Implementation](/store/human-capital-management-implementation) follows the work from platform choice through configuration, migration, testing, go-live, and optimisation."
+      },
+      {
         "type": "h2",
         "text": "FAQ"
       },
@@ -23215,6 +23231,10 @@
         ]
       },
       {
+        "type": "p",
+        "text": "Readiness is a planning and control discipline; [Project Management Mastery](/store/project-management-mastery) covers the wider planning, monitoring, and change-control practices around it."
+      },
+      {
         "type": "h2",
         "text": "Frequently Asked Questions"
       },
@@ -24174,6 +24194,10 @@
         ]
       },
       {
+        "type": "p",
+        "text": "Test planning and control sit within the broader project discipline set out in [Project Management Mastery](/store/project-management-mastery), including planning, monitoring, and change control."
+      },
+      {
         "type": "h2",
         "text": "Frequently Asked Questions"
       },
@@ -24482,6 +24506,10 @@
           "Four severity levels, a daily triage meeting with decision authority, and exactly one disposition per defect keep the backlog moving instead of festering.",
           "Test with masked or synthetic data, refresh environments on a governed schedule, and re-run the regression pack after every change — because the go-live gate reads the evidence, not the assurances."
         ]
+      },
+      {
+        "type": "p",
+        "text": "Testing strategy is one part of the end-to-end approach in [Human Capital Management Implementation](/store/human-capital-management-implementation), which also covers governance, migration, go-live, and optimisation."
       },
       {
         "type": "h2",
@@ -26844,6 +26872,10 @@
         ]
       },
       {
+        "type": "p",
+        "text": "Integration choices are part of the end-to-end delivery approach set out in [Human Capital Management Implementation](/store/human-capital-management-implementation)."
+      },
+      {
         "type": "h2",
         "text": "FAQ"
       },
@@ -27707,7 +27739,7 @@
       },
       {
         "type": "p",
-        "text": "The ID strategy runs in parallel: rehires, multi-system records, and cross-border transfers each need a deterministic identity rule, decided once and applied everywhere. Every mapping rule is documented — source field, target field, logic, approving owner — and after the first mock load the mapping document is a controlled artifact."
+        "text": "The ID strategy runs in parallel: rehires, multi-system records, and cross-border transfers each need a deterministic identity rule, decided once and applied everywhere. Every mapping rule is documented — source field, target field, logic, approving owner — and after the first mock load the mapping document is a controlled artifact. For the detailed decision framework, see [Employee ID Strategy in System Migrations](/blog/employee-id-migration-strategy)."
       },
       {
         "type": "img",
@@ -27790,6 +27822,10 @@
           "Every load runs the full reconciliation battery; fixes happen in the transformation, never as hand-edits to target data.",
           "Cutover sign-off is a decision in writing: evidence pack, signatories, rollback plan, hypercare roster."
         ]
+      },
+      {
+        "type": "p",
+        "text": "Migration is one part of the wider delivery discipline covered in [Human Capital Management Implementation](/store/human-capital-management-implementation), including governance, testing, go-live, and hypercare."
       },
       {
         "type": "h2",
@@ -28174,6 +28210,10 @@
         ]
       },
       {
+        "type": "p",
+        "text": "Reconciliation is one control within the wider migration and delivery discipline covered in [Human Capital Management Implementation](/store/human-capital-management-implementation)."
+      },
+      {
         "type": "h2",
         "text": "FAQ"
       },
@@ -28387,7 +28427,7 @@
       },
       {
         "type": "p",
-        "text": "New-platform configuration is bounded: you design the org structure, pay codes, and workflows once. History conversion is volume work, and volume is where cleansing and reconciliation costs live. A current-year record converts quickly; a record from six years ago may carry an employee ID format that changed twice, pay codes that no longer exist, and tax rules since corrected. Each needs a human decision — often from payroll, the scarcest resource on the program — before it can load."
+        "text": "New-platform configuration is bounded: you design the org structure, pay codes, and workflows once. History conversion is volume work, and volume is where cleansing and reconciliation costs live. A current-year record converts quickly; a record from six years ago may carry [an employee ID format that changed twice](/blog/employee-id-migration-strategy), pay codes that no longer exist, and tax rules since corrected. Each needs a human decision — often from payroll, the scarcest resource on the program — before it can load."
       },
       {
         "type": "p",
@@ -30156,7 +30196,7 @@
       },
       {
         "type": "p",
-        "text": "Profiling looks like delay; it is the only phase that makes everything after it efficient. Analyze the legacy dataset before any cleansing decision — counts, value distributions, null rates, duplicate candidates, code inventories, referential integrity.[[1]]"
+        "text": "Profiling looks like delay; it is the only phase that makes everything after it efficient. Analyze the legacy dataset before any cleansing decision — counts, value distributions, null rates, duplicate candidates, code inventories, referential integrity.[[1]] Employee identity belongs in that profile: [Employee ID Strategy in System Migrations](/blog/employee-id-migration-strategy) covers how to preserve identity across systems while duplicate records are resolved."
       },
       {
         "type": "p",
@@ -31939,7 +31979,7 @@
       },
       {
         "type": "p",
-        "text": "The solution design document sits between requirements and configuration. Requirements describe what the organization needs; configuration is the platform-specific expression of how those needs are met. The design document is the translation layer — it records how the solution will behave, precisely enough that a consultant can configure it and a tester can verify it without inventing intent."
+        "text": "The solution design document sits between requirements and configuration. Requirements describe what the organization needs; configuration is the platform-specific expression of how those needs are met. The design document is the translation layer — it records how the solution will behave, precisely enough that a consultant can configure it and a tester can verify it without inventing intent. It should also make the boundary explicit: [Configuration vs Customization in HCM Projects](/blog/configuration-vs-customization-hcm) explains how to judge where configuration ends and customization begins."
       },
       {
         "type": "p",
@@ -33744,7 +33784,7 @@
       },
       {
         "type": "p",
-        "text": "Build. Configuration against the approved design, data migration passes in earnest, integrations wired. Every configuration change traces to a signed design decision; anything else goes through change control."
+        "text": "Build. Configuration against the approved design, data migration passes in earnest, integrations wired. Every configuration change traces to a signed design decision; anything else goes through change control. When an approved design requires a departure from standard configuration, [Configuration vs Customization in HCM Projects](/blog/configuration-vs-customization-hcm) provides a decision lens for weighing it."
       },
       {
         "type": "p",
@@ -34019,7 +34059,7 @@
       },
       {
         "type": "p",
-        "text": "Fit-gap analysis is the discipline that structures that moment. It compares what the organization needs against what the system does out of the box, labels each difference honestly, and forces a decision — adopt the standard process, adapt, or customize — while there is still time to act on it. Done well, it is the cheapest phase of the entire project: decisions made in a workshop cost a fraction of the rework they prevent in UAT. Done poorly, it becomes a ritual where every requirement is declared a \"fit\" until configuration proves otherwise."
+        "text": "Fit-gap analysis is the discipline that structures that moment. It compares what the organization needs against what the system does out of the box, labels each difference honestly, and forces a decision — adopt the standard process, adapt, or customize — while there is still time to act on it. Done well, it is the cheapest phase of the entire project: decisions made in a workshop cost a fraction of the rework they prevent in UAT. Done poorly, it becomes a ritual where every requirement is declared a \"fit\" until configuration proves otherwise. That choice is examined in depth in [Configuration vs Customization in HCM Projects](/blog/configuration-vs-customization-hcm), including the long-term cost of leaving the supported path."
       },
       {
         "type": "h2",
@@ -35616,6 +35656,10 @@
           "Triage by severity; criticals and highs must trend to zero before go-live.",
           "Sign-off is written, from process owners, with accepted defects explicitly listed."
         ]
+      },
+      {
+        "type": "p",
+        "text": "UAT is one stage of the delivery lifecycle covered in [Human Capital Management Implementation](/store/human-capital-management-implementation)."
       },
       {
         "type": "h2",
