@@ -161,14 +161,14 @@ html {
   padding: 32px 16px 28px;
   display: flex;
   justify-content: center;
-  perspective: 1100px;
+  perspective: 900px;
 }
 .kc3d-book {
   position: relative;
   width: 160px;
   height: 238px;
   flex: none;
-  transform: rotateY(-24deg);
+  transform: rotateY(-24deg) rotateX(2deg);
   transform-style: preserve-3d;
   transition: transform 0.6s ease;
 }
