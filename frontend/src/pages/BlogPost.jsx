@@ -583,6 +583,18 @@ const ArticleEndBookCta = () => {
         ))}
       </div>
 
+      <p className="mt-3 leading-relaxed text-[#475569]">
+        Like these? There are more in the{' '}
+        <Link
+          to="/store"
+          className="font-semibold text-[#2B6CB0] hover:underline"
+        >
+          Store tab
+        </Link>{' '}
+        — 30 more eBooks on careers, project delivery, and workplace
+        fiction.
+      </p>
+
       <p className="mt-3 text-xs text-[#64748B]">
         In my store: one-time price, no subscription — the books are yours
         forever.
