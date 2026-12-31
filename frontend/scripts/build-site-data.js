@@ -35,7 +35,11 @@ const SITE = 'https://www.karimchaouki.com';
 // Static-page entries mirrored from the historical frontend/public/sitemap.xml
 // (loc, priority and changefreq preserved exactly as before; static pages
 // intentionally carry no <lastmod> — fixed values, never build-time dates).
-const STATIC_PAGES = [
+// The per-book store pages (/store/<slug>) are appended to this list from
+// the store catalog below — one entry per book, enumerated from
+// src/data/storeCatalog.json so the sitemap can never drift from the
+// catalog (33 book URLs at the time of writing).
+const STATIC_PAGE_LIST = [
   { loc: '/', priority: '1.0', changefreq: 'monthly' },
   { loc: '/about', priority: '0.9', changefreq: 'monthly' },
   { loc: '/blog', priority: '0.9', changefreq: 'weekly' },
@@ -79,6 +83,31 @@ const STATIC_PAGES = [
   { loc: '/pm-jobs?specializations=project-manager,program-manager&workplace_types=remote', priority: '0.8', changefreq: 'daily' },
   { loc: '/pm-jobs?specializations=delivery-manager&workplace_types=remote', priority: '0.8', changefreq: 'daily' },
 ];
+
+// Per-book store pages, enumerated from the catalog. A catalog read error
+// degrades to no book entries (the prebuild failure policy above: never
+// break the deploy over site data).
+function bookPagesFromCatalog() {
+  try {
+    const catalogPath = path.join(__dirname, '..', 'src', 'data', 'storeCatalog.json');
+    const books = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+    if (!Array.isArray(books)) return [];
+    const seen = new Set();
+    const pages = [];
+    for (const book of books) {
+      const slug = book && book.slug ? String(book.slug).trim() : '';
+      if (!slug || seen.has(slug)) continue;
+      seen.add(slug);
+      pages.push({ loc: '/store/' + slug, priority: '0.8', changefreq: 'monthly' });
+    }
+    return pages;
+  } catch (err) {
+    console.warn('[build-site-data] WARNING: could not read store catalog for sitemap (' + (err && err.message) + ')');
+    return [];
+  }
+}
+
+const STATIC_PAGES = [...STATIC_PAGE_LIST, ...bookPagesFromCatalog()];
 
 function escXml(value) {
   return String(value)

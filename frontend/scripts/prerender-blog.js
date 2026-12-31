@@ -24,6 +24,19 @@ if (!fs.existsSync(postsPath)) {
 const baseHtml = fs.readFileSync(indexPath, 'utf8');
 const posts = JSON.parse(fs.readFileSync(postsPath, 'utf8'));
 
+// Store catalog: every book gets its own prerendered page at
+// /store/<slug> (title/meta/JSON-LD from the catalog record, mirroring the
+// per-article treatment below). A missing/unreadable catalog must not
+// break the rest of the prerender, so it degrades to no book pages.
+const catalogPath = path.join(__dirname, '..', 'src', 'data', 'storeCatalog.json');
+let catalog = [];
+try {
+  catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+  if (!Array.isArray(catalog)) catalog = [];
+} catch (err) {
+  console.error(`warning: could not read store catalog (${err.message}); skipping book pages.`);
+}
+
 const escapeHtml = (str) =>
   String(str)
     .replace(/&/g, '&amp;')
@@ -151,7 +164,7 @@ const extractAppRoutes = () => {
 };
 
 const assertPrerenderCoverage = () => {
-  const covered = new Set(['/', '/blog/:slug', ...staticPages.map((p) => p.path)]);
+  const covered = new Set(['/', '/blog/:slug', '/store/:slug', ...staticPages.map((p) => p.path)]);
   const missing = extractAppRoutes().filter(
     (route) => !covered.has(route) && !OPT_OUT_ROUTES.includes(route)
   );
@@ -461,6 +474,130 @@ const buildPostHtml = (post, allPosts) => {
 };
 
 // ---------------------------------------------------------------------------
+// Per-book HTML builder (/store/<slug>) — mirrors buildPostHtml: the
+// book's own title, meta description (the record's description text, cut
+// at a word boundary near 155 chars — words removed, never added), cover
+// image, and Book + BreadcrumbList JSON-LD. The noscript block carries the
+// book's full Payhip description (description_full) so no-JS crawlers see
+// the real copy.
+// ---------------------------------------------------------------------------
+const metaDescriptionFor = (text) => {
+  const t = String(text || '').replace(/\s+/g, ' ').trim();
+  if (t.length <= 155) return t;
+  const cut = t.slice(0, 155);
+  const lastSpace = cut.lastIndexOf(' ');
+  return (lastSpace > 60 ? cut.slice(0, lastSpace) : cut).trim();
+};
+
+const buildBookSchema = (book, bookUrl, image) => {
+  const bookLd = {
+    '@type': 'Book',
+    name: book.subtitle ? `${book.title}: ${book.subtitle}` : book.title,
+    author: { '@type': 'Person', name: book.author },
+    image,
+    url: bookUrl,
+    description: book.description,
+    inLanguage: 'en',
+    bookFormat: 'https://schema.org/EBook',
+    numberOfPages: book.pages,
+    offers: {
+      '@type': 'Offer',
+      url: book.payhipUrl,
+      price: Number(book.price).toFixed(2),
+      priceCurrency: book.currency,
+    },
+  };
+  const breadcrumb = {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Store', item: `${SITE_URL}/store` },
+      { '@type': 'ListItem', position: 3, name: book.title, item: bookUrl },
+    ],
+  };
+  return { '@context': 'https://schema.org', '@graph': [bookLd, breadcrumb] };
+};
+
+const buildMoreFromCollection = (book, allBooks) => {
+  const others = allBooks
+    .filter((b) => b.collection === book.collection && b.slug !== book.slug)
+    .slice(0, 4);
+  if (others.length === 0) return '';
+  const items = others
+    .map((b) => `          <li><a href="/store/${escapeHtml(b.slug)}">${escapeHtml(b.title)}</a></li>`)
+    .join('\n');
+  return `        <h2>More from this collection</h2>\n        <ul>\n${items}\n        </ul>`;
+};
+
+const buildBookHtml = (book, allBooks) => {
+  const bookUrl = `${SITE_URL}/store/${book.slug}`;
+  const title = `${book.title} | Karim Chaouki`;
+  const description = metaDescriptionFor(book.description);
+  const image = absolutizeCover(book.cover);
+
+  let html = baseHtml;
+
+  html = html.replace(/<title>.*?<\/title>/, `<title>${escapeHtml(title)}</title>`);
+  html = html.replace(
+    /<meta name="description" content=".*?"\s*\/?>/,
+    `<meta name="description" content="${escapeHtml(description)}" />`
+  );
+  html = html.replace(
+    /<link rel="canonical" href=".*?"\s*\/?>/,
+    `<link rel="canonical" href="${escapeHtml(bookUrl)}" />`
+  );
+  html = html.replace(
+    /<meta property="og:type" content=".*?"\s*\/?>/,
+    `<meta property="og:type" content="book" />`
+  );
+  html = html.replace(
+    /<meta property="og:url" content=".*?"\s*\/?>/,
+    `<meta property="og:url" content="${escapeHtml(bookUrl)}" />`
+  );
+  html = html.replace(
+    /<meta property="og:title" content=".*?"\s*\/?>/,
+    `<meta property="og:title" content="${escapeHtml(title)}" />`
+  );
+  html = html.replace(
+    /<meta property="og:description" content=".*?"\s*\/?>/,
+    `<meta property="og:description" content="${escapeHtml(description)}" />`
+  );
+  html = html.replace(
+    /<meta property="og:image" content=".*?"\s*\/?>/,
+    `<meta property="og:image" content="${escapeHtml(image)}" />`
+  );
+  html = html.replace(
+    /<meta name="twitter:title" content=".*?"\s*\/?>/,
+    `<meta name="twitter:title" content="${escapeHtml(title)}" />`
+  );
+  html = html.replace(
+    /<meta name="twitter:description" content=".*?"\s*\/?>/,
+    `<meta name="twitter:description" content="${escapeHtml(description)}" />`
+  );
+  html = html.replace(
+    /<meta name="twitter:image" content=".*?"\s*\/?>/,
+    `<meta name="twitter:image" content="${escapeHtml(image)}" />`
+  );
+
+  html = stripOgImageDims(html);
+
+  try {
+    const noscript = buildNoscript({
+      h1: book.title,
+      intro: book.description_full || book.description,
+      extra: `${buildCoverImg({ title: `Cover of ${book.title}` }, image)}\n${buildMoreFromCollection(book, allBooks)}`,
+    });
+    html = replaceNoscript(html, noscript);
+  } catch (err) {
+    console.error(`warning: noscript build failed for /store/${book.slug} (${err.message})`);
+  }
+
+  html = injectJsonLd(html, buildBookSchema(book, bookUrl, image));
+
+  return html;
+};
+
+// ---------------------------------------------------------------------------
 // Static page HTML builder.
 // ---------------------------------------------------------------------------
 const buildStaticPageHtml = (page) => {
@@ -531,6 +668,26 @@ for (const post of posts) {
 }
 
 console.log(`Prerendered ${generated} blog article(s).`);
+
+let booksGenerated = 0;
+
+for (const book of catalog) {
+  if (!book || !book.slug) continue;
+  const bookDir = path.join(buildDir, 'store', book.slug);
+  fs.mkdirSync(bookDir, { recursive: true });
+  let bookHtml;
+  try {
+    bookHtml = buildBookHtml(book, catalog);
+  } catch (err) {
+    console.error(`warning: failed to build HTML for /store/${book.slug} (${err.message}); writing fallback.`);
+    bookHtml = stripOgImageDims(baseHtml);
+  }
+  fs.writeFileSync(path.join(bookDir, 'index.html'), bookHtml);
+  booksGenerated += 1;
+  console.log(`Prerendered: /store/${book.slug}/index.html`);
+}
+
+console.log(`Prerendered ${booksGenerated} book page(s).`);
 
 
 
