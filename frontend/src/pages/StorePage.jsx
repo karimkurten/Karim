@@ -4,6 +4,7 @@ import Header from '../components/Header';
 import SEO, { personSchema, buildBreadcrumb } from '../components/SEO';
 import { trackEvent } from '../components/pm-jobs/BookPromoBanner';
 import catalog from '../data/storeCatalog.json';
+import bundles from '../data/storeBundles.json';
 
 // The Store — every eBook by Karim Chaouki in one catalog. Clicking a
 // card opens the book's own page in this store (/store/<slug>), where the
@@ -176,6 +177,80 @@ const BookRow = ({ id, title, books, onSeeAll }) => (
   </section>
 );
 
+// Bundle cards (added Dec 30, 2026, owner request): the five Payhip
+// bundles, priced by the owner's rule at exactly 35% less than buying
+// their books separately — `compareAt` is that separate total, struck
+// through beside the bundle price, with the saving stated. A bundle
+// card is one wide link target: its Buy Now button goes straight to
+// the bundle's Payhip page (no bundle page exists in this store).
+// The cover panel is CSS typography on the site's navy palette — the
+// bundles' cover artwork is uploaded to the repo separately; until
+// then the panel carries the bundle's own title, exactly as printed
+// on its Payhip cover.
+const BundleCard = ({ bundle }) => {
+  const savings = bundle.compareAt - bundle.price;
+  return (
+    <div className="flex flex-col sm:flex-row h-full bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-[#2B6CB0]/40">
+      <div
+        className="sm:w-[190px] shrink-0 flex flex-col items-center justify-center text-center px-5 py-8"
+        style={{
+          background:
+            'linear-gradient(155deg, #1A202C 0%, #22314E 55%, #2B6CB0 135%)',
+        }}
+        aria-hidden="true"
+      >
+        <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#BEE3F8] mb-3">
+          Bundle
+        </p>
+        <p className="font-serif font-bold text-white text-xl leading-snug">
+          {bundle.title}
+        </p>
+        <p className="mt-4 text-[11px] uppercase tracking-[0.18em] text-[#BEE3F8]">
+          {bundle.bookCount} eBooks
+        </p>
+        <p className="mt-auto pt-5 font-serif text-xs text-white/85">
+          Karim Chaouki
+        </p>
+      </div>
+      <div className="flex flex-col flex-1 p-5">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#2B6CB0] mb-1">
+          Bundle
+        </p>
+        <h3 className="font-serif font-bold text-[#1A202C] text-lg leading-snug mb-2">
+          {bundle.title}
+        </h3>
+        <p className="text-sm text-[#475569] leading-relaxed mb-4">
+          {bundle.contents}
+        </p>
+        <div className="mt-auto">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="text-[21px] font-extrabold text-[#1A202C]">
+              ${bundle.price.toFixed(2)}
+            </span>
+            <span className="text-[12.5px] text-[#718096]">
+              {bundle.currency} · <s>${bundle.compareAt.toFixed(2)}</s> bought
+              separately
+            </span>
+          </div>
+          <p className="mt-1.5 text-sm font-semibold text-[#276749]">
+            Save ${savings.toFixed(2)} (35% off)
+          </p>
+          <a
+            href={bundle.payhipUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent('buy_click', { book_slug: bundle.slug })}
+            className="kc3d-buy focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2B6CB0] focus-visible:ring-offset-2"
+            aria-label={`Buy ${bundle.title} on Payhip (opens in a new tab)`}
+          >
+            Buy Now <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export default function StorePage() {
   const [query, setQuery] = useState('');
   const [collection, setCollection] = useState('all');
@@ -273,6 +348,28 @@ export default function StorePage() {
             books={newThisWeek}
             onSeeAll={() => seeAll('all')}
           />
+
+          {/* Collections & Bundles — the five Payhip bundles, each priced
+              35% below the total of buying its books one by one. */}
+          <section aria-labelledby="bundles-heading" className="mb-14">
+            <h2
+              id="bundles-heading"
+              className="text-2xl md:text-3xl font-serif font-bold text-[#1A202C] mb-3"
+            >
+              Collections &amp; Bundles
+            </h2>
+            <p className="text-base text-[#475569] leading-relaxed max-w-3xl mb-6">
+              Buying in bulk costs less: every bundle is priced at 35% less
+              than buying its books separately. The struck-through price is
+              the separate total.
+            </p>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {bundles.map((bundle) => (
+                <BundleCard key={bundle.slug} bundle={bundle} />
+              ))}
+            </div>
+          </section>
+
           {COLLECTIONS.map((name) => (
             <BookRow
               key={name}
