@@ -162,7 +162,7 @@ export default function BookPage() {
               <div className="kc3d-price-row mb-6">
                 <span className="kc3d-price">${book.price.toFixed(2)}</span>
                 <span className="kc3d-meta">
-                  {book.currency} · {book.format} · {book.pages} pages
+                  {book.currency} · {book.format} · {book.pages.toLocaleString('en-US')} pages
                 </span>
               </div>
 
@@ -179,7 +179,7 @@ export default function BookPage() {
                 </div>
                 <div className="flex gap-3">
                   <dt className="font-semibold text-[#1A202C] w-20 shrink-0">Pages</dt>
-                  <dd className="text-[#475569]">{book.pages}</dd>
+                  <dd className="text-[#475569]">{book.pages.toLocaleString('en-US')}</dd>
                 </div>
               </dl>
 

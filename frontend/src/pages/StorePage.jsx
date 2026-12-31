@@ -130,7 +130,7 @@ export const BookCard = ({ book, position, eager = false }) => (
       <div className="kc3d-price-row">
         <span className="kc3d-price">${book.price.toFixed(2)}</span>
         <span className="kc3d-meta">
-          {book.currency} · {book.format} · {book.pages} pages
+          {book.currency} · {book.format} · {book.pages.toLocaleString('en-US')} pages
         </span>
       </div>
       <a
