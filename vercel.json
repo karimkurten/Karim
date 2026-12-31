@@ -144,6 +144,171 @@
       "source": "/blog/hr-systems-implementation-mistakes",
       "destination": "/blog/hcm-implementation-mistakes",
       "permanent": true
+    },
+    {
+      "source": "/b/hcm-guide",
+      "destination": "/store/human-capital-management-implementation",
+      "permanent": true
+    },
+    {
+      "source": "/b/pm-mastery",
+      "destination": "/store/project-management-mastery",
+      "permanent": true
+    },
+    {
+      "source": "/b/pmo-playbook",
+      "destination": "/store/the-pmo-and-transformation-playbook",
+      "permanent": true
+    },
+    {
+      "source": "/b/career-playbook",
+      "destination": "/store/the-corporate-career-playbook",
+      "permanent": true
+    },
+    {
+      "source": "/b/employee-to-leader",
+      "destination": "/store/from-employee-to-leader",
+      "permanent": true
+    },
+    {
+      "source": "/b/job-search",
+      "destination": "/store/the-strategic-job-search",
+      "permanent": true
+    },
+    {
+      "source": "/b/interview",
+      "destination": "/store/mastering-the-interview",
+      "permanent": true
+    },
+    {
+      "source": "/b/influence",
+      "destination": "/store/the-art-of-professional-influence",
+      "permanent": true
+    },
+    {
+      "source": "/b/beyond-promotion",
+      "destination": "/store/beyond-the-promotion",
+      "permanent": true
+    },
+    {
+      "source": "/b/productive-pro",
+      "destination": "/store/the-productive-professional",
+      "permanent": true
+    },
+    {
+      "source": "/b/career-reinvention",
+      "destination": "/store/career-reinvention",
+      "permanent": true
+    },
+    {
+      "source": "/b/difficult-people",
+      "destination": "/store/difficult-people-at-work",
+      "permanent": true
+    },
+    {
+      "source": "/b/professional-legacy",
+      "destination": "/store/building-your-professional-legacy",
+      "permanent": true
+    },
+    {
+      "source": "/b/unexpected-promotion",
+      "destination": "/store/the-promotion-nobody-expected",
+      "permanent": true
+    },
+    {
+      "source": "/b/blame-game",
+      "destination": "/store/the-blame-game",
+      "permanent": true
+    },
+    {
+      "source": "/b/managers-favorite",
+      "destination": "/store/the-managers-favorite",
+      "permanent": true
+    },
+    {
+      "source": "/b/48-hours",
+      "destination": "/store/forty-eight-hours-to-launch",
+      "permanent": true
+    },
+    {
+      "source": "/b/price-of-loyalty",
+      "destination": "/store/the-price-of-loyalty",
+      "permanent": true
+    },
+    {
+      "source": "/b/two-cultures",
+      "destination": "/store/between-two-corporate-cultures",
+      "permanent": true
+    },
+    {
+      "source": "/b/handover",
+      "destination": "/store/the-handover",
+      "permanent": true
+    },
+    {
+      "source": "/b/team-that-stayed",
+      "destination": "/store/the-team-that-stayed",
+      "permanent": true
+    },
+    {
+      "source": "/b/last-chance",
+      "destination": "/store/the-clients-last-chance",
+      "permanent": true
+    },
+    {
+      "source": "/b/executive-sponsor",
+      "destination": "/store/the-executive-sponsor",
+      "permanent": true
+    },
+    {
+      "source": "/b/pm-playbook",
+      "destination": "/store/the-complete-project-management-playbook",
+      "permanent": true
+    },
+    {
+      "source": "/b/implementation",
+      "destination": "/store/the-implementation-managers-handbook",
+      "permanent": true
+    },
+    {
+      "source": "/b/complex-projects",
+      "destination": "/store/managing-complex-projects",
+      "permanent": true
+    },
+    {
+      "source": "/b/stakeholder-handbook",
+      "destination": "/store/the-stakeholder-management-handbook",
+      "permanent": true
+    },
+    {
+      "source": "/b/risk-and-crisis",
+      "destination": "/store/project-risk-and-crisis-management",
+      "permanent": true
+    },
+    {
+      "source": "/b/enterprise-tech",
+      "destination": "/store/enterprise-technology-implementations",
+      "permanent": true
+    },
+    {
+      "source": "/b/program-playbook",
+      "destination": "/store/the-program-managers-playbook",
+      "permanent": true
+    },
+    {
+      "source": "/b/cross-functional",
+      "destination": "/store/leading-cross-functional-teams",
+      "permanent": true
+    },
+    {
+      "source": "/b/client-excellence",
+      "destination": "/store/the-client-implementation-excellence-framework",
+      "permanent": true
+    },
+    {
+      "source": "/b/recovery-handbook",
+      "destination": "/store/the-project-recovery-handbook",
+      "permanent": true
     }
   ],
   "rewrites": [
