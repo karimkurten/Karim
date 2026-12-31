@@ -153,7 +153,7 @@ html {
 
 /* ===== Store 3D book cards — approved design (Dec 30, 2026) =====
    Used only by the BookCard component in pages/StorePage.jsx.
-   The book rests at a slight 3D tilt; on devices with a fine-pointer
+   The book rests at a pronounced 3D tilt; on devices with a fine-pointer
    hover, the front cover swings open on its spine to reveal a title
    page underneath. Touch devices never trigger the hover rules. */
 .kc3d-zone {
@@ -168,7 +168,7 @@ html {
   width: 160px;
   height: 238px;
   flex: none;
-  transform: rotateY(-14deg);
+  transform: rotateY(-24deg);
   transform-style: preserve-3d;
   transition: transform 0.6s ease;
 }
@@ -181,7 +181,7 @@ html {
   width: 5px;
   background: repeating-linear-gradient(90deg, #F4F1EA 0 1px, #D9D4C7 1px 2px);
   border-radius: 0 2px 2px 0;
-  box-shadow: 14px 18px 26px rgba(26, 32, 44, 0.28);
+  box-shadow: 20px 26px 36px rgba(26, 32, 44, 0.34);
 }
 .kc3d-inside {
   position: absolute;
