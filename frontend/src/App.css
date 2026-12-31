@@ -152,16 +152,21 @@ html {
 
 
 /* ===== Store 3D book cards — approved design (Dec 30, 2026) =====
-   Used only by the BookCard component in pages/StorePage.jsx.
-   The book rests at a pronounced 3D tilt; on devices with a fine-pointer
-   hover, the front cover swings open on its spine to reveal a title
-   page underneath. Touch devices never trigger the hover rules. */
+   Used by the BookCard component in pages/StorePage.jsx and by the
+   hero book in pages/BookPage.jsx (same markup, same classes).
+   The book is a true 3D box (34px thick): front cover at translateZ(17px),
+   spine and page-block faces rotated 90 degrees on the left and right,
+   a rear panel at translateZ(-17px), resting at a pronounced 3D tilt.
+   On devices with a fine-pointer hover, the front cover swings open on
+   its spine to reveal a title page underneath. Touch devices never
+   trigger the hover rules. (The book's rear panel is .kc3d-backface:
+   .kc3d-back was already the inside face of the opening cover.) */
 .kc3d-zone {
   background: linear-gradient(160deg, #EDF2F7, #F7FAFC);
   padding: 32px 16px 28px;
   display: flex;
   justify-content: center;
-  perspective: 900px;
+  perspective: 750px;
 }
 .kc3d-book {
   position: relative;
@@ -173,15 +178,47 @@ html {
   transition: transform 0.6s ease;
 }
 .kc3d-book::after {
+  /* Ground shadow: a soft dark ellipse lying flat beneath the book. */
   content: "";
   position: absolute;
-  right: -5px;
-  top: 2px;
-  bottom: 2px;
-  width: 5px;
-  background: repeating-linear-gradient(90deg, #F4F1EA 0 1px, #D9D4C7 1px 2px);
-  border-radius: 0 2px 2px 0;
-  box-shadow: 20px 26px 36px rgba(26, 32, 44, 0.34);
+  left: 50%;
+  bottom: -32px;
+  width: 176px;
+  height: 38px;
+  transform: translateX(-50%) rotateX(78deg);
+  transform-origin: center;
+  background: radial-gradient(ellipse at center, rgba(26, 32, 44, 0.5) 0%, rgba(26, 32, 44, 0.28) 45%, rgba(26, 32, 44, 0) 70%);
+  border-radius: 50%;
+  filter: blur(3px);
+  pointer-events: none;
+}
+.kc3d-spine {
+  position: absolute;
+  left: -17px;
+  top: 0;
+  width: 34px;
+  height: 100%;
+  transform: rotateY(90deg);
+  background: linear-gradient(#16283f, #0e1a2c);
+  pointer-events: none;
+}
+.kc3d-pages {
+  position: absolute;
+  right: -17px;
+  top: 1%;
+  width: 34px;
+  height: 98%;
+  transform: rotateY(90deg);
+  background: repeating-linear-gradient(to right, #fdfcf8 0px, #fdfcf8 2px, #ddd6c4 3px, #fdfcf8 4px);
+  pointer-events: none;
+}
+.kc3d-backface {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(-17px);
+  background: #0e1a2c;
+  border-radius: 3px 8px 8px 3px;
+  pointer-events: none;
 }
 .kc3d-inside {
   position: absolute;
@@ -219,6 +256,7 @@ html {
 .kc3d-coverwrap {
   position: absolute;
   inset: 0;
+  transform: translateZ(17px);
   transform-origin: left center;
   transform-style: preserve-3d;
   transition: transform 0.85s cubic-bezier(0.25, 0.7, 0.3, 1);
@@ -288,7 +326,7 @@ html {
     transform: rotateY(-4deg) translateY(-4px);
   }
   .store-book-card:hover .kc3d-coverwrap {
-    transform: rotateY(-148deg);
+    transform: translateZ(17px) rotateY(-148deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {

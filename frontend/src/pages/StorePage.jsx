@@ -92,6 +92,9 @@ export const BookCard = ({ book, position, eager = false }) => (
     >
       <div className="kc3d-zone">
         <div className="kc3d-book">
+          <span className="kc3d-spine" aria-hidden="true" />
+          <span className="kc3d-pages" aria-hidden="true" />
+          <span className="kc3d-backface" aria-hidden="true" />
           <div className="kc3d-inside" aria-hidden="true">
             <div className="kc3d-in-title">{book.title}</div>
             {book.subtitle && <div className="kc3d-in-sub">{book.subtitle}</div>}

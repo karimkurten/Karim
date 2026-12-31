@@ -121,6 +121,9 @@ export default function BookPage() {
             <div className="store-book-card rounded-2xl border border-[#E2E8F0] shadow-sm overflow-hidden">
               <div className="kc3d-zone">
                 <div className="kc3d-book">
+                  <span className="kc3d-spine" aria-hidden="true" />
+                  <span className="kc3d-pages" aria-hidden="true" />
+                  <span className="kc3d-backface" aria-hidden="true" />
                   <div className="kc3d-inside" aria-hidden="true">
                     <div className="kc3d-in-title">{book.title}</div>
                     {book.subtitle && (
