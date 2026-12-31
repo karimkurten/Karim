@@ -79,18 +79,29 @@ const BookCard = ({ book, position, eager = false }) => (
     onClick={() =>
       trackEvent('store_click', { book_slug: book.slug, position })
     }
-    className="group flex flex-col h-full bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-[#2B6CB0]/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2B6CB0] focus-visible:ring-offset-2"
-    aria-label={`${book.title} — view on Payhip (opens in a new tab)`}
+    className="store-book-card group flex flex-col h-full bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-[#2B6CB0]/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2B6CB0] focus-visible:ring-offset-2"
+    aria-label={`Buy ${book.title} on Payhip (opens in a new tab)`}
   >
-    <div className="bg-[#F0F4F8] p-4 flex justify-center">
-      <img
-        src={book.cover}
-        alt={`Cover of ${book.title}`}
-        width={600}
-        height={894}
-        loading={eager ? 'eager' : 'lazy'}
-        className="w-full max-w-[180px] aspect-[600/894] object-cover rounded-md shadow-md"
-      />
+    <div className="kc3d-zone">
+      <div className="kc3d-book">
+        <div className="kc3d-inside" aria-hidden="true">
+          <div className="kc3d-in-title">{book.title}</div>
+          {book.subtitle && <div className="kc3d-in-sub">{book.subtitle}</div>}
+          <div className="kc3d-in-author">{book.author}</div>
+        </div>
+        <div className="kc3d-coverwrap">
+          <div className="kc3d-face kc3d-front">
+            <img
+              src={book.cover}
+              alt={`Cover of ${book.title}`}
+              width={600}
+              height={894}
+              loading={eager ? 'eager' : 'lazy'}
+            />
+          </div>
+          <div className="kc3d-face kc3d-back" aria-hidden="true" />
+        </div>
+      </div>
     </div>
     <div className="flex flex-col flex-1 p-5">
       <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#2B6CB0] mb-1">
@@ -106,16 +117,15 @@ const BookCard = ({ book, position, eager = false }) => (
       <p className="text-sm text-[#475569] leading-relaxed mb-4" style={clamp3}>
         {book.description}
       </p>
-      <div className="mt-auto flex items-center justify-between gap-2">
-        <span className="font-serif font-bold text-[#1A202C] text-lg">
-          ${book.price.toFixed(2)}{' '}
-          <span className="text-xs font-sans font-medium text-[#94A3B8]">
+      <div className="mt-auto">
+        <div className="kc3d-price-row">
+          <span className="kc3d-price">${book.price.toFixed(2)}</span>
+          <span className="kc3d-meta">
             {book.currency} · {book.format} · {book.pages} pages
           </span>
-        </span>
-        <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#2B6CB0] group-hover:text-[#2563EB] transition-colors">
-          View on Payhip
-          <span aria-hidden="true">→</span>
+        </div>
+        <span className="kc3d-buy">
+          Buy Now <span aria-hidden="true">→</span>
         </span>
       </div>
     </div>
