@@ -526,8 +526,7 @@ const ArticleEndBookCta = () => {
       </p>
       <p className="mt-2 leading-relaxed text-[#475569]">
         The complete practitioner guides — full frameworks, templates, and
-        checklists. Get them direct from my own store, or on Amazon in Kindle
-        and paperback.
+        checklists. Get them direct from my own store.
       </p>
 
       <div className="mt-2">
@@ -567,31 +566,20 @@ const ArticleEndBookCta = () => {
               >
                 My Store →
               </a>
-              {book.amazonUrl && (
-                <a
-                  href={book.amazonUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => handleClick(book, 'amazon', book.amazonUrl)}
-                  className="whitespace-nowrap rounded-lg border-[1.5px] border-[#E47911] bg-white px-3 py-2 text-xs font-semibold text-[#1A202C] transition-colors hover:bg-[#FDF3E7] focus:outline-none focus:ring-2 focus:ring-[#E47911] focus:ring-offset-2"
-                >
-                  Amazon →
-                </a>
-              )}
             </div>
           </div>
         ))}
       </div>
 
       <p className="mt-3 leading-relaxed text-[#475569]">
-        Like these? There are more in the{' '}
+        Like these? Check the{' '}
         <Link
           to="/store"
           className="font-semibold text-[#2B6CB0] hover:underline"
         >
           Store tab
         </Link>{' '}
-        — 30 more eBooks on careers, project delivery, and workplace
+        for more eBooks on careers, project delivery, and workplace
         fiction.
       </p>
 
