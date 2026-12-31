@@ -98,7 +98,7 @@ export default function BookPage() {
       <Header />
 
       <main id="main-content">
-        <section className="max-w-6xl mx-auto px-6 lg:px-8 pt-10 pb-16">
+        <section className="max-w-6xl mx-auto px-6 lg:px-8 pt-20 pb-16">
           {/* Breadcrumb: Store › collection */}
           <nav aria-label="Breadcrumb" className="mb-8">
             <ol className="flex flex-wrap items-center gap-2 text-sm text-[#2B6CB0]">
