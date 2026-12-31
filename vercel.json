@@ -309,6 +309,16 @@
       "source": "/b/recovery-handbook",
       "destination": "/store/the-project-recovery-handbook",
       "permanent": true
+    },
+    {
+      "source": "/books",
+      "destination": "/store",
+      "permanent": true
+    },
+    {
+      "source": "/b",
+      "destination": "/store",
+      "permanent": true
     }
   ],
   "rewrites": [
