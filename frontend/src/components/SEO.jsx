@@ -120,12 +120,15 @@ export const personSchema = {
   name: 'Karim Chaouki',
   url: SITE_URL,
   image: DEFAULT_IMAGE,
-  jobTitle: 'AML and Workforce Now Implementation Consultant',
+  jobTitle: 'Implementation Manager',
   description:
-    'Bilingual Senior Implementation Consultant specializing in AML compliance, ADP Workforce Now HCM, and payroll system implementations for Canadian financial institutions.',
+    'Bilingual implementation manager specializing in HCM and payroll system implementations, AML compliance, and enterprise delivery for Canadian organizations.',
   knowsLanguage: ['en', 'fr', 'ar'],
   areaServed: { '@type': 'Country', name: 'Canada' },
-  sameAs: ['https://www.linkedin.com/in/karimchaouki'],
+  sameAs: [
+    'https://www.linkedin.com/in/karimchaouki',
+    'https://www.amazon.com/stores/Karim-CHAOUKI/author/B0HXPF9W3X',
+  ],
 };
 
 export const buildServiceSchema = (name, description, path, areaServed = [{ '@type': 'Country', name: 'Canada' }]) => ({

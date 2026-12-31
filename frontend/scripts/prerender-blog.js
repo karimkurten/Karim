@@ -3,8 +3,8 @@ const fs = require('fs');
 const path = require('path');
 
 const SITE_URL = 'https://www.karimchaouki.com';
-const DEFAULT_TITLE = 'Karim Chaouki — AML and Workforce Now Implementation Consultant | Canada';
-const DEFAULT_DESCRIPTION = 'Senior Implementation Consultant specializing in AML compliance, ADP Workforce Now HCM, and payroll systems for Canadian financial institutions.';
+const DEFAULT_TITLE = 'Karim Chaouki — Implementation Manager | Canada';
+const DEFAULT_DESCRIPTION = 'Implementation Manager specializing in HCM and payroll system implementations, AML compliance, and bilingual EN/FR delivery for Canadian organizations.';
 
 const buildDir = path.resolve(__dirname, '..', 'build');
 const indexPath = path.join(buildDir, 'index.html');
@@ -52,11 +52,25 @@ const escapeHtml = (str) =>
 // meta (H1). `articleList: true` renders the full article index into /blog (H5).
 // ---------------------------------------------------------------------------
 const staticPages = [
-  { path: '/about', h1: 'About Karim Chaouki', title: 'About Karim Chaouki — HCM Implementation Consultant', description: 'Karim Chaouki is a Toronto-based senior implementation consultant for HCM and payroll systems — PMP certified, bilingual EN/FR, 22+ years in delivery.' },
+  // Homepage: the base build/index.html is this page's own file, so the
+  // entry below only upgrades its <noscript> (real H1 + intro + section
+  // links) — title/meta/canonical already target '/' in index.html.
+  { path: '/', h1: 'Karim Chaouki — Implementation Manager', title: 'Implementation Manager in Canada | Karim Chaouki', description: 'Toronto-based implementation manager for Canadian organizations: HCM and payroll system delivery, enterprise software implementations, and bilingual EN/FR project leadership.', intro: 'I lead complex client implementations from first plan to stable go-live — the kind of projects where the technology is only half the challenge, and the other half is getting every stakeholder, vendor, and client team moving in the same direction.\n\nOn this site: a blog of practical implementation guides, a store of practitioner books, a live board of project management and implementation jobs across Canada, the US and beyond, and consulting services for organizations planning — or steadying — an implementation.', extra: [
+      '        <h2>Explore</h2>',
+      '        <ul>',
+      '          <li><a href="/about">About Karim Chaouki</a></li>',
+      '          <li><a href="/blog">Blog — Implementation Insights</a></li>',
+      '          <li><a href="/store">Store — Books by Karim Chaouki</a></li>',
+      '          <li><a href="/pm-jobs">PM &amp; Implementation Jobs</a></li>',
+      '          <li><a href="/services">Services</a></li>',
+      '          <li><a href="/contact">Contact</a></li>',
+      '        </ul>',
+    ].join('\n') },
+  { path: '/about', h1: 'About Karim Chaouki', title: 'About Karim Chaouki — Implementation Manager', description: 'Karim Chaouki is a Toronto-based implementation manager for HCM and payroll systems — PMP certified, bilingual EN/FR, 22+ years in delivery.' },
   { path: '/blog', h1: 'Blog — Implementation Insights', title: 'HCM Implementation Blog: Guides & Templates | Karim Chaouki', description: 'Practical guides on project management, implementations (HCM, payroll, enterprise systems), PMO & transformation, HR tech, AI in delivery, and careers.', articleList: true },
-  { path: '/store', h1: 'The Store', title: 'The Store — eBooks on Project Management, Implementation & Careers | Karim Chaouki', description: 'The Store — eBooks by Karim Chaouki on project management, implementation, careers and workplace fiction. Checkout and delivery by Payhip.' },
+  { path: '/store', h1: 'The Store', title: 'Project Management eBooks & Guides | Karim Chaouki', description: 'The Store — eBooks by Karim Chaouki on project management, implementation, careers and workplace fiction. Checkout and delivery by Payhip.', bookList: true },
   { path: '/services', h1: 'HCM Implementation Consulting Services', title: 'HCM Implementation Consulting Services | Karim Chaouki', description: 'HCM implementation consulting for Canadian organizations: platform delivery, payroll systems, and go-live leadership from a Toronto-based, bilingual consultant.' },
-  { path: '/services/hcm-implementation-consultant-canada', h1: 'HCM Implementation Consultant in Canada', title: 'Hire an HCM Implementation Consultant in Canada | Karim Chaouki', description: 'Toronto-based HCM implementation consultant serving organizations across Canada: platform delivery, payroll, testing, and go-live — bilingual EN/FR, PMP certified.' },
+  { path: '/services/implementation-manager-canada', h1: 'Implementation Manager in Canada', title: 'Hire an Implementation Manager in Canada | Karim Chaouki', description: 'Toronto-based implementation manager serving organizations across Canada: platform delivery, payroll, testing, and go-live — bilingual EN/FR, PMP certified.' },
   { path: '/services/aml-consultant-canada', h1: 'AML Compliance Consultant Canada', title: 'AML Compliance Consultant Canada | FINTRAC & KYC | Karim Chaouki', description: 'AML compliance consultant serving Canadian financial institutions. FINTRAC compliance, KYC/CDD implementation, transaction monitoring, and AML program design. Bilingual EN/FR. Based in Toronto.' },
   { path: '/services/adp-workforce-now-implementation', h1: 'HCM & Payroll Implementation Consultant', title: 'ADP Workforce Now Implementation Consultant | Karim Chaouki', description: 'Senior ADP Workforce Now implementation consultant for US and Canadian organizations. Payroll, HCM, Benefits, Time & Attendance, and Talent. PMP Certified. Bilingual EN/FR.' },
   { path: '/services/project-manager-payroll-systems', h1: 'Payroll Systems Project Manager, Canada', title: 'Payroll Systems Project Manager, Canada | Karim Chaouki', description: 'Payroll systems project manager for Canadian organizations. Multi-province payroll migrations and CPP/EI compliance. PMP Certified.' },
@@ -64,6 +78,7 @@ const staticPages = [
   // H1: the gated resume page serves its own title + self-canonical with a
   // raw-HTML noindex (the client-side noindex only applied after hydration).
   { path: '/resume', h1: 'Request My Resume', title: 'Download Resume — Karim Chaouki', description: "Enter your name and email to access Karim Chaouki's professional resume.", noindex: true },
+  { path: '/contact', h1: 'Contact', title: 'Contact Karim Chaouki', description: 'Contact Karim Chaouki — Toronto-based implementation manager. Email or LinkedIn for implementation projects, books, and the PM job board.', intro: 'Reach out by email or LinkedIn — typical reply time is under 24 hours on business days. Write about an implementation or project, a question about the books or the store, or a correction for the job board or the blog.' },
   // PM & Implementation Jobs board: prerendered shell with real H1/meta;
   // results hydrate from the board API (jobs change every few minutes and
   // are never build-time content). Curated filtered views are URLs of this
@@ -78,11 +93,11 @@ const staticPages = [
     path: '/pm-jobs',
     h1: 'Project Management & Implementation Jobs',
     title: 'Project Manager & Implementation Jobs | Karim Chaouki',
-    description: 'Search live project manager, program manager and implementation jobs across fintech, payments, HCM and SaaS — sourced directly from employer career sites, updated continuously, and apply on the original posting.',
+    description: 'Search live project manager, program manager and implementation jobs — sourced directly from employer career sites and updated continuously.',
     intro: [
       'Most job sites bury delivery roles under generic management listings, mixed with recruiter reposts and postings that closed weeks ago. This board exists for one slice of the market: project managers, program managers, implementation managers and consultants, delivery leads and the PMO and scrum roles around them — the people who turn signed contracts and new platforms into working systems.',
       'Every listing here is collected directly from employers’ own career sites and refreshed every few minutes. Postings are deduplicated, expired roles drop off automatically, and nothing is copied from other job boards. Search works in English and French, and the filters narrow by specialization, industry, country and city, workplace type, seniority, technology and salary — or save jobs in your browser and come back to them.',
-      'When you find a role that fits, Apply takes you to the employer’s original posting — this board is a discovery layer, not an application portal, so your application always goes to the source. The board is maintained by Karim Chaouki, a Toronto-based implementation consultant, alongside a blog of practical guides to implementation delivery and delivery careers.',
+      'When you find a role that fits, Apply takes you to the employer’s original posting — this board is a discovery layer, not an application portal, so your application always goes to the source. The board is maintained by Karim Chaouki, a Toronto-based implementation manager, alongside a blog of practical guides to implementation delivery and delivery careers.',
     ].join('\n\n'),
     extra: [
       '        <h2>Popular job searches</h2>',
@@ -119,7 +134,7 @@ const staticPages = [
     path: '/pm-jobs/salaries',
     h1: 'Project & Implementation Salaries',
     title: 'Project Manager & Implementation Salaries | Karim Chaouki',
-    description: 'Median salary bands for project manager, program manager, implementation and delivery roles — calculated live from the postings on this board that disclose pay, by role and country.',
+    description: 'Median salary bands for project, program and implementation roles — calculated live from board postings that disclose pay, by role and country.',
     intro: [
       'Every figure on this page is calculated from the live postings on this board whose employers chose to publish pay. Nothing is surveyed, estimated or imported from other salary sites: when a posting states a salary range, it counts; when it does not, it is left out — which is why every figure shows its sample size.',
       'Figures are grouped by role, country, currency and pay period exactly as employers state them. Currencies are never mixed in a single figure, and hourly or monthly rates are never converted into annual ones. A role and country combination appears only where at least five current postings disclose pay, so small samples never pose as market rates.',
@@ -275,6 +290,21 @@ const buildRelatedList = (post, allPosts) => {
     .map((p) => `          <li><a href="/blog/${escapeHtml(p.slug)}">${escapeHtml(p.title)}</a></li>`)
     .join('\n');
   return `        <h2>Related articles</h2>\n        <ul>\n${items}\n        </ul>`;
+};
+
+// /store index: the full book list (title + price, linking to each book's
+// page) in the raw HTML, mirroring the /blog article list — without it a
+// no-JS crawler sees no path from /store to the 36 book pages.
+const buildStoreBookList = (allBooks) => {
+  const books = (allBooks || []).filter((b) => b && b.slug);
+  if (books.length === 0) return '';
+  const items = books
+    .map(
+      (b) =>
+        `          <li><a href="/store/${escapeHtml(b.slug)}">${escapeHtml(b.title)}</a> — $${Number(b.price).toFixed(2)} ${escapeHtml(b.currency || 'USD')}</li>`
+    )
+    .join('\n');
+  return `        <h2>All books</h2>\n        <ul>\n${items}\n        </ul>`;
 };
 
 const buildArticleList = (allPosts) => {
@@ -490,6 +520,42 @@ const metaDescriptionFor = (text) => {
 };
 
 const buildBookSchema = (book, bookUrl, image) => {
+  // Offers: the store's own Payhip offer first (price from the catalog —
+  // the single source of truth), then Amazon offers for the editions that
+  // are actually live on Amazon (catalog `amazon` field, ASINs verified
+  // against Karim's KDP bookshelf 2026-12-31). An Amazon price is emitted
+  // only where it was verified; where the bookshelf and the store records
+  // disagreed, the price is omitted rather than guessed. No review or
+  // rating fields anywhere — there are no evidenced reviews.
+  const offers = [
+    {
+      '@type': 'Offer',
+      url: book.payhipUrl,
+      price: Number(book.price).toFixed(2),
+      priceCurrency: book.currency,
+      availability: 'https://schema.org/InStock',
+    },
+  ];
+  if (book.amazon && typeof book.amazon === 'object') {
+    const editions = [
+      ['kindleAsin', 'kindlePrice'],
+      ['paperbackAsin', 'paperbackPrice'],
+    ];
+    for (const [asinKey, priceKey] of editions) {
+      const asin = book.amazon[asinKey];
+      if (!asin) continue;
+      const offer = {
+        '@type': 'Offer',
+        url: `https://www.amazon.com/dp/${asin}`,
+        priceCurrency: 'USD',
+        availability: 'https://schema.org/InStock',
+      };
+      if (typeof book.amazon[priceKey] === 'number') {
+        offer.price = book.amazon[priceKey].toFixed(2);
+      }
+      offers.push(offer);
+    }
+  }
   const bookLd = {
     '@type': 'Book',
     name: book.subtitle ? `${book.title}: ${book.subtitle}` : book.title,
@@ -500,12 +566,7 @@ const buildBookSchema = (book, bookUrl, image) => {
     inLanguage: 'en',
     bookFormat: 'https://schema.org/EBook',
     numberOfPages: book.pages,
-    offers: {
-      '@type': 'Offer',
-      url: book.payhipUrl,
-      price: Number(book.price).toFixed(2),
-      priceCurrency: book.currency,
-    },
+    offers,
   };
   const breadcrumb = {
     '@type': 'BreadcrumbList',
@@ -515,7 +576,52 @@ const buildBookSchema = (book, bookUrl, image) => {
       { '@type': 'ListItem', position: 3, name: book.title, item: bookUrl },
     ],
   };
-  return { '@context': 'https://schema.org', '@graph': [bookLd, breadcrumb] };
+  const graph = [bookLd, breadcrumb];
+  if (Array.isArray(book.faq) && book.faq.length >= 2) {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: book.faq.map(({ q, a }) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
+    });
+  }
+  return { '@context': 'https://schema.org', '@graph': graph };
+};
+
+// Approved short author bio (KDP author-bio draft, approved 2026-12-23;
+// no employer names). Mirrored in BookPage.jsx — keep the two in sync.
+const AUTHOR_BIO =
+  'Karim Chaouki is a Toronto-based implementation manager with more than twenty years in financial services and enterprise delivery. Bilingual in English and French, he leads client onboarding, system implementations, and go-live programmes. He holds an MBA in Finance and the PMP, PMI-RMP, CSM, and FIS credentials, and writes practical guides for project and delivery professionals.';
+
+// Book-page noscript extras: visible price + Buy link, the sample
+// takeaways and FAQ from the catalog record, and the author bio — so the
+// raw HTML carries the full sales page, not just the description.
+const buildBookExtras = (book) => {
+  const parts = [];
+  parts.push(
+    `        <p><strong>$${Number(book.price).toFixed(2)} ${escapeHtml(book.currency || 'USD')}</strong> — <a href="${escapeHtml(book.payhipUrl)}">Buy Now on Payhip</a> (checkout, payment and delivery are handled by Payhip)</p>`
+  );
+  if (Array.isArray(book.takeaways) && book.takeaways.length > 0) {
+    const items = book.takeaways
+      .map((t) => `          <li>${escapeHtml(t)}</li>`)
+      .join('\n');
+    parts.push(`        <h2>What you will learn</h2>\n        <ul>\n${items}\n        </ul>`);
+  }
+  if (Array.isArray(book.faq) && book.faq.length > 0) {
+    const pairs = book.faq
+      .map(
+        ({ q, a }) =>
+          `        <p><strong>${escapeHtml(q)}</strong><br />${escapeHtml(a)}</p>`
+      )
+      .join('\n');
+    parts.push(`        <h2>Frequently asked questions</h2>\n${pairs}`);
+  }
+  parts.push(
+    `        <h2>About the author</h2>\n        <p>${escapeHtml(AUTHOR_BIO)}</p>`
+  );
+  return parts.join('\n');
 };
 
 const buildMoreFromCollection = (book, allBooks) => {
@@ -585,7 +691,7 @@ const buildBookHtml = (book, allBooks) => {
     const noscript = buildNoscript({
       h1: book.title,
       intro: book.description_full || book.description,
-      extra: `${buildCoverImg({ title: `Cover of ${book.title}` }, image)}\n${buildMoreFromCollection(book, allBooks)}`,
+      extra: `${buildCoverImg({ title: `Cover of ${book.title}` }, image)}\n${buildBookExtras(book)}\n${buildMoreFromCollection(book, allBooks)}`,
     });
     html = replaceNoscript(html, noscript);
   } catch (err) {
@@ -626,7 +732,7 @@ const buildStaticPageHtml = (page) => {
     const noscript = buildNoscript({
       h1: page.h1,
       intro: page.intro || page.description,
-      extra: page.extra || (page.articleList ? buildArticleList(posts) : ''),
+      extra: page.extra || (page.articleList ? buildArticleList(posts) : page.bookList ? buildStoreBookList(catalog) : ''),
     });
     html = replaceNoscript(html, noscript);
   } catch (err) {

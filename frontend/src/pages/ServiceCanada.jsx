@@ -7,14 +7,14 @@ const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     buildServiceSchema(
-      'HCM Implementation Consultant in Canada',
-      'Toronto-based HCM implementation consultant serving organizations across Canada: platform delivery, payroll systems, testing leadership, and go-live readiness. Bilingual EN/FR. PMP Certified.',
-      '/services/hcm-implementation-consultant-canada'
+      'Implementation Manager in Canada',
+      'Toronto-based implementation manager serving organizations across Canada: platform delivery, payroll systems, testing leadership, and go-live readiness. Bilingual EN/FR. PMP Certified.',
+      '/services/implementation-manager-canada'
     ),
     buildBreadcrumb([
       { name: 'Home', path: '/' },
       { name: 'Services', path: '/services' },
-      { name: 'HCM Implementation Consultant Canada', path: '/services/hcm-implementation-consultant-canada' },
+      { name: 'Implementation Manager Canada', path: '/services/implementation-manager-canada' },
     ]),
     buildFAQSchema([
       {
@@ -79,9 +79,9 @@ export default function ServiceCanada() {
   return (
     <>
       <SEO
-        title="Hire an HCM Implementation Consultant in Canada | Karim Chaouki"
-        description="Toronto-based HCM implementation consultant serving organizations across Canada: platform delivery, payroll, testing, and go-live — bilingual EN/FR, PMP certified."
-        canonical="/services/hcm-implementation-consultant-canada"
+        title="Hire an Implementation Manager in Canada | Karim Chaouki"
+        description="Toronto-based implementation manager serving organizations across Canada: platform delivery, payroll, testing, and go-live — bilingual EN/FR, PMP certified."
+        canonical="/services/implementation-manager-canada"
         schema={schema}
       />
       <Header />
@@ -116,11 +116,11 @@ export default function ServiceCanada() {
                 <li aria-hidden="true" className="text-[#94A3B8]">›</li>
                 <li><Link to="/services" className="hover:text-[#2563EB] transition-colors">Services</Link></li>
                 <li aria-hidden="true" className="text-[#94A3B8]">›</li>
-                <li className="text-[#1A202C] font-medium">HCM Implementation Consultant — Canada</li>
+                <li className="text-[#1A202C] font-medium">Implementation Manager — Canada</li>
               </ol>
             </nav>
             <h1 className="text-4xl md:text-5xl font-serif font-bold text-[#1A202C] mb-4 leading-tight">
-              HCM Implementation Consultant in Canada
+              Implementation Manager in Canada
             </h1>
             <p className="text-xl text-[#475569] max-w-2xl leading-relaxed mb-8">
               Senior implementation leadership for Canadian organizations putting in a new HCM
@@ -183,7 +183,7 @@ export default function ServiceCanada() {
         <section className="py-16 px-6">
           <div className="max-w-3xl mx-auto">
             <h2 className="text-3xl font-bold text-slate-900 mb-8">
-              Questions About Hiring an HCM Consultant in Canada
+              Questions About Hiring an Implementation Manager in Canada
             </h2>
             <div className="space-y-2">
               {faqs.map((faq) => (
