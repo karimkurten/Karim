@@ -103,12 +103,10 @@ import {
 // the label plus a book_id; the footer link fires
 // book_banner_linkedin_click.
 //
-// Amazon links (added 2026-12-25, Karim): the two books also sold
-// on Amazon carry a small "Also on Amazon" text link under "View
-// the book", pointing at the book's Amazon product page; those
-// clicks fire book_banner_click with the Amazon URL as the label
-// and store "amazon". The HCM book is not sold on Amazon and has
-// no such link. No prices and no discount text in the rail.
+// No prices and no discount text in the rail. (The secondary
+// marketplace links that sat under two of these books were removed
+// 2026-12-30 at the owner's direction — the site links to his own
+// store only.)
 const BOOKS = [
   {
     id: 'hcm-implementation',
@@ -123,7 +121,6 @@ const BOOKS = [
     coverSrc: '/images/pm-mastery-book-cover.webp',
     coverAlt: "Cover of 'Project Management Mastery' by Karim Chaouki",
     productUrl: 'https://payhip.com/b/BcKXT',
-    amazonUrl: 'https://www.amazon.com/dp/B0HVMRJYM6',
     title: 'Project Management Mastery',
     stats: '24 chapters · 451 pages',
   },
@@ -132,7 +129,6 @@ const BOOKS = [
     coverSrc: '/images/pmo-playbook-cover.webp',
     coverAlt: "Cover of 'The PMO & Transformation Playbook' by Karim Chaouki",
     productUrl: 'https://payhip.com/b/uopkK',
-    amazonUrl: 'https://www.amazon.com/dp/B0HXPQHH9V',
     title: 'The PMO & Transformation Playbook',
     stats: '34 chapters · 609 pages',
   },
@@ -243,16 +239,6 @@ const BookRailPromo = ({ variant = 'board' }) => {
       event_label: book.productUrl,
       placement,
       book_id: book.id,
-    });
-  };
-
-  const handleAmazonClick = (book) => {
-    trackEvent('book_banner_click', {
-      event_category: 'outbound',
-      event_label: book.amazonUrl,
-      placement,
-      book_id: book.id,
-      store: 'amazon',
     });
   };
 
@@ -374,21 +360,6 @@ const BookRailPromo = ({ variant = 'board' }) => {
                   View the book
                 </span>
               </a>
-              {book.amazonUrl && (
-                <a
-                  href={book.amazonUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => handleAmazonClick(book)}
-                  className="block rounded text-xs hover:underline focus:outline-none focus:ring-2"
-                  style={{
-                    color: PM_JOBS_THEME.muted,
-                    ['--tw-ring-color']: PM_JOBS_THEME.accentText,
-                  }}
-                >
-                  Also on Amazon
-                </a>
-              )}
             </span>
           </div>
         ))}
