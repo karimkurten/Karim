@@ -5,7 +5,7 @@ export const personalInfo = {
   name: "Karim Chaouki",
   headline: "Your Strategic Partner for HCM & ERP Transformation",
   subtitle: "Bilingual Implementation Manager | PMP | RMP | Scrum Master | Bilingual EN/FR",
-  email: "karim.chaouki@gmail.com",
+  email: "kchaouki@pm.me",
   phone: "437-688-9403",
   linkedin: "https://www.linkedin.com/in/karimchaouki",
   location: "Toronto, ON, Canada",
@@ -332,7 +332,7 @@ export const testimonials = [
 // Public contact email for the /contact page (Karim's decision,
 // Dec 31, 2026). This is the only place it is defined; the /contact page
 // picks it up automatically.
-export const CONTACT_EMAIL = "karim.chaouki@gmail.com";
+export const CONTACT_EMAIL = "kchaouki@pm.me";
 
 export const navLinks = [
   { label: "About", href: "#about" },
