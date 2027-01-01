@@ -56,7 +56,7 @@ export default function ResumeRequest() {
         }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok || !data.downloadToken) {
+      if (!res.ok || !data.ok || !data.pendingApproval) {
         const message =
           (data.fields && (data.fields.email || data.fields.name)) ||
           data.message ||
@@ -65,16 +65,13 @@ export default function ResumeRequest() {
         return;
       }
       if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-        window.gtag('event', 'resume_download', { method: 'lead_form' });
+        window.gtag('event', 'resume_request', { method: 'lead_form' });
       }
-      setServerState({ status: 'success', message: 'Your resume download has started.' });
-      // Trigger the file download via the single-use token URL.
-      const a = document.createElement('a');
-      a.href = `/api/resume-download?token=${encodeURIComponent(data.downloadToken)}`;
-      a.download = 'Karim_Chaouki_Resume.pdf';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
+      setServerState({
+        status: 'success',
+        message:
+          'Thank you — your request has been received. I review every request personally, and once approved, my resume will be sent to your email address.',
+      });
     } catch (e) {
       setServerState({
         status: 'error',
@@ -109,7 +106,7 @@ export default function ResumeRequest() {
             </h1>
             <p className="mt-4 text-[#475569] leading-relaxed">
               Interested in my professional background? Enter your details below
-              to access my resume.
+              to request my resume. Every request is reviewed and approved by me personally before the resume is sent.
             </p>
 
             {succeeded ? (
@@ -119,15 +116,15 @@ export default function ResumeRequest() {
               >
                 <CheckCircle2 size={22} className="text-[#2B6CB0] shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-semibold text-[#1A202C]">Your resume is on its way.</p>
+                  <p className="font-semibold text-[#1A202C]">Request received.</p>
                   <p className="mt-1 text-sm text-[#475569]">
-                    {serverState.message} If the download did not start,{' '}
+                    {serverState.message}{' '}
                     <button
                       type="button"
                       onClick={() => setServerState({ status: 'idle', message: '' })}
                       className="text-[#2B6CB0] font-semibold hover:text-[#2563EB]"
                     >
-                      submit the form again
+                      Submit another request
                     </button>
                     .
                   </p>

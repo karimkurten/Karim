@@ -24,12 +24,15 @@
  * - Lead-magnet requests are tagged per asset (checklist-go-live,
  *   checklist-data-migration, risk-register) so downloads can be segmented.
  * - If Beehiiv is not configured (missing env vars):
- *     source=resume / lead-magnet -> still returns a download token (lead
+ *     source=lead-magnet -> still returns a download token (lead
  *                          capture must never block the download CTA); Beehiiv is skipped.
  *     source=newsletter -> 503 { error: "newsletter_unavailable" }.
- * - source=resume / lead-magnet returns { ok: true, downloadToken } on
- *   success; the client then calls /api/resume-download?token=... or
- *   /api/asset-download?token=... (single-use, 15-minute expiry).
+ * - source=lead-magnet returns { ok: true, downloadToken } on success; the
+ *   client then calls /api/asset-download?token=... (single-use, 15-minute expiry).
+ * - source=resume is APPROVAL-GATED (Karim, 2026-12-31): no download token is
+ *   ever issued here. The request is recorded in Beehiiv (lead_source
+ *   "resume-download") and the endpoint returns { ok: true, pendingApproval: true };
+ *   Karim reviews the request and sends the resume personally.
  *
  * Env vars (server-side only, never exposed to the browser):
  *   BEEHIIV_API_KEY (required) — set by Karim in the Vercel dashboard.
@@ -282,8 +285,10 @@ module.exports = async function handler(req, res) {
   const publicationId = process.env.BEEHIIV_PUBLICATION_ID || DEFAULT_PUBLICATION_ID;
   const beehiivConfigured = Boolean(apiKey); // key is never hardcoded; Karim sets it in Vercel
 
-  // Sources that end in a file download (token-gated).
-  const wantsDownload = clean.source === "resume" || clean.source === "lead-magnet";
+  // Sources that end in a file download (token-gated). Resume requests are
+  // approval-gated instead (see header): they never receive a token here.
+  const wantsDownload = clean.source === "lead-magnet";
+  const isResumeRequest = clean.source === "resume";
   const tokenAsset = clean.source === "lead-magnet" ? clean.asset : null;
 
   const respond = (status, payload) => {
@@ -300,6 +305,9 @@ module.exports = async function handler(req, res) {
     if (wantsDownload) {
       const downloadToken = issueDownloadToken(clean.email, tokenAsset);
       return respond(200, { ok: true, downloadToken, beehiiv: "not_configured" });
+    }
+    if (isResumeRequest) {
+      return respond(200, { ok: true, pendingApproval: true, beehiiv: "not_configured" });
     }
     return respond(503, { error: "newsletter_unavailable", message: "Newsletter signup is temporarily unavailable. Please try again later." });
   }
@@ -320,6 +328,9 @@ module.exports = async function handler(req, res) {
         const downloadToken = issueDownloadToken(clean.email, tokenAsset);
         return respond(200, { ok: true, downloadToken, beehiiv: "degraded" });
       }
+      if (isResumeRequest) {
+        return respond(200, { ok: true, pendingApproval: true, beehiiv: "degraded" });
+      }
       return respond(502, { error: "subscription_failed", message: "Could not complete the subscription. Please try again." });
     }
 
@@ -329,12 +340,18 @@ module.exports = async function handler(req, res) {
       const downloadToken = issueDownloadToken(clean.email, tokenAsset);
       return respond(200, { ok: true, downloadToken });
     }
+    if (isResumeRequest) {
+      return respond(200, { ok: true, pendingApproval: true });
+    }
     return respond(200, { ok: true, created: result.created });
   } catch (e) {
     console.error("[beehiiv-subscribe] unexpected error:", e.message);
     if (wantsDownload) {
       const downloadToken = issueDownloadToken(clean.email, tokenAsset);
       return respond(200, { ok: true, downloadToken, beehiiv: "degraded" });
+    }
+    if (isResumeRequest) {
+      return respond(200, { ok: true, pendingApproval: true, beehiiv: "degraded" });
     }
     return respond(502, { error: "subscription_failed", message: "Could not complete the subscription. Please try again." });
   }

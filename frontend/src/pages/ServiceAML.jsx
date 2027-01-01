@@ -214,14 +214,12 @@ export default function ServiceAML() {
                 >
                   Start a Conversation →
                 </Link>
-                <a
-                  href="/resume/KC_PM_Resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  to="/resume"
                   className="mt-3 block text-center border border-blue-200 text-blue-700 font-semibold px-4 py-3 rounded-lg hover:bg-blue-50 transition-colors text-sm"
                 >
-                  Download Resume (PDF)
-                </a>
+                  Request My Resume
+                </Link>
               </div>
             </aside>
           </div>

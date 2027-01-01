@@ -9,7 +9,7 @@ export const personalInfo = {
   phone: "437-688-9403",
   linkedin: "https://www.linkedin.com/in/karimchaouki",
   location: "Toronto, ON, Canada",
-  resumeUrl: "/resume/KC_PM_Resume.pdf",
+  resumeUrl: "/resume",
   languages: [
     { lang: "English", level: "Fluent" },
     { lang: "French", level: "Fluent" },
