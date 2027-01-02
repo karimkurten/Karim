@@ -21,8 +21,10 @@ import bundles from '../data/storeBundles.json';
 // a sticky bar keeps the price and Buy Now on screen.
 //
 // Sections with no source data are HIDDEN, never placeholdered: who
-// it isn't for, table of contents, sample pages, refund/download
-// terms (awaiting the owner's wording) and reviews (none exist).
+// it isn't for, table of contents and sample pages. There is no
+// reviews section and no refund/download-terms section on this page:
+// refunds and downloads are managed by Payhip (owner ruling,
+// 2027-01-01).
 //
 // All copy comes from the catalog record: `description_full` is the
 // book's own Payhip product description, copied verbatim (checked by
@@ -41,8 +43,7 @@ const AUTHOR_BIO =
 // KDP bookshelf 2026-12-31). An Amazon price is emitted only where it was
 // verified — where the bookshelf and the store records disagreed, the
 // price is omitted rather than guessed. Mirrors buildBookSchema in
-// scripts/prerender-blog.js. No review/rating fields: there are no
-// evidenced reviews.
+// scripts/prerender-blog.js.
 const buildOffers = (book) => {
   const offers = [
     {
