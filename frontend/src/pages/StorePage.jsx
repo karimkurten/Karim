@@ -52,9 +52,16 @@ const GROUPS = {
 // Shortcut-only groups (not in the sticky bar).
 const PROJECTS_MATCH = (b) =>
   GROUPS.pim.match(b) || GROUPS.practitioner.match(b);
-const JOBHUNT_MATCH = (b) =>
-  GROUPS.career.match(b) &&
-  /search|interview|job/i.test(`${b.title} ${b.subtitle || ''}`);
+// Curated by Karim, 2027-01-01: the "I'm job hunting" shortcut shows
+// exactly these books.
+const JOB_HUNTING_SLUGS = [
+  'the-strategic-job-search',
+  'mastering-the-interview',
+  'references-by-design',
+  'beyond-the-salary-number',
+  'back-to-a-job-that-moved-on',
+];
+const JOBHUNT_MATCH = (b) => JOB_HUNTING_SLUGS.includes(b.slug);
 
 const groupCount = (match) => catalog.filter(match).length;
 
