@@ -31673,6 +31673,10 @@
         "text": "Triangulate with at least two — a bad disagreement is the real finding."
       },
       {
+        "type": "p",
+        "text": "Estimation is one of the implementation manager's core crafts, practised under sponsor pressure and incomplete information. [The Implementation Manager's Handbook](https://www.karimchaouki.com/store/the-implementation-managers-handbook) covers the craft across the whole engagement — managing enterprise implementations from kickoff to operational handover, with planning treated as a discipline rather than an opening ceremony."
+      },
+      {
         "type": "h2",
         "text": "Sizing Contingency Explicitly Instead of Hiding Padding"
       },
@@ -32025,6 +32029,10 @@
         "caption": "The four-gate decision flowchart: every customization request walks this path before it is approved."
       },
       {
+        "type": "p",
+        "text": "Every customization decision is really a requirements decision: what does the organisation need, and what will it pay to keep? [From Need to Specification](https://www.karimchaouki.com/store/from-need-to-specification) covers business analysis and requirements engineering for enterprise system implementations — the discipline that decides which needs justify specification, configuration, or code."
+      },
+      {
         "type": "h2",
         "text": "When Customization Is the Right Call"
       },
@@ -32319,6 +32327,10 @@
         "src": "/images/blog/solution-design-documents-1.svg",
         "alt": "Layered diagram of the eight sections of a solution design document: design principles, scope boundaries, process design, data model and field rules, integrations, security and roles, assumptions, and open decisions",
         "caption": "The eight layers of a solution design document: principles, scope boundaries, process design, data and field rules, integrations, security and roles, assumptions, and open decisions."
+      },
+      {
+        "type": "p",
+        "text": "A design document is a specification that other people have to build and test against. [From Need to Specification](https://www.karimchaouki.com/store/from-need-to-specification) covers the ground on both sides of it — business analysis and requirements engineering for enterprise system implementations, from the need as first expressed to the specification a delivery team can be held to."
       },
       {
         "type": "h2",
@@ -32860,6 +32872,10 @@
       {
         "type": "p",
         "text": "A diagnostic the practitioner can use weekly: for each discipline, ask one question. Scope: did anything enter the project this week without a change record? Schedule: is the critical path still the critical path? Governance: is there a decision older than two weeks still open? Risk: did a new risk get identified, or are we pretending the register is complete? Stakeholders: who is surprised right now, and by what? Five questions, five minutes, and you know the health of your project."
+      },
+      {
+        "type": "p",
+        "text": "The framework here is applied at full scale in [Enterprise Technology Implementations](https://www.karimchaouki.com/store/enterprise-technology-implementations), a practical guide to delivering enterprise software and business systems — the same discipline of gated phases and delivery controls, worked through the realities of large organisational systems."
       },
       {
         "type": "h2",
@@ -33838,6 +33854,10 @@
         "caption": "How an implementation plan is built: the WBS feeds zero-duration milestones, each guarded by entry and exit gate criteria."
       },
       {
+        "type": "p",
+        "text": "A project plan is the implementation manager's primary instrument. [The Implementation Manager's Handbook](https://www.karimchaouki.com/store/the-implementation-managers-handbook) treats planning as one part of managing enterprise implementations from kickoff to operational handover — the work breakdown, dependencies, and gates built to survive contact with the actual project."
+      },
+      {
         "type": "h2",
         "text": "Dependencies and the Critical Path"
       },
@@ -34142,6 +34162,10 @@
             "text": "Knowledge transfer completes, support handover finishes, lessons learned get recorded, the project closes formally. Without documented handover, every future question becomes an escalation. Exit: closure accepted by the sponsor."
           }
         ]
+      },
+      {
+        "type": "p",
+        "text": "Methodology is the accumulated answer to the question of what order things must happen in. [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) sets out a complete methodology for HCM delivery in its guide for HR technology leaders and delivery professionals — phases, workstreams, and governance as one structure rather than separate habits."
       },
       {
         "type": "h2",
@@ -34467,6 +34491,10 @@
             "back": "Sometimes the requirement itself is the problem: an outdated policy or a rule nobody remembers. The cheapest gap to close is the one that should never have existed."
           }
         ]
+      },
+      {
+        "type": "p",
+        "text": "Fit-gap is where requirements meet the honesty of a standard product. [From Need to Specification](https://www.karimchaouki.com/store/from-need-to-specification) covers the analysis discipline behind it — business analysis and requirements engineering for enterprise system implementations, including how needs are specified precisely enough for a fit or a gap to mean something."
       },
       {
         "type": "h2",
@@ -34838,6 +34866,10 @@
         "caption": "A future-state swimlane map: every lane crossing is a handoff, and handoffs are where processes break."
       },
       {
+        "type": "p",
+        "text": "Process mapping is business analysis in visual form. [From Need to Specification](https://www.karimchaouki.com/store/from-need-to-specification) covers the discipline that produces these maps — business analysis and requirements engineering for enterprise system implementations, where the future state has to be specified well enough to configure, test, and train against."
+      },
+      {
         "type": "h2",
         "text": "Running a Workshop That Works"
       },
@@ -35131,6 +35163,10 @@
       {
         "type": "p",
         "text": "For each category, ask the team: \"What would have to be true for this to hurt us?\" The answers are your risk list."
+      },
+      {
+        "type": "p",
+        "text": "An HCM project's risk profile has its own shape, but the discipline for managing it is the wider one. [Project Risk and Crisis Management](https://www.karimchaouki.com/store/project-risk-and-crisis-management) sets out that discipline across the project lifecycle — identifying, assessing, and responding to threats, with the register operated as a steering instrument rather than a workshop souvenir."
       },
       {
         "type": "h2",
@@ -35483,6 +35519,10 @@
         "text": "Every requirement needs: a unique ID, the process area, the rule stated precisely, the source stakeholder, and acceptance criteria.[[1]]"
       },
       {
+        "type": "p",
+        "text": "Requirements that can be configured are requirements written to a professional standard. [From Need to Specification](https://www.karimchaouki.com/store/from-need-to-specification) is devoted to that standard — business analysis and requirements engineering for enterprise system implementations, from stakeholder identification through to specifications a delivery team can sign up to."
+      },
+      {
         "type": "h2",
         "text": "Step 5: Run Fit-Gap Analysis"
       },
@@ -35676,6 +35716,10 @@
       {
         "type": "p",
         "text": "Unmapped fields are a decision to lose data. Make it conscious."
+      },
+      {
+        "type": "p",
+        "text": "This guide's sequence — cleanse, map, rehearse, reconcile — is the working method of [Moving the Data, Keeping the Trust](https://www.karimchaouki.com/store/moving-the-data-keeping-the-trust), which covers data migration governance for enterprise system replacements in full: how trust in the new system's data is built deliberately, pass by pass, rather than hoped for at cutover."
       },
       {
         "type": "h2",
@@ -36112,6 +36156,10 @@
         "caption": "Score = probability × impact. Reds get weekly executive visibility; ambers biweekly review; greens sit on the monthly watchlist."
       },
       {
+        "type": "p",
+        "text": "A template only helps if the practice behind it is sound. [Project Risk and Crisis Management](https://www.karimchaouki.com/store/project-risk-and-crisis-management) supplies that practice — identifying, assessing, and responding to threats across the project lifecycle — which is what makes a register a management tool instead of a formatted list."
+      },
+      {
         "type": "h2",
         "text": "Filled Example: 8 Realistic Risks"
       },
@@ -36282,6 +36330,10 @@
           "17. At least one successful parallel payroll run, fully reconciled",
           "18. Regression testing complete after final configuration changes"
         ]
+      },
+      {
+        "type": "p",
+        "text": "A checklist like this one is the visible tip of a readiness system. [Go-Live Without the Panic](https://www.karimchaouki.com/store/go-live-without-the-panic) builds the system underneath it — a cutover and readiness playbook for implementation managers, where every checklist item traces back to evidence gathered before the go-live weekend."
       },
       {
         "type": "h2",
@@ -36624,6 +36676,10 @@
       {
         "type": "p",
         "text": "For cross-border implementations, run jurisdiction-specific breakouts. Ontario overtime rules (overtime after 44 hours per week under provincial employment standards)[[1]] and US federal rules (overtime after 40 hours under the FLSA) should not be designed in the same conversation — separate the sessions, then reconcile the shared processes."
+      },
+      {
+        "type": "p",
+        "text": "Discovery is where requirements are born, and its quality caps everything downstream. [From Need to Specification](https://www.karimchaouki.com/store/from-need-to-specification) covers the business analysis discipline that discovery feeds — requirements engineering for enterprise system implementations, from the first workshop to the signed specification."
       },
       {
         "type": "h2",
@@ -37072,6 +37128,10 @@
       {
         "type": "p",
         "text": "What doesn't change with size: the phase sequence, the gate discipline, the risk cadence, and the rule that the business — not the project team — accepts the system."
+      },
+      {
+        "type": "p",
+        "text": "This guide has a companion at full length: [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation), a complete guide for HR technology leaders and delivery professionals that works through the same journey — decisions, roles, and accountability at every stage of implementing, migrating, and upgrading an HCM system."
       },
       {
         "type": "h2",
@@ -38243,6 +38303,10 @@
         "text": "When construction began in 1959, the plan was ambitious but manageable: a striking performing arts center to be completed in 4 years for AUD 7 million. Fast forward to 1973, and the project wrapped up 10 years late and 14 times over budget at AUD 102 million. What went wrong? Evolving design, stakeholder pressure, and a vague initial scope. A masterpiece, yes — but a cautionary tale of scope creep run amok."
       },
       {
+        "type": "p",
+        "text": "Scope control is change control, and change control is governance — the unglamorous machinery that keeps a project's promise intact. [Project Management Mastery](https://www.karimchaouki.com/store/project-management-mastery) treats that machinery as core craft in its complete practitioner guide to planning, leading, and delivering projects, where scope decisions are made deliberately and recorded, not absorbed silently."
+      },
+      {
         "type": "h2",
         "text": "The Data Behind Scope Creep: Numbers Don't Lie"
       },
@@ -38333,6 +38397,10 @@
       {
         "type": "p",
         "text": "Apply the Critical Path Method (CPM) to identify tasks that directly impact the project's timeline. Prioritize these tasks and allocate resources accordingly."
+      },
+      {
+        "type": "p",
+        "text": "Tips become craft when they are organised into a discipline. [Project Management Mastery](https://www.karimchaouki.com/store/project-management-mastery) is a complete practitioner guide to planning, leading, and delivering successful projects — the fuller treatment behind the habits listed here, from time and resource management through to risk and team leadership."
       },
       {
         "type": "h2",
@@ -38999,6 +39067,10 @@
       {
         "type": "p",
         "text": "If you want to land a job as a project manager, you'll need to ace the interview. First, read the job description. You'll want to know all the requirements for the job and the company.[[1]] Second, make sure you understand the job and the company. This means researching the company's goals, culture, and processes. Finally, show that you can fit into the role and the company — that you can be a team player and do the job."
+      },
+      {
+        "type": "p",
+        "text": "Landing the first project management role is a campaign, not an application. Two books work that campaign from both ends: [The Strategic Job Search](https://www.karimchaouki.com/store/the-strategic-job-search), a systematic approach to finding the right job and securing better offers, and [Mastering the Interview](https://www.karimchaouki.com/store/mastering-the-interview), on communicating your value and answering difficult questions when the campaign produces its chance."
       },
       {
         "type": "h2",
