@@ -6116,6 +6116,10 @@
         "caption": "Compensation control diagram: Core HR job and salary data plus performance outcomes feeding the cycle, budget pools and approval controls applied to recommendations, then the payroll handoff and employee letters, with a privacy strip covering role-based visibility, exception reasons, and access review."
       },
       {
+        "type": "p",
+        "text": "Compensation cycles test a system's workflow design and its access controls at the same time. [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) covers compensation module implementation as part of its complete HCM guide, including the job architecture the salary structures rest on and the payroll handoff that follows the cycle."
+      },
+      {
         "type": "h2",
         "text": "Pay equity, privacy, and access control"
       },
@@ -6400,6 +6404,10 @@
         "src": "/images/blog/ats-module-implementation-2.svg",
         "alt": "Recruiting control diagram: requisition and job data feeding pipeline stages, then interview scheduling, scorecards, and the offer workflow before the Core HR handoff to onboarding, with a privacy and retention strip covering role-based access, candidate communication records, and retention review, and a note that reporting is defined before go-live.",
         "caption": "Recruiting control diagram: requisition and job data feeding pipeline stages, then interview scheduling, scorecards, and the offer workflow before the Core HR handoff to onboarding, with a privacy and retention strip covering role-based access, candidate communication records, and retention review."
+      },
+      {
+        "type": "p",
+        "text": "A recruiting module shapes the first experience every future employee has of the organisation. [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) includes talent acquisition in its complete treatment of HCM implementation — requisitions, pipelines, and offer workflows designed as part of one HR system rather than a bolt-on."
       },
       {
         "type": "h2",
@@ -6688,6 +6696,10 @@
         "caption": "Performance data control diagram: Core HR job, manager, and organisation data feeding forms and workflows, manager and employee actions, and calibration before reporting, with a privacy and access strip covering role-based visibility, calibration confidentiality, and retention."
       },
       {
+        "type": "p",
+        "text": "Performance management is where an HCM system's design choices become visible to every employee, every cycle. [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) covers the performance module within its complete HCM guide, from cycle and rating-scale design through to the compensation link that makes the ratings matter."
+      },
+      {
         "type": "h2",
         "text": "Continuous feedback, history, and the compensation link"
       },
@@ -6959,6 +6971,10 @@
         "src": "/images/blog/hcm-mobile-frontline-workers-2.svg",
         "alt": "Mobile task control diagram: a punch, request, or approval checked for identity, queued offline and synced, rules applied, and manager approval completed before Core HR and payroll, with a privacy and access strip covering personal-device choice, location only when justified, and shared-device sign-out.",
         "caption": "Mobile task control diagram: a punch, request, or approval checked for identity, queued offline and synced, rules applied, and manager approval completed before Core HR and payroll, with a privacy and access strip covering personal-device choice, location only when justified, and shared-device sign-out."
+      },
+      {
+        "type": "p",
+        "text": "Frontline rollout is an adoption problem wearing a technology costume. [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) treats mobile access and frontline populations as first-class implementation concerns in its complete guide to HCM delivery — devices, workflows, and privacy choices planned rather than improvised."
       },
       {
         "type": "h2",
@@ -7235,6 +7251,10 @@
       {
         "type": "p",
         "text": "Biometric capture needs particular care and early advice. Where it is considered, define what is collected, why, how long it is kept, and what non-biometric alternative exists, following your policies and legal advice in each jurisdiction. Do not let a hardware decision made for convenience create a privacy commitment the organisation has not deliberately accepted."
+      },
+      {
+        "type": "p",
+        "text": "Time and attendance is a pay-rules discipline, and its implementation succeeds or fails on the rules written before configuration starts. [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) covers time and attendance within its complete HCM treatment, including the exception testing on difficult shifts that decides whether the design survives the workplace."
       },
       {
         "type": "h2",
@@ -7517,6 +7537,10 @@
       {
         "type": "p",
         "text": "Carryover and year-end need decisions before the first year-end arrives, not during it. Define what carries over, what is capped, what expires, and what — if anything — is paid out, per policy and applicable requirements, and test the year-end process during the implementation, communications included: a carryover rule discovered by employees in the first January is a trust problem the project created for itself. Negative balances likewise deserve an explicit policy position, not a default setting — the system must warn, block, or route for a decision accordingly, and payroll must know how one is treated if employment ends."
+      },
+      {
+        "type": "p",
+        "text": "Absence rules carry legal, payroll, and human weight at the same time, which is why they reward careful design. [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) works through absence management in its complete guide to HCM implementation — types, accruals, approvals, and the payroll connection treated as one rules system."
       },
       {
         "type": "h2",
@@ -7815,6 +7839,10 @@
       {
         "type": "p",
         "text": "Fairness needs a design decision too. Desirable and undesirable shifts — weekends, evenings, holidays — will be distributed somehow; the only choice is whether the distribution is visible and deliberate or accidental and resented. Decide how rotation works and what a manager sees when one person has carried a disproportionate share. The system cannot make an unfair roster fair, but it can make the pattern visible while there is still time to correct it."
+      },
+      {
+        "type": "p",
+        "text": "Scheduling is an operating discipline: the roster is where staffing policy meets real demand, daily. [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) covers scheduling and workforce management modules within its complete HCM guide, including how to prove the hardest week works before go-live rather than during it."
       },
       {
         "type": "h2",
@@ -8117,6 +8145,10 @@
         "caption": "Time tracking control diagram: schedules and pay rules feeding capture methods, validation and exception handling, and manager approval, with an audit trail around every correction before time reaches payroll."
       },
       {
+        "type": "p",
+        "text": "Time tracking is a payroll control, and its implementation is really the design of that control. [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) treats time tracking as part of the wider HCM implementation — rules, capture methods, approvals, and the parallel running that proves a full cycle before the old system is switched off."
+      },
+      {
         "type": "h2",
         "text": "Schedules, approvals, and the manager's queue"
       },
@@ -8409,6 +8441,10 @@
         "src": "/images/blog/manager-self-service-rollout-2.svg",
         "alt": "Manager self-service control diagram: the reporting structure of manager, team, positions, and acting arrangements feeding team view, approvals and decisions, and delegated coverage, with privacy boundaries, reminders, and escalation around each path.",
         "caption": "Manager self-service control diagram: the reporting structure feeding team view, approval decisions, and delegated coverage, with privacy and escalation controls around each path."
+      },
+      {
+        "type": "p",
+        "text": "Manager self-service is where an HCM implementation either becomes the way work gets done or gets quietly bypassed. [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) covers self-service rollout in its complete guide to HCM delivery, including how to prepare managers and phase the rollout so the workflow holds."
       },
       {
         "type": "h2",
@@ -8716,6 +8752,10 @@
         "caption": "Self-service control diagram: the Core HR record feeding view tasks, approved changes, and direct updates, with security and audit around each path."
       },
       {
+        "type": "p",
+        "text": "Self-service exposes the system you actually built — its data, its security model, and its assumptions about users. [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) addresses employee self-service within its complete treatment of HCM implementation, from data accuracy and access through to measuring adoption honestly."
+      },
+      {
         "type": "h2",
         "text": "Security, approvals, and access for everyone"
       },
@@ -9020,6 +9060,10 @@
         "src": "/images/blog/offboarding-workflow-implementation-2.svg",
         "alt": "Offboarding dependency diagram: the employment record of person, position, manager, location, and last working day triggering access and asset closure, final pay inputs, handover, and records and retention work, with a panel covering what happens when the last day moves.",
         "caption": "Task ownership and dependencies: the employment record triggers access closure, final pay, asset return, handover, and records work."
+      },
+      {
+        "type": "p",
+        "text": "Offboarding is the last workflow that touches the employment record, and the one most likely to be designed in a hurry. [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) includes offboarding in its complete guide to HCM implementation — the handover window, final pay, and records handled as a designed process rather than an administrative scramble."
       },
       {
         "type": "h2",
@@ -9809,6 +9853,10 @@
         "src": "/images/blog/compliance-governance-proof-system.webp",
         "alt": "The Proof System — five connected stages forming a closed loop around a central checkmark seal: Decide, Map, Run, Prove, Repair",
         "caption": "Five disciplines, one test: can the decision, the control, and the evidence be shown — not just described?"
+      },
+      {
+        "type": "p",
+        "text": "Governance structures are what make compliance provable rather than merely intended. [The PMO & Transformation Playbook](https://www.karimchaouki.com/store/the-pmo-and-transformation-playbook) is a complete practitioner guide to building PMOs and leading enterprise change — the oversight machinery through which controls, evidence, and decision rights are actually operated on large programmes."
       },
       {
         "type": "h2",
@@ -11105,6 +11153,10 @@
         "text": "Job architecture is the second structural decision, and position management is where programmes most often cut corners. A job is a reusable description of work: a title, a level, a family. A position is a specific, budgeted slot in a department and location, reporting to a named manager. Headcount is the count of approved positions, filled and vacant.[[1]] Managing positions gains control of establishment, vacancies, and approvals at the cost of discipline: every hire, transfer, and restructure must create, move, or close a position properly."
       },
       {
+        "type": "p",
+        "text": "Core HR is the record every other module trusts, so its design decisions echo for years. [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) builds its complete guide to HCM delivery on exactly that foundation — structures, lifecycle events, and security designed once and relied on everywhere."
+      },
+      {
         "type": "h2",
         "text": "Lifecycle events, security, and the standards that hold them"
       },
@@ -11407,6 +11459,10 @@
         "text": "Three inventories prevent most early confusion. The integration inventory lists every connection, its owner on each side, its schedule, failure signs, and recovery steps. The known-issue and workaround log records every defect or quirk support will meet, with symptoms, impact, the agreed workaround, and the route to a permanent fix. The decision history captures choices users will question later — why a rule was set one way, who approved it, and what would change it. Add escalation routes with named contacts, agreed service levels and support hours stated plainly, and a calendar of critical cycles covering pay runs, month-end, quarter-end, and year-end peaks for each country. If an item has never been used by support during shadowing, treat it as unverified and test it before acceptance."
       },
       {
+        "type": "p",
+        "text": "Transition succeeds when operational readiness was designed in long before the handover meeting. That is the central argument of [Live Service Begins at Design](https://www.karimchaouki.com/store/live-service-begins-at-design), which treats service transition and operational readiness as design properties of an enterprise programme rather than end-of-project paperwork."
+      },
+      {
         "type": "h2",
         "text": "Shadowing, reverse-shadowing, and a phased handover"
       },
@@ -11683,6 +11739,10 @@
       {
         "type": "p",
         "text": "Ownership moves on purpose in this phase, guided by [knowledge transfer planning](/blog/knowledge-transfer-planning). Support takes live cases through normal routes while the project observes, super-users answer first and escalate second, and guided practice covers the hard, infrequent cases — retroactive corrections, leaver processing, year-to-date adjustments — before a deadline forces the lesson. Transfer is measured by observed work, not attendance: a topic is transferred when the new owner has done it unaided on a real case, and the record shows it. If a cycle fails or a transfer stalls, this phase still has time to repeat it properly."
+      },
+      {
+        "type": "p",
+        "text": "The taper from project cover to business-as-usual support is a service transition, whether it is managed as one or not. [Live Service Begins at Design](https://www.karimchaouki.com/store/live-service-begins-at-design) covers that transition for enterprise system programmes — how operational readiness is built during design and build so that hypercare is a step-down, not a cliff edge."
       },
       {
         "type": "h2",
@@ -11965,6 +12025,10 @@
       {
         "type": "p",
         "text": "The per-cycle checks carry the most weight, because the cycle is where hypercare proves itself. Before the cycle, confirm inputs: time approved, changes entered, interfaces and files received, and the checklist from the previous cycle's lessons applied. During the cycle, confirm the business team is leading each step with support alongside rather than in front — who ran the calculation, who checked the results, who approved them. After the cycle, hold a short review while memory is fresh: what was checked, what surprised, which defects or workarounds the cycle produced, and what changes before the next one. In cross-border programmes, run this discipline for each country's cycle separately; a clean Canadian cycle proves nothing about the United States cycle, with its different rules, deadlines, and failure modes. The evidence habit throughout is the one practised in [the go-live readiness assessment](/blog/go-live-readiness-assessment): claims are shown from records, not asserted from confidence."
+      },
+      {
+        "type": "p",
+        "text": "A hypercare checklist works when it is one part of a readiness discipline that started long before go-live. [Go-Live Without the Panic](https://www.karimchaouki.com/store/go-live-without-the-panic) is a cutover and readiness playbook for implementation managers, covering the preparation that makes the first weeks live a managed rhythm instead of a rolling emergency."
       },
       {
         "type": "h2",
@@ -12562,6 +12626,10 @@
       {
         "type": "p",
         "text": "Two corruptions threaten every scale. The first is volume: a minor issue reported by fifty people feels larger than a blocker reported by one payroll specialist, yet the blocker may stop everyone being paid. Volume is information — it points to training and communication needs — but it is not severity. The second is seniority: an executive's inconvenience outranking a stopped front-line process. The remedy is the evidence habit practised in [the go-live readiness assessment](/blog/go-live-readiness-assessment): rate against stated criteria, record the reasoning, and let anyone challenge it against the same criteria. A rating that can be explained can be defended. The task detail beneath these judgements sits in [the HCM go-live checklist](/blog/hcm-go-live-checklist)."
+      },
+      {
+        "type": "p",
+        "text": "Triage after go-live is the new service revealing its real shape. [Live Service Begins at Design](https://www.karimchaouki.com/store/live-service-begins-at-design) looks at live service from the design stage onward — how support models, ownership, and readiness are set up so that post-go-live issues land in a system built to receive them."
       },
       {
         "type": "h2",
