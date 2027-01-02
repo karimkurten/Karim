@@ -7,6 +7,7 @@ import { BookCard, BundleCard, bundleMembers } from './StorePage';
 import NotFound from './NotFound';
 import catalog from '../data/storeCatalog.json';
 import bundles from '../data/storeBundles.json';
+import bookExtras from '../data/bookExtras.json';
 
 // A single book's page in the store (/store/<slug>) — redesigned
 // 2027-01-01 (owner-approved preview first; built on the
@@ -20,15 +21,17 @@ import bundles from '../data/storeBundles.json';
 // bundle(s) containing the book, and a final Buy Now block. On mobile
 // a sticky bar keeps the price and Buy Now on screen.
 //
-// Sections with no source data are HIDDEN, never placeholdered: who
-// it isn't for, table of contents and sample pages. There is no
-// reviews section and no refund/download-terms section on this page:
-// refunds and downloads are managed by Payhip (owner ruling,
-// 2027-01-01).
+// Sections with no source data are HIDDEN, never placeholdered:
+// refund/download terms (awaiting the owner's wording) and reviews
+// (none exist). Who it isn't for, the table of contents, the sample
+// pages and what's included come from `bookExtras.json` — each book's
+// own production manuscript, extracted verbatim (2027-01-01); a
+// section renders only where that book's extras entry carries it.
 //
-// All copy comes from the catalog record: `description_full` is the
-// book's own Payhip product description, copied verbatim (checked by
-// scripts/validate-store-catalog.js). No text is written by hand here.
+// All other copy comes from the catalog record: `description_full`
+// is the book's own Payhip product description, copied verbatim
+// (checked by scripts/validate-store-catalog.js). No text is written
+// by hand here.
 
 const SITE_URL = 'https://www.karimchaouki.com';
 
@@ -43,7 +46,8 @@ const AUTHOR_BIO =
 // KDP bookshelf 2026-12-31). An Amazon price is emitted only where it was
 // verified — where the bookshelf and the store records disagreed, the
 // price is omitted rather than guessed. Mirrors buildBookSchema in
-// scripts/prerender-blog.js.
+// scripts/prerender-blog.js. No review/rating fields: there are no
+// evidenced reviews.
 const buildOffers = (book) => {
   const offers = [
     {
@@ -225,6 +229,77 @@ const DragBook = ({ book }) => {
   );
 };
 
+// The sample viewer: the opening of the book's first chapter (from
+// bookExtras.json, extracted verbatim from the book's manuscript),
+// chunked into book-page-sized pages of roughly 350 words with
+// Previous / Next "page turn" buttons.
+const SamplePages = ({ text }) => {
+  const pages = [];
+  let cur = [];
+  let words = 0;
+  String(text || '')
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .forEach((p) => {
+      const w = p.split(/\s+/).length;
+      if (cur.length && words + w > 350) {
+        pages.push(cur);
+        cur = [];
+        words = 0;
+      }
+      cur.push(p);
+      words += w;
+    });
+  if (cur.length) pages.push(cur);
+
+  const [page, setPage] = useState(0);
+  if (!pages.length) return null;
+  const safePage = Math.min(page, pages.length - 1);
+
+  const navButton =
+    'px-5 py-2.5 min-h-[44px] text-sm font-semibold rounded-[10px] border border-[#E2E8F0] bg-white text-[#475569] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2B6CB0] enabled:hover:border-[#2B6CB0] enabled:hover:text-[#2B6CB0] disabled:opacity-40 disabled:cursor-not-allowed';
+
+  return (
+    <div>
+      <div className="rounded-2xl border border-[#E2E8F0] bg-[#FDFCF8] shadow-sm px-6 py-7 md:px-10">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#2B6CB0] mb-4">
+          Sample — the opening of Chapter 1
+        </p>
+        <div
+          className="font-serif text-base md:text-lg text-[#334155] leading-relaxed space-y-4"
+          aria-live="polite"
+        >
+          {pages[safePage].map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+        </div>
+      </div>
+      <div className="flex items-center justify-between gap-4 mt-4">
+        <button
+          type="button"
+          className={navButton}
+          disabled={safePage === 0}
+          onClick={() => setPage(safePage - 1)}
+        >
+          ← Previous page
+        </button>
+        <span className="text-sm text-[#64748B]">
+          Page {safePage + 1} of {pages.length}
+        </span>
+        <button
+          type="button"
+          className={navButton}
+          disabled={safePage === pages.length - 1}
+          onClick={() => setPage(safePage + 1)}
+        >
+          Next page →
+        </button>
+      </div>
+    </div>
+  );
+};
+
 export default function BookPage() {
   const { slug } = useParams();
   const book = catalog.find((b) => b.slug === slug);
@@ -255,6 +330,17 @@ export default function BookPage() {
   const blocks = bodyBlocks(book);
   const insideIdx = blocks.findIndex((b) => /^WHAT['’]S INSIDE/.test(b));
   const whatsInside = insideIdx >= 0 ? blocks[insideIdx] : null;
+
+  // --- Sections drawn from the book's own production manuscript -----
+  // (bookExtras.json: the table of contents, the Chapter 1 sample,
+  // what's included and who it isn't for — each present only where
+  // that book's own text states it.)
+  const extras = bookExtras[book.slug] || {};
+  const includedText =
+    extras.includes ||
+    (whatsInside
+      ? whatsInside.replace(/^WHAT['’]S INSIDE\s*[—-]?\s*/, '')
+      : null);
 
   const whoIdx = blocks.findIndex(
     (b) => isCapsHeading(b) && b.includes('WHO IT IS FOR'),
@@ -469,8 +555,7 @@ export default function BookPage() {
           )}
 
           {/* Who it's for — the book's own WHO IT IS FOR text where the
-              description carries one; otherwise its catalog summary.
-              (Who it isn't for: no source data — hidden.) */}
+              description carries one; otherwise its catalog summary. */}
           <section aria-labelledby="book-who" className="mt-12 max-w-3xl">
             {sectionHeading('book-who', "Who it's for")}
             {whoBlocks ? (
@@ -486,13 +571,65 @@ export default function BookPage() {
             )}
           </section>
 
-          {/* What's included — only where the book's own description
-              states it, in the book's own words (the WHAT'S INSIDE line). */}
-          {whatsInside && (
+          {/* Who it isn't for — only where the book itself states a
+              "not for" audience (bookExtras.json). */}
+          {extras.notFor && (
+            <section aria-labelledby="book-notfor" className="mt-12 max-w-3xl">
+              {sectionHeading('book-notfor', "Who it isn't for")}
+              <p className="text-base text-[#475569] leading-relaxed">
+                {extras.notFor}
+              </p>
+            </section>
+          )}
+
+          {/* Table of contents — the book's own Contents list, from
+              its manuscript (bookExtras.json), in a collapsible panel. */}
+          {Array.isArray(extras.toc) && extras.toc.length > 0 && (
+            <section aria-labelledby="book-toc" className="mt-12 max-w-3xl">
+              {sectionHeading('book-toc', 'Table of contents')}
+              <details className="group rounded-2xl border border-[#E2E8F0] bg-white px-6 py-2">
+                <summary className="flex justify-between items-center py-4 cursor-pointer font-semibold text-[#1A202C] list-none min-h-[44px]">
+                  {extras.toc.length} entries — chapters, parts and appendices
+                  <span className="ml-4 text-[#2B6CB0] group-open:rotate-45 transition-transform text-xl leading-none">
+                    +
+                  </span>
+                </summary>
+                <ol className="pb-5 space-y-1.5 text-base text-[#475569] leading-relaxed list-none">
+                  {extras.toc.map((entry, i) => (
+                    <li
+                      key={i}
+                      className={
+                        /^Part\s/i.test(entry)
+                          ? 'font-serif font-bold text-[#1A202C] pt-3 first:pt-0'
+                          : ''
+                      }
+                    >
+                      {entry}
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            </section>
+          )}
+
+          {/* Sample pages — the opening of Chapter 1, verbatim from
+              the book's manuscript (bookExtras.json), in a page-flip
+              viewer. */}
+          {extras.sample && (
+            <section aria-labelledby="book-sample" className="mt-12 max-w-3xl">
+              {sectionHeading('book-sample', 'Sample pages')}
+              <SamplePages text={extras.sample} />
+            </section>
+          )}
+
+          {/* What's included — only where the book itself states it:
+              the manuscript's own statement (bookExtras.json), or the
+              description's WHAT'S INSIDE line in the book's own words. */}
+          {includedText && (
             <section aria-labelledby="book-included" className="mt-12 max-w-3xl">
               {sectionHeading('book-included', "What's included")}
               <p className="rounded-2xl border border-[#E2E8F0] bg-[#F0F4F8] px-6 py-5 text-base font-semibold text-[#1A202C] leading-relaxed">
-                {whatsInside.replace(/^WHAT['’]S INSIDE\s*[—-]?\s*/, '')}
+                {includedText}
               </p>
             </section>
           )}
