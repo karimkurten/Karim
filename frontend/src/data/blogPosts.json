@@ -4221,6 +4221,10 @@
         "text": "A register earns its keep by being specific. An entry that says taxes are withheld according to local rules records nothing the team can design or test against. An entry that names the basis, effective date, confirmed source, and pay elements it applies to becomes a design input, a test expectation, and an audit trail in one document. Where a requirement is unconfirmed, say so plainly, with an owner and a resolution date: an honest gap is manageable, but an unrecorded assumption will be built on as if it were fact."
       },
       {
+        "type": "p",
+        "text": "The register is one artefact inside a much larger delivery discipline. Payroll compliance touches configuration, data migration, testing, and the operating model the business inherits at go-live, and each of those stages carries its own decisions, owners, and evidence. [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) works through that full journey — implementing, migrating, upgrading, and optimising HCM systems — for readers who want the complete framework behind the register this article builds."
+      },
+      {
         "type": "steps",
         "label": "Building multi-jurisdiction payroll compliance, in order",
         "intro": "Six moves that turn scattered local rules into one owned, testable design.",
@@ -12221,6 +12225,10 @@
         "caption": "Step-down flow: full hypercare to business as usual, with re-entry."
       },
       {
+        "type": "p",
+        "text": "Exit is also where two longer journeys meet. The passage out of hypercare is the final stage of the cutover discipline covered in [Go-Live Without the Panic](https://www.karimchaouki.com/store/go-live-without-the-panic), and what begins on the other side — a service the business must run, support, and answer for without the project team standing beside it — is the subject of [Live Service Begins at Design](https://www.karimchaouki.com/store/live-service-begins-at-design), which treats operational readiness as a design property rather than an end-of-project task."
+      },
+      {
         "type": "h2",
         "text": "The exit conversation itself"
       },
@@ -12793,6 +12801,10 @@
         "src": "/images/blog/project-managers-guide-to-go-live-2.svg",
         "alt": "Escalation and communication cadence flow diagram for the cutover weekend: an issue is raised, triaged by the project manager, decided at one of three levels - Workstream Lead, Project Manager, or Sponsor and Business Owners - and closed by a scheduled communication update.",
         "caption": "Cutover weekend cadence: every issue moves through triage and a named decision level, and every decision returns as a scheduled update."
+      },
+      {
+        "type": "p",
+        "text": "The cutover weekend is where the two projects inside every implementation collide: the planned work, and the shorter, louder passage from the old way of working to the new one. [Go-Live Without the Panic](https://www.karimchaouki.com/store/go-live-without-the-panic) is a cutover and readiness playbook written for that second project — the readiness evidence, the decision rhythm, and the discipline that keeps a window measured in hours from being remembered for the wrong reasons."
       },
       {
         "type": "h2",
@@ -19016,6 +19028,10 @@
         "caption": "The order is the framework: cost compared before the other five lenses is fiction with currency symbols."
       },
       {
+        "type": "p",
+        "text": "Evaluation discipline has a commercial twin. The requirements, scenarios, and evidence a selection produces become the scope, the supplier relationship, and the contract terms the implementation must live with — which is why the purchase deserves the same rigour as the delivery that follows it. [Buying Systems Wisely](https://www.karimchaouki.com/store/buying-systems-wisely) covers that ground: procurement, RFP design, and vendor evaluation for enterprise technology, and how an implementation's degrees of freedom are largely set before the delivery team is appointed."
+      },
+      {
         "type": "h2",
         "text": "Part 4 — The Platforms, One by One"
       },
@@ -23796,6 +23812,10 @@
       {
         "type": "p",
         "text": "Set the gates before UAT starts, not when pressure peaks: no critical defects open at sign-off, major defects fixed or carrying an approved workaround and owner, minor and cosmetic defects logged with a post-go-live plan. An early gate turns sign-off into a check against a standard, not a fresh negotiation in the shadow of a deadline."
+      },
+      {
+        "type": "p",
+        "text": "Triage is one room inside a larger testing and acceptance strategy. The question that strategy must finally answer is not how much testing has been done, but whether a named person, looking at a stated body of evidence, can defensibly decide that the platform may go live on a stated date — and, if not, what precisely stands in the way. [Proving It Works Before It Launches](https://www.karimchaouki.com/store/proving-it-works-before-it-launches) builds that evidence-based approach to testing and user acceptance for enterprise platforms, from severity discipline through to the sign-off decision itself."
       },
       {
         "type": "img",
