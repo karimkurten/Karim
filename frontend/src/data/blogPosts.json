@@ -20862,6 +20862,10 @@
         "text": "Purpose. Decide, process by process, how work will operate in the new system, in terms configuration can follow literally. Entry criteria: discovery gate passed, participants holding decision authority, requirements baselined. Key activities: future-state design of processes, pay and time rules, and security; fit-gap analysis, each gap given a recorded disposition — configure, adapt the process, or accept a workaround. Cross-border designs add weight where US and Canadian payroll rules diverge.[[4]] Deliverables: signed design documents, decision log, updated scope baseline. Exit criteria / gate: accountable owners sign; anything unsigned is listed as an explicit risk. Owner: business process owners (decisions); consultants (documents)."
       },
       {
+        "type": "p",
+        "text": "Phases only protect a project when each one has a purpose, entry criteria, and a gate that can refuse passage. [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) structures its complete guide to HCM delivery around those phases — from mobilisation and discovery through build, migration, and go-live — with the decision points at each boundary made explicit."
+      },
+      {
         "type": "h2",
         "text": "Phase 4: Build and Configuration"
       },
@@ -21176,6 +21180,10 @@
         "text": "Data migration runs in parallel and is more craft than clerical work, as the HCM data migration guide sets out. The team extracts legacy data, maps each field to its new home, and confronts quality problems the old system tolerated: missing values, duplicates, codes meaning different things in different locations. Trial loads are reconciled field by field and in totals, each cycle cleaner than the last. The client role is decisive — only they can judge a cleansed value."
       },
       {
+        "type": "p",
+        "text": "For the full journey in one place, [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) is a complete guide to implementing, migrating, and upgrading HCM systems — written for the HR technology leaders and delivery professionals who live through every stage described here, from discovery to hypercare."
+      },
+      {
         "type": "h2",
         "text": "Testing, training, and readiness"
       },
@@ -21485,6 +21493,10 @@
         ]
       },
       {
+        "type": "p",
+        "text": "Test data is the quiet half of testing strategy: the best-designed cases prove nothing against unrepresentative data. [Proving It Works Before It Launches](https://www.karimchaouki.com/store/proving-it-works-before-it-launches) sets out testing and user acceptance strategy for enterprise platforms, where data, coverage, and evidence are planned together rather than assembled at the end."
+      },
+      {
         "type": "h2",
         "text": "Data for each test phase"
       },
@@ -21746,6 +21758,10 @@
       {
         "type": "p",
         "text": "Population matters as much as period. Include every pay group and employment type in scope, and deliberately include the awkward records: mid-period joiners and leavers, employees on leave, cross-border workers, and anyone whose treatment was an exception in design. Parallel testing that samples only standard records will pass beautifully and prove very little. In cross-border US and Canada programmes, run and report each jurisdiction separately — a clean comparison on one side says nothing about accrual treatment on the other."
+      },
+      {
+        "type": "p",
+        "text": "Extending parallel proof beyond payroll is a testing-strategy decision, and it belongs in a wider frame. [Proving It Works Before It Launches](https://www.karimchaouki.com/store/proving-it-works-before-it-launches) provides that frame for enterprise platforms — how testing and user acceptance are planned so that go-live rests on evidence gathered across the whole record, not its easiest part."
       },
       {
         "type": "h2",
@@ -22201,6 +22217,10 @@
         "src": "/images/blog/career-hcm-consulting-four-capitals.svg",
         "alt": "The Four Capitals of an implementation career — Domain, Delivery, Platform, and Trust — as four pillars supporting a career bridge",
         "caption": "Domain, Delivery, Platform, Trust — the career holds exactly as long as its weakest pillar."
+      },
+      {
+        "type": "p",
+        "text": "An implementation career is built inside organisations as much as on projects. [The Corporate Career Playbook](https://www.karimchaouki.com/store/the-corporate-career-playbook) addresses the organisational half of that building — how to navigate corporate politics, build influence, and advance with confidence — which is the half that decides whether delivery skill turns into a career."
       },
       {
         "type": "h2",
@@ -22969,6 +22989,10 @@
         "caption": "Three-tier regression scope: directly affected, adjacent, and core golden scenarios around every configuration change."
       },
       {
+        "type": "p",
+        "text": "Regression discipline is what keeps a testing strategy honest after the first pass succeeds. [Proving It Works Before It Launches](https://www.karimchaouki.com/store/proving-it-works-before-it-launches) covers regression within its testing and user acceptance strategy for enterprise platforms — proving, at every change, that what worked still works."
+      },
+      {
         "type": "h2",
         "text": "Building a reusable pack instead of retesting ad hoc"
       },
@@ -23650,6 +23674,10 @@
         "src": "/images/blog/uat-sign-off-criteria-1.svg",
         "alt": "Five UAT sign-off criteria: coverage, defect position, evidence, scenario completeness, and operational readiness, each with the pass test it must meet before sign-off.",
         "caption": "Five sign-off criteria: coverage, defect position, evidence, scenario completeness, and operational readiness, each with its pass test."
+      },
+      {
+        "type": "p",
+        "text": "Sign-off criteria are where a testing strategy becomes a contract with the business. [Proving It Works Before It Launches](https://www.karimchaouki.com/store/proving-it-works-before-it-launches) is devoted to testing and user acceptance strategy for enterprise platforms — how acceptance is defined, evidenced, and signed so that 'done' means the same thing to everyone in the room."
       },
       {
         "type": "h2",
@@ -24963,6 +24991,10 @@
         "caption": "A privacy activity in every phase."
       },
       {
+        "type": "p",
+        "text": "Privacy in a migration is a governance achievement, not a legal footnote added afterwards. [Moving the Data, Keeping the Trust](https://www.karimchaouki.com/store/moving-the-data-keeping-the-trust) treats data migration governance for enterprise system replacements as a trust discipline — what moves, what does not, and how every movement is controlled and evidenced."
+      },
+      {
         "type": "h2",
         "text": "Test data is the privacy risk teams forget"
       },
@@ -25525,6 +25557,10 @@
       {
         "type": "p",
         "text": "Like any good practitioner framework, this one earns its keep when things go wrong. A stalled AI initiative can be localized in minutes: if nobody can name the baseline, the pilot never had a Gate 1 — you are at Level 1 wearing Level 2's clothes. If the pilot worked but the rollout stalled, the Prove stage was skipped — the result never repeated, and the organization is trying to scale a hero story. If adoption is broad but incidents are rising, you scaled to Level 4 on Level 1 governance — the Deloitte pattern: 68% of experiments never reach production, and of those that do, the ones without governance are the ones in the Gartner failure statistics. The framework does not prevent every failure. It tells you, quickly and without politics, which failure you are having — which is what makes the fix possible."
+      },
+      {
+        "type": "p",
+        "text": "Tools change faster than the discipline they serve. [Project Management Mastery](https://www.karimchaouki.com/store/project-management-mastery) sets out that discipline as a complete practitioner guide — planning, leading, and delivering projects — which is the ground against which any new tool, AI included, has to prove it makes delivery better rather than merely faster."
       },
       {
         "type": "h2",
@@ -26621,6 +26657,10 @@
         "text": "Define each scenario's entry state, the expected result at every system boundary, and the final acceptance condition — net pay matches an independently calculated value and the GL file balances to the payroll register. Prioritize by criticality: pay accuracy, tax withholding, benefits deductions, and GL postings are the highest-stakes threads."
       },
       {
+        "type": "p",
+        "text": "End-to-end testing is where an implementation finds out whether its parts form a system. [Proving It Works Before It Launches](https://www.karimchaouki.com/store/proving-it-works-before-it-launches) places integration testing inside a complete testing and user acceptance strategy for enterprise platforms, with entry and exit criteria that make the evidence from each level add up."
+      },
+      {
         "type": "h2",
         "text": "Test data strategy: the part most teams underestimate"
       },
@@ -27354,6 +27394,10 @@
         "text": "The hub pattern routes integrations through the HCM core — monitoring and ownership simplify to one place, but risk and processing concentrate there, with every endpoint's logic coupled in the hub's configuration. It works when one system is genuinely the center of gravity for the data. Middleware (iPaaS or enterprise service bus) inserts a dedicated integration layer for transformations, routing, scheduling, error handling, and monitoring — strongest for many endpoints and frequent change, at the cost of a platform, a skill set, and a governance model. Point-to-point is cheapest to start and most expensive to change; middleware is the reverse; the hub sits between. Choose for the ecosystem you'll have in three years."
       },
       {
+        "type": "p",
+        "text": "Integration architecture is decided in the design phase whether it is designed there or not. [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) covers integrations as part of its complete guide to HCM implementation — endpoints, patterns, and data ownership treated as design commitments the rest of the programme has to live with."
+      },
+      {
         "type": "h2",
         "text": "Interface Patterns: API vs. Flat-File"
       },
@@ -27624,6 +27668,10 @@
         "src": "/images/blog/employee-id-migration-strategy-1.svg",
         "alt": "Flow diagram showing legacy ID sources converging through a central ID mapping table into the target system, with keep-or-generate decision diamonds per source.",
         "caption": "Legacy ID sources converge through an ID mapping table into the target system; each source gets a keep-or-generate decision, and cross-references are stored on every target record."
+      },
+      {
+        "type": "p",
+        "text": "Identity is the keystone decision of a migration: everything downstream keys on it. [Moving the Data, Keeping the Trust](https://www.karimchaouki.com/store/moving-the-data-keeping-the-trust) covers decisions of this order in its account of data migration governance for enterprise system replacements — the choices that cannot be unmade cheaply once the data has moved."
       },
       {
         "type": "h2",
@@ -28704,6 +28752,10 @@
         "caption": "Decision-flow diagram showing history needs routed into the three tiers: full detail, summarized balances, read-only archive."
       },
       {
+        "type": "p",
+        "text": "History scoping is migration scope, and migration scope is cost, risk, and timeline in disguise. [Moving the Data, Keeping the Trust](https://www.karimchaouki.com/store/moving-the-data-keeping-the-trust) addresses scoping decisions like this one within data migration governance for enterprise system replacements — what earns its place in the new system, and what is honestly archive."
+      },
+      {
         "type": "h2",
         "text": "Balance-Forward vs Full-Detail Conversion"
       },
@@ -29148,6 +29200,10 @@
           "Symptom: The exception queue has 400 unresolved items and payroll runs tomorrow. Answer: Control — the oversight gear failed. The rules may be fine; nobody worked the exceptions.",
           "Symptom: A new provincial overtime threshold took effect last month; the system still uses the old one. Answer: Comply (with a Control assist) — the jurisdiction rule changed and legislative monitoring did not catch it. The fix is a rule update plus a monitoring assignment so it does not recur."
         ]
+      },
+      {
+        "type": "p",
+        "text": "Workforce management modules — time, absence, scheduling — are where an HCM system meets the daily reality of the operation. [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) covers these modules within its complete guide to HCM delivery, treating pay rules and rosters as implementation design, not configuration detail."
       },
       {
         "type": "h2",
@@ -30157,6 +30213,10 @@
         "text": "One controlled workbook, trusted by payroll and the team.[[3]] The columns that matter: legacy code and description; behavior notes — taxability, GL posting, frequency, arrears, reporting; target code — the counterpart, or \"no counterpart\"; mapping type; tax treatment — agreed in the new platform's terms, confirmed by payroll, never assumed; GL account — finance-signed; owner and sign-off. Unapproved mappings do not load into test."
       },
       {
+        "type": "p",
+        "text": "Mapping is migration in miniature: every row is a decision about what the new system will believe. [Moving the Data, Keeping the Trust](https://www.karimchaouki.com/store/moving-the-data-keeping-the-trust) deals with data migration governance for enterprise system replacements at exactly this level — explicit maps, evidenced conversions, and reconciliation that proves the new record against the old."
+      },
+      {
         "type": "h2",
         "text": "Timing: Start Early, Finish With the Workbook"
       },
@@ -30476,6 +30536,10 @@
           "Needs explicit ownership of the staging dataset",
           "Best for: retiring systems, multi-source landscapes, complex matching"
         ]
+      },
+      {
+        "type": "p",
+        "text": "Cleansing is the phase where a migration's honesty is established. [Moving the Data, Keeping the Trust](https://www.karimchaouki.com/store/moving-the-data-keeping-the-trust) frames that work as governance — data migration for enterprise system replacements run so that what arrives in the new system can be trusted, because everything that was wrong with it was found on purpose."
       },
       {
         "type": "h2",
@@ -30933,6 +30997,10 @@
         "caption": "Rollout strategy decision flowchart — five gates from data coherence through payroll risk, change capacity, sponsorship durability, and cost justification."
       },
       {
+        "type": "p",
+        "text": "Choosing between phased and big-bang is choosing the shape of the programme itself. [The Program Manager's Playbook](https://www.karimchaouki.com/store/the-program-managers-playbook) addresses rollout strategy at that level — coordinating multiple projects and organisational change toward strategic outcomes, where the sequencing decision determines what the organisation has to absorb at once."
+      },
+      {
         "type": "h2",
         "text": "Structuring Phased Waves So They Compound"
       },
@@ -31237,6 +31305,10 @@
             ]
           }
         ]
+      },
+      {
+        "type": "p",
+        "text": "Staffing an implementation is an organisational design problem with dates attached. [Structure Follows Delivery](https://www.karimchaouki.com/store/structure-follows-delivery) takes up that problem directly — designing implementation organisations, roles, and professional capability so that the structure serves the delivery rather than constraining it."
       },
       {
         "type": "h2",
