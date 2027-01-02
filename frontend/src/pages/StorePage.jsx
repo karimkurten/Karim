@@ -102,9 +102,30 @@ const firstSentence = (text) => {
 // The practitioner-guides bundle names its books in its `contents`
 // string; the collection bundles cover their whole collection and the
 // Complete Library covers the whole catalog.
+
+// Project Collection membership verified on Payhip 2027-01-01: exactly
+// the 20 C + E project books. These 8 sit in the same collection but are
+// not in the bundle — the 5 practitioner guides belong to the
+// Practitioner Guides bundle, and the 3 December books are only in the
+// Complete Library.
+const PROJECT_COLLECTION_EXCLUDED = [
+  'from-need-to-specification',
+  'where-change-takes-hold',
+  'live-service-begins-at-design',
+  'structure-follows-delivery',
+  'proficiency-as-a-programme-outcome',
+  'go-live-without-the-panic',
+  'the-client-side-seat',
+  'bilingual-delivery',
+];
+
 export const bundleMembers = (bundle) => {
   if (bundle.slug === 'career-collection') return byGroup('career');
-  if (bundle.slug === 'project-collection') return byGroup('pim');
+  if (bundle.slug === 'project-collection') {
+    return byGroup('pim').filter(
+      (b) => !PROJECT_COLLECTION_EXCLUDED.includes(b.slug),
+    );
+  }
   if (bundle.slug === 'novels-set') return byGroup('novels');
   if (bundle.slug === 'practitioner-guides') {
     return catalog.filter((b) => bundle.contents.includes(b.title));
