@@ -339,3 +339,45 @@ html {
   }
 }
 /* ===== /Store 3D book cards ===== */
+
+/* ===== Store redesign additions (2027-01-01) =====
+   New classes for the redesigned store page only. The kc3d block
+   above is untouched: card hover behaviour is exactly as approved
+   on Dec 30, 2026. */
+/* Hero fan: the kc3d zone without its panel background/padding. */
+.kc3d-zone.fan-zone {
+  background: transparent;
+  padding: 8px;
+}
+.fan-stage {
+  perspective: 1000px;
+}
+.fan-item {
+  position: absolute;
+  animation: store-fan-float 7s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes store-fan-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+/* Small 3D-styled cover used as the shortcut tiles' icon. */
+.mini3d {
+  transform: perspective(300px) rotateY(-22deg) rotateX(2deg);
+  box-shadow: 4px 6px 10px rgba(22, 40, 63, 0.35);
+  border-left: 3px solid #16283f;
+}
+/* Swipeable rows and the sticky category bar scroll without a
+   visible scrollbar. */
+.row-scroll {
+  scrollbar-width: none;
+}
+.row-scroll::-webkit-scrollbar {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fan-item {
+    animation: none;
+  }
+}
+/* ===== /Store redesign additions ===== */
