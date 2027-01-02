@@ -97,6 +97,10 @@
         "caption": "The decision lifecycle, including reversal without deleting history."
       },
       {
+        "type": "p",
+        "text": "Decision records like these sit inside a wider discipline of project governance — the steering forums, gate reviews, and escalation routes that decide what a log entry can actually change. That wider discipline is the ground covered by [Project Management Mastery](https://www.karimchaouki.com/store/project-management-mastery), a complete practitioner guide to planning, leading, and delivering projects, where governance is treated as a working system rather than a meeting calendar."
+      },
+      {
         "type": "h2",
         "text": "Who owns the log, and where it gets reviewed"
       },
@@ -665,6 +669,10 @@
         "caption": "Escalation path with time limits at each level."
       },
       {
+        "type": "p",
+        "text": "A governance model for an HCM programme has to hold two things at once: the module-level detail of the system being implemented and the enterprise decision structure above it. The first is the territory of [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation), a complete guide to delivering HCM systems stage by stage; the second is taken up in [The PMO & Transformation Playbook](https://www.karimchaouki.com/store/the-pmo-and-transformation-playbook), which deals with building the oversight structures that keep programmes like this one honest."
+      },
+      {
         "type": "h2",
         "text": "Keep the model alive"
       },
@@ -943,6 +951,10 @@
         "caption": "Four options when a client is not ready for go-live."
       },
       {
+        "type": "p",
+        "text": "Readiness conversations land differently depending on which side of the contract you sit on. [The Client-Side Seat](https://www.karimchaouki.com/store/the-client-side-seat) looks at exactly this position — how a client organisation should receive, govern, and land a vendor implementation — including how to judge honestly whether your own organisation is ready to go live."
+      },
+      {
         "type": "h2",
         "text": "Handle the conversation with the sponsor directly"
       },
@@ -1213,6 +1225,10 @@
       {
         "type": "p",
         "text": "The plan should also distinguish informing from involving. Some stakeholders only need timely, honest information. Others need to shape decisions, and pretending a briefing is consultation when the decision is already made destroys trust faster than no engagement at all. Governance guidance treats this distinction seriously: engagement works when responsibilities and decision rights are explicit, so people know whether they are being told, asked, or deciding [[3]]. Getting the sponsor actively behind that plan matters too — the moves in [activating your executive sponsor](/blog/activating-executive-sponsor) help turn a nominal sponsor into one who visibly carries the project with their peers."
+      },
+      {
+        "type": "p",
+        "text": "This framework is the working core of a larger treatment in [The Stakeholder Management Handbook](https://www.karimchaouki.com/store/the-stakeholder-management-handbook), which develops the same discipline — building alignment, influence, and trust across complex organisations — with the stakeholder-by-stakeholder planning worked through in full."
       },
       {
         "type": "h2",
@@ -1785,6 +1801,10 @@
         "caption": "Recovery levers compared: re-sequence, add resources, defer scope, or use overtime."
       },
       {
+        "type": "p",
+        "text": "Recovery is a specialism in its own right, and it is the whole subject of [The Project Recovery Handbook](https://www.karimchaouki.com/store/the-project-recovery-handbook), which works through how to rescue failing projects and restore executive confidence — including how to choose between the recovery levers without pretending any of them is free."
+      },
+      {
         "type": "h2",
         "text": "Re-baseline, then control the recovery tightly"
       },
@@ -2035,6 +2055,10 @@
       {
         "type": "p",
         "text": "Lessons from previous implementations help, provided they are used as prompts rather than copied as entries. A risk that hurt a comparable project earns a question — could that happen here, and what would it look like in its first week? — not an automatic line in the register. Public-sector risk guidance makes the broader point that risk management should be integrated into how an organisation actually works and continually improved from experience, rather than performed as a separate periodic exercise [[2]]. Identification that feeds on real history improves with every phase; identification that starts from a blank page every time does not."
+      },
+      {
+        "type": "p",
+        "text": "Early identification is the first movement of a risk discipline that runs across the whole project lifecycle. [Project Risk and Crisis Management](https://www.karimchaouki.com/store/project-risk-and-crisis-management) follows that discipline end to end — identifying, assessing, and responding to threats from the first planning workshops to the crises that arrive when identification came too late."
       },
       {
         "type": "h2",
@@ -2329,6 +2353,10 @@
         "caption": "The register review cycle: review, re-score, respond or escalate, and record."
       },
       {
+        "type": "p",
+        "text": "A register is only as good as the risk practice around it. [Project Risk and Crisis Management](https://www.karimchaouki.com/store/project-risk-and-crisis-management) sets the register in that wider practice — how risks are identified, assessed, owned, and responded to across the project lifecycle — which is what turns a well-formed spreadsheet into an instrument the project actually steers by."
+      },
+      {
         "type": "h2",
         "text": "Keeping the register alive after the workshop"
       },
@@ -2610,6 +2638,10 @@
         "text": "Parallel runs then prove the new payroll against the current one for the same period, again country by country. A country is ready when its variances are explained and its agreed tolerance is met — not when the programme's average looks acceptable, and not because another country passed. One country can legitimately need an extra parallel cycle while others proceed; that is the method working, not the plan failing. The detailed technique is covered in [parallel payroll testing](/blog/parallel-payroll-testing). Finally, plan for statutory change as a permanent cadence, not a project phase: every country changes its rules on its own schedule, so each country needs a named owner who monitors change, assesses impact, and tests updates after go-live. The programme ends; the change calendar does not. Seen whole, this is one workstream inside [the complete guide to HCM implementation](/blog/complete-guide-hcm-implementation) — and the workstream least forgiving of global averages."
       },
       {
+        "type": "p",
+        "text": "Multi-country payroll is where the global template meets statutory reality, country by country. [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) covers this ground as part of its complete treatment of HCM delivery — including how payroll design, validation, and parallel running fit into the wider implementation rather than standing apart from it."
+      },
+      {
         "type": "h2",
         "text": "Common mistakes"
       },
@@ -2865,6 +2897,10 @@
         "src": "/images/blog/wave-planning-multi-country-rollouts-2.svg",
         "alt": "Three-constraint diagram for sequencing later waves: country complexity, shared team capacity, and local calendars.",
         "caption": "Sequencing later waves: complexity, shared capacity, and local calendars."
+      },
+      {
+        "type": "p",
+        "text": "Wave planning is programme management in its purest form: several related deliveries, one set of resources, and outcomes that only arrive if the sequence holds. [The Program Manager's Playbook](https://www.karimchaouki.com/store/the-program-managers-playbook) takes up that coordination problem directly — multiple projects, strategic outcomes, and organisational change managed as one endeavour."
       },
       {
         "type": "h2",
@@ -3148,6 +3184,10 @@
         "text": "Calendars need the same rigour: pay dates that shift for holidays, the holiday table per location, and accrual and processing calendars that agree with each other. Then prove the first pay. A parallel or dry run of the first new-year pay, compared line by line for a representative sample — salaried and hourly, full-time and part-time, employees on leave, employees with garnishments or loans — is the single most valuable test in the whole cutover. Run the weekend itself from [the cutover planning runbook](/blog/cutover-planning-runbook), with timed steps, named owners, and a rollback decision point agreed before anyone is tired."
       },
       {
+        "type": "p",
+        "text": "A year-end cutover compresses everything payroll implementation usually spreads out — reconciliation, configuration, and proof — into a fixed statutory window. [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) treats payroll cutover as part of the full HCM delivery journey, with the same insistence that the first live pay is evidence, not a hope."
+      },
+      {
         "type": "h2",
         "text": "Reporting does not wait for the new system"
       },
@@ -3410,6 +3450,10 @@
       {
         "type": "p",
         "text": "Negative balances need the same early treatment. Allowing leave before it accrues is a legitimate policy choice, but it interacts with payroll the moment someone leaves owing time, so recovery rules must exist before the first resignation tests them. In the United States, job-protected leave under the Family and Medical Leave Act has its own eligibility conditions, including employer coverage and employee service and hours requirements [[3]], and the detailed fact sheet on that law sets out how its entitlement and job protection work [[4]]. Rules of that kind also shape whether a balance may be charged during a protected absence. Confirm the current rules for your jurisdiction with your own legal or HR advisors; this article describes project practice, not legal advice."
+      },
+      {
+        "type": "p",
+        "text": "Time-off rules look small on a configuration list and loom large in the first year of live running. [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) works through module configuration decisions like these — eligibility, accrual, and balances — as design choices with payroll consequences, not as settings to accept by default."
       },
       {
         "type": "h2",
@@ -3712,6 +3756,10 @@
         "caption": "Cross-border program structure: one program board, two country streams with separate payroll design, testing, and sign-off, a shared common core design, and a joint log for data, privacy, and sequencing decisions."
       },
       {
+        "type": "p",
+        "text": "Cross-border delivery is the HCM implementation problem with every difficulty doubled: two statutory regimes, two data regimes, one system. [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) addresses implementations that span jurisdictions as part of its complete guide to HCM delivery, including the governance needed when sign-off lives in more than one country."
+      },
+      {
         "type": "h2",
         "text": "Language, calendars, and the employee experience"
       },
@@ -3986,6 +4034,10 @@
       {
         "type": "p",
         "text": "Balancing should be designed: the payroll produces control figures at file creation, a second person compares them with the register, and the comparison is recorded. Use [the payroll data validation framework](/blog/payroll-data-validation-framework) upstream too — balancing proves the file matches the register; validation proves the register was built from correct data. Neither substitutes for the other."
+      },
+      {
+        "type": "p",
+        "text": "Bank files are unforgiving integrations: the first live failure is usually a rejected payment run, not a warning. [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) covers payroll integrations of this kind within its end-to-end treatment of HCM implementation, where file controls and reconciliation are part of the design, not an afterthought."
       },
       {
         "type": "h2",
@@ -4592,6 +4644,10 @@
         "text": "Never accept a reconciled total as proof that individual balances are right. Offsetting errors — one employee's balance too high, another's too low — produce a clean total and two wrong payslips later. For that reason, balance validation reports both levels: totals tied, and the count and value of individual differences found, fixed, and re-checked. This layer is also the entry gate for [parallel payroll testing](/blog/parallel-payroll-testing): balances that have not been reconciled will manufacture parallel variances that have nothing to do with calculation."
       },
       {
+        "type": "p",
+        "text": "Validation of this kind is data migration governance applied at the point where it matters most. [Moving the Data, Keeping the Trust](https://www.karimchaouki.com/store/moving-the-data-keeping-the-trust) is devoted to that governance for enterprise system replacements — how data is checked, balanced, and signed off so that trust in the new system is earned rather than asserted."
+      },
+      {
         "type": "h2",
         "text": "Layer four: controls, fixes, and evidence — how errors are handled decides trust"
       },
@@ -4888,6 +4944,10 @@
         "caption": "Variance triage: each compared difference is classified as timing, design intent, data, or defect; timing is cleared by explanation, design by written confirmation against the design register, data by correction at origin, and defects by a fix — and every route passes a re-check before closing."
       },
       {
+        "type": "p",
+        "text": "Parallel running is one instrument in a broader testing strategy. [Proving It Works Before It Launches](https://www.karimchaouki.com/store/proving-it-works-before-it-launches) sets out that strategy for enterprise platforms — testing and user acceptance planned as evidence-gathering, so that by go-live the question is not whether the system was tested but what the testing proved."
+      },
+      {
         "type": "h2",
         "text": "Tolerance rules: why aggregates must never be accepted"
       },
@@ -5171,6 +5231,10 @@
         "src": "/images/blog/payroll-implementation-guide-2.svg",
         "alt": "Payroll control diagram: time, benefits and HR inputs flowing into a payroll engine and rules layer covering pay codes, tax and jurisdiction rules and pay calendars, producing bank file, general ledger and payslip outputs, with a parallel validation and reconciliation strip comparing legacy and new results person by person.",
         "caption": "Payroll control diagram: time, HR, and benefits inputs flowing through a payroll engine and rules into a bank file, general ledger, and payslips, with a parallel validation and reconciliation strip covering person-by-person comparison, variance ownership, and re-checks before the next pay."
+      },
+      {
+        "type": "p",
+        "text": "Payroll is the module where an HCM implementation is judged first and forgiven last. [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) gives payroll its place in a complete guide to HCM delivery — discovery, design, data conversion, parallel running, and cutover treated as one connected discipline."
       },
       {
         "type": "h2",
@@ -5466,6 +5530,10 @@
         "src": "/images/blog/benefits-enrollment-implementation-2.svg",
         "alt": "Benefits enrollment control diagram: the Core HR eligibility source — hire date, employee class, employment type, leave status, and dependents — flowing through a plan rules engine covering waiting periods, coverage dates, and life-event windows into enrollment and self-service, payroll deductions, and carrier feeds, with a reconciliation strip comparing elections, deductions, and carrier coverage person by person, and a note that feed cutoffs, pay periods, and coverage dates are tested against one shared calendar.",
         "caption": "Benefits enrollment control diagram: the Core HR eligibility source flowing through a plan rules engine into enrollment and self-service, payroll deductions, and carrier feeds, with a reconciliation strip covering HR, payroll, and carrier comparison, variance ownership, and correction cycles."
+      },
+      {
+        "type": "p",
+        "text": "Benefits enrollment sits at the junction of Core HR, payroll, and the carriers, which is why its failures are so often interface failures. [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) covers benefits and enrollment configuration within its complete treatment of HCM implementation, including the payroll deduction testing that decides whether enrollment survives contact with the first pay run."
       },
       {
         "type": "h2",
@@ -5768,6 +5836,10 @@
       {
         "type": "p",
         "text": "HR needs the working layer beneath the executive view: the same metrics, cut by the dimensions HR acts on, with drill paths from a pattern to the population behind it. Managers need something narrower: their own team, the few measures tied to decisions they actually make, delivered where they already work, through [a manager self-service rollout](/blog/manager-self-service-rollout) rather than a separate destination. A manager view showing peer teams' sensitive detail, or metrics the manager cannot influence, teaches managers to ignore the tool. Performance measures deserve care in every view: figures from [a performance module implementation](/blog/performance-module-implementation) carry context — calibration, cycle timing, incomplete reviews — that a bare number strips away, so show them with definitions visible, not as league tables."
+      },
+      {
+        "type": "p",
+        "text": "Analytics is the module that reveals whether the data underneath the system was ever trustworthy. [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) treats reporting and workforce analytics as part of the implementation itself — definitions, data foundations, and adoption measured by the decisions the reports actually change."
       },
       {
         "type": "h2",
