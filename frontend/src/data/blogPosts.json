@@ -14115,6 +14115,10 @@
         ]
       },
       {
+        "type": "p",
+        "text": "A readiness assessment earns its keep when it can say no and make the no stick. Two treatments develop that position: [Go-Live Without the Panic](https://www.karimchaouki.com/store/go-live-without-the-panic), a cutover and readiness playbook built around evidence-based readiness, and [Independent Eyes](https://www.karimchaouki.com/store/independent-eyes), on project assurance, health checks, and gate reviews that improve delivery rather than merely report on it."
+      },
+      {
         "type": "h2",
         "text": "Readiness across the border: Canada and US payroll"
       },
@@ -14413,6 +14417,10 @@
         ]
       },
       {
+        "type": "p",
+        "text": "A freeze is a data governance decision imposed on a calendar. [Moving the Data, Keeping the Trust](https://www.karimchaouki.com/store/moving-the-data-keeping-the-trust) deals with data migration governance for enterprise system replacements — the controls, checkpoints, and sign-offs that keep data trustworthy while everything around it is changing."
+      },
+      {
         "type": "h2",
         "text": "Timing, enforcement, and the honest breach"
       },
@@ -14696,6 +14704,10 @@
       {
         "type": "p",
         "text": "One facilitation rule protects the value of the day above all: nobody fixes a problem silently. An unlogged workaround teaches the team a step that exists nowhere in the runbook — and observers should record behaviour, not just timings: where owners waited for information, and where a handoff needed a phone call the plan never mentioned."
+      },
+      {
+        "type": "p",
+        "text": "Rehearsals are the readiness evidence you create for yourself. [Go-Live Without the Panic](https://www.karimchaouki.com/store/go-live-without-the-panic) builds mock go-lives and dress rehearsals into its cutover and readiness playbook for implementation managers, treating the rehearsal findings as the real input to the go/no-go decision."
       },
       {
         "type": "h2",
@@ -14991,6 +15003,10 @@
         "text": "Two rules protect the weekend. First, verification belongs to the business owners of the data, not only to the team that ran the conversion — the people who answer for the numbers on Monday sign them on Sunday. Second, buffer is placed deliberately, usually before the decision point; one protected buffer can absorb an overrun, while ten optimistic estimates cannot."
       },
       {
+        "type": "p",
+        "text": "This runbook discipline is the heart of [Go-Live Without the Panic](https://www.karimchaouki.com/store/go-live-without-the-panic), a cutover and readiness playbook for implementation managers — minute-level ownership, rehearsed sequences, and rollback decisions made before the weekend rather than during it."
+      },
+      {
         "type": "h2",
         "text": "Communications cadence through the weekend"
       },
@@ -15284,6 +15300,10 @@
         "text": "The pattern is recognisable by its language. Test plans assume scenarios will pass first time, and user acceptance becomes a sign-off performed by people given neither the time nor the scenarios to test properly. The counter-move is to protect testing the way the date is protected: agree in advance which cycles are non-negotiable, what evidence ends each cycle, and which scope items will be deferred if time runs short. Deferring a feature is a visible choice; deferring the discovery of defects is an invisible one, and always more expensive."
       },
       {
+        "type": "p",
+        "text": "Each of these patterns is a decision failure before it is a delivery failure, and each is avoidable. [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) is a complete guide to HCM delivery written against these failure modes — clear decisions, roles, and accountability at every stage, from discovery to post-go-live."
+      },
+      {
         "type": "h2",
         "text": "Pattern four: change and training are funded last and cut first"
       },
@@ -15545,6 +15565,10 @@
       {
         "type": "p",
         "text": "Finally, hypercare and contingency deserve explicit lines. Hypercare intensity depends on how much changes at go-live and how prepared the support model is. Contingency should be held against named risks — data quality, integration unknowns, decision delays — and released as they retire, not spread invisibly across every line."
+      },
+      {
+        "type": "p",
+        "text": "Cost realism is a readiness question: a budget built on the real drivers can be defended when it is challenged. [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) addresses the economics of HCM delivery within its complete guide — where the money actually goes across an implementation, and why the earliest number is usually the least reliable."
       },
       {
         "type": "h2",
@@ -15811,6 +15835,10 @@
       {
         "type": "p",
         "text": "People and capacity, the fifth domain, is where good intentions meet reality. Experts and HR leads have operational jobs, and payroll follows immovable cycles.[[4]] Readiness means backfill is arranged, not merely promised, and the plan respects peak periods and year-end. Sixth, governance and change: a decision cadence matching the project's pace, escalation routes that work in days not weeks, and knowledge of the integration landscape and its owners."
+      },
+      {
+        "type": "p",
+        "text": "An organisational readiness assessment is the implementation before the implementation. [Human Capital Management Implementation](https://www.karimchaouki.com/store/human-capital-management-implementation) opens its complete guide to HCM delivery with the same premise — that the decisions, roles, and evidence in place before configuration starts decide most of what follows."
       },
       {
         "type": "h2",
@@ -16259,6 +16287,10 @@
       {
         "type": "p",
         "text": "Attention is the practice most programs skip and the one that decides whether the other four mattered. Weekly, the risk owner cohort reviews only three things: triggers that fired or are trending toward firing, reserve burn against exposure retired (Part 10), and risks whose review dates arrived. Monthly, the register is pruned in public: materialized risks move to the issue log with their contingencies invoked, dead risks are closed with a reason, and new risks enter through the same door as the old ones. The register's size is not a health metric; a register that only grows is a diary, not an instrument."
+      },
+      {
+        "type": "p",
+        "text": "The discipline set out here is developed at book length in [Project Risk and Crisis Management](https://www.karimchaouki.com/store/project-risk-and-crisis-management), which follows risk across the whole project lifecycle — identifying, assessing, and responding to threats, including the ones that mature into crises when the early signals were read and not acted on."
       },
       {
         "type": "h2",
@@ -17075,6 +17107,10 @@
         "caption": "Readiness is demonstrated performance: match the method to the knowledge type, then require evidence for each row."
       },
       {
+        "type": "p",
+        "text": "Knowledge transfer succeeds when the receiver can perform, not when the sender has presented. [Proficiency as a Programme Outcome](https://www.karimchaouki.com/store/proficiency-as-a-programme-outcome) develops that standard for enterprise systems — training design, super-user networks, and competence assessment treated as programme outcomes that can be evidenced."
+      },
+      {
         "type": "h2",
         "text": "Verify readiness and hand over ownership explicitly"
       },
@@ -17337,6 +17373,10 @@
             "text": "Log the decision, its rationale, and its owner, then carry it to every affected audience so settled questions stay settled."
           }
         ]
+      },
+      {
+        "type": "p",
+        "text": "Conflicting priorities are the normal condition of stakeholder management, not an exception to it. [The Stakeholder Management Handbook](https://www.karimchaouki.com/store/the-stakeholder-management-handbook) works through how alignment, influence, and trust are built across complex organisations — including how trade-offs between stakeholders are made explicit and held."
       },
       {
         "type": "h2",
@@ -17621,6 +17661,10 @@
         ]
       },
       {
+        "type": "p",
+        "text": "The sponsor is the stakeholder whose engagement decides whether the governance around them has any force. [The Stakeholder Management Handbook](https://www.karimchaouki.com/store/the-stakeholder-management-handbook) treats sponsors within its wider account of building alignment, influence, and trust across complex organisations — including what active sponsorship looks like from the project side of the table."
+      },
+      {
         "type": "h2",
         "text": "Make the steering committee a decision forum"
       },
@@ -17897,6 +17941,10 @@
             "text": "Return with what was done, what could not change and why, and watch the adoption signals for that group to see whether the response worked."
           }
         ]
+      },
+      {
+        "type": "p",
+        "text": "Resistance handled as a change problem — diagnosed, segmented, and answered with involvement — usually moves; resistance handled as an attitude problem usually hardens. [Where Change Takes Hold](https://www.karimchaouki.com/store/where-change-takes-hold) is a change management practice guide for enterprise system programmes, built around how adoption is actually won population by population."
       },
       {
         "type": "h2",
@@ -18197,6 +18245,10 @@
         "text": "Defining each process this way also exposes the workaround to watch for. Every process has an old route still available after go-live, and adoption measurement is largely checking whether it is shrinking. Where it stays busy, ask why before blaming users: the new route may be slower on a shared device, or unclear in one step."
       },
       {
+        "type": "p",
+        "text": "Measuring adoption honestly is harder than reporting it flatteringly. [Adoption You Can Measure](https://www.karimchaouki.com/store/adoption-you-can-measure) is devoted to organisational change evidence for technology-enabled transformation — how to show, with data that survives scrutiny, whether a new system is being used, used well, and used to effect."
+      },
+      {
         "type": "h2",
         "text": "Segment every metric by population"
       },
@@ -18486,6 +18538,10 @@
         "text": "Cutover weekend and go-live day need short, factual, timestamped updates rather than narrative. Hypercare then tapers deliberately: frequent confirmation early, when anxiety and contact volumes are highest, stepping down as the first pay cycle completes. Announce that taper, so silence is understood as stability rather than absence. The sequence supports the decision recorded in the HCM go-live checklist, because a readiness decision nobody hears about, in a form they trust, has not really been communicated at all."
       },
       {
+        "type": "p",
+        "text": "Communication is one of the readiness workstreams, and it fails the same way others do — by starting late and aiming at everyone at once. [Go-Live Without the Panic](https://www.karimchaouki.com/store/go-live-without-the-panic) includes the communication rhythm of cutover and hypercare in its readiness playbook for implementation managers."
+      },
+      {
         "type": "h2",
         "text": "Enable managers before employees hear anything"
       },
@@ -18762,6 +18818,10 @@
             "text": "Give every significant stakeholder a strategy, a named project owner, a cadence, and a review date, and refresh the whole register at each phase gate."
           }
         ]
+      },
+      {
+        "type": "p",
+        "text": "Analysis of this kind is the diagnostic half of stakeholder management. [The Stakeholder Management Handbook](https://www.karimchaouki.com/store/the-stakeholder-management-handbook) carries it into the engagement half — building alignment, influence, and trust across complex organisations, stakeholder by stakeholder, over the life of an implementation."
       },
       {
         "type": "h2",
@@ -19926,6 +19986,10 @@
         ]
       },
       {
+        "type": "p",
+        "text": "A quick reference guide is a training artefact, and it obeys training design rules. [Proficiency as a Programme Outcome](https://www.karimchaouki.com/store/proficiency-as-a-programme-outcome) covers the design of learning and support materials for enterprise systems — training, super-user networks, and competence assessment aimed at proficiency that can be demonstrated, not attendance that can be counted."
+      },
+      {
         "type": "h2",
         "text": "Tested with real users doing real tasks"
       },
@@ -20183,6 +20247,10 @@
       {
         "type": "p",
         "text": "In bilingual rollouts, trainers should learn and teach in their own language, from localised materials rather than interpreting slides live — improvised interpretation is where terminology drifts."
+      },
+      {
+        "type": "p",
+        "text": "Train-the-trainer is a competence strategy: it multiplies teaching capacity only if the trainers are genuinely more proficient than the people they will teach. [Proficiency as a Programme Outcome](https://www.karimchaouki.com/store/proficiency-as-a-programme-outcome) develops that strategy for enterprise systems, covering training design and super-user networks as programme outcomes in their own right."
       },
       {
         "type": "h2",
@@ -20514,6 +20582,10 @@
             "text": "Choose a format proportionate to each gap and schedule hands-on practice close to first real use, aligned to the pay calendar."
           }
         ]
+      },
+      {
+        "type": "p",
+        "text": "A needs analysis earns its place when it ends in observable behaviour gaps that training can actually close. [Proficiency as a Programme Outcome](https://www.karimchaouki.com/store/proficiency-as-a-programme-outcome) builds on that foundation — training design, super-user networks, and competence assessment for enterprise systems, planned as outcomes of the programme rather than activities within it."
       },
       {
         "type": "h2",
